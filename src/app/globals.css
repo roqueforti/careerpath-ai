@@ -131,7 +131,38 @@ h1, h2, h3, h4, h5, h6 {
   background: #3f3f46;
 }
 
-/* Smooth Transitions */
+/* Smooth Transitions & Touch Feel */
 button, a, input, select {
   transition: all 0.15s ease-in-out;
+  -webkit-tap-highlight-color: transparent;
 }
+
+/* Flutter Mobile Ergonomics & Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.flutter-press {
+  transform: scale(1);
+  transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.12s ease;
+}
+.flutter-press:active {
+  transform: scale(0.96);
+}
+
+.flutter-card {
+  box-shadow: 0 4px 20px -2px rgba(84, 82, 230, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+}
+
+.flutter-bottom-bar {
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom, 0.6rem));
+}
+
+.flutter-top-bar {
+  padding-top: max(0.6rem, env(safe-area-inset-top, 0.6rem));
+}
+

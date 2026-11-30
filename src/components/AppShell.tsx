@@ -27,6 +27,11 @@ import {
   Award,
 } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import {
+  FlutterMobileTopBar,
+  FlutterMobileBottomBar,
+  FlutterMobileDrawer,
+} from "@/components/navigation/FlutterMobileNav";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -35,6 +40,22 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const currentTabParam = searchParams.get("tab");
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [user, setUser] = useState<{ id: string; fullName: string; role: string; avatarUrl?: string } | null>(null);
+
+  useEffect(() => {
+    async function fetchUser() {
+      try {
+        const res = await fetch("/api/auth/me");
+        if (res.ok) {
+          const d = await res.json();
+          if (d.user) setUser(d.user);
+        }
+      } catch (e) {
+        // Fallback to null
+      }
+    }
+    fetchUser();
+  }, [pathname]);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -78,20 +99,21 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#eef0fb] text-[#0f172a] font-sans antialiased p-3 sm:p-5 lg:p-7 flex flex-col justify-between">
-      <div className="w-full max-w-[1720px] mx-auto flex flex-col lg:flex-row gap-5 lg:gap-7 min-h-[calc(100vh-2.5rem)]">
+    <div className="min-h-screen bg-[#eef0fb] text-[#0f172a] font-sans antialiased p-2 sm:p-5 lg:p-7 pb-24 lg:pb-7 flex flex-col justify-between overflow-x-hidden">
+      
+      {/* Flutter Mobile Top Bar (Pinned at top on mobile) */}
+      <FlutterMobileTopBar
+        user={user}
+        activeScreen={currentScreen}
+        onOpenDrawer={() => setMobileMenuOpen(true)}
+      />
+
+      <div className="w-full max-w-[1720px] mx-auto flex flex-col lg:flex-row gap-5 lg:gap-7 min-h-[calc(100vh-2.5rem)] mt-2 lg:mt-0">
         
         {/* ========================================================================= */}
-        {/* LEFT SIDEBAR (Adapts strictly to the 4 Screens in reference)              */}
+        {/* DESKTOP SIDEBAR (Hidden completely on mobile, visible on lg)              */}
         {/* ========================================================================= */}
-        <aside
-          className={`
-            fixed lg:static top-3 bottom-3 left-3 z-50 w-64 sm:w-68 
-            bg-white rounded-3xl p-6 shadow-[0_8px_30px_rgb(84,82,230,0.06)] border border-[#e8ebf8]
-            flex flex-col justify-between transition-transform duration-300 ease-in-out shrink-0
-            ${mobileMenuOpen ? "translate-x-0" : "-translate-x-[110%] lg:translate-x-0"}
-          `}
-        >
+        <aside className="hidden lg:flex w-64 sm:w-68 bg-white rounded-3xl p-6 shadow-[0_8px_30px_rgb(84,82,230,0.06)] border border-[#e8ebf8] flex-col justify-between shrink-0">
           <div className="flex flex-col space-y-7">
             {/* Logo */}
             <div className="flex items-center justify-between">
@@ -348,32 +370,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </aside>
 
-        {/* Mobile Backdrop */}
-        {mobileMenuOpen && (
-          <div
-            className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-40 lg:hidden"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-        )}
-
         {/* ========================================================================= */}
         {/* MAIN PAGE AREA                                                            */}
         {/* ========================================================================= */}
         <div className="flex-1 flex flex-col min-w-0">
-          
-          {/* Mobile Top Bar */}
-          <div className="lg:hidden flex items-center justify-between mb-3 bg-white p-3 rounded-2xl border border-[#e8ebf8]">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="p-2 rounded-xl text-slate-700 hover:bg-slate-100"
-            >
-              <Menu className="w-5 h-5 text-[#5452e6]" />
-            </button>
-            <BrandLogo />
-            <div className="w-8" />
-          </div>
-
           {/* Children View Content */}
           <main className="flex-1 w-full max-w-full">
             {children}
@@ -381,6 +381,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
       </div>
+
+      {/* Flutter Mobile Drawer & Bottom Navigation Bar */}
+      <FlutterMobileDrawer
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        user={user}
+      />
+      <FlutterMobileBottomBar user={user} />
     </div>
   );
 }
