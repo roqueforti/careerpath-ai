@@ -170,12 +170,43 @@ export async function createPortfolioItem(
   return { success: true, itemId };
 }
 
+export async function canAccessUserPortfolio(
+  currentUserId: string,
+  currentUserRole: string,
+  targetUserId: string
+): Promise<boolean> {
+  if (currentUserId === targetUserId) return true;
+  if (currentUserRole === "PLATFORM_ADMIN") return true;
+
+  const db = getDb();
+  if (currentUserRole === "MENTOR") {
+    const check = await db.execute({
+      sql: `SELECT 1 FROM mentor_assignments WHERE mentor_id = ? AND mentee_id = ? AND status = 'ACTIVE';`,
+      args: [currentUserId, targetUserId],
+    });
+    return check.rows.length > 0;
+  }
+
+  if (currentUserRole === "INSTITUTION_ADMIN") {
+    const check = await db.execute({
+      sql: `SELECT 1 FROM institution_memberships im1
+            JOIN institution_memberships im2 ON im1.institution_id = im2.institution_id
+            WHERE im1.user_id = ? AND im1.member_role = 'ADMIN' AND im2.user_id = ?;`,
+      args: [currentUserId, targetUserId],
+    });
+    return check.rows.length > 0;
+  }
+
+  return false;
+}
+
 export async function reviewEvidence(
   mentorId: string,
   evidenceId: string,
   status: "VALIDATED" | "REJECTED",
-  feedback: string
-): Promise<{ success: boolean }> {
+  feedback: string,
+  mentorRole?: string
+): Promise<{ success: boolean; error?: string }> {
   const db = getDb();
 
   // Find evidence and check mentee pairing
@@ -187,9 +218,23 @@ export async function reviewEvidence(
     args: [evidenceId],
   });
 
-  if (evidRes.rows.length === 0) return { success: false };
+  if (evidRes.rows.length === 0) return { success: false, error: "Dokumen bukti tidak ditemukan." };
   const evid = evidRes.rows[0];
   const studentId = String(evid.user_id);
+
+  // Check mentee-mentor pairing authorization
+  if (mentorRole !== "PLATFORM_ADMIN") {
+    const assignCheck = await db.execute({
+      sql: `SELECT 1 FROM mentor_assignments WHERE mentor_id = ? AND mentee_id = ? AND status = 'ACTIVE';`,
+      args: [mentorId, studentId],
+    });
+    if (assignCheck.rows.length === 0) {
+      return { 
+        success: false, 
+        error: "Akses ditolak: Anda tidak memiliki penugasan bimbingan aktif untuk siswa ini." 
+      };
+    }
+  }
 
   // Update evidence file record
   await db.execute({

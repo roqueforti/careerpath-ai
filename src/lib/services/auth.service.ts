@@ -165,6 +165,7 @@ export async function loginOrRegisterWithGoogle(data: {
   avatarUrl?: string | null;
   role?: "STUDENT" | "MENTOR" | "INSTITUTION_ADMIN";
   educationLevel?: "SMP" | "SMA" | "SMK" | "MA" | "MAHASISWA" | "MAHASISWA_AKHIR" | "UMUM";
+  isVerifiedToken?: boolean;
 }): Promise<{ success: boolean; user?: SessionUser; isNewUser?: boolean; error?: string }> {
   const db = getDb();
   const normalizedEmail = data.email.toLowerCase().trim();
@@ -180,6 +181,16 @@ export async function loginOrRegisterWithGoogle(data: {
 
   if (res.rows.length > 0) {
     const row = res.rows[0];
+
+    // SECURITY GUARD: Administrative accounts (PLATFORM_ADMIN / INSTITUTION_ADMIN) 
+    // cannot be accessed via unverified simulation payloads.
+    if (!data.isVerifiedToken && (row.role === "PLATFORM_ADMIN" || row.role === "INSTITUTION_ADMIN")) {
+      return {
+        success: false,
+        error: "Akun administratif (Admin/Institusi) wajib menggunakan autentikasi kata sandi resmi dan tidak diizinkan melalui Google Sign-In tanpa verifikasi token.",
+      };
+    }
+
     if (data.avatarUrl && !row.avatar_url) {
       await db.execute({
         sql: `UPDATE users SET avatar_url = ? WHERE id = ?;`,
@@ -198,13 +209,18 @@ export async function loginOrRegisterWithGoogle(data: {
     };
 
     await setSessionCookie(sessionUser);
-    await logAudit(sessionUser.id, "USER_LOGIN_GOOGLE", "users", sessionUser.id, { email: sessionUser.email, provider: "google" });
+    await logAudit(sessionUser.id, "USER_LOGIN_GOOGLE", "users", sessionUser.id, { 
+      email: sessionUser.email, 
+      provider: "google",
+      verified: !!data.isVerifiedToken 
+    });
 
     return { success: true, user: sessionUser, isNewUser: false };
   }
 
   // If new user, create via Google SSO
-  const role = data.role || "STUDENT";
+  // Unverified registrations can only ever be STUDENT
+  const role = data.isVerifiedToken ? (data.role || "STUDENT") : "STUDENT";
   const userId = `usr-g-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
   const salt = await bcrypt.genSalt(10);
   const passwordHash = await bcrypt.hash(`google-oauth-${Date.now()}-${Math.random()}`, salt);

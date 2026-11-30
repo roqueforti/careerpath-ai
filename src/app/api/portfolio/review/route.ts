@@ -16,9 +16,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: "Data review tidak valid." }, { status: 400 });
     }
 
-    const result = await reviewEvidence(user.id, evidenceId, status, feedback || "");
+    const result = await reviewEvidence(user.id, evidenceId, status, feedback || "", user.role);
     if (!result.success) {
-      return NextResponse.json({ success: false, error: "Gagal memproses review bukti." }, { status: 400 });
+      return NextResponse.json({ success: false, error: result.error || "Gagal memproses review bukti." }, { status: 403 });
     }
 
     return NextResponse.json({ success: true });
