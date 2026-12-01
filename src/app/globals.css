@@ -8,31 +8,31 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #eef0fb;
-  --foreground: #0f172a;
-  --primary: #5452e6;
-  --primary-hover: #433ec8;
-  --primary-light: #f0efff;
-  --secondary: #1e1b4b;
-  --accent: #2dd4bf;
+  --background: #fafafa;
+  --foreground: #09090b;
+  --primary: #dc2626;
+  --primary-hover: #b91c1c;
+  --primary-light: #fef2f2;
+  --secondary: #18181b;
+  --accent: #e11d48;
   --card-bg: #ffffff;
-  --card-border: #e8ebf8;
-  --muted: #64748b;
-  --muted-light: #f1f5f9;
+  --card-border: #e4e4e7;
+  --muted: #71717a;
+  --muted-light: #f4f4f5;
 }
 
 .dark {
-  --background: #0f111a;
-  --foreground: #f8fafc;
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --primary-light: #1e1b4b;
-  --secondary: #f8fafc;
-  --accent: #2dd4bf;
-  --card-bg: #181b26;
-  --card-border: #232736;
-  --muted: #94a3b8;
-  --muted-light: #1e2230;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --primary: #ef4444;
+  --primary-hover: #dc2626;
+  --primary-light: #450a0a;
+  --secondary: #fafafa;
+  --accent: #f43f5e;
+  --card-bg: #121215;
+  --card-border: #27272a;
+  --muted: #a1a1aa;
+  --muted-light: #18181b;
 }
 
 html,
@@ -131,38 +131,7 @@ h1, h2, h3, h4, h5, h6 {
   background: #3f3f46;
 }
 
-/* Smooth Transitions & Touch Feel */
+/* Smooth Transitions */
 button, a, input, select {
   transition: all 0.15s ease-in-out;
-  -webkit-tap-highlight-color: transparent;
 }
-
-/* Flutter Mobile Ergonomics & Utilities */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.flutter-press {
-  transform: scale(1);
-  transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.12s ease;
-}
-.flutter-press:active {
-  transform: scale(0.96);
-}
-
-.flutter-card {
-  box-shadow: 0 4px 20px -2px rgba(84, 82, 230, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
-}
-
-.flutter-bottom-bar {
-  padding-bottom: max(0.6rem, env(safe-area-inset-bottom, 0.6rem));
-}
-
-.flutter-top-bar {
-  padding-top: max(0.6rem, env(safe-area-inset-top, 0.6rem));
-}
-
