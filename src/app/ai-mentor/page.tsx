@@ -164,10 +164,10 @@ Apa topik akselerasi karier yang ingin kita bahas sekarang?`,
   }
 
   return (
-    <div className="min-h-screen bg-[#fafafa] text-stone-900 selection:bg-red-600 selection:text-white pb-16 font-sans">
-      {/* 1. Kinetic Top Marquee Ticker */}
-      <div className="border-b border-stone-200 bg-white overflow-hidden py-2.5">
-        <div className="flex whitespace-nowrap animate-[marquee_25s_linear_infinite] gap-10 font-mono text-[11px] font-bold uppercase tracking-widest text-stone-600 items-center">
+    <div className="min-h-screen bg-[#fafafa] text-stone-900 selection:bg-red-600 selection:text-white pb-12 font-sans">
+      {/* 1. Top Telemetry Strip */}
+      <div className="border-b border-stone-200 bg-white overflow-x-auto px-4 sm:px-6 lg:px-8 py-2.5">
+        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-6 font-mono text-[11px] font-bold uppercase tracking-widest text-stone-600 items-center">
           <span className="flex items-center gap-2">
             <Cpu className="h-3.5 w-3.5 text-red-600 animate-pulse" /> AI NEURAL COPILOT // CONTEXT ENGINE ACTIVE
           </span>

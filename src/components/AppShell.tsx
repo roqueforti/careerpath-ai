@@ -103,24 +103,28 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const isPublicPage = pathname === "/" || pathname === "/architecture";
 
   const isActive = (path: string) => {
-    if (path === "/" && pathname === "/") return true;
-    if (path !== "/" && pathname.startsWith(path)) return true;
-    return false;
+    if (path === "/") return pathname === "/";
+    if (path.startsWith("/#")) return false;
+    return pathname === path || pathname.startsWith(`${path}/`);
   };
 
   const navTools = [
-    { name: t("Peta Karier (Explorer)", "Career Explorer"), href: "/#explorer", icon: IconCoolCompass, badge: "Interactive" },
-    { name: t("Asesmen Minat & Skill", "Skill & Interest Assessment"), href: "/input", icon: IconCoolTarget },
-    { name: t("Peta Karier & O*NET", "Career Map & O*NET"), href: "/output", icon: Map },
+    { name: t("Katalog Asesmen (RIASEC)", "RIASEC Assessments"), href: "/assessments", icon: IconCoolTarget, badge: "Assess" },
+    { name: t("Simulasi & Skor Cepat", "Quick Fit Simulator"), href: "/input", icon: IconCoolCompass },
+    { name: t("Peta Okupasi (1.016+)", "Career Map (1,016+)"), href: "/career-map", icon: Map },
+    { name: t("Hasil Peta Karier", "Career Output"), href: "/output", icon: Compass },
   ];
 
   const navTasks = [
     { name: t("Rencana Aksi (IDP)", "Individual Plan (IDP)"), href: "/development-plans", icon: IconCoolRocket },
     { name: t("Digital Skill Passport", "Digital Skill Passport"), href: "/portfolio", icon: IconCoolPassport },
     { name: t("Peluang Karier & Magang", "Career & Internships"), href: "/opportunities", icon: Briefcase },
+    { name: t("AI Career Mentor", "AI Career Mentor"), href: "/ai-mentor", icon: Sparkles },
   ];
 
   const navAdmin = [
+    { name: t("Portal Mentor", "Mentor Portal"), href: "/mentoring", icon: MessageSquare },
+    { name: t("Analitik Institusi", "Institution Analytics"), href: "/institution", icon: GraduationCap },
     { name: t("Pusat Kendali Admin", "Admin Control Center"), href: "/admin", icon: ShieldCheck },
   ];
 
@@ -138,7 +142,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   // =========================================================
   if (isPublicPage) {
     return (
-      <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#f8fafc] text-zinc-900 font-sans antialiased">
+      <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#fafafa] text-zinc-900 font-sans antialiased">
         {/* Public Top Header Bar */}
         <header className="sticky top-0 z-40 w-full max-w-full border-b border-zinc-200/90 bg-white/95 backdrop-blur-md px-3 sm:px-6 lg:px-8">
           <div className="max-w-[1720px] mx-auto h-16 flex items-center justify-between gap-2 sm:gap-4">
@@ -412,7 +416,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   // Full Dashboard Layout with persistent Left Sidebar
   // =========================================================
   return (
-    <div className="min-h-screen flex bg-[#f8fafc] text-zinc-900 font-sans antialiased">
+    <div className="min-h-screen flex bg-[#fafafa] text-zinc-900 font-sans antialiased">
       {/* Mobile Backdrop */}
       {mobileSidebarOpen && (
         <div
@@ -615,11 +619,18 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <span className="text-zinc-300">/</span>
               <span className="font-bold text-zinc-800 truncate">
                 {pathname === "/dashboard" && t("Dashboard Karier Mahasiswa", "Student Career Dashboard")}
-                {pathname === "/input" && t("Asesmen Minat, Holland & Kompetensi", "Interest, Holland & Competency Assessment")}
-                {pathname === "/output" && t("Peta Karier & Rekomendasi O*NET", "Career Map & O*NET Recommendations")}
+                {pathname.startsWith("/assessments") && t("Asesmen Minat (Holland RIASEC)", "Holland RIASEC Assessment")}
+                {pathname.startsWith("/assessment-results") && t("Hasil Asesmen Psikometrik", "Psychometric Assessment Results")}
+                {pathname === "/input" && t("Simulasi & Skor Keselarasan", "Quick Career Fit Simulator")}
+                {pathname === "/output" && t("Hasil Peta Karier & O*NET", "Career Map & O*NET Output")}
+                {pathname.startsWith("/career-map") && t("Peta Okupasi (1.016+ O*NET & KBJI)", "Occupational Map (1,016+ O*NET)")}
                 {pathname === "/development-plans" && t("Rencana Aksi Individu (IDP)", "Individual Development Plan (IDP)")}
                 {pathname === "/portfolio" && t("Digital Skill Passport", "Digital Skill Passport")}
                 {pathname === "/opportunities" && t("Peluang Karier & Rekrutmen Industri", "Career & Industry Opportunities")}
+                {pathname === "/ai-mentor" && t("AI Career Mentor Studio", "AI Career Mentor Studio")}
+                {pathname === "/mentoring" && t("Portal Bimbingan Mentor", "Mentor Studio & Guidance")}
+                {pathname === "/institution" && t("Analitik Institusi Mitra", "Partner Institution Analytics")}
+                {pathname === "/profile" && t("Profil & Pengaturan Akun", "Profile & Account Settings")}
                 {pathname === "/admin" && t("Pusat Kendali & Tata Kelola Platform", "Governance & Admin Control Center")}
               </span>
             </div>
@@ -675,7 +686,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
               {/* Notification Popover */}
               {notificationsOpen && (
-                <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-white border border-zinc-200 shadow-2xl py-3 z-50 text-xs divide-y divide-zinc-100 animate-fadeIn">
+                <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-80 rounded-2xl bg-white border border-zinc-200 shadow-2xl py-3 z-50 text-xs divide-y divide-zinc-100 animate-fadeIn">
                   <div className="px-4 pb-2 flex items-center justify-between">
                     <span className="font-black text-zinc-900 text-sm">{t("Notifikasi Karier", "Career Notifications")}</span>
                     <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
@@ -722,16 +733,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
                 {userMenuOpen && (
                   <div
-                    className="absolute right-0 mt-2 w-72 rounded-3xl bg-white border border-zinc-200 shadow-2xl py-2 z-50 text-xs divide-y divide-zinc-100 animate-fadeIn"
+                    className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-72 rounded-3xl bg-white border border-zinc-200 shadow-2xl py-2 z-50 text-xs divide-y divide-zinc-100 animate-fadeIn"
                     onClick={() => setUserMenuOpen(false)}
                   >
-                    <div className="p-3.5 flex items-center gap-3">
-                      <CuteStudentAvatar className="w-12 h-12" showBadge={false} />
-                      <div className="leading-tight">
-                        <div className="font-black text-sm text-zinc-950">{currentUser.fullName}</div>
-                        <div className="text-[11px] text-zinc-500">{currentUser.email}</div>
+                    <div className="p-3.5 flex items-center gap-3 min-w-0">
+                      <CuteStudentAvatar className="w-12 h-12 shrink-0" showBadge={false} />
+                      <div className="leading-tight min-w-0 flex-1">
+                        <div className="font-black text-sm text-zinc-950 truncate">{currentUser.fullName}</div>
+                        <div className="text-[11px] text-zinc-500 truncate">{currentUser.email}</div>
                         <div className="inline-flex items-center gap-1 text-[10px] font-bold text-red-600 mt-0.5">
-                          <Award className="h-3 w-3" />
+                          <Award className="h-3 w-3 shrink-0" />
                           <span>{currentUser.role}</span>
                         </div>
                       </div>

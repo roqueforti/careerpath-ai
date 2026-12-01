@@ -217,7 +217,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
                       key={idx}
                       className="flex items-center justify-between rounded-xl bg-white/80 p-2.5 text-xs dark:bg-stone-850 border border-emerald-100 dark:border-emerald-900/40"
                     >
-                      <span className="font-semibold text-stone-900 dark:text-stone-200">â€¢ {s.name}</span>
+                      <span className="font-semibold text-stone-900 dark:text-stone-200">• {s.name}</span>
                       <span className="rounded-full bg-emerald-100 px-2 py-0.2 text-[9px] font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">
                         {s.tier}
                       </span>
@@ -242,7 +242,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
                       key={idx}
                       className="flex items-center justify-between rounded-xl bg-white/80 p-2.5 text-xs dark:bg-stone-850 border border-red-100 dark:border-red-900/40"
                     >
-                      <span className="font-semibold text-stone-900 dark:text-stone-200">â€¢ {s.name}</span>
+                      <span className="font-semibold text-stone-900 dark:text-stone-200">• {s.name}</span>
                       <span className="rounded-full border border-stone-300 bg-stone-100 px-2 py-0.2 text-[9px] font-bold text-stone-800 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200">
                         Level: {s.expectedLevel} ({s.importance})
                       </span>

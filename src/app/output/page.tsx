@@ -67,7 +67,7 @@ export default function OutputPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans pb-24 selection:bg-red-600 selection:text-white">
+    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans pb-12 selection:bg-red-600 selection:text-white">
       <CareerSimulator initialTab="overview" />
     </div>
   );

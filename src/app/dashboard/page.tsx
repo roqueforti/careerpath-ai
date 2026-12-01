@@ -103,18 +103,18 @@ export default function DashboardPage() {
   const readinessPercentage = d.careerMaturityScore || 15;
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-[#18181b] dark:text-[#fafafa] font-sans pb-20 selection:bg-red-600 selection:text-white">
-      {/* 1. Kinetic Marquee Ticker */}
-      <div className="w-full bg-stone-950 text-white overflow-hidden py-2 border-b border-stone-850">
-        <div className="flex items-center gap-8 whitespace-nowrap text-[11px] font-mono tracking-wider animate-pulse">
-          <span>✦ LIVE METRICS</span>
+    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-[#18181b] dark:text-[#fafafa] font-sans pb-12 selection:bg-red-600 selection:text-white">
+      {/* 1. Live Telemetry Strip */}
+      <div className="w-full bg-stone-950 text-white border-b border-stone-800 px-4 sm:px-6 lg:px-8 py-2 overflow-x-auto">
+        <div className="mx-auto max-w-7xl flex items-center gap-6 whitespace-nowrap text-[11px] font-mono tracking-wider">
+          <span className="inline-flex items-center gap-1.5 text-red-400 font-bold">
+            <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse" />
+            LIVE METRICS
+          </span>
           <span>RIASEC: {d.hollandSummary || "DIAGNOSIS IN-FLIGHT"}</span>
           <span>STAGE: {d.careerMaturity} ({readinessPercentage}%)</span>
           <span>TARGET: {d.targetCareerTitle || "EKSPLORASI TERBUKA"}</span>
           <span>EVIDENCE PASSPORT: {d.skillPassportCounts.mentorValidated} VALIDATED</span>
-          <span>✦ 12,400+ EARLY CAREER COHORTS</span>
-          <span>✦ LIVE METRICS</span>
-          <span>RIASEC: {d.hollandSummary || "DIAGNOSIS IN-FLIGHT"}</span>
         </div>
       </div>
 

@@ -82,7 +82,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
             </span>
             <h1 className="text-3xl sm:text-4xl font-black tracking-tight">{result.summary}</h1>
             <p className="text-xs text-stone-400">
-              Instrumen: <span className="font-semibold text-white">{result.assessmentTitle}</span> â€¢ Selesai pada:{" "}
+              Instrumen: <span className="font-semibold text-white">{result.assessmentTitle}</span> • Selesai pada:{" "}
               {new Date(result.createdAt).toLocaleDateString("id-ID")}
             </p>
           </div>

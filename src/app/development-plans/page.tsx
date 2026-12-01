@@ -239,10 +239,10 @@ export default function DevelopmentPlansPage() {
   const totalCount = idp?.activities.length || 0;
 
   return (
-    <div className="min-h-screen bg-[#fafafa] text-stone-900 selection:bg-red-600 selection:text-white pb-24 font-sans">
-      {/* 1. Kinetic Top Marquee Ticker */}
-      <div className="border-b border-stone-200 bg-white overflow-hidden py-2.5">
-        <div className="flex whitespace-nowrap animate-[marquee_24s_linear_infinite] gap-10 font-mono text-[11px] font-bold uppercase tracking-widest text-stone-600 items-center">
+    <div className="min-h-screen bg-[#fafafa] text-stone-900 selection:bg-red-600 selection:text-white pb-12 font-sans">
+      {/* 1. Top Telemetry Strip */}
+      <div className="border-b border-stone-200 bg-white overflow-x-auto px-4 sm:px-6 lg:px-8 py-2.5">
+        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-6 font-mono text-[11px] font-bold uppercase tracking-widest text-stone-600 items-center">
           <span className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span> SPRINT CADENCE 2026 // SEMESTER EXECUTION
           </span>

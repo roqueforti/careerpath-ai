@@ -32,11 +32,11 @@ import CareerExplorerGraph from "@/components/CareerExplorerGraph";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans pb-24 selection:bg-red-600 selection:text-white">
+    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans pb-12 selection:bg-red-600 selection:text-white">
       {/* ========================================================= */}
       {/* 1. PUBLIC LANDING PAGE HERO SECTION                       */}
       {/* ========================================================= */}
-      <section className="bg-gradient-to-b from-white via-red-50/20 to-[#f8fafc] border-b border-zinc-200/90 py-12 sm:py-16 lg:py-20">
+      <section className="bg-gradient-to-b from-white via-red-50/25 to-[#fafafa] border-b border-zinc-200/90 py-10 sm:py-16 lg:py-20">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="max-w-4xl space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-600 text-white text-xs font-black uppercase tracking-wider shadow-xs">
@@ -91,39 +91,39 @@ export default function HomePage() {
 
           {/* 4 Quantitative Platform Metric Badges */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-4">
-            <div className="rounded-2xl border border-zinc-200/90 bg-white p-3.5 sm:p-5 shadow-xs space-y-1">
+            <div className="rounded-2xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs space-y-1">
               <div className="flex items-center justify-between text-zinc-500 mb-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Taksonomi Baku</span>
-                <Database className="h-4 w-4 text-red-600" />
+                <Database className="h-4 w-4 text-red-600 shrink-0" />
               </div>
               <div className="text-xl sm:text-2xl font-black text-zinc-950">1.016+ Okupasi</div>
               <p className="text-[11px] text-zinc-500">Terstandar O*NET v31.0 & KBJI 2026</p>
             </div>
 
-            <div className="rounded-2xl border border-zinc-200/90 bg-white p-3.5 sm:p-5 shadow-xs space-y-1">
+            <div className="rounded-2xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs space-y-1">
               <div className="flex items-center justify-between text-zinc-500 mb-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Framework Vokasi</span>
-                <Workflow className="h-4 w-4 text-red-600" />
+                <Workflow className="h-4 w-4 text-red-600 shrink-0" />
               </div>
               <div className="text-xl sm:text-2xl font-black text-zinc-950">5 Pilar Terpadu</div>
               <p className="text-[11px] text-zinc-500">Assess, Map, Develop, Prove, Match</p>
             </div>
 
-            <div className="rounded-2xl border border-zinc-200/90 bg-white p-3.5 sm:p-5 shadow-xs space-y-1">
+            <div className="rounded-2xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs space-y-1">
               <div className="flex items-center justify-between text-zinc-500 mb-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Presisi Rekomendasi</span>
-                <Target className="h-4 w-4 text-red-600" />
+                <Target className="h-4 w-4 text-red-600 shrink-0" />
               </div>
               <div className="text-xl sm:text-2xl font-black text-zinc-950">&gt;90% Hit Rate</div>
               <p className="text-[11px] text-emerald-600 font-semibold">Target Akurasi Top-3 Rekomendasi</p>
             </div>
 
-            <div className="rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-xs space-y-1">
+            <div className="rounded-2xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs space-y-1">
               <div className="flex items-center justify-between text-zinc-500 mb-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Tata Kelola AI</span>
-                <ShieldCheck className="h-4 w-4 text-red-600" />
+                <ShieldCheck className="h-4 w-4 text-red-600 shrink-0" />
               </div>
-              <div className="text-2xl font-black text-zinc-950">100% Auditable</div>
+              <div className="text-xl sm:text-2xl font-black text-zinc-950">100% Auditable</div>
               <p className="text-[11px] text-zinc-500">Human-in-the-Loop & Formula Deterministik</p>
             </div>
           </div>
@@ -133,7 +133,7 @@ export default function HomePage() {
       {/* ========================================================= */}
       {/* 2. INTERACTIVE CAREER EXPLORER PREVIEW                    */}
       {/* ========================================================= */}
-      <section id="explorer" className="w-full max-w-full overflow-hidden max-w-[1720px] mx-auto px-3.5 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-6 sm:space-y-8 scroll-mt-20">
+      <section id="explorer" className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-6 sm:space-y-8 scroll-mt-20">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold uppercase tracking-wider">
             <Compass className="h-3.5 w-3.5" />

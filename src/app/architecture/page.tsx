@@ -94,7 +94,7 @@ export default function ArchitecturePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-zinc-900 font-sans pb-32">
+    <div className="min-h-screen bg-[#fafafa] text-zinc-900 font-sans pb-12">
       {/* ========================================================= */}
       {/* 1. PRESENTATION HERO MASTHEAD                             */}
       {/* ========================================================= */}

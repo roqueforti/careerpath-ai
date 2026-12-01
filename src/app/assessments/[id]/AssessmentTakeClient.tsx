@@ -118,9 +118,9 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
   const progressPercent = questions.length > 0 ? Math.round((answeredCount / questions.length) * 100) : 0;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 space-y-6">
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 pb-12 space-y-6">
       {/* Top Bar */}
-      <div className="flex items-center justify-between border-b border-stone-200/90 pb-4 dark:border-stone-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/90 pb-4 dark:border-stone-800">
         <Link
           href="/assessments"
           className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3.5 py-1 text-xs font-semibold text-stone-700 hover:border-stone-900 hover:text-stone-950 transition-colors dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300"
@@ -194,7 +194,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
                   </p>
 
                   {/* 1-5 Likert Options */}
-                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-5 gap-2 sm:gap-2.5">
                     {q.options.map((opt) => {
                       const isSelected = selected === opt.value;
                       return (
@@ -202,14 +202,14 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
                           key={opt.value}
                           type="button"
                           onClick={() => handleSelectOption(q.id, opt.value, opt.score)}
-                          className={`flex flex-col items-center justify-center rounded-2xl p-3 text-center text-xs font-medium border transition-all ${
+                          className={`flex flex-row sm:flex-col items-center justify-between sm:justify-center rounded-2xl px-4 py-2.5 sm:p-3 text-left sm:text-center text-xs font-medium border transition-all cursor-pointer ${
                             isSelected
                               ? "border-red-600 bg-red-600 text-white shadow-xs font-bold"
                               : "border-stone-200 bg-stone-50/70 text-stone-700 hover:border-stone-900 hover:bg-white dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-750"
                           }`}
                         >
-                          <span className="text-base font-black mb-0.5">{opt.score}</span>
-                          <span className="text-[10px] leading-tight line-clamp-1">{opt.label.split("-")[1] || opt.label}</span>
+                          <span className="text-sm sm:text-base font-black sm:mb-0.5">{opt.score}</span>
+                          <span className="text-[11px] sm:text-[10px] leading-tight sm:line-clamp-1">{opt.label.split("-")[1]?.trim() || opt.label}</span>
                         </button>
                       );
                     })}
