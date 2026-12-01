@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Compass,
   LayoutDashboard,
-  Target,
   Map,
   GraduationCap,
   FileCheck,
@@ -20,20 +19,19 @@ import {
   X,
   MessageSquare,
   Sparkles,
-  ExternalLink,
   Award,
   CheckCircle2,
   ArrowRight,
   LogIn,
-  Layers,
+  Lock,
 } from "lucide-react";
+import { guardProtectedHref } from "@/lib/auth/gate-href";
 import {
   CuteStudentAvatar,
   CuteMentorAvatar,
   CuteBotMascot,
   IconCoolRocket,
   IconCoolCompass,
-  IconCoolShip,
   IconCoolPassport,
   IconCoolTarget,
   IconCoolAI,
@@ -54,7 +52,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [mentorModalOpen, setMentorModalOpen] = useState(false);
 
-  // Authenticated user state
+  // Authenticated user & notifications state
   const [currentUser, setCurrentUser] = useState<{
     id: string;
     email: string;
@@ -63,11 +61,25 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     avatarUrl?: string | null;
     educationLevel?: string;
   } | null>(null);
+  const [notifications, setNotifications] = useState<
+    Array<{
+      id: string;
+      type: string;
+      title: string;
+      message: string;
+      linkUrl: string | null;
+      isRead: boolean;
+      createdAt: string;
+    }>
+  >([]);
+  const [unreadCount, setUnreadCount] = useState(0);
 
-  useEffect(() => {
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setPublicMobileMenuOpen(false);
     setMobileSidebarOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     async function fetchMe() {
@@ -77,11 +89,21 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           const data = await res.json();
           if (data.authenticated && data.user) {
             setCurrentUser(data.user);
+            const nRes = await fetch("/api/notifications");
+            if (nRes.ok) {
+              const nData = await nRes.json();
+              setNotifications(nData.notifications || []);
+              setUnreadCount(Number(nData.unreadCount || 0));
+            }
           } else {
             setCurrentUser(null);
+            setNotifications([]);
+            setUnreadCount(0);
           }
         } else {
           setCurrentUser(null);
+          setNotifications([]);
+          setUnreadCount(0);
         }
       } catch {
         setCurrentUser(null);
@@ -89,6 +111,24 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     }
     fetchMe();
   }, [pathname]);
+
+  async function markNotificationRead(notificationId?: string, markAll = false) {
+    try {
+      const res = await fetch("/api/notifications", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(markAll ? { markAll: true } : { notificationId }),
+      });
+      if (res.ok) {
+        setNotifications((prev) =>
+          prev.map((n) => (markAll || n.id === notificationId ? { ...n, isRead: true } : n))
+        );
+        setUnreadCount((prev) => (markAll ? 0 : Math.max(0, prev - 1)));
+      }
+    } catch {
+      // ignore network transient failure
+    }
+  }
 
   async function handleLogout() {
     try {
@@ -103,8 +143,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     }
   }
 
-  const isAuthPage = pathname === "/login" || pathname === "/register";
-  const isPublicPage = pathname === "/" || pathname === "/architecture";
+  const isAuthPage =
+    pathname === "/login" ||
+    pathname === "/register" ||
+    pathname === "/forgot-password" ||
+    pathname === "/reset-password" ||
+    pathname === "/verify-email" ||
+    pathname === "/onboarding" ||
+    pathname === "/auth-error";
+  const isPublicPage =
+    pathname === "/" ||
+    pathname === "/architecture" ||
+    pathname === "/privacy" ||
+    pathname === "/terms";
 
   const isActive = (path: string) => {
     if (path === "/") return pathname === "/";
@@ -161,52 +212,51 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     Career<span className="text-red-600">Path.</span>
                   </span>
                   <span className="hidden sm:block text-[9px] sm:text-[10px] font-semibold text-zinc-400 -mt-1 tracking-wider uppercase">
-                    Enterprise Platform
+                    AI-Assisted Mentoring
                   </span>
                 </div>
               </Link>
 
               {/* Desktop Nav Links */}
-              <nav className="hidden lg:flex items-center gap-1 text-xs font-bold text-zinc-600">
+              <nav className="hidden lg:flex items-center gap-1 text-xs font-bold text-zinc-600" aria-label={t("Navigasi Utama", "Primary Navigation")}>
                 <Link
-                  href="/#explorer"
+                  href="/#home"
                   className={`px-3 py-2 rounded-xl hover:text-zinc-950 hover:bg-zinc-100 transition-all ${
                     pathname === "/" ? "text-red-600 font-extrabold" : ""
                   }`}
                 >
-                  {t("Peta Karier", "Career Explorer")}
+                  {t("Beranda", "Home")}
                 </Link>
                 <Link
-                  href="/assessments"
+                  href="/#about"
                   className="px-3 py-2 rounded-xl hover:text-zinc-950 hover:bg-zinc-100 transition-all"
                 >
-                  {t("Asesmen Minat", "Assessments")}
+                  {t("Tentang", "About")}
                 </Link>
                 <Link
-                  href="/career-map"
+                  href="/#career-journey"
                   className="px-3 py-2 rounded-xl hover:text-zinc-950 hover:bg-zinc-100 transition-all"
                 >
-                  {t("Peta Okupasi (1.016+)", "Career Map")}
+                  {t("Perjalanan Karier", "Career Journey")}
                 </Link>
                 <Link
-                  href="/input"
+                  href="/#features"
                   className="px-3 py-2 rounded-xl hover:text-zinc-950 hover:bg-zinc-100 transition-all"
                 >
-                  {t("Simulasi Cepat", "Simulator")}
+                  {t("Fitur", "Features")}
                 </Link>
                 <Link
-                  href="/opportunities"
+                  href="/#ai-mentoring"
                   className="px-3 py-2 rounded-xl hover:text-zinc-950 hover:bg-zinc-100 transition-all"
                 >
-                  {t("Peluang Industri", "Opportunities")}
+                  {t("AI Mentoring", "AI Mentoring")}
                 </Link>
                 <Link
-                  href="/architecture"
-                  className={`px-3 py-2 rounded-xl hover:text-zinc-950 hover:bg-zinc-100 transition-all ${
-                    pathname === "/architecture" ? "text-red-600 font-extrabold" : ""
-                  }`}
+                  href={guardProtectedHref("/career-map", Boolean(currentUser))}
+                  className="px-3 py-2 rounded-xl hover:text-zinc-950 hover:bg-zinc-100 transition-all inline-flex items-center gap-1"
                 >
-                  {t("Arsitektur", "Architecture")}
+                  {!currentUser && <Lock className="h-3 w-3 text-red-600" />}
+                  <span>{t("Peta Karier", "Career Map")}</span>
                 </Link>
               </nav>
             </div>
@@ -218,7 +268,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setLanguage("id")}
-                  className={`px-1.5 sm:px-2 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer flex items-center gap-1 ${
+                  className={`px-2 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer ${
                     language === "id"
                       ? "bg-white text-red-600 shadow-2xs font-extrabold"
                       : "text-zinc-500 hover:text-zinc-900"
@@ -226,13 +276,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   title="Bahasa Indonesia"
                   aria-label="Ubah ke Bahasa Indonesia"
                 >
-                  <span>🇮🇩</span>
-                  <span className="hidden sm:inline">ID</span>
+                  ID
                 </button>
                 <button
                   type="button"
                   onClick={() => setLanguage("en")}
-                  className={`px-1.5 sm:px-2 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer flex items-center gap-1 ${
+                  className={`px-2 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer ${
                     language === "en"
                       ? "bg-white text-red-600 shadow-2xs font-extrabold"
                       : "text-zinc-500 hover:text-zinc-900"
@@ -240,8 +289,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   title="English"
                   aria-label="Switch to English"
                 >
-                  <span>🇬🇧</span>
-                  <span className="hidden sm:inline">EN</span>
+                  EN
                 </button>
               </div>
 
@@ -249,8 +297,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               {currentUser ? (
                 <div className="hidden sm:flex items-center gap-2">
                   <Link
-                    href="/dashboard"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+                    href={
+                      currentUser.role === "PLATFORM_ADMIN"
+                        ? "/admin"
+                        : currentUser.role === "INSTITUTION_ADMIN"
+                        ? "/institution"
+                        : currentUser.role === "MENTOR"
+                        ? "/mentoring"
+                        : "/dashboard"
+                    }
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
                   >
                     <CuteStudentAvatar className="w-4 h-4" showBadge={false} />
                     <span>{t("Dashboard", "Dashboard")}</span>
@@ -262,6 +318,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     onClick={handleLogout}
                     className="p-1.5 text-zinc-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors cursor-pointer"
                     title={t("Keluar Akun", "Sign Out")}
+                    aria-label={t("Keluar Akun", "Sign Out")}
                   >
                     <LogOut className="w-4 h-4" />
                   </button>
@@ -270,17 +327,17 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <div className="hidden sm:flex items-center gap-2">
                   <Link
                     href="/login"
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100 transition-all flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100 transition-all flex items-center gap-1.5"
                   >
                     <LogIn className="w-3.5 h-3.5 text-zinc-500" />
-                    <span>{t("Masuk", "Sign In")}</span>
+                    <span>{t("Masuk", "Login")}</span>
                   </Link>
                   <Link
-                    href="/assessments"
-                    className="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-all flex items-center gap-1 cursor-pointer"
+                    href="/register"
+                    className="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-all flex items-center gap-1.5 cursor-pointer flutter-press"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>{t("Mulai", "Start")}</span>
+                    <span>{t("Mulai Sekarang", "Get Started")}</span>
                   </Link>
                 </div>
               )}
@@ -534,7 +591,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setLanguage("id")}
-                className={`px-1.5 sm:px-2 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer flex items-center gap-1 ${
+                className={`px-2 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer ${
                   language === "id"
                     ? "bg-white text-red-600 shadow-2xs font-extrabold"
                     : "text-zinc-500 hover:text-zinc-900"
@@ -542,13 +599,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 title="Bahasa Indonesia"
                 aria-label="Ubah ke Bahasa Indonesia"
               >
-                <span>🇮🇩</span>
-                <span className="hidden sm:inline">ID</span>
+                ID
               </button>
               <button
                 type="button"
                 onClick={() => setLanguage("en")}
-                className={`px-1.5 sm:px-2 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer flex items-center gap-1 ${
+                className={`px-2 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer ${
                   language === "en"
                     ? "bg-white text-red-600 shadow-2xs font-extrabold"
                     : "text-zinc-500 hover:text-zinc-900"
@@ -556,49 +612,82 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 title="English"
                 aria-label="Switch to English"
               >
-                <span>🇬🇧</span>
-                <span className="hidden sm:inline">EN</span>
+                EN
               </button>
             </div>
 
             {/* Notification Bell */}
             <div className="relative">
               <button
+                type="button"
                 onClick={() => {
                   setNotificationsOpen(!notificationsOpen);
                   setUserMenuOpen(false);
                 }}
-                className="relative p-2 rounded-xl text-zinc-500 hover:text-zinc-950 hover:bg-zinc-100 transition-colors"
+                className="relative p-2 rounded-xl text-zinc-500 hover:text-zinc-950 hover:bg-zinc-100 transition-colors cursor-pointer"
                 aria-label="Notifications"
               >
                 <Bell className="h-5 w-5" />
-                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-red-600 ring-2 ring-white animate-pulse" />
+                {unreadCount > 0 && (
+                  <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-red-600 ring-2 ring-white animate-pulse" />
+                )}
               </button>
 
               {/* Notification Popover */}
               {notificationsOpen && (
                 <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-80 rounded-2xl bg-white border border-zinc-200 shadow-2xl py-3 z-50 text-xs divide-y divide-zinc-100 animate-fadeIn">
-                  <div className="px-4 pb-2 flex items-center justify-between">
-                    <span className="font-black text-zinc-900 text-sm">{t("Notifikasi Karier", "Career Notifications")}</span>
-                    <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
-                      {t("3 Baru", "3 New")}
-                    </span>
+                  <div className="px-4 pb-2 flex items-center justify-between gap-2">
+                    <span className="font-black text-zinc-900 text-sm">{t("Notifikasi Karier", "Notifications")}</span>
+                    <div className="flex items-center gap-2">
+                      {unreadCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => markNotificationRead(undefined, true)}
+                          className="text-[10px] font-bold text-zinc-500 hover:text-red-600 cursor-pointer"
+                        >
+                          {t("Tandai Dibaca", "Mark Read")}
+                        </button>
+                      )}
+                      <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                        {unreadCount} {t("Baru", "New")}
+                      </span>
+                    </div>
                   </div>
-                  <div className="py-2 divide-y divide-zinc-50">
-                    <div className="px-4 py-2.5 hover:bg-zinc-50 transition-colors">
-                      <div className="font-bold text-zinc-900">{t("Portofolio Industri Terverifikasi", "Industrial Portfolio Verified")}</div>
-                      <div className="text-[11px] text-zinc-500 mt-0.5">
-                        {t("Proyek Sistem Informasi Enterprise Terverifikasi oleh Mentor Vokasi.", "Enterprise Information System project verified by Vocational Mentor.")}
+                  <div className="max-h-72 overflow-y-auto divide-y divide-zinc-50">
+                    {notifications.length > 0 ? (
+                      notifications.slice(0, 6).map((n) => (
+                        <button
+                          key={n.id}
+                          type="button"
+                          onClick={() => {
+                            if (!n.isRead) markNotificationRead(n.id);
+                            setNotificationsOpen(false);
+                            if (n.linkUrl) router.push(n.linkUrl);
+                          }}
+                          className={`w-full text-left px-4 py-2.5 hover:bg-zinc-50 transition-colors cursor-pointer ${
+                            !n.isRead ? "bg-red-50/30" : ""
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-bold text-zinc-900">{n.title}</span>
+                            {!n.isRead && <span className="h-1.5 w-1.5 rounded-full bg-red-600 shrink-0" />}
+                          </div>
+                          <div className="text-[11px] text-zinc-500 mt-0.5 line-clamp-2">
+                            {n.message}
+                          </div>
+                          <div className="text-[10px] text-zinc-400 mt-1">
+                            {new Date(n.createdAt).toLocaleDateString("id-ID", {
+                              day: "numeric",
+                              month: "short",
+                            })}
+                          </div>
+                        </button>
+                      ))
+                    ) : (
+                      <div className="px-4 py-6 text-center text-[11px] text-zinc-500">
+                        {t("Belum ada notifikasi akun atau progres baru.", "No new account or progress notifications.")}
                       </div>
-                      <div className="text-[10px] text-zinc-400 mt-1">{t("2 jam yang lalu", "2 hours ago")}</div>
-                    </div>
-                    <div className="px-4 py-2.5 hover:bg-zinc-50 transition-colors">
-                      <div className="font-bold text-zinc-900">{t("Rekomendasi Magang MSIB Terbuka", "MSIB Internship Recommendation Open")}</div>
-                      <div className="text-[11px] text-zinc-500 mt-0.5">
-                        {t("Posisi Full-Stack Developer & Software Engineer telah dibuka oleh mitra industri.", "Full-Stack Developer & Software Engineer positions now open by industry partners.")}
-                      </div>
-                      <div className="text-[10px] text-zinc-400 mt-1">{t("Kemarin", "Yesterday")}</div>
-                    </div>
+                    )}
                   </div>
                 </div>
               )}

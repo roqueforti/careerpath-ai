@@ -10,35 +10,92 @@ export async function initializeSchema(): Promise<void> {
   initPromise = (async () => {
     const db = getDb();
 
-  const statements = [
-    // USERS & PROFILES
-    `CREATE TABLE IF NOT EXISTS users (
+    const statements = [
+      // USERS & PROFILES
+      `CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY,
       email TEXT UNIQUE NOT NULL,
       password_hash TEXT NOT NULL,
       full_name TEXT NOT NULL,
       role TEXT NOT NULL CHECK (role IN ('STUDENT', 'MENTOR', 'INSTITUTION_ADMIN', 'PLATFORM_ADMIN')),
       avatar_url TEXT,
+      email_verified INTEGER NOT NULL DEFAULT 0,
+      email_verified_at TEXT,
+      token_version INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS profiles (
+      `CREATE TABLE IF NOT EXISTS profiles (
       id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
       education_level TEXT NOT NULL CHECK (education_level IN ('SMP', 'SMA', 'SMK', 'MA', 'MAHASISWA', 'MAHASISWA_AKHIR', 'UMUM')),
+      career_stage TEXT NOT NULL DEFAULT 'EXPLORE' CHECK (career_stage IN ('EXPLORE', 'PLAN', 'DEVELOP', 'TRANSITION')),
       career_maturity TEXT NOT NULL DEFAULT 'EXPLORE' CHECK (career_maturity IN ('EXPLORE', 'PLAN', 'DEVELOP', 'READY')),
       career_maturity_score INTEGER DEFAULT 0,
       target_career_id TEXT,
       bio TEXT,
       phone TEXT,
+      location TEXT,
+      school_name TEXT,
+      study_program TEXT,
+      graduation_year INTEGER,
       interests TEXT DEFAULT '',
+      preferred_fields TEXT DEFAULT '',
+      initial_career_interests TEXT DEFAULT '',
+      study_goal TEXT,
+      career_aspiration TEXT,
+      short_term_goal TEXT,
+      long_term_goal TEXT,
+      existing_skills TEXT DEFAULT '',
+      projects_summary TEXT,
+      experience_summary TEXT,
+      certifications_summary TEXT,
       is_public INTEGER DEFAULT 0,
+      onboarding_completed INTEGER NOT NULL DEFAULT 0,
+      onboarding_step INTEGER NOT NULL DEFAULT 1,
+      profile_completion INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    // INSTITUTIONS
-    `CREATE TABLE IF NOT EXISTS institutions (
+      `CREATE TABLE IF NOT EXISTS career_stage_rules (
+      id TEXT PRIMARY KEY,
+      education_level TEXT UNIQUE NOT NULL,
+      default_stage TEXT NOT NULL CHECK (default_stage IN ('EXPLORE', 'PLAN', 'DEVELOP', 'TRANSITION')),
+      description TEXT,
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );`,
+
+      `CREATE TABLE IF NOT EXISTS auth_sessions (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      token_version INTEGER NOT NULL DEFAULT 0,
+      user_agent TEXT,
+      ip_address TEXT,
+      expires_at TEXT NOT NULL,
+      revoked_at TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );`,
+
+      `CREATE TABLE IF NOT EXISTS auth_tokens (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      token_type TEXT NOT NULL CHECK (token_type IN ('EMAIL_VERIFICATION', 'PASSWORD_RESET')),
+      token_hash TEXT UNIQUE NOT NULL,
+      expires_at TEXT NOT NULL,
+      used_at TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );`,
+
+      `CREATE TABLE IF NOT EXISTS auth_rate_limits (
+      key TEXT PRIMARY KEY,
+      attempts INTEGER NOT NULL DEFAULT 0,
+      window_started_at TEXT NOT NULL,
+      blocked_until TEXT
+    );`,
+
+      // INSTITUTIONS
+      `CREATE TABLE IF NOT EXISTS institutions (
       id TEXT PRIMARY KEY,
       name TEXT NOT NULL,
       type TEXT NOT NULL CHECK (type IN ('SEKOLAH', 'UNIVERSITAS', 'LEMBAGA_PELATIHAN')),
@@ -47,7 +104,7 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS institution_memberships (
+      `CREATE TABLE IF NOT EXISTS institution_memberships (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       institution_id TEXT NOT NULL REFERENCES institutions(id) ON DELETE CASCADE,
@@ -57,7 +114,7 @@ export async function initializeSchema(): Promise<void> {
       UNIQUE(user_id, institution_id)
     );`,
 
-    `CREATE TABLE IF NOT EXISTS mentor_assignments (
+      `CREATE TABLE IF NOT EXISTS mentor_assignments (
       id TEXT PRIMARY KEY,
       mentor_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       mentee_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -67,7 +124,32 @@ export async function initializeSchema(): Promise<void> {
       UNIQUE(mentor_id, mentee_id)
     );`,
 
-    `CREATE TABLE IF NOT EXISTS user_consents (
+      `CREATE TABLE IF NOT EXISTS mentor_profiles (
+      id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      mentor_category TEXT NOT NULL DEFAULT 'PRAKTISI_INDUSTRI' CHECK (mentor_category IN ('GURU_BK', 'DOSEN', 'ALUMNI', 'PRAKTISI_INDUSTRI', 'KONSELOR')),
+      headline TEXT NOT NULL,
+      organization TEXT,
+      expertise TEXT NOT NULL,
+      years_experience INTEGER NOT NULL DEFAULT 1,
+      availability_status TEXT NOT NULL DEFAULT 'OPEN' CHECK (availability_status IN ('OPEN', 'LIMITED', 'CLOSED')),
+      max_mentees INTEGER NOT NULL DEFAULT 10,
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );`,
+
+      `CREATE TABLE IF NOT EXISTS mentoring_requests (
+      id TEXT PRIMARY KEY,
+      mentee_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      mentor_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      topic TEXT NOT NULL,
+      message TEXT NOT NULL,
+      preferred_mode TEXT NOT NULL DEFAULT 'ASYNC_CHAT' CHECK (preferred_mode IN ('ASYNC_CHAT', 'DOCUMENT_FEEDBACK', 'VIDEO_FEEDBACK', 'DISCUSSION')),
+      status TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'APPROVED', 'REJECTED', 'WITHDRAWN')),
+      mentor_response TEXT,
+      responded_at TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );`,
+
+      `CREATE TABLE IF NOT EXISTS user_consents (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       consent_type TEXT NOT NULL,
@@ -75,8 +157,8 @@ export async function initializeSchema(): Promise<void> {
       granted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    // ASSESSMENTS
-    `CREATE TABLE IF NOT EXISTS assessments (
+      // ASSESSMENTS
+      `CREATE TABLE IF NOT EXISTS assessments (
       id TEXT PRIMARY KEY,
       title TEXT NOT NULL,
       slug TEXT UNIQUE NOT NULL,
@@ -89,7 +171,7 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS assessment_questions (
+      `CREATE TABLE IF NOT EXISTS assessment_questions (
       id TEXT PRIMARY KEY,
       assessment_id TEXT NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
       question_text TEXT NOT NULL,
@@ -99,7 +181,7 @@ export async function initializeSchema(): Promise<void> {
       options_json TEXT NOT NULL
     );`,
 
-    `CREATE TABLE IF NOT EXISTS assessment_attempts (
+      `CREATE TABLE IF NOT EXISTS assessment_attempts (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       assessment_id TEXT NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
@@ -109,7 +191,7 @@ export async function initializeSchema(): Promise<void> {
       completed_at TEXT
     );`,
 
-    `CREATE TABLE IF NOT EXISTS assessment_answers (
+      `CREATE TABLE IF NOT EXISTS assessment_answers (
       id TEXT PRIMARY KEY,
       attempt_id TEXT NOT NULL REFERENCES assessment_attempts(id) ON DELETE CASCADE,
       question_id TEXT NOT NULL REFERENCES assessment_questions(id) ON DELETE CASCADE,
@@ -118,7 +200,7 @@ export async function initializeSchema(): Promise<void> {
       UNIQUE(attempt_id, question_id)
     );`,
 
-    `CREATE TABLE IF NOT EXISTS assessment_results (
+      `CREATE TABLE IF NOT EXISTS assessment_results (
       id TEXT PRIMARY KEY,
       attempt_id TEXT UNIQUE NOT NULL REFERENCES assessment_attempts(id) ON DELETE CASCADE,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -132,8 +214,8 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    // OCCUPATIONS & COMPETENCIES
-    `CREATE TABLE IF NOT EXISTS occupations (
+      // OCCUPATIONS & COMPETENCIES
+      `CREATE TABLE IF NOT EXISTS occupations (
       id TEXT PRIMARY KEY,
       title TEXT NOT NULL,
       slug TEXT UNIQUE NOT NULL,
@@ -152,7 +234,7 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS competencies (
+      `CREATE TABLE IF NOT EXISTS competencies (
       id TEXT PRIMARY KEY,
       name TEXT NOT NULL,
       code TEXT UNIQUE NOT NULL,
@@ -162,7 +244,7 @@ export async function initializeSchema(): Promise<void> {
       proficiency_level TEXT
     );`,
 
-    `CREATE TABLE IF NOT EXISTS occupation_competencies (
+      `CREATE TABLE IF NOT EXISTS occupation_competencies (
       id TEXT PRIMARY KEY,
       occupation_id TEXT NOT NULL REFERENCES occupations(id) ON DELETE CASCADE,
       competency_id TEXT NOT NULL REFERENCES competencies(id) ON DELETE CASCADE,
@@ -171,7 +253,7 @@ export async function initializeSchema(): Promise<void> {
       UNIQUE(occupation_id, competency_id)
     );`,
 
-    `CREATE TABLE IF NOT EXISTS career_recommendations (
+      `CREATE TABLE IF NOT EXISTS career_recommendations (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       occupation_id TEXT NOT NULL REFERENCES occupations(id) ON DELETE CASCADE,
@@ -181,7 +263,7 @@ export async function initializeSchema(): Promise<void> {
       UNIQUE(user_id, occupation_id)
     );`,
 
-    `CREATE TABLE IF NOT EXISTS saved_careers (
+      `CREATE TABLE IF NOT EXISTS saved_careers (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       occupation_id TEXT NOT NULL REFERENCES occupations(id) ON DELETE CASCADE,
@@ -189,8 +271,8 @@ export async function initializeSchema(): Promise<void> {
       UNIQUE(user_id, occupation_id)
     );`,
 
-    // DEVELOPMENT PLANS (IDP)
-    `CREATE TABLE IF NOT EXISTS development_plans (
+      // DEVELOPMENT PLANS (IDP)
+      `CREATE TABLE IF NOT EXISTS development_plans (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       target_career_id TEXT NOT NULL REFERENCES occupations(id) ON DELETE CASCADE,
@@ -203,7 +285,7 @@ export async function initializeSchema(): Promise<void> {
       updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS development_activities (
+      `CREATE TABLE IF NOT EXISTS development_activities (
       id TEXT PRIMARY KEY,
       plan_id TEXT NOT NULL REFERENCES development_plans(id) ON DELETE CASCADE,
       competency_id TEXT REFERENCES competencies(id) ON DELETE SET NULL,
@@ -217,7 +299,7 @@ export async function initializeSchema(): Promise<void> {
       updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS activity_progress_logs (
+      `CREATE TABLE IF NOT EXISTS activity_progress_logs (
       id TEXT PRIMARY KEY,
       activity_id TEXT NOT NULL REFERENCES development_activities(id) ON DELETE CASCADE,
       status_before TEXT NOT NULL,
@@ -226,8 +308,31 @@ export async function initializeSchema(): Promise<void> {
       logged_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    // PORTFOLIOS & EVIDENCE
-    `CREATE TABLE IF NOT EXISTS portfolios (
+      `CREATE TABLE IF NOT EXISTS idp_milestones (
+      id TEXT PRIMARY KEY,
+      plan_id TEXT NOT NULL REFERENCES development_plans(id) ON DELETE CASCADE,
+      activity_id TEXT REFERENCES development_activities(id) ON DELETE SET NULL,
+      title TEXT NOT NULL,
+      due_date TEXT NOT NULL,
+      is_completed INTEGER NOT NULL DEFAULT 0,
+      completed_at TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );`,
+
+      `CREATE TABLE IF NOT EXISTS learning_resources (
+      id TEXT PRIMARY KEY,
+      competency_id TEXT NOT NULL REFERENCES competencies(id) ON DELETE CASCADE,
+      title TEXT NOT NULL,
+      resource_type TEXT NOT NULL CHECK (resource_type IN ('COURSE', 'ARTICLE', 'PROJECT_LAB', 'CERTIFICATION', 'VIDEO')),
+      provider TEXT NOT NULL,
+      url TEXT NOT NULL,
+      estimated_hours INTEGER NOT NULL DEFAULT 4,
+      difficulty_level TEXT NOT NULL CHECK (difficulty_level IN ('BASIC', 'INTERMEDIATE', 'ADVANCED')),
+      description TEXT NOT NULL
+    );`,
+
+      // PORTFOLIOS & EVIDENCE
+      `CREATE TABLE IF NOT EXISTS portfolios (
       id TEXT PRIMARY KEY,
       user_id TEXT UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       title TEXT NOT NULL,
@@ -236,7 +341,7 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS portfolio_items (
+      `CREATE TABLE IF NOT EXISTS portfolio_items (
       id TEXT PRIMARY KEY,
       portfolio_id TEXT NOT NULL REFERENCES portfolios(id) ON DELETE CASCADE,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -252,7 +357,7 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS evidence_files (
+      `CREATE TABLE IF NOT EXISTS evidence_files (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       portfolio_item_id TEXT REFERENCES portfolio_items(id) ON DELETE CASCADE,
@@ -268,7 +373,7 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS competency_evidence (
+      `CREATE TABLE IF NOT EXISTS competency_evidence (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       competency_id TEXT NOT NULL REFERENCES competencies(id) ON DELETE CASCADE,
@@ -278,8 +383,8 @@ export async function initializeSchema(): Promise<void> {
       UNIQUE(user_id, competency_id, evidence_file_id)
     );`,
 
-    // OPPORTUNITIES
-    `CREATE TABLE IF NOT EXISTS opportunities (
+      // OPPORTUNITIES
+      `CREATE TABLE IF NOT EXISTS opportunities (
       id TEXT PRIMARY KEY,
       title TEXT NOT NULL,
       type TEXT NOT NULL CHECK (type IN ('INTERNSHIP', 'SCHOLARSHIP', 'TRAINING', 'JOB')),
@@ -296,7 +401,7 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS opportunity_competencies (
+      `CREATE TABLE IF NOT EXISTS opportunity_competencies (
       id TEXT PRIMARY KEY,
       opportunity_id TEXT NOT NULL REFERENCES opportunities(id) ON DELETE CASCADE,
       competency_id TEXT NOT NULL REFERENCES competencies(id) ON DELETE CASCADE,
@@ -304,7 +409,7 @@ export async function initializeSchema(): Promise<void> {
       UNIQUE(opportunity_id, competency_id)
     );`,
 
-    `CREATE TABLE IF NOT EXISTS saved_opportunities (
+      `CREATE TABLE IF NOT EXISTS saved_opportunities (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       opportunity_id TEXT NOT NULL REFERENCES opportunities(id) ON DELETE CASCADE,
@@ -312,8 +417,8 @@ export async function initializeSchema(): Promise<void> {
       UNIQUE(user_id, opportunity_id)
     );`,
 
-    // AI & MENTORING
-    `CREATE TABLE IF NOT EXISTS ai_conversations (
+      // AI & MENTORING
+      `CREATE TABLE IF NOT EXISTS ai_conversations (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       title TEXT NOT NULL,
@@ -322,7 +427,7 @@ export async function initializeSchema(): Promise<void> {
       updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS ai_messages (
+      `CREATE TABLE IF NOT EXISTS ai_messages (
       id TEXT PRIMARY KEY,
       conversation_id TEXT NOT NULL REFERENCES ai_conversations(id) ON DELETE CASCADE,
       sender_role TEXT NOT NULL CHECK (sender_role IN ('USER', 'ASSISTANT', 'SYSTEM')),
@@ -331,7 +436,7 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS mentoring_tasks (
+      `CREATE TABLE IF NOT EXISTS mentoring_tasks (
       id TEXT PRIMARY KEY,
       mentor_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       mentee_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -343,7 +448,7 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS mentoring_discussions (
+      `CREATE TABLE IF NOT EXISTS mentoring_discussions (
       id TEXT PRIMARY KEY,
       mentor_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       mentee_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -353,7 +458,7 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS mentoring_comments (
+      `CREATE TABLE IF NOT EXISTS mentoring_comments (
       id TEXT PRIMARY KEY,
       discussion_id TEXT NOT NULL REFERENCES mentoring_discussions(id) ON DELETE CASCADE,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -361,7 +466,7 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS mentor_feedback (
+      `CREATE TABLE IF NOT EXISTS mentor_feedback (
       id TEXT PRIMARY KEY,
       mentor_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       mentee_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -372,8 +477,8 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    // NOTIFICATIONS & AUDIT LOGS
-    `CREATE TABLE IF NOT EXISTS notifications (
+      // NOTIFICATIONS & AUDIT LOGS
+      `CREATE TABLE IF NOT EXISTS notifications (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       type TEXT NOT NULL CHECK (type IN ('FEEDBACK_RECEIVED', 'TASK_ASSIGNED', 'EVIDENCE_VALIDATED', 'DEADLINE_APPROACHING', 'SYSTEM')),
@@ -384,7 +489,7 @@ export async function initializeSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
 
-    `CREATE TABLE IF NOT EXISTS audit_logs (
+      `CREATE TABLE IF NOT EXISTS audit_logs (
       id TEXT PRIMARY KEY,
       user_id TEXT REFERENCES users(id) ON DELETE SET NULL,
       action TEXT NOT NULL,
@@ -394,7 +499,7 @@ export async function initializeSchema(): Promise<void> {
       ip_address TEXT,
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
-  ];
+    ];
 
     for (const sql of statements) {
       await db.execute(sql);
@@ -409,12 +514,43 @@ export async function initializeSchema(): Promise<void> {
       `ALTER TABLE occupations ADD COLUMN IF NOT EXISTS industry_sector TEXT;`,
       `ALTER TABLE competencies ADD COLUMN IF NOT EXISTS standard_ref TEXT;`,
       `ALTER TABLE competencies ADD COLUMN IF NOT EXISTS proficiency_level TEXT;`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified INTEGER NOT NULL DEFAULT 1;`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at TEXT;`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS token_version INTEGER NOT NULL DEFAULT 0;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS onboarding_completed INTEGER NOT NULL DEFAULT 1;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS career_stage TEXT NOT NULL DEFAULT 'EXPLORE';`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS onboarding_step INTEGER NOT NULL DEFAULT 1;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS profile_completion INTEGER NOT NULL DEFAULT 0;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS location TEXT;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS school_name TEXT;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS study_program TEXT;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS graduation_year INTEGER;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS preferred_fields TEXT DEFAULT '';`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS initial_career_interests TEXT DEFAULT '';`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS study_goal TEXT;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS career_aspiration TEXT;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS short_term_goal TEXT;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS long_term_goal TEXT;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS existing_skills TEXT DEFAULT '';`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS projects_summary TEXT;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS experience_summary TEXT;`,
+      `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS certifications_summary TEXT;`,
+      `ALTER TABLE development_plans ADD COLUMN IF NOT EXISTS goals_json TEXT;`,
+      `ALTER TABLE evidence_files ADD COLUMN IF NOT EXISTS evidence_category TEXT DEFAULT 'PROJECT_ARTIFACT';`,
+      `ALTER TABLE evidence_files ADD COLUMN IF NOT EXISTS storage_key TEXT;`,
+      `ALTER TABLE mentoring_comments ADD COLUMN IF NOT EXISTS interaction_type TEXT DEFAULT 'CHAT';`,
+      `ALTER TABLE mentoring_comments ADD COLUMN IF NOT EXISTS attachment_url TEXT;`,
     ];
     for (const colSql of columnMigrations) {
       try {
         await db.execute(colSql);
       } catch {
-        // ignore if not supported
+        // Fallback for SQLite/LibSQL syntax (which does not support ADD COLUMN IF NOT EXISTS)
+        try {
+          await db.execute(colSql.replace(/ADD COLUMN IF NOT EXISTS/i, "ADD COLUMN"));
+        } catch {
+          // column already exists
+        }
       }
     }
     isInitialized = true;

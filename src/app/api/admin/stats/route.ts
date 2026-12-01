@@ -7,7 +7,13 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   try {
     const user = await getCurrentUser();
-    if (!user || user.role !== "PLATFORM_ADMIN") {
+    if (!user) {
+      return NextResponse.json(
+        { success: false, error: "Autentikasi diperlukan." },
+        { status: 401 }
+      );
+    }
+    if (user.role !== "PLATFORM_ADMIN") {
       return NextResponse.json(
         { success: false, error: "Akses ditolak: Hanya platform admin yang diizinkan." },
         { status: 403 }

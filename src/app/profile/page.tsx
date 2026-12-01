@@ -4,20 +4,13 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  Compass,
   User,
-  Mail,
-  Phone,
-  GraduationCap,
-  Briefcase,
   Building,
   Lock,
-  Shield,
   Save,
   LogOut,
   AlertCircle,
   CheckCircle2,
-  Clock,
   Sparkles,
   ArrowRight,
   Target,
@@ -33,14 +26,31 @@ interface ProfileData {
   avatar_url?: string | null;
   created_at: string;
   education_level?: string;
+  career_stage?: "EXPLORE" | "PLAN" | "DEVELOP" | "TRANSITION";
   career_maturity?: string;
   career_maturity_score?: number;
+  profile_completion?: number;
+  onboarding_completed?: number;
   target_career_id?: string | null;
   target_career_title?: string | null;
   target_career_category?: string | null;
   bio?: string | null;
   phone?: string | null;
+  location?: string | null;
+  school_name?: string | null;
+  study_program?: string | null;
+  graduation_year?: number | null;
   interests?: string | null;
+  preferred_fields?: string | null;
+  initial_career_interests?: string | null;
+  study_goal?: string | null;
+  career_aspiration?: string | null;
+  short_term_goal?: string | null;
+  long_term_goal?: string | null;
+  existing_skills?: string | null;
+  projects_summary?: string | null;
+  experience_summary?: string | null;
+  certifications_summary?: string | null;
   is_public?: number;
   institution?: {
     institution_name: string;
@@ -73,10 +83,26 @@ export default function ProfilePage() {
 
   // Form states
   const [fullName, setFullName] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState("");
   const [phone, setPhone] = useState("");
+  const [location, setLocation] = useState("");
   const [bio, setBio] = useState("");
-  const [interests, setInterests] = useState("");
   const [educationLevel, setEducationLevel] = useState("SMA");
+  const [careerStage, setCareerStage] = useState<"EXPLORE" | "PLAN" | "DEVELOP" | "TRANSITION">("PLAN");
+  const [schoolName, setSchoolName] = useState("");
+  const [studyProgram, setStudyProgram] = useState("");
+  const [graduationYear, setGraduationYear] = useState("");
+  const [interests, setInterests] = useState("");
+  const [preferredFields, setPreferredFields] = useState("");
+  const [initialCareerInterests, setInitialCareerInterests] = useState("");
+  const [studyGoal, setStudyGoal] = useState("");
+  const [careerAspiration, setCareerAspiration] = useState("");
+  const [shortTermGoal, setShortTermGoal] = useState("");
+  const [longTermGoal, setLongTermGoal] = useState("");
+  const [existingSkills, setExistingSkills] = useState("");
+  const [projectsSummary, setProjectsSummary] = useState("");
+  const [experienceSummary, setExperienceSummary] = useState("");
+  const [certificationsSummary, setCertificationsSummary] = useState("");
   const [targetCareerId, setTargetCareerId] = useState("");
   const [institutionCode, setInstitutionCode] = useState("");
   const [isPublic, setIsPublic] = useState(false);
@@ -89,54 +115,65 @@ export default function ProfilePage() {
   const [passwordMsg, setPasswordMsg] = useState<{ text: string; isError: boolean } | null>(null);
 
   useEffect(() => {
-    fetchProfileData();
-    fetchCareers();
-  }, []);
+    async function load() {
+      try {
+        const [profileRes, careersRes] = await Promise.all([
+          fetch("/api/auth/profile"),
+          fetch("/api/careers"),
+        ]);
 
-  async function fetchProfileData() {
-    try {
-      setLoading(true);
-      const res = await fetch("/api/auth/profile");
-      if (!res.ok) {
-        if (res.status === 401) {
-          router.push("/login?redirect=/profile");
-          return;
+        if (!profileRes.ok) {
+          if (profileRes.status === 401) {
+            router.push("/login?redirect=/profile");
+            return;
+          }
+          setErrorMsg("Gagal memuat profil pengguna.");
+        } else {
+          const data = await profileRes.json();
+          if (data.profile) {
+            setProfile(data.profile);
+            setFullName(data.profile.full_name || "");
+            setAvatarUrl(data.profile.avatar_url || "");
+            setPhone(data.profile.phone || "");
+            setLocation(data.profile.location || "");
+            setBio(data.profile.bio || "");
+            setEducationLevel(data.profile.education_level || "SMA");
+            setCareerStage(data.profile.career_stage || "PLAN");
+            setSchoolName(data.profile.school_name || "");
+            setStudyProgram(data.profile.study_program || "");
+            setGraduationYear(
+              data.profile.graduation_year ? String(data.profile.graduation_year) : ""
+            );
+            setInterests(data.profile.interests || "");
+            setPreferredFields(data.profile.preferred_fields || "");
+            setInitialCareerInterests(data.profile.initial_career_interests || "");
+            setStudyGoal(data.profile.study_goal || "");
+            setCareerAspiration(data.profile.career_aspiration || "");
+            setShortTermGoal(data.profile.short_term_goal || "");
+            setLongTermGoal(data.profile.long_term_goal || "");
+            setExistingSkills(data.profile.existing_skills || "");
+            setProjectsSummary(data.profile.projects_summary || "");
+            setExperienceSummary(data.profile.experience_summary || "");
+            setCertificationsSummary(data.profile.certifications_summary || "");
+            setTargetCareerId(data.profile.target_career_id || "");
+            setIsPublic(data.profile.is_public === 1);
+          }
         }
-        setErrorMsg("Gagal memuat profil pengguna.");
+
+        if (careersRes.ok) {
+          const cData = await careersRes.json();
+          setCareers(cData.careers || []);
+        }
+      } catch (err) {
+        console.error("Profile fetch error:", err);
+        setErrorMsg("Terjadi gangguan saat mengambil data profil.");
+      } finally {
         setLoading(false);
-        return;
       }
-
-      const data = await res.json();
-      if (data.profile) {
-        setProfile(data.profile);
-        setFullName(data.profile.full_name || "");
-        setPhone(data.profile.phone || "");
-        setBio(data.profile.bio || "");
-        setInterests(data.profile.interests || "");
-        setEducationLevel(data.profile.education_level || "SMA");
-        setTargetCareerId(data.profile.target_career_id || "");
-        setIsPublic(data.profile.is_public === 1);
-      }
-      setLoading(false);
-    } catch (err) {
-      console.error("Profile fetch error:", err);
-      setErrorMsg("Terjadi gangguan saat mengambil data profil.");
-      setLoading(false);
     }
-  }
 
-  async function fetchCareers() {
-    try {
-      const res = await fetch("/api/careers");
-      if (res.ok) {
-        const data = await res.json();
-        setCareers(data.careers || []);
-      }
-    } catch (err) {
-      console.error("Careers fetch error:", err);
-    }
-  }
+    load();
+  }, [router]);
 
   async function handleProfileSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -150,10 +187,26 @@ export default function ProfilePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName,
+          avatarUrl: avatarUrl.trim() || null,
           phone,
+          location,
           bio,
-          interests,
           educationLevel,
+          careerStage,
+          schoolName,
+          studyProgram,
+          graduationYear: graduationYear.trim() ? Number(graduationYear) : null,
+          interests,
+          preferredFields,
+          initialCareerInterests,
+          studyGoal,
+          careerAspiration,
+          shortTermGoal,
+          longTermGoal,
+          existingSkills,
+          projectsSummary,
+          experienceSummary,
+          certificationsSummary,
           targetCareerId: targetCareerId || null,
           institutionCode: institutionCode.trim() || undefined,
           isPublic: isPublic ? 1 : 0,
@@ -185,8 +238,8 @@ export default function ProfilePage() {
       return;
     }
 
-    if (newPassword.length < 6) {
-      setPasswordMsg({ text: "Kata sandi baru minimal harus 6 karakter.", isError: true });
+    if (newPassword.length < 8 || !/[A-Za-z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
+      setPasswordMsg({ text: "Kata sandi baru minimal 8 karakter dan mengombinasikan huruf serta angka.", isError: true });
       return;
     }
 
@@ -349,10 +402,22 @@ export default function ProfilePage() {
 
           {/* Quick Metrics */}
           {profile.role === "STUDENT" && (
-            <div className="flex items-center gap-3 sm:border-l sm:border-stone-200 sm:pl-6 dark:border-stone-800">
+            <div className="flex flex-wrap items-center gap-3 sm:border-l sm:border-stone-200 sm:pl-6 dark:border-stone-800">
               <div className="text-center rounded-2xl bg-stone-50 border border-stone-200/70 p-3 dark:bg-stone-800 dark:border-stone-700">
                 <span className="text-[10px] uppercase font-bold text-stone-400 block tracking-wider">
-                  Kematangan
+                  Career Stage
+                </span>
+                <span className="text-base font-black text-stone-950 dark:text-white block">
+                  {profile.career_stage || "EXPLORE"}
+                </span>
+                <span className="text-[10px] text-stone-500 font-mono">
+                  Profil: {profile.profile_completion ?? 0}%
+                </span>
+              </div>
+
+              <div className="text-center rounded-2xl bg-red-50/70 border border-red-200/70 p-3 dark:bg-red-950/30 dark:border-red-900">
+                <span className="text-[10px] uppercase font-bold text-red-500 block tracking-wider">
+                  Maturity (Bukti)
                 </span>
                 <span className="text-base font-black text-red-600 block">
                   {profile.career_maturity || "EXPLORE"}
@@ -361,6 +426,13 @@ export default function ProfilePage() {
                   Skor: {profile.career_maturity_score || 0}%
                 </span>
               </div>
+
+              <Link
+                href="/onboarding"
+                className="rounded-full border border-stone-200 bg-white px-3.5 py-2 text-[11px] font-bold text-stone-700 hover:border-red-500 hover:text-red-600 transition-colors"
+              >
+                Wizard Onboarding
+              </Link>
             </div>
           )}
         </div>
@@ -458,6 +530,95 @@ export default function ProfilePage() {
                 </div>
               </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Kota / Domisili
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Contoh: Malang, Jawa Timur"
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    URL Foto Profil (Opsional)
+                  </label>
+                  <input
+                    type="url"
+                    placeholder="https://..."
+                    value={avatarUrl}
+                    onChange={(e) => setAvatarUrl(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Sekolah / Universitas
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Nama sekolah / kampus"
+                    value={schoolName}
+                    onChange={(e) => setSchoolName(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Program Studi / Jurusan
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Contoh: Informatika / IPA"
+                    value={studyProgram}
+                    onChange={(e) => setStudyProgram(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Tahun / Target Lulus
+                  </label>
+                  <input
+                    type="number"
+                    min={1980}
+                    max={2035}
+                    placeholder="2027"
+                    value={graduationYear}
+                    onChange={(e) => setGraduationYear(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                  Klasifikasi Tahapan Karier (Career Stage)
+                </label>
+                <select
+                  value={careerStage}
+                  onChange={(e) =>
+                    setCareerStage(e.target.value as "EXPLORE" | "PLAN" | "DEVELOP" | "TRANSITION")
+                  }
+                  className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all cursor-pointer"
+                >
+                  <option value="EXPLORE">EXPLORE — Eksplorasi Minat &amp; Profesi</option>
+                  <option value="PLAN">PLAN — Pilihan Studi &amp; Target Karier</option>
+                  <option value="DEVELOP">DEVELOP — Skill Gap, Proyek &amp; Magang</option>
+                  <option value="TRANSITION">TRANSITION — Portofolio &amp; Kesiapan Kerja</option>
+                </select>
+              </div>
+
               <div>
                 <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
                   Bio / Deskripsi Singkat Diri
@@ -482,6 +643,142 @@ export default function ProfilePage() {
                   onChange={(e) => setInterests(e.target.value)}
                   className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
                 />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Bidang Profesi yang Diminati
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Contoh: Software Engineering, Data Science"
+                    value={preferredFields}
+                    onChange={(e) => setPreferredFields(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Ketertarikan Karier Awal
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Catatan eksplorasi awal"
+                    value={initialCareerInterests}
+                    onChange={(e) => setInitialCareerInterests(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Tujuan Studi
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Target studi lanjut / kelulusan"
+                    value={studyGoal}
+                    onChange={(e) => setStudyGoal(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Aspirasi Karier Utama
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Profesi / dampak karier yang dituju"
+                    value={careerAspiration}
+                    onChange={(e) => setCareerAspiration(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Target Jangka Pendek
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Target 3–6 bulan ke depan"
+                    value={shortTermGoal}
+                    onChange={(e) => setShortTermGoal(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Target Jangka Panjang
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Target 1–3 tahun ke depan"
+                    value={longTermGoal}
+                    onChange={(e) => setLongTermGoal(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Keahlian Saat Ini
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Contoh: Python, SQL, Figma"
+                    value={existingSkills}
+                    onChange={(e) => setExistingSkills(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Sertifikasi (Jika Tersedia)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Contoh: BNSP Web Developer"
+                    value={certificationsSummary}
+                    onChange={(e) => setCertificationsSummary(e.target.value)}
+                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Ringkasan Proyek
+                  </label>
+                  <textarea
+                    rows={2}
+                    placeholder="Proyek yang pernah dikerjakan"
+                    value={projectsSummary}
+                    onChange={(e) => setProjectsSummary(e.target.value)}
+                    className="w-full rounded-2xl border border-stone-200 bg-stone-50/70 p-3 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+                    Pengalaman Relevan
+                  </label>
+                  <textarea
+                    rows={2}
+                    placeholder="Organisasi, magang, atau perlombaan"
+                    value={experienceSummary}
+                    onChange={(e) => setExperienceSummary(e.target.value)}
+                    className="w-full rounded-2xl border border-stone-200 bg-stone-50/70 p-3 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  />
+                </div>
               </div>
 
               <div>

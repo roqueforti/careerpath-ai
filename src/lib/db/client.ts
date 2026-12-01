@@ -1,15 +1,17 @@
-import { createClient, Client as LibSqlClient } from "@libsql/client";
+import { createClient, Client as LibSqlClient, InArgs } from "@libsql/client";
 import { Pool, PoolConfig } from "pg";
 import fs from "fs";
 import path from "path";
 
+export type DatabaseRow = Record<string, unknown>;
+
 export interface DatabaseResult {
-  rows: any[];
+  rows: DatabaseRow[];
   columns?: string[];
 }
 
 export interface DatabaseClient {
-  execute(stmt: string | { sql: string; args?: any[] }): Promise<DatabaseResult>;
+  execute(stmt: string | { sql: string; args?: unknown[] }): Promise<DatabaseResult>;
 }
 
 let dbInstance: DatabaseClient | null = null;
@@ -35,7 +37,7 @@ class PgDatabaseClient implements DatabaseClient {
     }
   }
 
-  async execute(stmt: string | { sql: string; args?: any[] }): Promise<DatabaseResult> {
+  async execute(stmt: string | { sql: string; args?: unknown[] }): Promise<DatabaseResult> {
     let sql = typeof stmt === "string" ? stmt : stmt.sql;
     const args = typeof stmt === "string" ? [] : stmt.args || [];
 
@@ -60,6 +62,14 @@ class PgDatabaseClient implements DatabaseClient {
       }
     }
 
+    // 2b. Transform INSERT OR IGNORE INTO <table> (...) VALUES (...) -> ON CONFLICT DO NOTHING
+    if (/INSERT\s+OR\s+IGNORE\s+INTO/i.test(sql)) {
+      sql = sql.replace(/INSERT\s+OR\s+IGNORE\s+INTO/i, "INSERT INTO");
+      if (!/ON\s+CONFLICT/i.test(sql)) {
+        sql = sql.replace(/;?\s*$/, " ON CONFLICT DO NOTHING;");
+      }
+    }
+
     // 3. Transform SQLite ? placeholders to PG $1, $2, $3...
     if (args && args.length > 0) {
       let paramIndex = 1;
@@ -67,15 +77,16 @@ class PgDatabaseClient implements DatabaseClient {
     }
 
     try {
-      const res = await this.pool.query(sql, args);
+      const res = await this.pool.query(sql, args as never[]);
       return {
-        rows: res.rows,
+        rows: res.rows as DatabaseRow[],
         columns: res.fields ? res.fields.map((f) => f.name) : [],
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const pgErr = err as { code?: string };
       // Ignore concurrent DDL collisions (e.g. Next.js multi-process dev startup)
       if (
-        (err?.code === "23505" || err?.code === "42P07" || err?.code === "42710") &&
+        (pgErr?.code === "23505" || pgErr?.code === "42P07" || pgErr?.code === "42710") &&
         /CREATE\s+(TABLE|INDEX)/i.test(sql)
       ) {
         return { rows: [], columns: [] };
@@ -92,10 +103,14 @@ class LibSqlDatabaseClient implements DatabaseClient {
     this.client = createClient({ url });
   }
 
-  async execute(stmt: string | { sql: string; args?: any[] }): Promise<DatabaseResult> {
-    const res = await this.client.execute(stmt);
+  async execute(stmt: string | { sql: string; args?: unknown[] }): Promise<DatabaseResult> {
+    const res = await this.client.execute(
+      typeof stmt === "string"
+        ? stmt
+        : { sql: stmt.sql, args: (stmt.args || []) as InArgs }
+    );
     return {
-      rows: res.rows as any[],
+      rows: res.rows as unknown as DatabaseRow[],
       columns: res.columns,
     };
   }

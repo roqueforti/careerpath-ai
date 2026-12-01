@@ -20,7 +20,10 @@ import {
   Zap,
   Target,
   X,
+  Lock,
+  LogIn,
 } from "lucide-react";
+import { buildLoginGateHref } from "@/lib/auth/gate-href";
 import {
   CuteStudentAvatar,
   IconCoolRocket,
@@ -55,6 +58,7 @@ interface CareerExplorerGraphProps {
   candidateLevel?: string;
   candidateTrack?: string;
   targetCareer?: string;
+  requireAuthForInteraction?: boolean;
 }
 
 export default function CareerExplorerGraph({
@@ -63,10 +67,28 @@ export default function CareerExplorerGraph({
   candidateLevel = "Tingkat 4: READY",
   candidateTrack = "Pendidikan Vokasi & Rekayasa TI",
   targetCareer = "Software Engineer & Tech Lead",
+  requireAuthForInteraction = false,
 }: CareerExplorerGraphProps = {}) {
   const [filter, setFilter] = useState<"all" | "job" | "education" | "featured">("all");
   const [selectedNode, setSelectedNode] = useState<CareerNodeDetail | null>(null);
   const [activeBranch, setActiveBranch] = useState<string>("se");
+  const [authModalNext, setAuthModalNext] = useState<string | null>(null);
+
+  function openNodeOrAuth(node: CareerNodeDetail, nextPath = "/career-map") {
+    if (requireAuthForInteraction) {
+      setAuthModalNext(nextPath);
+      return;
+    }
+    setSelectedNode(node);
+  }
+
+  function changeFilterOrAuth(nextFilter: "all" | "job" | "education" | "featured") {
+    if (requireAuthForInteraction) {
+      setAuthModalNext("/career-map");
+      return;
+    }
+    setFilter(nextFilter);
+  }
 
   const CAREER_NODES: Record<string, CareerNodeDetail> = {
     se: {
@@ -238,7 +260,7 @@ export default function CareerExplorerGraph({
         {/* Filter Pills (All, By Job, By Education, Featured Track) */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <button
-            onClick={() => setFilter("all")}
+            onClick={() => changeFilterOrAuth("all")}
             className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
               filter === "all"
                 ? "bg-red-600 text-white shadow-xs"
@@ -248,7 +270,7 @@ export default function CareerExplorerGraph({
             All
           </button>
           <button
-            onClick={() => setFilter("job")}
+            onClick={() => changeFilterOrAuth("job")}
             className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
               filter === "job"
                 ? "bg-red-600 text-white shadow-xs"
@@ -258,7 +280,7 @@ export default function CareerExplorerGraph({
             By Job (O*NET)
           </button>
           <button
-            onClick={() => setFilter("education")}
+            onClick={() => changeFilterOrAuth("education")}
             className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
               filter === "education"
                 ? "bg-red-600 text-white shadow-xs"
@@ -268,7 +290,7 @@ export default function CareerExplorerGraph({
             By Education (Vokasi)
           </button>
           <button
-            onClick={() => setFilter("featured")}
+            onClick={() => changeFilterOrAuth("featured")}
             className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
               filter === "featured"
                 ? "bg-red-600 text-white shadow-xs"
@@ -279,6 +301,24 @@ export default function CareerExplorerGraph({
           </button>
         </div>
       </div>
+
+      {requireAuthForInteraction && (
+        <div className="rounded-2xl border border-amber-200/90 bg-amber-50/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2 font-semibold text-amber-950">
+            <Lock className="h-4 w-4 text-red-600 shrink-0" />
+            <span>
+              Mode pratinjau publik: silakan masuk akun terlebih dahulu untuk membuka detail okupasi, filter, dan simulasi IDP interaktif.
+            </span>
+          </div>
+          <Link
+            href={buildLoginGateHref("/career-map")}
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-red-600 hover:bg-red-700 px-3.5 py-2 text-[11px] font-bold text-white transition-colors"
+          >
+            <LogIn className="h-3.5 w-3.5" />
+            <span>Masuk untuk Eksplorasi</span>
+          </Link>
+        </div>
+      )}
 
       {/* ========================================================= */}
       {/* 2A. MOBILE-OPTIMIZED RESPONSIVE VIEW (md:hidden)          */}
@@ -333,7 +373,7 @@ export default function CareerExplorerGraph({
           {Object.values(CAREER_NODES).map((node) => (
             <div
               key={node.id}
-              onClick={() => setSelectedNode(node)}
+              onClick={() => openNodeOrAuth(node)}
               className="p-4 rounded-2xl bg-white border border-zinc-200 hover:border-red-500 shadow-xs transition-all cursor-pointer space-y-2.5 active:scale-[0.99]"
             >
               <div className="flex items-start justify-between gap-2">
@@ -592,7 +632,7 @@ export default function CareerExplorerGraph({
                 Unit Bisnis: Transformasi Digital & Rekayasa Sistem
               </p>
               <button
-                onClick={() => setSelectedNode(CAREER_NODES.se)}
+                onClick={() => openNodeOrAuth(CAREER_NODES.se)}
                 className="text-[10px] font-bold text-red-600 hover:underline pt-0.5 flex items-center gap-1"
               >
                 <span>Lihat Panduan Seleksi</span>
@@ -643,7 +683,7 @@ export default function CareerExplorerGraph({
                 {/* Primary CTA */}
                 <div className="pt-2 flex items-center justify-between gap-3">
                   <button
-                    onClick={() => setSelectedNode(CAREER_NODES.se)}
+                    onClick={() => openNodeOrAuth(CAREER_NODES.se)}
                     className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white text-xs font-bold shadow-sm shadow-red-500/25 transition-all cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>More Details & IDP</span>
@@ -651,11 +691,11 @@ export default function CareerExplorerGraph({
 
                   {/* "What's Next? ->" pill badge from screenshot */}
                   <Link
-                    href="/development-plans"
+                    href={requireAuthForInteraction ? buildLoginGateHref("/development-plans") : "/development-plans"}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-850 text-white text-xs font-bold transition-all shrink-0 shadow-xs group"
                   >
                     <IconCoolRocket className="w-3.5 h-3.5 text-rose-400 group-hover:translate-x-0.5 transition-transform" />
-                    <span>What's Next?</span>
+                    <span>What&apos;s Next?</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -686,7 +726,7 @@ export default function CareerExplorerGraph({
                 </span>
               </div>
               <button
-                onClick={() => setSelectedNode(CAREER_NODES.fswd)}
+                onClick={() => openNodeOrAuth(CAREER_NODES.fswd)}
                 className="w-full mt-1 py-1.5 px-3 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold transition-colors cursor-pointer text-center"
               >
                 More Details
@@ -717,7 +757,7 @@ export default function CareerExplorerGraph({
                 </span>
               </div>
               <button
-                onClick={() => setSelectedNode(CAREER_NODES.devops)}
+                onClick={() => openNodeOrAuth(CAREER_NODES.devops)}
                 className="w-full mt-1 py-1.5 px-3 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold transition-colors cursor-pointer text-center"
               >
                 More Details
@@ -740,7 +780,7 @@ export default function CareerExplorerGraph({
                 </span>
               </div>
               <button
-                onClick={() => setSelectedNode(CAREER_NODES.data)}
+                onClick={() => openNodeOrAuth(CAREER_NODES.data)}
                 className="w-full mt-1 py-1.5 px-3 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold transition-colors cursor-pointer text-center"
               >
                 More Details
@@ -881,6 +921,60 @@ export default function CareerExplorerGraph({
               >
                 <span>Buka Rencana Aksi IDP Lengkap</span>
                 <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================= */}
+      {/* 4. AUTHENTICATION GATE MODAL (PUBLIC LANDING INTERACTION)  */}
+      {/* ========================================================= */}
+      {authModalNext && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/50 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-3xl bg-white border border-zinc-200 p-6 shadow-2xl space-y-5">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-red-50 text-red-600 shrink-0">
+                  <Lock className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-black text-zinc-950">
+                    Masuk Akun Diperlukan
+                  </h3>
+                  <p className="text-xs text-zinc-500">
+                    Eksplorasi detail &amp; simulasi karier membutuhkan akun CareerPath.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAuthModalNext(null)}
+                className="p-1.5 rounded-xl text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100"
+                aria-label="Tutup modal"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <p className="text-xs text-zinc-600 leading-relaxed">
+              Silakan masuk terlebih dahulu atau daftar akun baru untuk membuka peta okupasi O*NET &amp; KBJI, asesmen RIASEC, skill gap analysis, dan penyusunan Rencana Aksi IDP personal Anda.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <Link
+                href={buildLoginGateHref(authModalNext)}
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-red-600 hover:bg-red-700 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors"
+              >
+                <LogIn className="h-4 w-4" />
+                <span>Masuk ke Akun</span>
+              </Link>
+              <Link
+                href="/register"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 px-4 py-2.5 text-xs font-bold text-zinc-900 transition-colors"
+              >
+                <Sparkles className="h-4 w-4 text-red-600" />
+                <span>Daftar Akun Baru</span>
               </Link>
             </div>
           </div>

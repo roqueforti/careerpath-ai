@@ -11,6 +11,9 @@ CREATE TABLE IF NOT EXISTS users (
   full_name TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN ('STUDENT', 'MENTOR', 'INSTITUTION_ADMIN', 'PLATFORM_ADMIN')),
   avatar_url TEXT,
+  email_verified INTEGER NOT NULL DEFAULT 0,
+  email_verified_at TIMESTAMP WITH TIME ZONE,
+  token_version INTEGER NOT NULL DEFAULT 0,
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -18,15 +21,69 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS profiles (
   id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   education_level TEXT NOT NULL CHECK (education_level IN ('SMP', 'SMA', 'SMK', 'MA', 'MAHASISWA', 'MAHASISWA_AKHIR', 'UMUM')),
+  career_stage TEXT NOT NULL DEFAULT 'EXPLORE' CHECK (career_stage IN ('EXPLORE', 'PLAN', 'DEVELOP', 'TRANSITION')),
   career_maturity TEXT NOT NULL DEFAULT 'EXPLORE' CHECK (career_maturity IN ('EXPLORE', 'PLAN', 'DEVELOP', 'READY')),
   career_maturity_score INTEGER DEFAULT 0,
   target_career_id TEXT,
   bio TEXT,
   phone TEXT,
+  location TEXT,
+  school_name TEXT,
+  study_program TEXT,
+  graduation_year INTEGER,
   interests TEXT DEFAULT '',
+  preferred_fields TEXT DEFAULT '',
+  initial_career_interests TEXT DEFAULT '',
+  study_goal TEXT,
+  career_aspiration TEXT,
+  short_term_goal TEXT,
+  long_term_goal TEXT,
+  existing_skills TEXT DEFAULT '',
+  projects_summary TEXT,
+  experience_summary TEXT,
+  certifications_summary TEXT,
   is_public INTEGER DEFAULT 0,
+  onboarding_completed INTEGER NOT NULL DEFAULT 0,
+  onboarding_step INTEGER NOT NULL DEFAULT 1,
+  profile_completion INTEGER NOT NULL DEFAULT 0,
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS career_stage_rules (
+  id TEXT PRIMARY KEY,
+  education_level TEXT UNIQUE NOT NULL,
+  default_stage TEXT NOT NULL CHECK (default_stage IN ('EXPLORE', 'PLAN', 'DEVELOP', 'TRANSITION')),
+  description TEXT,
+  updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS auth_sessions (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  token_version INTEGER NOT NULL DEFAULT 0,
+  user_agent TEXT,
+  ip_address TEXT,
+  expires_at TEXT NOT NULL,
+  revoked_at TEXT,
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS auth_tokens (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  token_type TEXT NOT NULL CHECK (token_type IN ('EMAIL_VERIFICATION', 'PASSWORD_RESET')),
+  token_hash TEXT UNIQUE NOT NULL,
+  expires_at TEXT NOT NULL,
+  used_at TEXT,
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS auth_rate_limits (
+  key TEXT PRIMARY KEY,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  window_started_at TEXT NOT NULL,
+  blocked_until TEXT
 );
 
 -- 2. INSTITUTIONS & MEMBERSHIPS

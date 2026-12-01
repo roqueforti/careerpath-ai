@@ -1,129 +1,549 @@
 import { getDb } from "../db/client";
-import { callAiProvider, ChatMessage } from "../ai/provider";
+import { callAiProvider, ChatMessage, TokenUsage } from "../ai/provider";
+import { checkRateLimit, recordRateLimitAttempt } from "./rate-limit.service";
+import { logAudit } from "./audit.service";
+
+export type AiMentorMode =
+  | "CAREER_GUIDANCE"
+  | "SKILL_GAP"
+  | "LEARNING_PLAN"
+  | "CV_PORTFOLIO_FEEDBACK"
+  | "INTERVIEW_SIMULATION";
+
+export interface AiContextPreferences {
+  includeProfile: boolean;
+  includeAssessments: boolean;
+  includeIdp: boolean;
+  includePortfolio: boolean;
+}
+
+export interface RetrievedAiContext {
+  userName: string;
+  educationSummary: string;
+  careerStage: string;
+  careerMaturity: string;
+  targetCareerTitle: string;
+  aspirations: string;
+  assessmentSummary: string;
+  verifiedCompetencies: string[];
+  claimedCompetencies: string[];
+  gapCompetencies: string[];
+  activeIdpSummary: string;
+  learningResourceHints: string[];
+  portfolioSummary: string;
+  portfolioItemsBrief: string[];
+  scopesUsed: string[];
+}
+
+const AI_RATE_MAX_REQUESTS = 40;
+const AI_RATE_WINDOW_MS = 15 * 60 * 1000;
+
+export async function retrieveAuthorizedAiContext(
+  userId: string,
+  mode: AiMentorMode,
+  prefs: AiContextPreferences
+): Promise<RetrievedAiContext> {
+  const db = getDb();
+  const scopesUsed: string[] = [];
+
+  // Always retrieve basic user identity & stage cleanly scoped to userId
+  const userProfRes = await db.execute({
+    sql: `SELECT u.full_name, p.education_level, p.school_name, p.study_program, p.graduation_year,
+                 p.career_stage, p.career_maturity, p.career_maturity_score, p.target_career_id,
+                 p.interests, p.career_aspiration, p.short_term_goal, o.title as target_career_title
+          FROM users u
+          JOIN profiles p ON u.id = p.id
+          LEFT JOIN occupations o ON p.target_career_id = o.id
+          WHERE u.id = ?;`,
+    args: [userId],
+  });
+
+  const pRow = userProfRes.rows[0];
+  const targetCareerId = pRow?.target_career_id ? String(pRow.target_career_id) : null;
+  const targetCareerTitle = pRow?.target_career_title ? String(pRow.target_career_title) : "Belum ditentukan";
+
+  if (prefs.includeProfile) scopesUsed.push("PROFILE_AND_GOALS");
+
+  let assessmentSummary = "Disembunyikan oleh kontrol privasi pengguna.";
+  if (prefs.includeAssessments) {
+    scopesUsed.push("ASSESSMENTS");
+    const aRes = await db.execute({
+      sql: `SELECT a.assessment_type, r.summary, r.primary_dimension, r.secondary_dimension
+            FROM assessment_results r
+            JOIN assessments a ON r.assessment_id = a.id
+            WHERE r.user_id = ?
+            ORDER BY r.created_at DESC
+            LIMIT 3;`,
+      args: [userId],
+    });
+    if (aRes.rows.length > 0) {
+      assessmentSummary = aRes.rows
+        .map(
+          (r) =>
+            `${String(r.assessment_type)}: ${String(r.primary_dimension)}${
+              r.secondary_dimension ? `/${String(r.secondary_dimension)}` : ""
+            } (${String(r.summary)})`
+        )
+        .join(" | ");
+    } else {
+      assessmentSummary = "Belum menyelesaikan asesmen minat atau kompetensi.";
+    }
+  }
+
+  let verifiedCompetencies: string[] = [];
+  let claimedCompetencies: string[] = [];
+  let portfolioSummary = "Disembunyikan oleh kontrol privasi pengguna.";
+  let portfolioItemsBrief: string[] = [];
+
+  if (prefs.includePortfolio) {
+    scopesUsed.push("PORTFOLIO_AND_COMPETENCIES");
+    const [compRes, portRes, itemsRes] = await Promise.all([
+      db.execute({
+        sql: `SELECT ce.tier, c.name
+              FROM competency_evidence ce
+              JOIN competencies c ON ce.competency_id = c.id
+              WHERE ce.user_id = ?
+              ORDER BY ce.tier DESC, c.name ASC;`,
+        args: [userId],
+      }),
+      db.execute({
+        sql: `SELECT title FROM portfolios WHERE user_id = ? LIMIT 1;`,
+        args: [userId],
+      }),
+      db.execute({
+        sql: `SELECT title, category, role, tools_used FROM portfolio_items WHERE user_id = ? ORDER BY created_at DESC LIMIT 5;`,
+        args: [userId],
+      }),
+    ]);
+
+    verifiedCompetencies = compRes.rows
+      .filter((r) => String(r.tier) === "MENTOR_VALIDATED" || String(r.tier) === "EVIDENCE_BACKED")
+      .map((r) => `${String(r.name)} (${String(r.tier)})`);
+    claimedCompetencies = compRes.rows
+      .filter((r) => String(r.tier) === "CLAIMED")
+      .map((r) => String(r.name));
+
+    portfolioItemsBrief = itemsRes.rows.map(
+      (it) =>
+        `${String(it.title)} [${String(it.category)}]${it.role ? ` - Peran: ${String(it.role)}` : ""}${
+          it.tools_used ? ` (Tools: ${String(it.tools_used)})` : ""
+        }`
+    );
+    portfolioSummary = `${itemsRes.rows.length} entri pada '${
+      portRes.rows[0]?.title ? String(portRes.rows[0].title) : "Portofolio Pengguna"
+    }'`;
+  }
+
+  const gapCompetencies: string[] = [];
+  const gapCompIds: string[] = [];
+  if (targetCareerId && (prefs.includePortfolio || mode === "SKILL_GAP" || mode === "LEARNING_PLAN")) {
+    const [reqRes, userCompIdsRes] = await Promise.all([
+      db.execute({
+        sql: `SELECT c.id, c.name, oc.expected_level, oc.importance
+              FROM occupation_competencies oc
+              JOIN competencies c ON oc.competency_id = c.id
+              WHERE oc.occupation_id = ?
+              ORDER BY CASE oc.importance WHEN 'CRITICAL' THEN 1 WHEN 'IMPORTANT' THEN 2 ELSE 3 END;`,
+        args: [targetCareerId],
+      }),
+      db.execute({
+        sql: `SELECT competency_id, tier FROM competency_evidence WHERE user_id = ?;`,
+        args: [userId],
+      }),
+    ]);
+
+    const provenIds = new Set(
+      userCompIdsRes.rows
+        .filter((r) => String(r.tier) === "MENTOR_VALIDATED" || String(r.tier) === "EVIDENCE_BACKED")
+        .map((r) => String(r.competency_id))
+    );
+
+    for (const req of reqRes.rows) {
+      const cid = String(req.id);
+      if (!provenIds.has(cid)) {
+        gapCompetencies.push(`${String(req.name)} (${String(req.expected_level)}, ${String(req.importance)})`);
+        gapCompIds.push(cid);
+      }
+    }
+  }
+
+  let activeIdpSummary = "Disembunyikan oleh kontrol privasi pengguna.";
+  let learningResourceHints: string[] = [];
+
+  if (prefs.includeIdp) {
+    scopesUsed.push("IDP_AND_LEARNING");
+    const idpRes = await db.execute({
+      sql: `SELECT id, title, progress_percentage, target_end_date
+            FROM development_plans
+            WHERE user_id = ? AND status = 'ACTIVE'
+            LIMIT 1;`,
+      args: [userId],
+    });
+
+    if (idpRes.rows.length > 0) {
+      const plan = idpRes.rows[0];
+      const actRes = await db.execute({
+        sql: `SELECT title, status FROM development_activities WHERE plan_id = ? ORDER BY target_date ASC LIMIT 5;`,
+        args: [String(plan.id)],
+      });
+      const actBrief = actRes.rows
+        .map((a) => `${String(a.title)} [${String(a.status)}]`)
+        .join("; ");
+      activeIdpSummary = `${String(plan.title)} (Progres: ${Number(plan.progress_percentage)}%, Tenggat: ${String(
+        plan.target_end_date
+      )}) — Aktivitas: ${actBrief || "Belum ada aktivitas"}`;
+    } else {
+      activeIdpSummary = "Belum memiliki IDP aktif.";
+    }
+
+    if (gapCompIds.length > 0) {
+      const placeholders = gapCompIds.map(() => "?").join(",");
+      const lrRes = await db.execute({
+        sql: `SELECT lr.title, lr.resource_type, lr.provider, c.name as comp_name
+              FROM learning_resources lr
+              JOIN competencies c ON lr.competency_id = c.id
+              WHERE lr.competency_id IN (${placeholders})
+              LIMIT 4;`,
+        args: gapCompIds,
+      });
+      learningResourceHints = lrRes.rows.map(
+        (r) => `${String(r.title)} (${String(r.resource_type)}, ${String(r.provider)}) untuk ${String(r.comp_name)}`
+      );
+    }
+  }
+
+  return {
+    userName: pRow?.full_name ? String(pRow.full_name) : "Peserta Didik",
+    educationSummary: prefs.includeProfile
+      ? `${String(pRow?.education_level || "Umum")}${pRow?.school_name ? ` — ${String(pRow.school_name)}` : ""}${
+          pRow?.study_program ? ` (${String(pRow.study_program)})` : ""
+        }${pRow?.graduation_year ? ` Lulus ${String(pRow.graduation_year)}` : ""}`
+      : "Disembunyikan oleh kontrol privasi pengguna.",
+    careerStage: String(pRow?.career_stage || "EXPLORE"),
+    careerMaturity: `${String(pRow?.career_maturity || "EXPLORE")} (${Number(pRow?.career_maturity_score ?? 0)}/100)`,
+    targetCareerTitle: prefs.includeProfile ? targetCareerTitle : "Disembunyikan",
+    aspirations: prefs.includeProfile
+      ? [
+          pRow?.career_aspiration ? String(pRow.career_aspiration) : "",
+          pRow?.short_term_goal ? String(pRow.short_term_goal) : "",
+          pRow?.interests ? `Minat: ${String(pRow.interests)}` : "",
+        ]
+          .filter(Boolean)
+          .join(" | ") || "Belum diisi di profil"
+      : "Disembunyikan",
+    assessmentSummary,
+    verifiedCompetencies,
+    claimedCompetencies,
+    gapCompetencies,
+    activeIdpSummary,
+    learningResourceHints,
+    portfolioSummary,
+    portfolioItemsBrief,
+    scopesUsed,
+  };
+}
+
+function buildMentorSystemPrompt(
+  mode: AiMentorMode,
+  ctx: RetrievedAiContext,
+  cvText?: string,
+  targetRole?: string
+): string {
+  const modeDirective: Record<AiMentorMode, string> = {
+    CAREER_GUIDANCE:
+      "Fokus pada bimbingan pengambilan keputusan karier reflektif (Self-Determination Theory & Career Construction Theory), membandingkan pilihan profesi dengan data RIASEC dan latar belakang studi pengguna.",
+    SKILL_GAP:
+      "Fokus pada audit kesenjangan kompetensi: bandingkan kompetensi terverifikasi PROVE dengan prasyarat target karier, bedakan klaim mandiri (Tier 1) dari bukti terverifikasi (Tier 2/3), lalu urutkan prioritas pengembangannya.",
+    LEARNING_PLAN:
+      "Fokus pada penyusunan aktivitas belajar konkret, milestone realistis, dan referensi materi pembelajaran yang sesuai dengan gap kompetensi pengguna agar siap ditambahkan ke modul DEVELOP (IDP).",
+    CV_PORTFOLIO_FEEDBACK:
+      "Fokus pada evaluasi CV dan entri portofolio PROVE secara objektif: identifikasi kekuatan terverifikasi, kelemahan struktur/metrik dampak yang kurang, dan saran revisi kalimat tanpa pernah mengarang pencapaian fiktif.",
+    INTERVIEW_SIMULATION:
+      "Fokus pada simulasi wawancara kerja/beasiswa berbasis metode STAR (Situation, Task, Action, Result): ajukan pertanyaan spesifik atau evaluasi jawaban pengguna dengan membedakan kekuatan nyata dari bagian yang masih perlu diperjelas.",
+  };
+
+  return `Kamu adalah CareerPath AI Career Mentor yang profesional, objektif, empatik, dan berbasis bukti.
+Mode Layanan Aktif: ${mode}
+Arahan Mode: ${modeDirective[mode]}
+
+Konteks Resmi Terotorisasi Pengguna (HANYA gunakan fakta di bawah ini, jangan pernah mengarang data):
+- Nama: ${ctx.userName}
+- Latar Pendidikan: ${ctx.educationSummary}
+- Career Stage & Maturity: ${ctx.careerStage} | ${ctx.careerMaturity}
+- Target Profesi Pilihan: ${ctx.targetCareerTitle}${targetRole ? ` (Peran spesifik ditanyakan: ${targetRole})` : ""}
+- Aspirasi & Minat Profil: ${ctx.aspirations}
+- Hasil Asesmen: ${ctx.assessmentSummary}
+- Kompetensi Terbukti (PROVE): ${ctx.verifiedCompetencies.length > 0 ? ctx.verifiedCompetencies.join(", ") : "Belum ada bukti kompetensi terverifikasi"}
+- Kompetensi Klaim Mandiri (Belum Terbukti): ${ctx.claimedCompetencies.length > 0 ? ctx.claimedCompetencies.join(", ") : "Tidak ada"}
+- Gap Kompetensi Target: ${ctx.gapCompetencies.length > 0 ? ctx.gapCompetencies.join(", ") : "Tidak ada gap kritis terdeteksi atau target belum dipilih"}
+- IDP Aktif: ${ctx.activeIdpSummary}
+- Materi Pembelajaran Tersedia: ${ctx.learningResourceHints.length > 0 ? ctx.learningResourceHints.join(" | ") : "Gunakan modul kurikulum umum relevan"}
+- Portofolio PROVE: ${ctx.portfolioSummary}${ctx.portfolioItemsBrief.length > 0 ? ` — Item: ${ctx.portfolioItemsBrief.join("; ")}` : ""}
+${cvText ? `\nTeks CV / Resume yang Diberikan Pengguna Untuk Direview:\n"""\n${cvText.slice(0, 4000)}\n"""\n` : ""}
+
+Aturan Etika & Kualitas AI (WAJIB DIPATUHI):
+1. DILARANG KERAS mengarang pencapaian, sertifikat, IPK, skor wawancara, atau pengalaman yang tidak tertulis dalam konteks atau pesan pengguna.
+2. BEDAKAN secara eksplisit antara data terverifikasi (misal bukti di PROVE / hasil asesmen) dan asumsi atau langkah yang belum dikerjakan.
+3. JELASKAN alasan di balik setiap rekomendasi berdasarkan data konteks di atas (hindari saran generik).
+4. JANGAN memberikan jaminan kelulusan kerja/beasiswa/diterima seleksi.
+5. Gunakan nada suportif dan tutup dengan pertanyaan reflektif singkat atau ajakan aksi terukur (DEVELOP / PROVE / Mentoring manusia bila pengguna bimbang).`;
+}
 
 export async function chatWithAiMentor(
   userId: string,
   userMessage: string,
-  conversationId?: string
+  options?: {
+    conversationId?: string;
+    mode?: AiMentorMode;
+    contextPreferences?: Partial<AiContextPreferences>;
+    cvText?: string;
+    targetRole?: string;
+  }
 ): Promise<{
   conversationId: string;
   response: string;
   provider: string;
+  model: string;
+  tokenUsage: TokenUsage;
+  mode: AiMentorMode;
+  contextUsed: {
+    scopesUsed: string[];
+    targetCareerTitle: string;
+    verifiedCompetenciesCount: number;
+    gapCount: number;
+  };
 }> {
+  const rateKey = `ai-chat:${userId}`;
+  const rateStatus = await checkRateLimit(rateKey, AI_RATE_MAX_REQUESTS, AI_RATE_WINDOW_MS);
+  if (!rateStatus.allowed) {
+    const err = new Error("Batas penggunaan AI Mentor tercapai sementara. Coba lagi nanti.");
+    (err as Error & { statusCode?: number; retryAfterSeconds?: number }).statusCode = 429;
+    (err as Error & { statusCode?: number; retryAfterSeconds?: number }).retryAfterSeconds =
+      rateStatus.retryAfterSeconds;
+    throw err;
+  }
+  await recordRateLimitAttempt(rateKey, AI_RATE_MAX_REQUESTS, AI_RATE_WINDOW_MS);
+
   const db = getDb();
+  const mode: AiMentorMode = options?.mode || "CAREER_GUIDANCE";
+  const prefs: AiContextPreferences = {
+    includeProfile: options?.contextPreferences?.includeProfile !== false,
+    includeAssessments: options?.contextPreferences?.includeAssessments !== false,
+    includeIdp: options?.contextPreferences?.includeIdp !== false,
+    includePortfolio: options?.contextPreferences?.includePortfolio !== false,
+  };
 
-  // 1. Fetch user context safely
-  const pRes = await db.execute({
-    sql: `SELECT u.full_name, p.education_level, p.career_maturity, p.career_maturity_score, o.title as target_career_title 
-          FROM users u 
-          JOIN profiles p ON u.id = p.id 
-          LEFT JOIN occupations o ON p.target_career_id = o.id 
-          WHERE u.id = ?;`,
-    args: [userId],
-  });
-  const uContext = pRes.rows[0];
-
-  const aRes = await db.execute({
-    sql: `SELECT summary, primary_dimension FROM assessment_results WHERE user_id = ? ORDER BY created_at DESC LIMIT 1;`,
-    args: [userId],
-  });
-  const assessContext = aRes.rows[0]?.summary ? String(aRes.rows[0].summary) : "Belum menyelesaikan asesmen minat";
-
-  const idpRes = await db.execute({
-    sql: `SELECT title, progress_percentage FROM development_plans WHERE user_id = ? AND status = 'ACTIVE' LIMIT 1;`,
-    args: [userId],
-  });
-  const idpContext = idpRes.rows[0]
-    ? `${idpRes.rows[0].title} (Progres: ${idpRes.rows[0].progress_percentage}%)`
-    : "Belum memiliki IDP aktif";
-
-  // Ensure conversation exists
-  let cId = conversationId;
-  if (!cId) {
+  // Verify or create conversation owned strictly by userId
+  let cId = options?.conversationId?.trim();
+  if (cId) {
+    const convCheck = await db.execute({
+      sql: `SELECT user_id FROM ai_conversations WHERE id = ?;`,
+      args: [cId],
+    });
+    if (convCheck.rows.length === 0) {
+      const err = new Error("Percakapan tidak ditemukan.");
+      (err as Error & { statusCode?: number }).statusCode = 404;
+      throw err;
+    }
+    if (String(convCheck.rows[0].user_id) !== userId) {
+      const err = new Error("Akses ditolak ke percakapan ini.");
+      (err as Error & { statusCode?: number }).statusCode = 403;
+      throw err;
+    }
+  } else {
     cId = `conv-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+    const titleSnippet = userMessage.trim().replace(/\s+/g, " ").slice(0, 56);
     await db.execute({
-      sql: `INSERT INTO ai_conversations (id, user_id, title) VALUES (?, ?, ?);`,
-      args: [cId, userId, userMessage.substring(0, 40) + "..."],
+      sql: `INSERT INTO ai_conversations (id, user_id, title, context_topic) VALUES (?, ?, ?, ?);`,
+      args: [cId, userId, titleSnippet.length > 0 ? titleSnippet : "Sesi AI Career Mentor", mode],
     });
   }
 
-  // Record user message
+  // Retrieve task-relevant, authorized context
+  const ctx = await retrieveAuthorizedAiContext(userId, mode, prefs);
+
+  // Store user message
+  const userMsgId = `msg-${Date.now()}-${Math.random().toString(36).substring(2, 5)}-u`;
   await db.execute({
     sql: `INSERT INTO ai_messages (id, conversation_id, sender_role, content) VALUES (?, ?, 'USER', ?);`,
-    args: [`msg-${Date.now()}-u`, cId, userMessage],
+    args: [userMsgId, cId, userMessage],
   });
 
-  // Build system prompt with strictly sanitized context grounded in SDT & Career Construction Theory
-  const systemPrompt = `Kamu adalah CareerPath AI Mentor profesional, empatik, objektif, dan berlandaskan Self-Determination Theory (SDT) serta Career Construction Theory (Savickas).
-Konteks Pengguna:
-- Nama: ${uContext?.full_name || "Siswa"}
-- Jenjang Pendidikan: ${uContext?.education_level || "Umum"}
-- Tahap Kematangan Karier: ${uContext?.career_maturity || "L1: EXPLORE"} (Skor: ${uContext?.career_maturity_score || 0}/100)
-- Target Profesi Pilihan: ${uContext?.target_career_title || "Belum ditentukan"}
-- Hasil Asesmen: ${assessContext}
-- IDP Aktif: ${idpContext}
-
-Prinsip Pendampingan Ilmiah (Sesuai Rekomendasi Frontiers in Education 2026):
-1. DUKUNG OTONOMI (AUTONOMY SUPPORT): Jangan mendikte atau memutuskan karier pengguna secara sepihak. Ajukan pertanyaan pemantik reflektif (Socratic coaching) agar mahasiswa secara mandiri merumuskan narasi identitas vokasional mereka, menghindari jebakan Automation Bias.
-2. TINGKATKAN KOMPETENSI (COMPETENCE SCAFFOLDING): Uraikan target karier menjadi langkah terukur, realistis, dan terstruktur di modul CareerPath (Asesmen RIASEC, Peta Karier, IDP Sprints, dan Skill Passport).
-3. FASILITASI KETERHUBUNGAN & ESKALASI HIBRIDA (HYBRID MENTORING): Jika pengguna merasa sangat bimbang, cemas, atau mengalami konflik nilai hidup, berikan validasi emosional yang hangat dan secara proaktif sarankan konsultasi mendalam dengan mentor manusia di menu Mentoring CareerPath.
-4. INTEGRITAS & BOUNDARY OBJECT: Perlakukan analisis data sebagai instrumen eksplorasi awal, bukan takdir mutlak. Jangan pernah mengarang data pengguna atau memberikan jaminan kelulusan/kerja.`;
-
-  // Fetch recent messages
+  // Build prompt & retrieve recent turns in chronological order
+  const systemPrompt = buildMentorSystemPrompt(mode, ctx, options?.cvText, options?.targetRole);
   const recentMsgs = await db.execute({
-    sql: `SELECT sender_role, content FROM ai_messages WHERE conversation_id = ? ORDER BY created_at ASC LIMIT 10;`,
+    sql: `SELECT sender_role, content
+          FROM ai_messages
+          WHERE conversation_id = ?
+          ORDER BY created_at DESC
+          LIMIT 12;`,
     args: [cId],
   });
 
+  const chronologicalHistory = [...recentMsgs.rows].reverse();
   const chatMessages: ChatMessage[] = [
     { role: "system", content: systemPrompt },
-    ...recentMsgs.rows.map((m) => ({
+    ...chronologicalHistory.map((m) => ({
       role: String(m.sender_role).toLowerCase() as ChatMessage["role"],
       content: String(m.content),
     })),
   ];
 
-  // Call provider
   const aiResult = await callAiProvider(chatMessages);
 
-  // Record assistant response
-  await db.execute({
-    sql: `INSERT INTO ai_messages (id, conversation_id, sender_role, content) VALUES (?, ?, 'ASSISTANT', ?);`,
-    args: [`msg-${Date.now()}-a`, cId, aiResult.content],
+  // Store assistant message with token & context usage telemetry
+  const metaJson = JSON.stringify({
+    mode,
+    provider: aiResult.provider,
+    model: aiResult.model,
+    latencyMs: aiResult.latencyMs,
+    tokenUsage: aiResult.tokenUsage,
+    scopesUsed: ctx.scopesUsed,
+  });
+
+  const aiMsgId = `msg-${Date.now()}-${Math.random().toString(36).substring(2, 5)}-a`;
+  await Promise.all([
+    db.execute({
+      sql: `INSERT INTO ai_messages (id, conversation_id, sender_role, content, structured_output_json)
+            VALUES (?, ?, 'ASSISTANT', ?, ?);`,
+      args: [aiMsgId, cId, aiResult.content, metaJson],
+    }),
+    db.execute({
+      sql: `UPDATE ai_conversations SET updated_at = datetime('now'), context_topic = ? WHERE id = ?;`,
+      args: [mode, cId],
+    }),
+  ]);
+
+  await logAudit(userId, "AI_MENTOR_CHAT", "ai_conversations", cId, {
+    mode,
+    provider: aiResult.provider,
+    totalTokens: aiResult.tokenUsage.totalTokens,
+    scopesUsed: ctx.scopesUsed,
   });
 
   return {
     conversationId: cId,
     response: aiResult.content,
     provider: aiResult.provider,
+    model: aiResult.model,
+    tokenUsage: aiResult.tokenUsage,
+    mode,
+    contextUsed: {
+      scopesUsed: ctx.scopesUsed,
+      targetCareerTitle: ctx.targetCareerTitle,
+      verifiedCompetenciesCount: ctx.verifiedCompetencies.length,
+      gapCount: ctx.gapCompetencies.length,
+    },
   };
 }
 
-export async function getUserAiConversations(userId: string): Promise<Array<Record<string, unknown>>> {
+export async function getUserAiConversations(userId: string): Promise<
+  Array<{
+    id: string;
+    title: string;
+    contextTopic: string | null;
+    messageCount: number;
+    createdAt: string;
+    updatedAt: string;
+  }>
+> {
   const db = getDb();
   const res = await db.execute({
-    sql: `SELECT * FROM ai_conversations WHERE user_id = ? ORDER BY updated_at DESC;`,
+    sql: `SELECT c.*, COUNT(m.id) as message_count
+          FROM ai_conversations c
+          LEFT JOIN ai_messages m ON c.id = m.conversation_id
+          WHERE c.user_id = ?
+          GROUP BY c.id, c.user_id, c.title, c.context_topic, c.created_at, c.updated_at
+          ORDER BY c.updated_at DESC
+          LIMIT 25;`,
     args: [userId],
   });
 
   return res.rows.map((r) => ({
     id: String(r.id),
     title: String(r.title),
+    contextTopic: r.context_topic ? String(r.context_topic) : null,
+    messageCount: Number(r.message_count ?? 0),
     createdAt: String(r.created_at),
+    updatedAt: String(r.updated_at),
   }));
 }
 
-export async function getConversationMessages(conversationId: string): Promise<Array<Record<string, unknown>>> {
+export async function getConversationMessagesForUser(
+  userId: string,
+  conversationId: string
+): Promise<{
+  allowed: boolean;
+  statusCode?: number;
+  messages?: Array<{
+    id: string;
+    senderRole: "USER" | "ASSISTANT" | "SYSTEM";
+    content: string;
+    metadata?: Record<string, unknown> | null;
+    createdAt: string;
+  }>;
+}> {
   const db = getDb();
-  const res = await db.execute({
+  const convRes = await db.execute({
+    sql: `SELECT user_id FROM ai_conversations WHERE id = ?;`,
+    args: [conversationId],
+  });
+
+  if (convRes.rows.length === 0) {
+    return { allowed: false, statusCode: 404 };
+  }
+  if (String(convRes.rows[0].user_id) !== userId) {
+    return { allowed: false, statusCode: 403 };
+  }
+
+  const msgRes = await db.execute({
     sql: `SELECT * FROM ai_messages WHERE conversation_id = ? ORDER BY created_at ASC;`,
     args: [conversationId],
   });
 
-  return res.rows.map((r) => ({
-    id: String(r.id),
-    senderRole: String(r.sender_role),
-    content: String(r.content),
-    createdAt: String(r.created_at),
-  }));
+  return {
+    allowed: true,
+    messages: msgRes.rows.map((r) => {
+      let metadata: Record<string, unknown> | null = null;
+      if (r.structured_output_json) {
+        try {
+          metadata = JSON.parse(String(r.structured_output_json));
+        } catch {
+          metadata = null;
+        }
+      }
+      return {
+        id: String(r.id),
+        senderRole: String(r.sender_role) as "USER" | "ASSISTANT" | "SYSTEM",
+        content: String(r.content),
+        metadata,
+        createdAt: String(r.created_at),
+      };
+    }),
+  };
+}
+
+export async function deleteAiConversation(
+  userId: string,
+  conversationId: string
+): Promise<{ success: boolean; statusCode?: number; error?: string }> {
+  const db = getDb();
+  const convRes = await db.execute({
+    sql: `SELECT user_id FROM ai_conversations WHERE id = ?;`,
+    args: [conversationId],
+  });
+
+  if (convRes.rows.length === 0) {
+    return { success: false, statusCode: 404, error: "Percakapan tidak ditemukan." };
+  }
+  if (String(convRes.rows[0].user_id) !== userId) {
+    return { success: false, statusCode: 403, error: "Akses ditolak." };
+  }
+
+  await db.execute({
+    sql: `DELETE FROM ai_conversations WHERE id = ? AND user_id = ?;`,
+    args: [conversationId, userId],
+  });
+
+  return { success: true };
 }

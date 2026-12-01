@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { CuteStudentAvatar } from "@/components/CustomIcons";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { guardProtectedHref } from "@/lib/auth/gate-href";
 
 export interface FlutterNavUser {
   id: string;
@@ -92,6 +93,8 @@ export function FlutterMobileBottomBar({
     ? "Dashboard"
     : t("Masuk", "Sign In");
 
+  const isAuthed = Boolean(user);
+
   const tabs = [
     {
       href: "/",
@@ -101,21 +104,21 @@ export function FlutterMobileBottomBar({
       highlight: false,
     },
     {
-      href: "/assessments",
+      href: guardProtectedHref("/assessments", isAuthed),
       label: t("Asesmen", "Assess"),
       icon: Target,
       active: isAssess,
       highlight: false,
     },
     {
-      href: "/career-map",
+      href: guardProtectedHref("/career-map", isAuthed),
       label: t("Peta Karier", "Map"),
       icon: Map,
       active: isMap,
       highlight: false,
     },
     {
-      href: "/ai-mentor",
+      href: guardProtectedHref("/ai-mentor", isAuthed),
       label: "AI Mentor",
       icon: Sparkles,
       active: isAiOrIdp,
@@ -190,8 +193,18 @@ export function FlutterMobileDrawer({
   const pathname = usePathname();
   const { t } = useLanguage();
 
+  const onCloseRef = useRef(onClose);
+  const prevPathRef = useRef(pathname);
+
   useEffect(() => {
-    onClose();
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (prevPathRef.current !== pathname) {
+      prevPathRef.current = pathname;
+      onCloseRef.current();
+    }
   }, [pathname]);
 
   if (!isOpen) return null;
@@ -201,33 +214,44 @@ export function FlutterMobileDrawer({
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
 
+  const isDrawerAuthed = Boolean(user);
+  const drawerHref = (href: string) => {
+    if (href.startsWith("/#") || href === "/architecture") return href;
+    return guardProtectedHref(href, isDrawerAuthed);
+  };
+
   const sections = [
     {
-      title: t("Utama & Sistem", "Main & Architecture"),
+      title: t("Beranda & Eksplorasi", "Landing & Sections"),
       items: [
-        { href: "/", label: t("Beranda Utama", "Landing Home"), icon: Home },
-        { href: "/dashboard", label: t("Dashboard Karier", "Career Dashboard"), icon: LayoutDashboard },
-        { href: "/architecture", label: t("Arsitektur Sistem", "System Architecture"), icon: Layers },
+        { href: "/#home", label: t("Beranda Utama", "Home"), icon: Home },
+        { href: "/#about", label: t("Tentang CareerPath", "About CareerPath"), icon: Compass },
+        { href: "/#career-journey", label: t("Perjalanan Karier (L1–L4)", "Career Journey (L1–L4)"), icon: Map },
+        { href: "/#features", label: t("Fitur Utama (5 Pilar)", "Main Features (5 Modules)"), icon: Target },
+        { href: "/#ai-mentoring", label: "AI Mentoring", icon: Sparkles },
+        { href: "/#ecosystem", label: t("Ekosistem Pemangku Kepentingan", "Ecosystem"), icon: Layers },
+        { href: drawerHref("/dashboard"), label: t("Dashboard Karier", "Career Dashboard"), icon: LayoutDashboard },
+        { href: "/architecture", label: t("Arsitektur Sistem", "System Architecture"), icon: Award },
       ],
     },
     {
       title: t("5 Pilar Grand Design", "5 Grand Design Pillars"),
       items: [
-        { href: "/assessments", label: t("01 · Asesmen RIASEC", "01 · RIASEC Assessments"), icon: Target },
-        { href: "/input", label: t("01 · Simulasi Cepat", "01 · Quick Simulator"), icon: Compass },
-        { href: "/career-map", label: t("02 · Peta Okupasi 1.016+", "02 · Career Map 1,016+"), icon: Map },
-        { href: "/development-plans", label: t("03 · Rencana Aksi (IDP)", "03 · Action Plan (IDP)"), icon: GraduationCap },
-        { href: "/portfolio", label: t("04 · Skill Passport", "04 · Skill Passport"), icon: FileCheck },
-        { href: "/opportunities", label: t("05 · Peluang Industri", "05 · Opportunities"), icon: Briefcase },
+        { href: drawerHref("/assessments"), label: t("01 · Asesmen RIASEC", "01 · RIASEC Assessments"), icon: Target },
+        { href: drawerHref("/input"), label: t("01 · Simulasi Cepat", "01 · Quick Simulator"), icon: Compass },
+        { href: drawerHref("/career-map"), label: t("02 · Peta Okupasi 1.016+", "02 · Career Map 1,016+"), icon: Map },
+        { href: drawerHref("/development-plans"), label: t("03 · Rencana Aksi (IDP)", "03 · Action Plan (IDP)"), icon: GraduationCap },
+        { href: drawerHref("/portfolio"), label: t("04 · Skill Passport", "04 · Skill Passport"), icon: FileCheck },
+        { href: drawerHref("/opportunities"), label: t("05 · Peluang Industri", "05 · Opportunities"), icon: Briefcase },
       ],
     },
     {
       title: t("AI & Tata Kelola", "AI & Governance"),
       items: [
-        { href: "/ai-mentor", label: "AI Career Mentor", icon: Sparkles },
-        { href: "/mentoring", label: t("Portal Mentor", "Mentor Studio"), icon: MessageSquare },
-        { href: "/institution", label: t("Analitik Institusi", "Institution Analytics"), icon: GraduationCap },
-        { href: "/admin", label: t("Pusat Kendali Admin", "Admin Control Center"), icon: ShieldCheck },
+        { href: drawerHref("/ai-mentor"), label: "AI Career Mentor", icon: Sparkles },
+        { href: drawerHref("/mentoring"), label: t("Portal Mentor", "Mentor Studio"), icon: MessageSquare },
+        { href: drawerHref("/institution"), label: t("Analitik Institusi", "Institution Analytics"), icon: GraduationCap },
+        { href: drawerHref("/admin"), label: t("Pusat Kendali Admin", "Admin Control Center"), icon: ShieldCheck },
       ],
     },
   ];
@@ -365,12 +389,12 @@ export function FlutterMobileDrawer({
                 <span>{t("Masuk", "Sign In")}</span>
               </Link>
               <Link
-                href="/assessments"
+                href="/register"
                 onClick={onClose}
                 className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-xs flutter-press"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>{t("Mulai", "Start")}</span>
+                <span>{t("Mulai Sekarang", "Get Started")}</span>
               </Link>
             </div>
           )}

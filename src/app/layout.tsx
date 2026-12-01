@@ -15,9 +15,29 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "CareerPath AI-Assisted Mentoring | Platform Bimbingan Karier Berbasis Data",
+  title: {
+    default: "CareerPath AI-Assisted Mentoring | Platform Bimbingan Karier Siswa & Mahasiswa",
+    template: "%s | CareerPath AI-Assisted Mentoring",
+  },
   description:
-    "Platform pengembangan dan pendampingan karier berbasis data O*NET, rencana aksi IDP, portofolio skill passport, dan kurasi peluang rekrutmen industri serta magang nasional terakreditasi.",
+    "Platform bimbingan karier terpadu untuk siswa SMP/MTs, SMA/SMK/MA, mahasiswa, hingga lulusan akhir. Temukan potensi, petakan karier O*NET & KBJI, susun IDP, bangun Skill Passport, dan ikuti AI-Assisted Mentoring.",
+  keywords: [
+    "bimbingan karier",
+    "career mentoring",
+    "Holland RIASEC",
+    "O*NET",
+    "KBJI",
+    "Individual Development Plan",
+    "Skill Passport",
+    "AI Career Mentor",
+  ],
+  openGraph: {
+    title: "CareerPath AI-Assisted Mentoring",
+    description:
+      "Membantu siswa dan mahasiswa menemukan potensi, mengembangkan kompetensi, dan mempersiapkan masa depan karier secara terukur.",
+    type: "website",
+    locale: "id_ID",
+  },
 };
 
 export default async function RootLayout({

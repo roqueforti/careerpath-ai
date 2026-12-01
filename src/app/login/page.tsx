@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
-import { useRouter } from "next/navigation";
+import React, { useState, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
-  Compass,
   Lock,
   Mail,
   ArrowRight,
@@ -14,21 +14,37 @@ import {
   EyeOff,
   ShieldCheck,
   CheckCircle2,
-  Sparkles,
-  Target,
-  FileCheck,
 } from "lucide-react";
 import GoogleAuthModal, { GoogleIcon } from "@/components/GoogleAuthModal";
 
-export default function LoginPage() {
+function LoginFormContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const errorParam = searchParams.get("error");
+  const resetSuccess = searchParams.get("reset") === "success";
+  const nextPath = searchParams.get("next");
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
   const [showGoogleModal, setShowGoogleModal] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(() => {
+    if (errorParam === "session_expired") {
+      return "Sesi Anda telah berakhir. Silakan masuk kembali.";
+    }
+    if (errorParam === "unauthorized") {
+      return "Silakan masuk terlebih dahulu untuk mengakses halaman tersebut.";
+    }
+    if (errorParam === "forbidden") {
+      return "Akun Anda tidak memiliki hak akses peran untuk halaman tersebut.";
+    }
+    if (errorParam === "rate_limited") {
+      return "Terlalu banyak percobaan masuk. Tunggu beberapa menit sebelum mencoba lagi.";
+    }
+    return null;
+  });
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -49,16 +65,23 @@ export default function LoginPage() {
         return;
       }
 
-      // Route by role
-      const role = data.user?.role;
-      if (role === "PLATFORM_ADMIN") {
-        router.push("/admin");
-      } else if (role === "INSTITUTION_ADMIN") {
-        router.push("/institution");
-      } else if (role === "MENTOR") {
-        router.push("/mentoring");
+      if (data.onboardingCompleted === false) {
+        router.push("/onboarding");
+      } else if (nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//")) {
+        router.push(nextPath);
+      } else if (data.redirectTo) {
+        router.push(data.redirectTo);
       } else {
-        router.push("/dashboard");
+        const role = data.user?.role;
+        if (role === "PLATFORM_ADMIN") {
+          router.push("/admin");
+        } else if (role === "INSTITUTION_ADMIN") {
+          router.push("/institution");
+        } else if (role === "MENTOR") {
+          router.push("/mentoring");
+        } else {
+          router.push("/dashboard");
+        }
       }
       router.refresh();
     } catch (err) {
@@ -109,10 +132,12 @@ export default function LoginPage() {
             {/* Compact Visual Card for Mobile / Tablet view (< lg) */}
             <div className="lg:hidden rounded-[24px] border border-stone-200/90 bg-white p-3 shadow-xs dark:border-stone-800 dark:bg-stone-900 overflow-hidden">
               <div className="relative h-44 rounded-2xl overflow-hidden">
-                <img
+                <Image
                   src="/woman_white_blazer_red.jpg"
                   alt="Young College Student & Early Career Cohort"
-                  className="w-full h-full object-cover object-center"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute top-3 right-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-stone-900 backdrop-blur-md">
@@ -128,6 +153,13 @@ export default function LoginPage() {
 
             {/* Login Card Container */}
             <div className="rounded-[32px] border border-stone-200/90 bg-white p-7 sm:p-9 shadow-xs dark:border-stone-800 dark:bg-stone-900">
+              {resetSuccess && !error && (
+                <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-medium text-emerald-900">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+                  <span>Kata sandi berhasil diperbarui. Silakan masuk menggunakan kata sandi baru Anda.</span>
+                </div>
+              )}
+
               {error && (
                 <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300">
                   <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
@@ -175,9 +207,12 @@ export default function LoginPage() {
                     <label className="block text-xs font-bold text-stone-900 dark:text-stone-200">
                       Kata Sandi
                     </label>
-                    <span className="text-[11px] text-stone-400 hover:text-red-600 cursor-pointer transition-colors">
+                    <Link
+                      href="/forgot-password"
+                      className="text-[11px] font-semibold text-stone-500 hover:text-red-600 transition-colors"
+                    >
                       Lupa kata sandi?
-                    </span>
+                    </Link>
                   </div>
                   <div className="relative">
                     <Lock className="absolute left-4 top-3.5 h-4 w-4 text-stone-400" />
@@ -250,10 +285,12 @@ export default function LoginPage() {
           <div className="lg:col-span-5 xl:col-span-5 hidden lg:block">
             <div className="rounded-[32px] border border-stone-200/90 bg-white p-3.5 shadow-xs dark:border-stone-800 dark:bg-stone-900 h-full flex flex-col">
               <div className="relative flex-1 min-h-[580px] lg:min-h-[640px] rounded-[24px] overflow-hidden border border-stone-100 dark:border-stone-800">
-                <img
+                <Image
                   src="/woman_white_blazer_red.jpg"
                   alt="Young Woman Professional in Early 20s"
-                  className="w-full h-full object-cover object-center"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-center"
                 />
 
                 {/* Top Right Floating Pill */}
@@ -285,7 +322,7 @@ export default function LoginPage() {
                   </div>
 
                   <p className="text-[11px] text-stone-600 dark:text-stone-300 mt-2.5 leading-relaxed italic">
-                    "Portofolio kompetensi dan pendampingan mentor di CareerPath membantu saya diterima di posisi impian sebelum wisuda."
+                    &ldquo;Portofolio kompetensi dan pendampingan mentor di CareerPath membantu saya diterima di posisi impian sebelum wisuda.&rdquo;
                   </p>
                   <p className="text-[10px] font-bold text-stone-900 dark:text-white mt-1">
                     — Mahasiswa Tingkat Akhir, ITB
@@ -302,5 +339,13 @@ export default function LoginPage() {
         onClose={() => setShowGoogleModal(false)}
       />
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginFormContent />
+    </Suspense>
   );
 }

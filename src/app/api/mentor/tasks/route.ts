@@ -34,6 +34,9 @@ export async function POST(request: Request) {
     }
 
     const result = await createMentoringTask(user.id, { menteeId, title, description, dueDate });
+    if (!result.success) {
+      return NextResponse.json({ success: false, error: result.error || "Gagal menugaskan aktivitas." }, { status: 403 });
+    }
     return NextResponse.json({ success: true, taskId: result.taskId }, { status: 201 });
   } catch (err) {
     console.error("Create task error:", err);

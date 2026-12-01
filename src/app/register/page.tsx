@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
-  Compass,
   Lock,
   Mail,
   User,
@@ -17,9 +17,6 @@ import {
   Phone,
   Eye,
   EyeOff,
-  UserCheck,
-  Building2,
-  CheckCircle2,
   Target,
   Sparkles,
   FileCheck,
@@ -28,13 +25,14 @@ import GoogleAuthModal, { GoogleIcon } from "@/components/GoogleAuthModal";
 
 export default function RegisterPage() {
   const router = useRouter();
-  const [role, setRole] = useState<"STUDENT" | "MENTOR" | "INSTITUTION_ADMIN">("STUDENT");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [educationLevel, setEducationLevel] = useState<"SMP" | "SMA" | "SMK" | "MA" | "MAHASISWA" | "MAHASISWA_AKHIR" | "UMUM">("SMA");
+  const [educationLevel, setEducationLevel] = useState<
+    "SMP" | "SMA" | "SMK" | "MA" | "MAHASISWA" | "MAHASISWA_AKHIR" | "UMUM"
+  >("SMA");
   const [institutionCode, setInstitutionCode] = useState("");
   const [phone, setPhone] = useState("");
   const [consent, setConsent] = useState(true);
@@ -42,18 +40,20 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [showGoogleModal, setShowGoogleModal] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isDuplicateEmail, setIsDuplicateEmail] = useState(false);
 
   async function handleRegister(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setIsDuplicateEmail(false);
 
     if (password !== confirmPassword) {
       setError("Konfirmasi kata sandi tidak cocok. Harap periksa kembali.");
       return;
     }
 
-    if (password.length < 6) {
-      setError("Kata sandi minimal harus terdiri dari 6 karakter.");
+    if (password.length < 8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+      setError("Kata sandi minimal harus 8 karakter dan mengombinasikan huruf serta angka.");
       return;
     }
 
@@ -72,8 +72,7 @@ export default function RegisterPage() {
           fullName,
           email,
           password,
-          role,
-          educationLevel: role === "STUDENT" ? educationLevel : "UMUM",
+          educationLevel,
           institutionCode: institutionCode.trim() || undefined,
           phone: phone.trim() || undefined,
         }),
@@ -81,19 +80,14 @@ export default function RegisterPage() {
 
       const data = await res.json();
       if (!res.ok || !data.success) {
+        setIsDuplicateEmail(data.code === "EMAIL_EXISTS" || res.status === 409);
         setError(data.error || "Gagal melakukan registrasi akun baru.");
         setLoading(false);
         return;
       }
 
-      // Route according to registered role
-      if (role === "INSTITUTION_ADMIN") {
-        router.push("/institution");
-      } else if (role === "MENTOR") {
-        router.push("/mentoring");
-      } else {
-        router.push("/dashboard");
-      }
+      const target = data.redirectTo || "/onboarding";
+      router.push(`${target}?verifyPending=1`);
       router.refresh();
     } catch (err) {
       console.error("Register submit error:", err);
@@ -143,10 +137,12 @@ export default function RegisterPage() {
             {/* Compact Visual Card for Mobile / Tablet view (< lg) */}
             <div className="lg:hidden rounded-[24px] border border-stone-200/90 bg-white p-3 shadow-xs dark:border-stone-800 dark:bg-stone-900 overflow-hidden">
               <div className="relative h-44 rounded-2xl overflow-hidden">
-                <img
+                <Image
                   src="/collaborative_mentoring_sofa.jpg"
                   alt="Young College Students Collaborating"
-                  className="w-full h-full object-cover object-center"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute top-3 right-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-stone-900 backdrop-blur-md">
@@ -160,46 +156,18 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            {/* Role Switcher Pill Tabs matching Landing Page style */}
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => setRole("STUDENT")}
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all border cursor-pointer ${
-                  role === "STUDENT"
-                    ? "bg-stone-950 text-white border-stone-950 dark:bg-white dark:text-stone-950 shadow-2xs"
-                    : "bg-white text-stone-700 border-stone-300 hover:border-stone-900 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700 shadow-2xs"
-                }`}
-              >
-                <GraduationCap className="h-3.5 w-3.5 text-red-600" />
-                <span>Pelajar & Mahasiswa</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setRole("MENTOR")}
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all border cursor-pointer ${
-                  role === "MENTOR"
-                    ? "bg-stone-950 text-white border-stone-950 dark:bg-white dark:text-stone-950 shadow-2xs"
-                    : "bg-white text-stone-700 border-stone-300 hover:border-stone-900 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700 shadow-2xs"
-                }`}
-              >
-                <UserCheck className="h-3.5 w-3.5 text-red-600" />
-                <span>Mentor BK & Industri</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setRole("INSTITUTION_ADMIN")}
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all border cursor-pointer ${
-                  role === "INSTITUTION_ADMIN"
-                    ? "bg-stone-950 text-white border-stone-950 dark:bg-white dark:text-stone-950 shadow-2xs"
-                    : "bg-white text-stone-700 border-stone-300 hover:border-stone-900 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700 shadow-2xs"
-                }`}
-              >
-                <Building2 className="h-3.5 w-3.5 text-red-600" />
-                <span>Pengelola Institusi</span>
-              </button>
+            {/* Account Type Notice */}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-stone-200/90 bg-white px-4 py-3 text-xs shadow-2xs dark:border-stone-800 dark:bg-stone-900">
+              <div className="inline-flex items-center gap-2 font-bold text-stone-900 dark:text-white">
+                <GraduationCap className="h-4 w-4 text-red-600" />
+                <span>Pendaftaran Akun Siswa &amp; Mahasiswa</span>
+              </div>
+              <span className="text-[11px] text-stone-500">
+                Mentor / Admin Institusi?{" "}
+                <Link href="/login" className="font-bold text-red-600 hover:underline">
+                  Masuk Akun Institusi
+                </Link>
+              </span>
             </div>
 
             {/* Registration Form Card */}
@@ -207,7 +175,16 @@ export default function RegisterPage() {
               {error && (
                 <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300">
                   <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
-                  <span>{error}</span>
+                  <div className="space-y-1">
+                    <span>{error}</span>
+                    {isDuplicateEmail && (
+                      <div>
+                        <Link href="/login" className="font-bold underline hover:text-red-950">
+                          Klik di sini untuk masuk ke akun Anda
+                        </Link>
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
 
@@ -238,13 +215,7 @@ export default function RegisterPage() {
                     <input
                       type="text"
                       required
-                      placeholder={
-                        role === "MENTOR"
-                          ? "Contoh: Dr. Sarah Wulandari, M.Psi."
-                          : role === "INSTITUTION_ADMIN"
-                          ? "Contoh: Administrator ITB Career Center"
-                          : "Contoh: Budi Santoso"
-                      }
+                      placeholder="Contoh: Budi Santoso"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-3 pl-11 pr-4 text-xs text-stone-900 placeholder:text-stone-400 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all shadow-2xs"
@@ -290,7 +261,7 @@ export default function RegisterPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
-                      Kata Sandi (Min. 6 Karakter)
+                      Kata Sandi (Min. 8 Karakter, Huruf &amp; Angka)
                     </label>
                     <div className="relative">
                       <Lock className="absolute left-4 top-3.5 h-4 w-4 text-stone-400" />
@@ -331,7 +302,6 @@ export default function RegisterPage() {
                   </div>
                 </div>
 
-                {role === "STUDENT" && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
@@ -341,7 +311,7 @@ export default function RegisterPage() {
                         <GraduationCap className="absolute left-4 top-3.5 h-4 w-4 text-stone-400" />
                         <select
                           value={educationLevel}
-                          onChange={(e) => setEducationLevel(e.target.value as any)}
+                          onChange={(e) => setEducationLevel(e.target.value as "SMP" | "SMA" | "SMK" | "MA" | "MAHASISWA" | "MAHASISWA_AKHIR" | "UMUM")}
                           className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-3 pl-11 pr-4 text-xs text-stone-900 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all shadow-2xs cursor-pointer"
                         >
                           <option value="SMP">SMP / MTs (Eksplorasi Awal)</option>
@@ -370,25 +340,6 @@ export default function RegisterPage() {
                       </div>
                     </div>
                   </div>
-                )}
-
-                {role !== "STUDENT" && (
-                  <div>
-                    <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
-                      Kode Afiliasi Institusi (Opsional)
-                    </label>
-                    <div className="relative">
-                      <Building className="absolute left-4 top-3.5 h-4 w-4 text-stone-400" />
-                      <input
-                        type="text"
-                        placeholder="Contoh: ITB-CDC"
-                        value={institutionCode}
-                        onChange={(e) => setInstitutionCode(e.target.value)}
-                        className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-3 pl-11 pr-4 text-xs text-stone-900 placeholder:text-stone-400 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all shadow-2xs"
-                      />
-                    </div>
-                  </div>
-                )}
 
                 {/* Privacy Consent Box */}
                 <div className="rounded-2xl border border-stone-200/80 bg-stone-50/80 p-3.5 text-xs text-stone-600 dark:border-stone-800 dark:bg-stone-800/50 dark:text-stone-300">
@@ -438,10 +389,12 @@ export default function RegisterPage() {
           <div className="lg:col-span-5 xl:col-span-5 hidden lg:block">
             <div className="rounded-[32px] border border-stone-200/90 bg-white p-3.5 shadow-xs dark:border-stone-800 dark:bg-stone-900 h-full flex flex-col">
               <div className="relative flex-1 min-h-[640px] rounded-[24px] overflow-hidden border border-stone-100 dark:border-stone-800">
-                <img
+                <Image
                   src="/collaborative_mentoring_sofa.jpg"
                   alt="Young College Students Collaborating on Career Roadmaps"
-                  className="w-full h-full object-cover object-center"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-center"
                 />
 
                 {/* Top Right Floating Pill */}
@@ -501,7 +454,7 @@ export default function RegisterPage() {
       <GoogleAuthModal
         isOpen={showGoogleModal}
         onClose={() => setShowGoogleModal(false)}
-        role={role}
+        role="STUDENT"
         educationLevel={educationLevel}
       />
     </div>

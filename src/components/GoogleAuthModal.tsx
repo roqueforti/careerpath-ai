@@ -79,16 +79,19 @@ export default function GoogleAuthModal({
 
       onClose();
 
-      // Route according to user role
-      const userRole = data.user?.role;
-      if (userRole === "PLATFORM_ADMIN") {
-        router.push("/admin");
-      } else if (userRole === "INSTITUTION_ADMIN") {
-        router.push("/institution");
-      } else if (userRole === "MENTOR") {
-        router.push("/mentoring");
+      if (data.redirectTo) {
+        router.push(data.redirectTo);
       } else {
-        router.push("/dashboard");
+        const userRole = data.user?.role;
+        if (userRole === "PLATFORM_ADMIN") {
+          router.push("/admin");
+        } else if (userRole === "INSTITUTION_ADMIN") {
+          router.push("/institution");
+        } else if (userRole === "MENTOR") {
+          router.push("/mentoring");
+        } else {
+          router.push("/dashboard");
+        }
       }
       router.refresh();
     } catch (err) {
