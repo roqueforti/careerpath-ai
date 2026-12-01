@@ -4,7 +4,7 @@ import { Compass, ShieldCheck } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-zinc-200/90 bg-white dark:border-zinc-800 dark:bg-zinc-900 font-sans">
+    <footer className="mt-auto border-t border-zinc-200/90 bg-white dark:border-zinc-800 dark:bg-zinc-900 font-sans pb-20 lg:pb-0">
       <div className="mx-auto max-w-[1720px] px-4 py-8 sm:px-6 lg:px-8 space-y-6">
         {/* Top: Brand & Grand Design Architecture */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">

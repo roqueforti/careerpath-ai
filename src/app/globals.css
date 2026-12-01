@@ -169,8 +169,45 @@ h1, h2, h3, h4, h5, h6 {
   animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Smooth Transitions */
+/* Smooth Transitions & Flutter Touch Ergonomics */
 button, a, input, select {
   transition: all 0.15s ease-in-out;
   -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.flutter-press {
+  transform: scale(1);
+  transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.12s ease;
+}
+.flutter-press:active {
+  transform: scale(0.96);
+}
+
+.flutter-bottom-bar {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0.5rem));
+}
+
+.flutter-top-bar {
+  padding-top: max(0.25rem, env(safe-area-inset-top, 0.25rem));
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

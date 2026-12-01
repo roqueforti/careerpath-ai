@@ -56,7 +56,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-3">
               <Link
                 href="/assessments"
-                className="w-full sm:w-auto justify-center px-5 sm:px-6 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-black text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer group"
+                className="w-full sm:w-auto justify-center px-5 sm:px-6 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-black text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer group flutter-press"
               >
                 <Sparkles className="h-4 w-4 group-hover:scale-110 transition-transform" />
                 <span>Mulai Asesmen Minat (RIASEC)</span>
@@ -65,7 +65,7 @@ export default function HomePage() {
 
               <Link
                 href="/input"
-                className="w-full sm:w-auto justify-center px-5 sm:px-6 py-3.5 rounded-2xl bg-white hover:bg-zinc-50 text-zinc-800 font-bold text-sm border border-zinc-200 shadow-xs hover:border-zinc-300 transition-all flex items-center gap-2"
+                className="w-full sm:w-auto justify-center px-5 sm:px-6 py-3.5 rounded-2xl bg-white hover:bg-zinc-50 text-zinc-800 font-bold text-sm border border-zinc-200 shadow-xs hover:border-zinc-300 transition-all flex items-center gap-2 flutter-press"
               >
                 <Target className="h-4 w-4 text-red-600" />
                 <span>Simulasi Keselarasan Karier</span>
@@ -73,7 +73,7 @@ export default function HomePage() {
 
               <a
                 href="#explorer"
-                className="w-full sm:w-auto justify-center px-5 sm:px-6 py-3.5 rounded-2xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-bold text-sm transition-all flex items-center gap-2"
+                className="w-full sm:w-auto justify-center px-5 sm:px-6 py-3.5 rounded-2xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-bold text-sm transition-all flex items-center gap-2 flutter-press"
               >
                 <Compass className="h-4 w-4 text-red-600" />
                 <span>Jelajahi Peta Karier</span>
@@ -81,7 +81,7 @@ export default function HomePage() {
 
               <Link
                 href="/architecture"
-                className="w-full sm:w-auto justify-center px-5 sm:px-6 py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-sm shadow-xs transition-all flex items-center gap-2"
+                className="w-full sm:w-auto justify-center px-5 sm:px-6 py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-sm shadow-xs transition-all flex items-center gap-2 flutter-press"
               >
                 <Layers className="h-4 w-4 text-red-400" />
                 <span>Arsitektur Sistem (Presentasi)</span>

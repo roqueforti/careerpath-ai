@@ -39,6 +39,10 @@ import {
   IconCoolAI,
 } from "@/components/CustomIcons";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import {
+  FlutterMobileBottomBar,
+  FlutterMobileDrawer,
+} from "@/components/navigation/FlutterMobileNav";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -144,7 +148,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#fafafa] text-zinc-900 font-sans antialiased">
         {/* Public Top Header Bar */}
-        <header className="sticky top-0 z-40 w-full max-w-full border-b border-zinc-200/90 bg-white/95 backdrop-blur-md px-3 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-40 w-full max-w-full border-b border-zinc-200/90 bg-white/95 backdrop-blur-md px-3 sm:px-6 lg:px-8 flutter-top-bar">
           <div className="max-w-[1720px] mx-auto h-16 flex items-center justify-between gap-2 sm:gap-4">
             {/* Left: Brand Logo & Desktop Nav Links */}
             <div className="flex items-center gap-6 lg:gap-8 min-w-0">
@@ -284,129 +288,27 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               {/* Mobile Hamburger Toggle Button (lg:hidden) */}
               <button
                 type="button"
-                onClick={() => setPublicMobileMenuOpen(!publicMobileMenuOpen)}
-                className="lg:hidden p-2 rounded-xl text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100 transition-colors cursor-pointer shrink-0"
-                aria-label="Toggle navigation menu"
+                onClick={() => setPublicMobileMenuOpen(true)}
+                className="lg:hidden w-9 h-9 rounded-xl bg-zinc-50 border border-zinc-200/80 flex items-center justify-center text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100 transition-colors cursor-pointer shrink-0 flutter-press"
+                aria-label="Open navigation menu"
               >
-                {publicMobileMenuOpen ? (
-                  <X className="h-5 w-5 text-zinc-900" />
-                ) : (
-                  <Menu className="h-5 w-5 text-zinc-900" />
-                )}
+                <Menu className="h-5 w-5 text-red-600" />
               </button>
             </div>
           </div>
-
-          {/* Mobile Drawer Dropdown Menu (Public) */}
-          {publicMobileMenuOpen && (
-            <div className="lg:hidden border-t border-zinc-200/90 bg-white/98 backdrop-blur-md px-4 py-4 space-y-3 animate-fadeIn shadow-xl">
-              <nav className="flex flex-col space-y-1 text-sm font-semibold text-zinc-700">
-                <Link
-                  href="/#explorer"
-                  onClick={() => setPublicMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-zinc-100 hover:text-zinc-950 transition-colors"
-                >
-                  <Compass className="h-4 w-4 text-red-600" />
-                  <span>{t("Peta Karier (Explorer)", "Career Explorer")}</span>
-                </Link>
-
-                <Link
-                  href="/assessments"
-                  onClick={() => setPublicMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-zinc-100 hover:text-zinc-950 transition-colors"
-                >
-                  <Target className="h-4 w-4 text-red-600" />
-                  <span>{t("Asesmen Minat (Holland RIASEC)", "Holland RIASEC Assessment")}</span>
-                </Link>
-
-                <Link
-                  href="/career-map"
-                  onClick={() => setPublicMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-zinc-100 hover:text-zinc-950 transition-colors"
-                >
-                  <Map className="h-4 w-4 text-red-600" />
-                  <span>{t("Peta Okupasi (1.016+ Standar O*NET)", "Occupational Map (1,016+ O*NET)")}</span>
-                </Link>
-
-                <Link
-                  href="/input"
-                  onClick={() => setPublicMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-zinc-100 hover:text-zinc-950 transition-colors"
-                >
-                  <Sparkles className="h-4 w-4 text-red-600" />
-                  <span>{t("Simulasi Keselarasan Karier Cepat", "Quick Fit Simulator")}</span>
-                </Link>
-
-                <Link
-                  href="/opportunities"
-                  onClick={() => setPublicMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-zinc-100 hover:text-zinc-950 transition-colors"
-                >
-                  <Briefcase className="h-4 w-4 text-red-600" />
-                  <span>{t("Peluang Karier & Magang Industri", "Career & Internship Opportunities")}</span>
-                </Link>
-
-                <Link
-                  href="/architecture"
-                  onClick={() => setPublicMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-zinc-100 hover:text-zinc-950 transition-colors"
-                >
-                  <Layers className="h-4 w-4 text-red-600" />
-                  <span>{t("Arsitektur Sistem (Presentasi)", "System Architecture")}</span>
-                </Link>
-              </nav>
-
-              <div className="pt-3 border-t border-zinc-100 flex flex-col gap-2">
-                {currentUser ? (
-                  <>
-                    <Link
-                      href="/dashboard"
-                      onClick={() => setPublicMobileMenuOpen(false)}
-                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-xs transition-colors"
-                    >
-                      <CuteStudentAvatar className="w-5 h-5" showBadge={false} />
-                      <span>{t("Buka Dashboard", "Open Dashboard")}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPublicMobileMenuOpen(false);
-                        handleLogout();
-                      }}
-                      className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-bold text-zinc-500 hover:text-red-600 transition-colors cursor-pointer"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      <span>{t("Keluar Akun", "Sign Out")}</span>
-                    </button>
-                  </>
-                ) : (
-                  <div className="grid grid-cols-2 gap-2">
-                    <Link
-                      href="/login"
-                      onClick={() => setPublicMobileMenuOpen(false)}
-                      className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-zinc-200 text-zinc-800 hover:bg-zinc-50 font-bold text-xs transition-colors"
-                    >
-                      <LogIn className="w-3.5 h-3.5 text-zinc-500" />
-                      <span>{t("Masuk Akun", "Sign In")}</span>
-                    </Link>
-                    <Link
-                      href="/assessments"
-                      onClick={() => setPublicMobileMenuOpen(false)}
-                      className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-xs transition-colors"
-                    >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>{t("Mulai Asesmen", "Start Free")}</span>
-                    </Link>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
         </header>
 
         {/* Public Content (Full Width) */}
         <main className="flex-1 w-full max-w-full overflow-x-hidden">{children}</main>
+
+        {/* Flutter Native Mobile Drawer & Material 3 Bottom Navigation Bar */}
+        <FlutterMobileDrawer
+          isOpen={publicMobileMenuOpen}
+          onClose={() => setPublicMobileMenuOpen(false)}
+          user={currentUser}
+          onLogout={handleLogout}
+        />
+        <FlutterMobileBottomBar user={currentUser} />
       </div>
     );
   }
@@ -417,20 +319,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   // =========================================================
   return (
     <div className="min-h-screen flex bg-[#fafafa] text-zinc-900 font-sans antialiased">
-      {/* Mobile Backdrop */}
-      {mobileSidebarOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-zinc-950/40 backdrop-blur-xs lg:hidden transition-opacity"
-          onClick={() => setMobileSidebarOpen(false)}
-        />
-      )}
-
-      {/* 1. LEFT SIDEBAR (Desktop Fixed, Mobile Slide-Out) */}
-      <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 border-r border-zinc-200/90 bg-white flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${
-          mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
+      {/* 1. LEFT SIDEBAR (Desktop Fixed, Hidden on Mobile in favor of Flutter Drawer) */}
+      <aside className="hidden lg:flex fixed top-0 bottom-0 left-0 z-50 w-64 border-r border-zinc-200/90 bg-white flex-col justify-between">
         <div className="flex flex-col flex-1 overflow-y-auto px-4 py-5 space-y-6">
           {/* Brand Logo Header */}
           <div className="flex items-center justify-between px-2">
@@ -593,15 +483,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {/* 2. MAIN APPLICATION CONTENT AREA */}
       <div className="flex-1 flex flex-col min-w-0 w-full max-w-full overflow-x-hidden lg:pl-64">
         {/* Top Header Bar */}
-        <header className="sticky top-0 z-30 h-16 border-b border-zinc-200/90 bg-white/95 backdrop-blur-md px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 w-full max-w-full">
+        <header className="sticky top-0 z-30 h-16 border-b border-zinc-200/90 bg-white/95 backdrop-blur-md px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 w-full max-w-full flutter-top-bar">
           {/* Left: Mobile Toggle & Page Context */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
+              type="button"
               onClick={() => setMobileSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-xl text-zinc-700 hover:bg-zinc-100 transition-colors shrink-0"
-              aria-label="Open sidebar"
+              className="lg:hidden w-9 h-9 rounded-xl bg-zinc-50 border border-zinc-200/80 flex items-center justify-center text-zinc-700 hover:bg-zinc-100 transition-colors shrink-0 flutter-press"
+              aria-label="Open drawer"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5 text-red-600" />
             </button>
 
             {/* Mobile Brand emblem for quick orientation (lg:hidden) */}
@@ -879,6 +770,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       )}
+      {/* Flutter Native Mobile Drawer & Material 3 Bottom Navigation Bar */}
+      <FlutterMobileDrawer
+        isOpen={mobileSidebarOpen}
+        onClose={() => setMobileSidebarOpen(false)}
+        user={currentUser}
+        onLogout={handleLogout}
+      />
+      <FlutterMobileBottomBar user={currentUser} />
     </div>
   );
 }

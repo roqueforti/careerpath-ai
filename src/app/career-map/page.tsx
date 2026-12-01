@@ -160,10 +160,10 @@ export default function CareerMapPage() {
 
             {/* Pill Tabs & Search Filter Strip */}
             <div className="space-y-3 pt-2">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
                 <button
                   onClick={() => setActiveTab("RECOMMENDED")}
-                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold transition-all border cursor-pointer ${
+                  className={`shrink-0 inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 text-xs font-bold transition-all border cursor-pointer flutter-press ${
                     activeTab === "RECOMMENDED"
                       ? "bg-stone-950 text-white border-stone-950 dark:bg-white dark:text-stone-950 shadow-2xs"
                       : "bg-white text-stone-700 border-stone-200 hover:border-stone-900 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700 shadow-2xs"
@@ -174,7 +174,7 @@ export default function CareerMapPage() {
                 </button>
                 <button
                   onClick={() => setActiveTab("ALL")}
-                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold transition-all border cursor-pointer ${
+                  className={`shrink-0 inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 text-xs font-bold transition-all border cursor-pointer flutter-press ${
                     activeTab === "ALL"
                       ? "bg-stone-950 text-white border-stone-950 dark:bg-white dark:text-stone-950 shadow-2xs"
                       : "bg-white text-stone-700 border-stone-200 hover:border-stone-900 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700 shadow-2xs"
@@ -185,11 +185,11 @@ export default function CareerMapPage() {
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="rounded-full border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-800 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 shadow-2xs focus:border-red-600 focus:outline-none cursor-pointer"
+                  className="w-full sm:w-auto rounded-full border border-stone-200 bg-white px-4 py-2.5 sm:py-2 text-xs font-semibold text-stone-800 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 shadow-2xs focus:border-red-600 focus:outline-none cursor-pointer"
                 >
                   {categories.map((c) => (
                     <option key={c} value={c}>
@@ -198,14 +198,14 @@ export default function CareerMapPage() {
                   ))}
                 </select>
 
-                <div className="relative flex-1 min-w-[200px]">
-                  <Search className="absolute left-3.5 top-2.5 h-3.5 w-3.5 text-stone-400" />
+                <div className="relative flex-1 min-w-0">
+                  <Search className="absolute left-3.5 top-3 sm:top-2.5 h-3.5 w-3.5 text-stone-400" />
                   <input
                     type="text"
                     placeholder="Ketik profesi atau keahlian..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-white pl-9 pr-4 py-2 text-xs font-medium text-stone-900 focus:border-red-600 focus:outline-none dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 shadow-2xs"
+                    className="w-full rounded-full border border-stone-200 bg-white pl-9 pr-4 py-2.5 sm:py-2 text-xs font-medium text-stone-900 focus:border-red-600 focus:outline-none dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 shadow-2xs"
                   />
                 </div>
               </div>

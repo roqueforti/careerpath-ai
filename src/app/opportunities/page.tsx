@@ -179,12 +179,12 @@ export default function OpportunitiesPage() {
                 <span className="font-mono text-[10px] uppercase font-bold text-stone-400 tracking-wider">
                   FILTER KATEGORI
                 </span>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap">
                   {types.map((t) => (
                     <button
                       key={t.val}
                       onClick={() => setTypeFilter(t.val)}
-                      className={`font-mono text-xs px-3.5 py-1.5 rounded-full transition-all cursor-pointer font-bold ${
+                      className={`shrink-0 font-mono text-xs px-3.5 py-2 sm:py-1.5 rounded-full transition-all cursor-pointer font-bold flutter-press ${
                         typeFilter === t.val
                           ? "bg-stone-950 text-white shadow-xs"
                           : "bg-white text-stone-600 border border-stone-200 hover:border-stone-900"
@@ -198,12 +198,12 @@ export default function OpportunitiesPage() {
 
               {/* Education Level Selector & Search Bar */}
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
                   {eduLevels.map((e) => (
                     <button
                       key={e}
                       onClick={() => setEduFilter(e)}
-                      className={`font-mono text-[11px] px-3 py-1.5 rounded-full transition-all cursor-pointer font-bold ${
+                      className={`shrink-0 font-mono text-[11px] px-3 py-2 sm:py-1.5 rounded-full transition-all cursor-pointer font-bold flutter-press ${
                         eduFilter === e
                           ? "bg-red-600 text-white"
                           : "bg-stone-100 text-stone-600 hover:bg-stone-200"
