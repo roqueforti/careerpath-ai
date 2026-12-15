@@ -35,11 +35,29 @@
 - **Success (200):** `{ "success": true, "user": { "id": "...", "email": "...", "role": "...", "full_name": "..." } }`
 - **Errors:** 401 (Invalid email or password).
 
-### `POST /api/auth/demo-switch`
-- **Description:** Instant one-click authentication switch for evaluators and test demonstrations across all personas.
-- **Access:** Public (Development / Evaluation Mode).
-- **Input Payload:** `{ "demo_role": "STUDENT_SMP" | "STUDENT_SMA" | "STUDENT_MAHASISWA" | "STUDENT_FINAL" | "MENTOR" | "INSTITUTION_ADMIN" | "PLATFORM_ADMIN" }`
-- **Success (200):** Sets session cookie and returns user profile.
+### `POST /api/auth/logout`
+- **Description:** Revokes active `auth_sessions` record, clears `careerpath_session` cookie, and emits `USER_LOGOUT` audit log.
+- **Access:** Authenticated (idempotent if already unauthenticated).
+
+### `GET | PUT /api/auth/profile`
+- **Description:** Retrieves or updates personal info, education profile, avatar URL, interests, goals, career stage, and institution membership.
+- **Access:** Authenticated (owner-only).
+
+### `GET /api/auth/history`
+- **Description:** Returns unified historical records across all 6 CareerPath modules (assessments, career recommendations, IDP plans, portfolio & evidence, mentoring interactions, saved opportunities).
+- **Access:** Authenticated (owner-only).
+
+### `GET | PUT /api/auth/settings`
+- **Description:** Reads or persists account preferences (`preferredLanguage`, `dashboardCompact`), privacy toggles (`isPublicProfile`, `aiContextEnabled`, `mentorAccessEnabled`), and workflow notification preferences (`notifyAssessment`, `notifyIdpDeadline`, `notifyMentorFeedback`, `notifyEvidence`, `notifyOpportunity`). Syncs `profiles.is_public` and `user_consents`.
+- **Access:** Authenticated (owner-only).
+
+### `PUT /api/auth/password`
+- **Description:** Validates current password, updates password hash (`bcrypt`), revokes all prior user sessions (`token_version`), and re-issues the active session cookie.
+- **Access:** Authenticated.
+
+### `GET | PATCH /api/notifications`
+- **Description:** `GET` synchronizes approaching IDP/mentor deadlines (`DEADLINE_APPROACHING`) respecting user preferences and returns recent notifications + `unreadCount`. `PATCH` marks single notification (`notificationId`) or all (`markAll: true`) as read.
+- **Access:** Authenticated.
 
 ---
 
@@ -178,17 +196,20 @@
 - **Input Payload:** `{ "title": "...", "file_url": "...", "activity_id": "...", "competency_ids": ["uuid"] }`
 - **Initial Status:** `UNREVIEWED`, Tier: `EVIDENCE_BACKED`.
 
-### `POST /api/evidence/[id]/review`
-- **Description:** Validates or rejects evidence submission.
-- **Access:** Mentor (assigned to student) or Platform Admin.
-- **Input Payload:** `{ "validation_status": "VALIDATED" | "REJECTED", "feedback": "Excellent code quality" }`
-- **Business Process:** When `VALIDATED`, transitions associated competencies in `competency_evidence` to `MENTOR_VALIDATED` tier and awards maturity points.
+### `GET | POST /api/portfolio/evidence`
+- **Description:** Uploads validated project/certificate/document files (MIME, magic bytes, <=5 MB) or lists user evidence linked to portfolio items and IDP activities.
+- **Access:** Authenticated (owner-only).
 
-### `GET /api/skill-passport`
-- **Description:** Displays structured competence passport grouped into:
-  1. Claimed (Self-reported)
-  2. Evidence-Backed (Artifact submitted)
-  3. Mentor-Validated (Verified by authorized mentor)
+### `GET /api/portfolio/files/[id]`
+- **Description:** Securely streams private stored evidence bytes from `storage/evidence/` after verifying owner, assigned mentor, or admin permission.
+- **Access:** Owner, Assigned Mentor, or Platform Admin.
+
+### `POST /api/portfolio/review`
+- **Description:** Validates or rejects evidence submission and upgrades `competency_evidence` to `MENTOR_VALIDATED`.
+- **Access:** Assigned Mentor or Platform Admin.
+
+### `GET /api/portfolio/skill-passport`
+- **Description:** Displays structured competence passport grouped into `CLAIMED`, `EVIDENCE_BACKED`, and `MENTOR_VALIDATED`.
 
 ---
 

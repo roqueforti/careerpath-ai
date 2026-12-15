@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
+import { getUserNotifications } from "@/lib/services/notification.service";
 
 export const dynamic = "force-dynamic";
 
@@ -14,27 +15,7 @@ export async function GET() {
       );
     }
 
-    const db = getDb();
-    const res = await db.execute({
-      sql: `SELECT id, type, title, message, link_url, is_read, created_at
-            FROM notifications
-            WHERE user_id = ?
-            ORDER BY created_at DESC
-            LIMIT 15;`,
-      args: [user.id],
-    });
-
-    const notifications = res.rows.map((n) => ({
-      id: String(n.id),
-      type: String(n.type),
-      title: String(n.title),
-      message: String(n.message),
-      linkUrl: n.link_url ? String(n.link_url) : null,
-      isRead: Boolean(Number(n.is_read ?? 0)),
-      createdAt: String(n.created_at),
-    }));
-
-    const unreadCount = notifications.filter((n) => !n.isRead).length;
+    const { notifications, unreadCount } = await getUserNotifications(user.id, 20);
 
     return NextResponse.json({
       success: true,

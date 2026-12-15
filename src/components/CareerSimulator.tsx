@@ -401,7 +401,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
               onClick={() => setActiveTab("assess")}
               className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === "assess"
-                  ? "bg-red-600 text-white shadow-xs font-black"
+                  ? "bg-[#0F7680] text-white font-black"
                   : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
               }`}
             >
@@ -415,7 +415,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   onClick={() => setActiveTab("overview")}
                   className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
                     activeTab === "overview"
-                      ? "bg-red-600 text-white shadow-xs font-black"
+                      ? "bg-[#0F7680] text-white font-black"
                       : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                   }`}
                 >
@@ -427,7 +427,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   onClick={() => setActiveTab("idp")}
                   className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
                     activeTab === "idp"
-                      ? "bg-red-600 text-white shadow-xs font-black"
+                      ? "bg-[#0F7680] text-white font-black"
                       : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                   }`}
                 >
@@ -439,7 +439,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   onClick={() => setActiveTab("passport")}
                   className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
                     activeTab === "passport"
-                      ? "bg-red-600 text-white shadow-xs font-black"
+                      ? "bg-[#0F7680] text-white font-black"
                       : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                   }`}
                 >
@@ -451,7 +451,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   onClick={() => setActiveTab("match")}
                   className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
                     activeTab === "match"
-                      ? "bg-red-600 text-white shadow-xs font-black"
+                      ? "bg-[#0F7680] text-white font-black"
                       : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                   }`}
                 >
@@ -463,7 +463,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   onClick={() => setActiveTab("mentor")}
                   className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
                     activeTab === "mentor"
-                      ? "bg-red-600 text-white shadow-xs font-black"
+                      ? "bg-[#0F7680] text-white font-black"
                       : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                   }`}
                 >
@@ -477,7 +477,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
               <button
                 type="button"
                 onClick={handleResetForm}
-                className="ml-auto px-3 py-1.5 rounded-xl border border-zinc-200 text-zinc-500 hover:text-red-600 hover:bg-red-50 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                className="ml-auto px-3 py-1.5 rounded-xl border border-zinc-200 text-zinc-500 hover:text-[#0F7680] hover:bg-[#E0EEFA] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                 title="Mulai Ulang Asesmen Bersih"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -507,7 +507,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
           <div className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-6 sm:p-9 shadow-xs space-y-7 animate-fadeIn max-w-5xl mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-100 dark:border-zinc-800 pb-5">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-black uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F7680] text-white text-xs font-black uppercase tracking-wider mb-2">
                   <Target className="h-3.5 w-3.5" />
                   Modul 01 ASSESS · Input Minat & Kompetensi
                 </div>
@@ -525,7 +525,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   onClick={handleLoadSampleData}
                   className="px-3.5 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-red-600" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#0F7680]" />
                   <span>Isi Sampel Vokasi</span>
                 </button>
               </div>
@@ -551,7 +551,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Contoh: Budi Pratama"
-                    className="w-full rounded-xl border border-zinc-300 bg-white py-2.5 px-3.5 text-xs sm:text-sm text-zinc-900 font-semibold focus:border-red-600 focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                    className="w-full rounded-xl border border-zinc-300 bg-white py-2.5 px-3.5 text-xs sm:text-sm text-zinc-900 font-semibold focus:border-[#0F7680] focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
                   />
                 </div>
 
@@ -562,7 +562,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   <select
                     value={educationLevel}
                     onChange={(e) => setEducationLevel(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-300 bg-white py-2.5 px-3.5 text-xs sm:text-sm font-semibold text-zinc-900 focus:border-red-600 focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-white cursor-pointer"
+                    className="w-full rounded-xl border border-zinc-300 bg-white py-2.5 px-3.5 text-xs sm:text-sm font-semibold text-zinc-900 focus:border-[#0F7680] focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-white cursor-pointer"
                   >
                     <option value="SMP">Level 1: SMP / MTs (L1: EXPLORE - Eksplorasi Minat)</option>
                     <option value="SMA">Level 2: SMA / SMK / MA (L2: PLAN - Pilihan Penjurusan)</option>
@@ -578,7 +578,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   <label className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
                     Minat Sektor Industri / Bidang Kejuruan:
                   </label>
-                  <span className="text-[11px] text-red-600 font-bold">{selectedInterests.length} Terpilih</span>
+                  <span className="text-[11px] text-[#0F7680] font-bold">{selectedInterests.length} Terpilih</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -591,14 +591,14 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                         onClick={() => toggleInterest(interest)}
                         className={`text-left p-3 rounded-xl border-2 text-xs font-medium transition-all flex items-center justify-between cursor-pointer ${
                           isSelected
-                            ? "bg-red-50/90 dark:bg-red-950/60 border-red-600 text-red-900 dark:text-red-100 font-bold shadow-xs"
-                            : "bg-white dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-750 text-zinc-700 dark:text-zinc-300 hover:border-red-400"
+                            ? "bg-[#E0EEFA] dark:bg-[#0F7680]/20 border-[#0F7680] text-[#0A2540] dark:text-[#5EEAD4] font-bold"
+                            : "bg-white dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-750 text-zinc-700 dark:text-zinc-300 hover:border-[#0F7680]"
                         }`}
                       >
                         <span className="line-clamp-2 pr-2">{interest}</span>
                         <div
                           className={`h-5 w-5 rounded-md flex items-center justify-center shrink-0 border ${
-                            isSelected ? "bg-red-600 text-white border-red-600 font-black text-xs" : "border-zinc-300 bg-zinc-50"
+                            isSelected ? "bg-[#0F7680] text-white border-[#0F7680] font-black text-xs" : "border-zinc-300 bg-zinc-50"
                           }`}
                         >
                           {isSelected ? "✓" : ""}
@@ -615,7 +615,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   <label className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
                     Keahlian Teknis yang Anda Kuasai:
                   </label>
-                  <span className="text-[11px] text-red-600 font-bold">{selectedSkills.length} Aktif</span>
+                  <span className="text-[11px] text-[#0F7680] font-bold">{selectedSkills.length} Aktif</span>
                 </div>
 
                 <div className="space-y-3">
@@ -632,8 +632,8 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                               onClick={() => toggleSkill(skill)}
                               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border ${
                                 isSelected
-                                  ? "bg-red-600 text-white border-red-700 shadow-xs"
-                                  : "bg-white hover:bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 hover:border-red-400"
+                                  ? "bg-[#0F7680] text-white border-[#0A5A62]"
+                                  : "bg-white hover:bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 hover:border-[#0F7680]"
                               }`}
                             >
                               <span>{isSelected ? "✓" : "+"}</span>
@@ -659,7 +659,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                       }
                     }}
                     placeholder="Ketik keahlian spesifik lain lalu tekan Enter..."
-                    className="flex-1 rounded-xl border border-zinc-300 bg-white py-2 px-3.5 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-red-600 focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                    className="flex-1 rounded-xl border border-zinc-300 bg-white py-2 px-3.5 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-[#0F7680] focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
                   />
                   <button
                     type="button"
@@ -690,14 +690,14 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                         onClick={() => toggleTrait(trait.code)}
                         className={`text-left p-3 rounded-xl border-2 text-xs leading-relaxed transition-all flex items-start justify-between cursor-pointer ${
                           isSelected
-                            ? "bg-red-50/90 dark:bg-red-950/60 border-red-600 text-zinc-950 dark:text-white font-medium shadow-xs"
-                            : "bg-white dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-750 text-zinc-600 dark:text-zinc-300 hover:border-red-400"
+                            ? "bg-[#E0EEFA] dark:bg-[#0F7680]/20 border-[#0F7680] text-[#0A2540] dark:text-white font-medium"
+                            : "bg-white dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-750 text-zinc-600 dark:text-zinc-300 hover:border-[#0F7680]"
                         }`}
                       >
                         <div className="flex items-start gap-2.5">
                           <span
                             className={`inline-flex items-center justify-center h-6 w-6 rounded-md font-black text-xs shrink-0 mt-0.5 ${
-                              isSelected ? "bg-red-600 text-white" : "bg-zinc-100 text-zinc-700 border border-zinc-300"
+                              isSelected ? "bg-[#0F7680] text-white" : "bg-zinc-100 text-zinc-700 border border-zinc-300"
                             }`}
                           >
                             {trait.code}
@@ -709,7 +709,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                         </div>
                         <div
                           className={`h-5 w-5 rounded-md flex items-center justify-center shrink-0 ml-2 mt-0.5 border ${
-                            isSelected ? "bg-red-600 text-white border-red-600 font-black text-xs" : "border-zinc-300 bg-zinc-50"
+                            isSelected ? "bg-[#0F7680] text-white border-[#0F7680] font-black text-xs" : "border-zinc-300 bg-zinc-50"
                           }`}
                         >
                           {isSelected ? "✓" : ""}
@@ -730,7 +730,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   value={targetCareerWish}
                   onChange={(e) => setTargetCareerWish(e.target.value)}
                   placeholder="Contoh: Software Engineer, Data Scientist, UI/UX Designer, Cybersecurity..."
-                  className="w-full rounded-xl border border-zinc-300 bg-white py-2.5 px-3.5 text-xs sm:text-sm text-zinc-900 font-medium focus:border-red-600 focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                  className="w-full rounded-xl border border-zinc-300 bg-white py-2.5 px-3.5 text-xs sm:text-sm text-zinc-900 font-medium focus:border-[#0F7680] focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
                 />
               </div>
 
@@ -743,7 +743,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                 <button
                   type="submit"
                   disabled={isUpdating}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 hover:bg-red-700 text-white px-8 py-3.5 text-sm font-bold shadow-md shadow-red-500/25 transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F7680] hover:bg-[#0A5A62] text-white px-8 py-3.5 text-sm font-bold transition-all cursor-pointer disabled:opacity-50"
                 >
                   <Sparkles className="h-4 w-4" />
                   <span>{isUpdating ? "Menganalisis Kecocokan..." : "Jalankan Analisis Karier Presisi"}</span>
@@ -760,7 +760,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
           <div className="space-y-8 animate-fadeIn">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-zinc-900 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800">
               <div>
-                <span className="text-[11px] font-bold text-red-600 uppercase tracking-wider">Hasil Analisis Terverifikasi</span>
+                <span className="text-[11px] font-bold text-[#0F7680] uppercase tracking-wider">Hasil Analisis Terverifikasi</span>
                 <h2 className="text-xl font-black text-zinc-950 dark:text-white">
                   Profil Karier: {result.userProfile.fullName}
                 </h2>
@@ -779,7 +779,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                 </button>
                 <button
                   onClick={() => setActiveTab("assess")}
-                  className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-[#0F7680] hover:bg-[#0A5A62] text-white text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                   <Target className="h-3.5 w-3.5" />
                   <span>Edit Parameter</span>
@@ -799,18 +799,18 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
               {/* Left 2/3 (col-span-8): Primary Career Card & Alternative Paths */}
               <div className="lg:col-span-8 space-y-6">
                 {/* Primary Career Hero Card */}
-                <div className="rounded-2xl border-2 border-red-600 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-sm space-y-5">
+                <div className="rounded-2xl border-2 border-[#0F7680] bg-white dark:bg-zinc-900 p-6 sm:p-7 space-y-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-black uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F7680] text-white text-xs font-black uppercase tracking-wider">
                         <Compass className="h-3.5 w-3.5" />
                         Rekomendasi Jalur Karier Utama
                       </span>
                       <span className="text-xs text-zinc-400 font-mono">Standar O*NET v31.0 · KBJI 2026</span>
                     </div>
-                    <div className="flex items-center gap-2 bg-red-50 dark:bg-red-950/60 px-3 py-1 rounded-xl border border-red-200 dark:border-red-800">
-                      <span className="text-xl font-black text-red-600">{result.modules.map.primaryCareer.fitPercentage}%</span>
-                      <span className="text-[10px] font-bold text-red-700 dark:text-red-300 uppercase">Kesesuaian</span>
+                    <div className="flex items-center gap-2 bg-[#DEF3F5] dark:bg-[#0F7680]/20 px-3 py-1 rounded-xl border border-[#B8E3E7] dark:border-[#0F7680]/40">
+                      <span className="text-xl font-black text-[#0F7680] dark:text-[#5EEAD4]">{result.modules.map.primaryCareer.fitPercentage}%</span>
+                      <span className="text-[10px] font-bold text-[#0A2540] dark:text-[#5EEAD4] uppercase">Kesesuaian</span>
                     </div>
                   </div>
 
@@ -828,7 +828,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                     {result.modules.map.primaryCareer.description}
                   </p>
 
-                  <div className="p-4 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-xs sm:text-sm text-red-900 dark:text-red-200 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#E0EEFA]/70 dark:bg-[#0F7680]/20 border border-[#B0D8F9] dark:border-[#0F7680]/40 text-xs sm:text-sm text-[#0A2540] dark:text-slate-200 leading-relaxed">
                     <strong>Analisis Keselarasan Profil: </strong>
                     {result.modules.map.primaryCareer.whyFit}
                   </div>
@@ -869,7 +869,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                         <div>
                           <div className="flex items-center justify-between">
                             <span className="text-[10px] font-bold text-zinc-400 uppercase">{alt.category}</span>
-                            <span className="text-xs font-black text-red-600 bg-red-50 dark:bg-red-950 px-2 py-0.5 rounded-md">
+                            <span className="text-xs font-black text-[#0F7680] bg-[#E0EEFA] dark:bg-[#0F7680]/20 px-2 py-0.5 rounded-md">
                               {alt.fitPercentage}% Match
                             </span>
                           </div>
@@ -924,12 +924,12 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                 <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-5 shadow-xs space-y-3.5">
                   <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
                     <div className="flex items-center gap-2">
-                      <Target className="h-4 w-4 text-red-600" />
+                      <Target className="h-4 w-4 text-[#0F7680]" />
                       <span className="text-xs font-bold text-zinc-950 dark:text-white uppercase tracking-wider">
                         Rencana Aksi IDP
                       </span>
                     </div>
-                    <span className="text-[10px] font-bold text-red-600 bg-red-50 dark:bg-red-950 px-2 py-0.5 rounded-md">
+                    <span className="text-[10px] font-bold text-[#0F7680] bg-[#E0EEFA] dark:bg-[#0F7680]/20 px-2 py-0.5 rounded-md">
                       3 Fase
                     </span>
                   </div>
@@ -957,7 +957,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
           <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-6 sm:p-8 shadow-xs space-y-6 animate-fadeIn">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-100 dark:border-zinc-800 pb-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-black uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F7680] text-white text-xs font-black uppercase tracking-wider mb-2">
                   <Target className="h-3.5 w-3.5" />
                   Modul 03 DEVELOP · Rencana Aksi Pengembangan Diri
                 </div>
@@ -987,7 +987,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                 >
                   <div>
                     <div className="flex items-center justify-between text-xs mb-2">
-                      <span className="font-extrabold text-red-600 uppercase tracking-wider text-xs">
+                      <span className="font-extrabold text-[#0F7680] uppercase tracking-wider text-xs">
                         {item.phase}
                       </span>
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-white dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-[11px] font-bold border border-zinc-200/80">
@@ -1003,7 +1003,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                     <ul className="space-y-2 text-xs text-zinc-600 dark:text-zinc-300">
                       {item.tasks.map((task, tIdx) => (
                         <li key={tIdx} className="flex items-start gap-2">
-                          <span className="text-red-600 font-bold">•</span>
+                          <span className="text-[#0F7680] font-bold">•</span>
                           <span>{task}</span>
                         </li>
                       ))}
@@ -1015,7 +1015,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
 
             <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-750 text-xs space-y-2">
               <span className="font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                <GraduationCap className="h-4 w-4 text-red-600" />
+                <GraduationCap className="h-4 w-4 text-[#0F7680]" />
                 Rekomendasi Sertifikasi Kompetensi Terakreditasi:
               </span>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -1036,7 +1036,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
           <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-6 sm:p-8 shadow-xs space-y-6 animate-fadeIn">
             <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-black uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F7680] text-white text-xs font-black uppercase tracking-wider mb-2">
                   <FileCheck className="h-3.5 w-3.5" />
                   Modul 04 PROVE · Digital Skill Passport
                 </div>
@@ -1107,7 +1107,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
           <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-6 sm:p-8 shadow-xs space-y-6 animate-fadeIn">
             <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-black uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F7680] text-white text-xs font-black uppercase tracking-wider mb-2">
                   <Briefcase className="h-3.5 w-3.5" />
                   Modul 05 MATCH · Kurasi Peluang Industri
                 </div>
@@ -1117,7 +1117,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
               </div>
               <Link
                 href="/opportunities"
-                className="text-xs font-bold text-red-600 hover:underline flex items-center gap-1"
+                className="text-xs font-bold text-[#0F7680] hover:underline flex items-center gap-1"
               >
                 <span>Lihat Semua Peluang</span>
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -1147,7 +1147,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                     href={opp.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-bold text-zinc-800 dark:text-zinc-200 hover:border-red-600 hover:text-red-600 transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-bold text-zinc-800 dark:text-zinc-200 hover:border-[#0F7680] hover:text-[#0F7680] transition-colors"
                   >
                     <span>Lamar / Kunjungi Situs</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -1165,7 +1165,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
           <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-6 sm:p-8 shadow-xs space-y-6 animate-fadeIn">
             <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-black uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F7680] text-white text-xs font-black uppercase tracking-wider mb-2">
                   <Sparkles className="h-3.5 w-3.5" />
                   AI & Human Mentoring Ecosystem
                 </div>
@@ -1176,9 +1176,9 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-6 rounded-2xl bg-red-50/60 dark:bg-red-950/30 border border-red-200 dark:border-red-900 space-y-4">
+              <div className="p-6 rounded-2xl bg-[#E0EEFA]/60 dark:bg-[#0F7680]/20 border border-[#B0D8F9] dark:border-[#0F7680]/40 space-y-4">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-red-600" />
+                  <Sparkles className="h-5 w-5 text-[#0F7680]" />
                   <h3 className="font-black text-sm text-zinc-950 dark:text-white">
                     {result.mentoring.aiMentor.role}
                   </h3>
@@ -1186,12 +1186,12 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                 <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
                   {result.mentoring.aiMentor.guidance}
                 </p>
-                <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-red-200/60 text-xs text-zinc-600 dark:text-zinc-300 italic">
+                <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-[#B0D8F9] text-xs text-zinc-600 dark:text-zinc-300 italic">
                   💡 {result.mentoring.aiMentor.reflectionPrompt}
                 </div>
                 <Link
                   href="/ai-mentor"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-700 transition-colors shadow-xs"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0F7680] text-white text-xs font-bold hover:bg-[#0A5A62] transition-colors"
                 >
                   <span>Mulai Chat dengan AI Mentor</span>
                   <ArrowRight className="h-3.5 w-3.5" />

@@ -50,7 +50,7 @@ export default function InstitutionPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-20 text-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-stone-300 border-t-red-600 mx-auto mb-3" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E4E7EC] border-t-[#0F7680] mx-auto mb-3" />
         <p className="text-xs font-semibold tracking-tight text-stone-500">Memuat data analitik agregat institusi...</p>
       </div>
     );
@@ -82,7 +82,7 @@ export default function InstitutionPage() {
       {/* Header */}
       <div className="border-b border-stone-200/90 pb-7 dark:border-stone-800">
         <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3.5 py-1 text-xs font-semibold text-stone-800 shadow-2xs dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 mb-3">
-          <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0F7680]" />
           Dashboard Institusi Pendidikan · Mitra
         </div>
         <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-stone-950 dark:text-white">
@@ -110,7 +110,7 @@ export default function InstitutionPage() {
 
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-6 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Rata-Rata Progres IDP</span>
-          <p className="text-3xl font-black text-red-600 mt-1.5">{d.averageIdpCompletion}%</p>
+          <p className="text-3xl font-black text-[#0F7680] mt-1.5">{d.averageIdpCompletion}%</p>
           <p className="text-[11px] text-stone-400 mt-1">Penyelesaian aktivitas rencana mandiri</p>
         </div>
 
@@ -125,7 +125,7 @@ export default function InstitutionPage() {
       <div className="rounded-[28px] border border-stone-200/90 bg-white p-7 sm:p-8 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-5">
         <div className="flex items-center justify-between border-b border-stone-100 pb-4 dark:border-stone-800">
           <h2 className="text-base font-black tracking-tight text-stone-950 dark:text-white flex items-center gap-2">
-            <BarChart2 className="h-5 w-5 text-red-600" />
+            <BarChart2 className="h-5 w-5 text-[#0F7680]" />
             Distribusi Tahap Kematangan Karier Kohort (L1 - L4)
           </h2>
           <span className="text-xs text-stone-400">Kohort 2026/2027</span>
@@ -160,7 +160,7 @@ export default function InstitutionPage() {
             <span className="rounded-full border border-stone-300 bg-white px-2.5 py-0.5 text-[10px] font-bold text-stone-800 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300">
               L3: DEVELOP
             </span>
-            <p className="text-3xl font-black text-red-600 mt-2.5">
+            <p className="text-3xl font-black text-[#0F7680] mt-2.5">
               {d.maturityDistribution.DEVELOP}
             </p>
             <p className="text-[11px] text-stone-500 mt-1">
@@ -187,7 +187,7 @@ export default function InstitutionPage() {
         {/* Top Career Targets */}
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-7 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <h3 className="text-base font-black tracking-tight text-stone-950 dark:text-white mb-4 flex items-center gap-2">
-            <Target className="h-4 w-4 text-red-600" /> Profesi Paling Diminati Mahasiswa
+            <Target className="h-4 w-4 text-[#0F7680]" /> Profesi Paling Diminati Mahasiswa
           </h3>
 
           <div className="space-y-3">
@@ -196,7 +196,7 @@ export default function InstitutionPage() {
                 <span className="font-bold text-stone-950 dark:text-white">
                   {idx + 1}. {item.title}
                 </span>
-                <span className="font-black text-red-600 dark:text-red-400">
+                <span className="font-black text-[#0F7680] dark:text-[#5EEAD4]">
                   {item.count} Mahasiswa
                 </span>
               </div>
@@ -207,7 +207,7 @@ export default function InstitutionPage() {
         {/* Systemic Skill Gaps */}
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-7 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <h3 className="text-base font-black tracking-tight text-stone-950 dark:text-white mb-4 flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-red-600" /> Kesenjangan Kompetensi Terbanyak (Skill Gaps)
+            <TrendingUp className="h-4 w-4 text-[#C94E00]" /> Kesenjangan Kompetensi Terbanyak (Skill Gaps)
           </h3>
 
           <div className="space-y-3">

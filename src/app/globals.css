@@ -8,31 +8,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fafafa;
-  --foreground: #09090b;
-  --primary: #dc2626;
-  --primary-hover: #b91c1c;
-  --primary-light: #fef2f2;
-  --secondary: #18181b;
-  --accent: #e11d48;
-  --card-bg: #ffffff;
-  --card-border: #e4e4e7;
-  --muted: #71717a;
-  --muted-light: #f4f4f5;
+  --background: #F6F7F9;
+  --foreground: #24262D;
+  --primary: #0F7680;
+  --primary-hover: #0C6068;
+  --primary-light: #E0EEFA;
+  --secondary: #0A2540;
+  --accent: #C94E00;
+  --accent-bright: #F26D0F;
+  --sky-active: #1480D8;
+  --aqua-tint: #DEF3F5;
+  --card-bg: #FFFFFF;
+  --card-border: #E4E7EC;
+  --control-border: #CFD3DB;
+  --muted: #5E677B;
+  --muted-light: #F2F5FA;
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --primary: #ef4444;
-  --primary-hover: #dc2626;
-  --primary-light: #450a0a;
-  --secondary: #fafafa;
-  --accent: #f43f5e;
-  --card-bg: #121215;
-  --card-border: #27272a;
-  --muted: #a1a1aa;
-  --muted-light: #18181b;
+  --background: #071423;
+  --foreground: #F8FAFC;
+  --primary: #20A4B0;
+  --primary-hover: #13939E;
+  --primary-light: #0E293D;
+  --secondary: #F8FAFC;
+  --accent: #F26D0F;
+  --accent-bright: #F26D0F;
+  --sky-active: #38BDF8;
+  --aqua-tint: #0E293D;
+  --card-bg: #0D1E32;
+  --card-border: #1E334D;
+  --control-border: #2B425E;
+  --muted: #94A3B8;
+  --muted-light: #0A192B;
 }
 
 html,
@@ -98,21 +106,38 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .pill-tab:hover {
-  border-color: #dc2626;
-  color: #dc2626;
-  background-color: #fef2f2;
+  border-color: #0F7680;
+  color: #0F7680;
+  background-color: #E0EEFA;
 }
 
 .dark .pill-tab {
-  background-color: #18181b;
-  border-color: #27272a;
-  color: #f4f4f5;
+  background-color: #0D1E32;
+  border-color: #1E334D;
+  color: #F4F6F9;
 }
 
 .dark .pill-tab:hover {
-  border-color: #ef4444;
-  color: #ef4444;
-  background-color: #18181b;
+  border-color: #20A4B0;
+  color: #20A4B0;
+  background-color: #0E293D;
+}
+
+/* Qwyse-inspired architectural 80px grid showcase backdrop tinted in Ruangguru sky-aqua */
+.qwyse-showcase-grid {
+  background-color: #E0EEFA;
+  background-image:
+    linear-gradient(to right, rgba(19, 147, 158, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(19, 147, 158, 0.12) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* Flat editorial card token matching Qwyse 24px split containers */
+.qwyse-flat-card {
+  background: #FFFFFF;
+  border: 1px solid #E4E7EC;
+  border-radius: 24px;
+  box-shadow: none;
 }
 
 /* Custom Scrollbar */

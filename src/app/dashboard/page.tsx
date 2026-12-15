@@ -138,7 +138,7 @@ export default function DashboardPage() {
           <button
             type="button"
             onClick={() => loadDashboard(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-red-600 hover:bg-red-700 px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-[10px] bg-[#0F7680] hover:bg-[#0C6068] px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>{t("Coba Muat Ulang", "Retry")}</span>
@@ -281,12 +281,9 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans pb-24 lg:pb-12 selection:bg-red-600 selection:text-white">
+    <div className="min-h-screen bg-[#F6F7F9] text-[#24262D] font-sans pb-24 lg:pb-12 selection:bg-[#0F7680] selection:text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-8">
-        {/* ========================================================= */}
-        {/* 1. WELCOME SECTION                                        */}
-        {/* ========================================================= */}
-        <section className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-xs">
+        <section className="rounded-[24px] border border-[#E4E7EC] bg-white p-6 sm:p-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
               {/* Profile Picture or Monogram Avatar */}
@@ -305,7 +302,7 @@ export default function DashboardPage() {
 
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 dark:bg-red-950/60 border border-red-200/70 dark:border-red-900 px-3 py-0.5 text-[11px] font-bold text-red-700 dark:text-red-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0EEFA] border border-[#B0D8F9] px-3 py-0.5 text-[11px] font-bold text-[#0F7680]">
                     <Compass className="h-3.5 w-3.5" />
                     <span>Career Stage: {d.careerStage}</span>
                   </span>
@@ -342,7 +339,7 @@ export default function DashboardPage() {
                 disabled={refreshing}
                 className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-4 py-2.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 transition-colors cursor-pointer disabled:opacity-50"
               >
-                <RefreshCw className={`h-3.5 w-3.5 text-red-600 ${refreshing ? "animate-spin" : ""}`} />
+                <RefreshCw className={`h-3.5 w-3.5 text-[#0F7680] ${refreshing ? "animate-spin" : ""}`} />
                 <span>{refreshing ? t("Menyinkronkan...", "Syncing...") : t("Muat Ulang Data", "Refresh")}</span>
               </button>
 
@@ -369,7 +366,7 @@ export default function DashboardPage() {
           <section className="lg:col-span-6 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-5">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-red-600">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F7680]">
                   {t("Perjalanan Karier", "Career Journey")}
                 </span>
                 <span className="text-xs font-mono font-bold text-zinc-600 dark:text-zinc-300">
@@ -381,7 +378,7 @@ export default function DashboardPage() {
               </h2>
               <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-red-600 transition-all duration-500"
+                  className="h-full rounded-full bg-[#0F7680] transition-all duration-500"
                   style={{ width: `${journeyPercent}%` }}
                 />
               </div>
@@ -396,7 +393,7 @@ export default function DashboardPage() {
                     key={stage.code}
                     className={`rounded-2xl border p-4 space-y-1 transition-all ${
                       isCurrent
-                        ? "border-red-600 bg-red-50/70 dark:bg-red-950/30 ring-1 ring-red-600"
+                        ? "border-[#0F7680] bg-[#E0EEFA] ring-1 ring-[#0F7680]"
                         : isPassed
                         ? "border-emerald-200 bg-emerald-50/40 dark:border-emerald-900 dark:bg-emerald-950/20"
                         : "border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/30"
@@ -409,7 +406,7 @@ export default function DashboardPage() {
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                           isCurrent
-                            ? "bg-red-600 text-white"
+                            ? "bg-[#0F7680] text-white"
                             : isPassed
                             ? "bg-emerald-100 text-emerald-800"
                             : "bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300"
@@ -429,7 +426,7 @@ export default function DashboardPage() {
           <section className="lg:col-span-6 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-5">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-red-600">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F7680]">
                   {t("Kematangan Karier (Berbasis Bukti Progres)", "Career Maturity (Evidence-Based)")}
                 </span>
                 <span className="text-sm font-black text-zinc-950 dark:text-white">
@@ -458,12 +455,12 @@ export default function DashboardPage() {
                     key={lvl.tier}
                     className={`rounded-2xl border p-3 space-y-1 ${
                       active
-                        ? "border-zinc-950 bg-zinc-950 text-white dark:border-red-600 dark:bg-zinc-800"
-                        : "border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300"
+                        ? "border-[#0A2540] bg-[#0A2540] text-white"
+                        : "border-[#E4E7EC] bg-[#F6F7F9] text-[#2C313A]"
                     }`}
                   >
-                    <div className="text-[11px] font-black">{lvl.label}</div>
-                    <div className={`text-[10px] font-mono ${active ? "text-red-300" : "text-zinc-400"}`}>
+                    <div className="text-[11px] font-bold">{lvl.label}</div>
+                    <div className={`text-[10px] font-mono ${active ? "text-[#5EEAD4]" : "text-[#5E677B]"}`}>
                       {lvl.range} pts
                     </div>
                     <p className={`text-[10px] leading-snug ${active ? "text-zinc-300" : "text-zinc-500"}`}>
@@ -522,7 +519,7 @@ export default function DashboardPage() {
             <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs font-bold text-zinc-500">
                 <span>{t("Asesmen Minat", "Assessments")}</span>
-                <Target className="h-4 w-4 text-red-600" />
+                <Target className="h-4 w-4 text-[#0F7680]" />
               </div>
               <div className="text-2xl font-black text-zinc-950 dark:text-white">
                 {d.assessmentCompleted ? t("Selesai", "Completed") : t("Belum Ada", "Pending")}
@@ -538,7 +535,7 @@ export default function DashboardPage() {
             <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs font-bold text-zinc-500">
                 <span>{t("Kelengkapan Profil", "Career Profile")}</span>
-                <UserCheck className="h-4 w-4 text-red-600" />
+                <UserCheck className="h-4 w-4 text-[#0F7680]" />
               </div>
               <div className="text-2xl font-black text-zinc-950 dark:text-white">
                 {d.profileCompletion}%
@@ -554,7 +551,7 @@ export default function DashboardPage() {
             <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs font-bold text-zinc-500">
                 <span>{t("Progres IDP", "IDP Progress")}</span>
-                <TrendingUp className="h-4 w-4 text-red-600" />
+                <TrendingUp className="h-4 w-4 text-[#0F7680]" />
               </div>
               <div className="text-2xl font-black text-zinc-950 dark:text-white">
                 {d.activeIdp ? `${d.activeIdp.progressPercentage}%` : "0%"}
@@ -570,7 +567,7 @@ export default function DashboardPage() {
             <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs font-bold text-zinc-500">
                 <span>{t("Bukti Portofolio", "Portfolio Evidence")}</span>
-                <FileCheck className="h-4 w-4 text-red-600" />
+                <FileCheck className="h-4 w-4 text-[#0F7680]" />
               </div>
               <div className="text-2xl font-black text-zinc-950 dark:text-white">
                 {d.evidenceFilesCount} {t("Bukti", "Files")}
@@ -581,10 +578,10 @@ export default function DashboardPage() {
             </div>
 
             {/* Career Readiness */}
-            <div className="rounded-2xl border border-red-200/80 dark:border-red-900 bg-red-50/40 dark:bg-red-950/20 p-5 shadow-2xs space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-red-700 dark:text-red-300">
+            <div className="rounded-2xl border border-[#B0D8F9] bg-[#E0EEFA] p-5 space-y-2">
+              <div className="flex items-center justify-between text-xs font-bold text-[#0F7680]">
                 <span>{t("Kesiapan Karier", "Career Readiness")}</span>
-                <Award className="h-4 w-4 text-red-600" />
+                <Award className="h-4 w-4 text-[#0F7680]" />
               </div>
               <div className="text-2xl font-black text-zinc-950 dark:text-white">
                 {d.careerMaturityScore}/100
@@ -608,7 +605,7 @@ export default function DashboardPage() {
           <section className="lg:col-span-7 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs space-y-5">
             <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-4">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-red-600">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F7680]">
                   {t("Langkah Berikutnya yang Disarankan", "Recommended Next Steps")}
                 </span>
                 <h2 className="text-xl font-black text-zinc-950 dark:text-white mt-0.5">
@@ -625,11 +622,11 @@ export default function DashboardPage() {
                 {d.recommendedActivities.map((rec) => (
                   <div
                     key={rec.id}
-                    className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-red-400 transition-colors"
+                    className="rounded-2xl border border-[#E4E7EC] bg-[#F6F7F9] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#0F7680] transition-colors"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950/60 text-red-600">
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#E0EEFA] text-[#0F7680]">
                           {rec.pillar}
                         </span>
                         <span
@@ -653,7 +650,7 @@ export default function DashboardPage() {
 
                     <Link
                       href={rec.href}
-                      className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-red-600 hover:bg-red-700 px-4 py-2.5 text-xs font-bold text-white transition-colors"
+                      className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-[8px] bg-[#0F7680] hover:bg-[#0C6068] px-4 py-2.5 text-xs font-bold text-white transition-colors"
                     >
                       <span>{rec.ctaLabel}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -674,7 +671,7 @@ export default function DashboardPage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-4">
                 <div className="flex items-center gap-2">
-                  <Bell className="h-4 w-4 text-red-600" />
+                  <Bell className="h-4 w-4 text-[#0F7680]" />
                   <h2 className="text-lg font-black text-zinc-950 dark:text-white">
                     {t("Notifikasi Akun & Progres", "Notifications")}
                   </h2>
@@ -691,8 +688,8 @@ export default function DashboardPage() {
                       key={notif.id}
                       className={`rounded-2xl border p-3.5 space-y-1.5 transition-colors ${
                         notif.isRead
-                          ? "border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/30"
-                          : "border-red-200/80 dark:border-red-900/50 bg-red-50/40 dark:bg-red-950/20"
+                          ? "border-[#E4E7EC] bg-[#F6F7F9]"
+                          : "border-[#B0D8F9] bg-[#E0EEFA]/60"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -703,7 +700,7 @@ export default function DashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleMarkNotificationRead(notif.id)}
-                            className="text-[10px] font-bold text-red-600 hover:underline shrink-0 cursor-pointer"
+                            className="text-[10px] font-bold text-[#0F7680] hover:underline shrink-0 cursor-pointer"
                           >
                             {t("Tandai Baca", "Mark Read")}
                           </button>
@@ -721,7 +718,7 @@ export default function DashboardPage() {
                           })}
                         </span>
                         {notif.linkUrl && (
-                          <Link href={notif.linkUrl} className="font-bold text-red-600 hover:underline">
+                          <Link href={notif.linkUrl} className="font-bold text-[#0F7680] hover:underline">
                             {t("Buka", "Open")} →
                           </Link>
                         )}
@@ -743,7 +740,7 @@ export default function DashboardPage() {
             <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800">
               <Link
                 href="/mentoring"
-                className="flex items-center justify-between text-xs font-bold text-zinc-900 dark:text-zinc-200 hover:text-red-600 transition-colors"
+                className="flex items-center justify-between text-xs font-bold text-[#24262D] hover:text-[#0F7680] transition-colors"
               >
                 <span>{t("Buka Portal Diskusi & Tugas Mentor", "Open Mentoring Portal")}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -772,16 +769,16 @@ export default function DashboardPage() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 hover:border-red-600 hover:shadow-md transition-all group flex flex-col justify-between gap-3"
+                  className="rounded-2xl border border-[#E4E7EC] bg-white p-4 hover:border-[#0F7680] transition-colors group flex flex-col justify-between gap-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#F2F5FA] text-[#5E677B]">
                       {item.code}
                     </span>
-                    <Icon className="h-4 w-4 text-red-600 group-hover:scale-110 transition-transform" />
+                    <Icon className="h-4 w-4 text-[#0F7680] group-hover:scale-110 transition-transform" />
                   </div>
                   <div>
-                    <div className="text-sm font-black text-zinc-950 dark:text-white group-hover:text-red-600 transition-colors">
+                    <div className="text-sm font-bold text-[#24262D] group-hover:text-[#0F7680] transition-colors">
                       {item.name}
                     </div>
                     <p className="text-[11px] text-zinc-500 mt-0.5 line-clamp-2">{item.desc}</p>

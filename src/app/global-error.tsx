@@ -20,7 +20,7 @@ export default function GlobalError({
             </p>
             <button
               onClick={() => reset()}
-              className="w-full rounded-full bg-red-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-red-700 transition-colors"
+              className="w-full rounded-full bg-[#0F7680] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0A5A62] transition-colors"
             >
               Muat Ulang
             </button>

@@ -71,12 +71,32 @@ Formal pairing between a mentor and student.
 - *Constraint:* UNIQUE(`mentor_id`, `mentee_id`).
 
 #### `user_consents`
-Explicit audit trail of GDPR/data protection consents.
-- `id` (UUID, PK).
-- `user_id` (UUID, NOT NULL, FK `users.id` ON DELETE CASCADE).
-- `consent_type` (VARCHAR(100), NOT NULL, e.g. `TERMS_OF_SERVICE`, `DATA_PROCESSING`, `AI_CONTEXT_USAGE`).
-- `is_granted` (BOOLEAN, NOT NULL, Default: true).
-- `granted_at` (TIMESTAMPTZ, Default: `NOW()`).
+Explicit audit trail of data processing and AI personalization consents.
+- `id` (TEXT, PK).
+- `user_id` (TEXT, NOT NULL, FK `users.id` ON DELETE CASCADE).
+- `consent_type` (TEXT, NOT NULL, e.g. `TERMS_OF_SERVICE`, `AI_CONTEXT_PERSONALIZATION`).
+- `is_granted` (INTEGER, NOT NULL, Default: 1).
+- `granted_at` (TEXT, NOT NULL).
+
+#### `user_settings`
+Persistent user account preferences, privacy flags, and workflow notification toggles.
+- `user_id` (TEXT, PK, FK `users.id` ON DELETE CASCADE).
+- `preferred_language` (TEXT, Default `'id'`, Check: `'id'`, `'en'`).
+- `dashboard_compact` (INTEGER, Default `0`).
+- `ai_context_enabled` (INTEGER, Default `1`).
+- `mentor_access_enabled` (INTEGER, Default `1`).
+- `notify_assessment` (INTEGER, Default `1`).
+- `notify_idp_deadline` (INTEGER, Default `1`).
+- `notify_mentor_feedback` (INTEGER, Default `1`).
+- `notify_evidence` (INTEGER, Default `1`).
+- `notify_opportunity` (INTEGER, Default `1`).
+- `updated_at` (TEXT, NOT NULL).
+
+#### `auth_sessions`, `auth_tokens`, `auth_rate_limits`
+Persistent session tracking (`sessionId`, `token_version`, `revoked_at`, `expires_at`), single-use email verification/password reset hashes, and DB-backed sliding-window login/AI rate limiting.
+
+#### `career_stage_rules`, `mentor_profiles`, `mentoring_requests`, `idp_milestones`
+Configurable education-level career stage rules, human mentor expertise/availability directory, mentee->mentor connection requests (`PENDING`/`APPROVED`/`REJECTED`/`WITHDRAWN`), and granular IDP milestones.
 
 ---
 

@@ -512,6 +512,18 @@ export async function submitAssessmentAttempt(
   await generateCareerRecommendations(userId);
   await recalculateCareerMaturity(userId);
 
+  const { createPreferenceAwareNotification } = await import("./notification.service");
+  await createPreferenceAwareNotification({
+    userId,
+    type: "SYSTEM",
+    preferenceKey: "notifyAssessment",
+    title: "Hasil Asesmen Karier Tersedia",
+    message: `Asesmen ${details.assessment.title} telah selesai dinilai (${primaryDim}${
+      secondaryDim ? `/${secondaryDim}` : ""
+    }) dan pemetaan karier MAP Anda diperbarui.`,
+    linkUrl: `/assessment-results/${attemptId}`,
+  });
+
   return { success: true, attemptId, duplicate: false };
 }
 

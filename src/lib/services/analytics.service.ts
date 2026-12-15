@@ -1,4 +1,5 @@
 import { getDb } from "../db/client";
+import { syncApproachingDeadlineNotifications } from "./notification.service";
 
 export interface MaturityBreakdown {
   assessmentPoints: number; // 0 or 20
@@ -305,6 +306,10 @@ function buildRecommendedActivities(params: {
 
 export async function getStudentDashboard(userId: string): Promise<StudentDashboardData> {
   const db = getDb();
+
+  await syncApproachingDeadlineNotifications(userId).catch((err) => {
+    console.error("Dashboard deadline notification sync warning:", err);
+  });
 
   // Re-evaluate maturity first so profile score and stage are guaranteed current
   const maturityRes = await recalculateCareerMaturity(userId);

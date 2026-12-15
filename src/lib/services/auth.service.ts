@@ -616,8 +616,8 @@ async function persistProfileChanges(
     data.avatarUrl !== undefined
       ? data.avatarUrl?.trim() || null
       : existing.avatar_url
-      ? String(existing.avatar_url)
-      : null;
+        ? String(existing.avatar_url)
+        : null;
 
   if (data.fullName?.trim() || data.avatarUrl !== undefined) {
     await db.execute({
@@ -660,20 +660,20 @@ async function persistProfileChanges(
       data.schoolName !== undefined
         ? data.schoolName.trim() || null
         : existing.school_name
-        ? String(existing.school_name)
-        : null,
+          ? String(existing.school_name)
+          : null,
     studyProgram:
       data.studyProgram !== undefined
         ? data.studyProgram.trim() || null
         : existing.study_program
-        ? String(existing.study_program)
-        : null,
+          ? String(existing.study_program)
+          : null,
     graduationYear:
       data.graduationYear !== undefined
         ? data.graduationYear
         : existing.graduation_year !== null && existing.graduation_year !== undefined
-        ? Number(existing.graduation_year)
-        : null,
+          ? Number(existing.graduation_year)
+          : null,
     interests:
       data.interests !== undefined
         ? data.interests.trim()
@@ -690,32 +690,32 @@ async function persistProfileChanges(
       data.targetCareerId !== undefined
         ? data.targetCareerId || null
         : existing.target_career_id
-        ? String(existing.target_career_id)
-        : null,
+          ? String(existing.target_career_id)
+          : null,
     studyGoal:
       data.studyGoal !== undefined
         ? data.studyGoal.trim() || null
         : existing.study_goal
-        ? String(existing.study_goal)
-        : null,
+          ? String(existing.study_goal)
+          : null,
     careerAspiration:
       data.careerAspiration !== undefined
         ? data.careerAspiration.trim() || null
         : existing.career_aspiration
-        ? String(existing.career_aspiration)
-        : null,
+          ? String(existing.career_aspiration)
+          : null,
     shortTermGoal:
       data.shortTermGoal !== undefined
         ? data.shortTermGoal.trim() || null
         : existing.short_term_goal
-        ? String(existing.short_term_goal)
-        : null,
+          ? String(existing.short_term_goal)
+          : null,
     longTermGoal:
       data.longTermGoal !== undefined
         ? data.longTermGoal.trim() || null
         : existing.long_term_goal
-        ? String(existing.long_term_goal)
-        : null,
+          ? String(existing.long_term_goal)
+          : null,
     existingSkills:
       data.existingSkills !== undefined
         ? data.existingSkills.trim()
@@ -724,20 +724,20 @@ async function persistProfileChanges(
       data.projectsSummary !== undefined
         ? data.projectsSummary.trim() || null
         : existing.projects_summary
-        ? String(existing.projects_summary)
-        : null,
+          ? String(existing.projects_summary)
+          : null,
     experienceSummary:
       data.experienceSummary !== undefined
         ? data.experienceSummary.trim() || null
         : existing.experience_summary
-        ? String(existing.experience_summary)
-        : null,
+          ? String(existing.experience_summary)
+          : null,
     certificationsSummary:
       data.certificationsSummary !== undefined
         ? data.certificationsSummary.trim() || null
         : existing.certifications_summary
-        ? String(existing.certifications_summary)
-        : null,
+          ? String(existing.certifications_summary)
+          : null,
     isPublic:
       data.isPublic !== undefined
         ? data.isPublic

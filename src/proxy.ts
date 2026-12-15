@@ -118,7 +118,9 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/auth-error?reason=forbidden", request.url));
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  response.headers.set("Cache-Control", "no-store, private, must-revalidate");
+  return response;
 }
 
 export const config = {

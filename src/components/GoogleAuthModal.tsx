@@ -144,7 +144,7 @@ export default function GoogleAuthModal({
               placeholder="nama.anda@gmail.com"
               value={googleEmail}
               onChange={(e) => setGoogleEmail(e.target.value)}
-              className="w-full rounded-full border border-stone-200 bg-stone-50/80 px-4 py-3 text-xs text-stone-900 placeholder:text-stone-400 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all shadow-2xs"
+              className="w-full rounded-full border border-stone-200 bg-stone-50/80 px-4 py-3 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all shadow-2xs"
             />
           </div>
 
@@ -157,7 +157,7 @@ export default function GoogleAuthModal({
               placeholder="Contoh: Budi Santoso"
               value={googleName}
               onChange={(e) => setGoogleName(e.target.value)}
-              className="w-full rounded-full border border-stone-200 bg-stone-50/80 px-4 py-3 text-xs text-stone-900 placeholder:text-stone-400 focus:border-red-600 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all shadow-2xs"
+              className="w-full rounded-full border border-stone-200 bg-stone-50/80 px-4 py-3 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all shadow-2xs"
             />
           </div>
 
@@ -172,7 +172,7 @@ export default function GoogleAuthModal({
             <button
               type="submit"
               disabled={loading || !googleEmail}
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-stone-950 py-3 text-xs font-bold text-white shadow-xs hover:bg-black disabled:opacity-50 cursor-pointer transition-colors dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#0F7680] py-3 text-xs font-bold text-white shadow-xs hover:bg-[#0A5A62] disabled:opacity-50 cursor-pointer transition-colors dark:bg-[#20A4B0] dark:text-[#0A2540] dark:hover:bg-[#13939E]"
             >
               {loading ? "Menghubungkan..." : "Lanjutkan"}
               <ArrowRight className="h-3.5 w-3.5" />

@@ -236,7 +236,7 @@ export default function CreateOpportunityModal({
                   onClick={() => toggleComp(c.id)}
                   className={`rounded-full px-3 py-1 text-[11px] font-bold border cursor-pointer ${
                     active
-                      ? "border-red-600 bg-red-600 text-white"
+                      ? "border-[#0F7680] bg-[#0F7680] text-white"
                       : "border-stone-200 bg-stone-50 text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"
                   }`}
                 >
@@ -259,7 +259,7 @@ export default function CreateOpportunityModal({
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-1 rounded-full bg-red-600 px-5 py-2 font-bold text-white hover:bg-red-700 disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full bg-[#0F7680] px-5 py-2 font-bold text-white hover:bg-[#0A5A62] disabled:opacity-50 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             {submitting ? "Menyimpan..." : isEn ? "Publish" : "Publikasikan"}

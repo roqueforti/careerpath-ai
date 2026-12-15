@@ -21,7 +21,7 @@ export default async function HomePage() {
   const isAuthenticated = Boolean(currentUser);
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans pb-8 selection:bg-red-600 selection:text-white">
+    <div className="min-h-screen bg-[#F6F7F9] text-[#24262D] font-sans selection:bg-[#0F7680] selection:text-white">
       <HeroAndAboutSection stats={landingData.stats} isAuthenticated={isAuthenticated} />
       <JourneyAndFeaturesSection
         featuredOccupations={landingData.featuredOccupations}

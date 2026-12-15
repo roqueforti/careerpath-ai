@@ -284,18 +284,18 @@ export default function AiMentorPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-stone-900 dark:text-stone-100 selection:bg-red-600 selection:text-white pb-14 font-sans">
+    <div className="min-h-screen bg-[#F6F7F9] dark:bg-[#09090b] text-[#24262D] dark:text-stone-100 selection:bg-[#0F7680] selection:text-white pb-14 font-sans">
       {/* Telemetry Strip */}
-      <div className="border-b border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950 overflow-x-auto px-4 sm:px-6 lg:px-8 py-2.5">
-        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-6 font-mono text-[11px] font-bold uppercase tracking-widest text-stone-600 dark:text-stone-400 items-center">
+      <div className="border-b border-[#163554] bg-[#0A2540] text-white overflow-x-auto px-4 sm:px-6 lg:px-8 py-2.5">
+        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-6 font-mono text-[11px] font-bold uppercase tracking-widest text-slate-300 items-center">
           <span className="flex items-center gap-2">
-            <Cpu className="h-3.5 w-3.5 text-red-600 animate-pulse" />
+            <Cpu className="h-3.5 w-3.5 text-[#5EEAD4] animate-pulse" />
             AI CAREER MENTOR // CONTEXT ENGINE
           </span>
-          <span className="text-stone-300 dark:text-stone-700">/</span>
+          <span className="text-slate-600">/</span>
           <span>MODE: {activeMode}</span>
-          <span className="text-stone-300 dark:text-stone-700">/</span>
-          <span className="text-red-600 font-black">
+          <span className="text-slate-600">/</span>
+          <span className="text-[#5EEAD4] font-black">
             {providerTag || "READY (SERVER PROVIDER)"}
           </span>
           {lastTokenInfo && (
@@ -334,21 +334,21 @@ export default function AiMentorPage() {
             <div className="p-4 sm:px-6 border-b border-stone-200 dark:border-stone-800 bg-stone-50/80 dark:bg-stone-950 flex items-center justify-between gap-3 shrink-0 flex-wrap">
               <div className="flex items-center gap-3">
                 <div className="flex gap-1.5">
-                  <div className="h-3 w-3 rounded-full bg-red-500" />
-                  <div className="h-3 w-3 rounded-full bg-amber-400" />
+                  <div className="h-3 w-3 rounded-full bg-[#20A4B0]" />
+                  <div className="h-3 w-3 rounded-full bg-[#F26D0F]" />
                   <div className="h-3 w-3 rounded-full bg-emerald-500" />
                 </div>
                 <div className="font-mono text-xs font-black uppercase tracking-wider text-stone-900 dark:text-white flex items-center gap-2">
-                  <Terminal className="h-4 w-4 text-red-600" />
+                  <Terminal className="h-4 w-4 text-[#0F7680]" />
                   {activeMode} {"//"} {conversationId ? "CONTINUED SESSION" : "NEW SESSION"}
                 </div>
               </div>
 
               <Link
                 href="/mentoring"
-                className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-[11px] font-bold text-stone-700 hover:border-red-600 hover:text-red-600 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E7EC] bg-white px-3 py-1 text-[11px] font-bold text-[#2C313A] hover:border-[#0F7680] hover:text-[#0F7680] dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
               >
-                <Users className="h-3 w-3 text-red-600" />
+                <Users className="h-3 w-3 text-[#0F7680]" />
                 {isEn ? "Human Mentor Escalation" : "Konsultasi Mentor Manusia"}
               </Link>
             </div>
@@ -356,7 +356,7 @@ export default function AiMentorPage() {
             {/* Quick Action Prompts Bar for Selected Mode */}
             <div className="px-5 py-3 border-b border-stone-100 dark:border-stone-800 bg-white dark:bg-stone-900 flex flex-wrap items-center gap-2 shrink-0">
               <span className="font-mono text-[10px] font-bold uppercase text-stone-400 flex items-center gap-1">
-                <Zap className="h-3 w-3 text-red-600" /> Quick Prompts:
+                <Zap className="h-3 w-3 text-[#0F7680]" /> Quick Prompts:
               </span>
               {modePrompts[activeMode].map((qp) => (
                 <button
@@ -364,7 +364,7 @@ export default function AiMentorPage() {
                   type="button"
                   disabled={loading}
                   onClick={() => handleSendMessage(qp.prompt)}
-                  className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-[11px] font-bold text-stone-700 hover:bg-stone-950 hover:text-white transition-colors dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#E4E7EC] bg-[#F2F5FA] px-3 py-1 text-[11px] font-bold text-[#2C313A] hover:bg-[#0A2540] hover:text-white transition-colors dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 cursor-pointer"
                 >
                   {qp.label} <ArrowRight className="h-3 w-3" />
                 </button>
@@ -386,7 +386,7 @@ export default function AiMentorPage() {
                   />
                   {activeMode === "CV_PORTFOLIO_FEEDBACK" && (
                     <div className="sm:col-span-2 flex items-center gap-2 text-[11px] text-stone-600 dark:text-stone-300">
-                      <FileText className="h-3.5 w-3.5 text-red-600 shrink-0" />
+                      <FileText className="h-3.5 w-3.5 text-[#0F7680] shrink-0" />
                       <span>
                         {isEn
                           ? "Paste your CV/resume text below to analyze alongside your PROVE portfolio:"
@@ -412,7 +412,7 @@ export default function AiMentorPage() {
             )}
 
             {/* Messages Area */}
-            <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 bg-[#fafafa] dark:bg-stone-950/40">
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 bg-[#F6F7F9] dark:bg-stone-950/40">
               {messages.map((m) => {
                 const isUser = m.senderRole === "USER";
                 return (
@@ -421,22 +421,22 @@ export default function AiMentorPage() {
                     className={`flex items-start gap-3 ${isUser ? "flex-row-reverse" : "flex-row"}`}
                   >
                     <div
-                      className={`h-9 w-9 rounded-full flex items-center justify-center shrink-0 font-mono text-xs font-bold shadow-xs ${
-                        isUser ? "bg-red-600 text-white" : "bg-stone-950 text-white"
+                      className={`h-9 w-9 rounded-full flex items-center justify-center shrink-0 font-mono text-xs font-bold ${
+                        isUser ? "bg-[#0F7680] text-white" : "bg-[#0A2540] text-white"
                       }`}
                     >
-                      {isUser ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4 text-red-500" />}
+                      {isUser ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4 text-[#5EEAD4]" />}
                     </div>
 
                     <div
-                      className={`max-w-[85%] sm:max-w-[78%] rounded-3xl p-5 shadow-2xs space-y-2 relative ${
+                      className={`max-w-[85%] sm:max-w-[78%] rounded-3xl p-5 space-y-2 relative ${
                         isUser
-                          ? "bg-stone-950 text-white rounded-tr-xs"
-                          : "bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 border border-stone-200/90 dark:border-stone-800 rounded-tl-xs"
+                          ? "bg-[#0A2540] text-white rounded-tr-xs"
+                          : "bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 border border-[#E4E7EC] dark:border-stone-800 rounded-tl-xs"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-4 font-mono text-[10px] pb-1 border-b border-stone-200/20">
-                        <span className={`font-black uppercase tracking-wider ${isUser ? "text-stone-400" : "text-red-600"}`}>
+                        <span className={`font-black uppercase tracking-wider ${isUser ? "text-slate-300" : "text-[#0F7680]"}`}>
                           {isUser ? (isEn ? "YOU" : "ANDA") : "CAREERPATH AI MENTOR"}
                         </span>
                         <div className="flex items-center gap-2">
@@ -471,12 +471,12 @@ export default function AiMentorPage() {
 
               {loading && (
                 <div className="flex items-start gap-3">
-                  <div className="h-9 w-9 rounded-full bg-stone-950 text-white flex items-center justify-center shrink-0">
-                    <Bot className="h-4 w-4 text-red-500 animate-spin" />
+                  <div className="h-9 w-9 rounded-full bg-[#0A2540] text-white flex items-center justify-center shrink-0">
+                    <Bot className="h-4 w-4 text-[#5EEAD4] animate-spin" />
                   </div>
-                  <div className="bg-white dark:bg-stone-900 rounded-3xl p-5 border border-stone-200/90 dark:border-stone-800 shadow-2xs space-y-1 max-w-sm">
-                    <div className="flex items-center gap-2 font-mono text-[10px] text-red-600 font-bold uppercase">
-                      <span className="h-2 w-2 rounded-full bg-red-600 animate-ping" />
+                  <div className="bg-white dark:bg-stone-900 rounded-3xl p-5 border border-[#E4E7EC] dark:border-stone-800 space-y-1 max-w-sm">
+                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#0F7680] font-bold uppercase">
+                      <span className="h-2 w-2 rounded-full bg-[#0F7680] animate-ping" />
                       {isEn ? "ANALYZING AUTHORIZED CONTEXT..." : "MEMPROSES KONTEKS TEROTORISASI..."}
                     </div>
                     <p className="text-xs text-stone-500">
@@ -515,7 +515,7 @@ export default function AiMentorPage() {
                 <button
                   type="submit"
                   disabled={loading || !input.trim()}
-                  className="h-10 px-5 rounded-full bg-red-600 text-white font-mono text-xs font-black uppercase tracking-wider shadow-sm hover:bg-red-700 disabled:opacity-40 transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="h-10 px-5 rounded-full bg-[#0F7680] text-white font-mono text-xs font-black uppercase tracking-wider hover:bg-[#0A5A62] disabled:opacity-40 transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
                   <span>{isEn ? "SEND" : "KIRIM"}</span>
                   <Send className="h-3.5 w-3.5" />

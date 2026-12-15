@@ -101,19 +101,19 @@ function ResetPasswordContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] py-10 sm:py-16 px-4">
+    <div className="min-h-screen bg-[#F6F7F9] py-10 sm:py-16 px-4">
       <div className="mx-auto max-w-lg space-y-6">
         <Link
           href="/login"
-          className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:border-zinc-400 transition-colors"
+          className="inline-flex items-center gap-2 rounded-[8px] border border-[#CFD3DB] bg-white px-4 py-1.5 text-xs font-bold text-[#2C313A] hover:border-[#0F7680] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>{t("Kembali ke Login", "Back to Login")}</span>
         </Link>
 
-        <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-7 sm:p-9 shadow-xs space-y-6">
+        <div className="rounded-[24px] border border-[#E4E7EC] bg-white p-7 sm:p-9 space-y-6">
           <div className="space-y-2">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-50 dark:bg-red-950/60 text-red-600">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E0EEFA] text-[#0F7680]">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <h1 className="text-2xl font-black text-zinc-950 dark:text-white tracking-tight">
@@ -129,7 +129,7 @@ function ResetPasswordContent() {
 
           {checkingToken ? (
             <div className="py-8 text-center space-y-3">
-              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-zinc-300 border-t-red-600" />
+              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#E4E7EC] border-t-[#0F7680]" />
               <p className="text-xs font-medium text-zinc-500">
                 {t("Memvalidasi tautan keamanan...", "Validating security token...")}
               </p>
@@ -142,7 +142,7 @@ function ResetPasswordContent() {
               </div>
               <Link
                 href="/forgot-password"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-red-600 hover:bg-red-700 py-3 text-xs font-bold text-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#0F7680] hover:bg-[#0C6068] py-3 text-xs font-bold text-white"
               >
                 <span>{t("Minta Tautan Reset Baru", "Request New Reset Link")}</span>
               </Link>
@@ -160,7 +160,7 @@ function ResetPasswordContent() {
               </div>
               <Link
                 href="/login?reset=success"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-red-600 hover:bg-red-700 py-3 text-xs font-bold text-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#0F7680] hover:bg-[#0C6068] py-3 text-xs font-bold text-white"
               >
                 <span>{t("Masuk Sekarang", "Sign In Now")}</span>
               </Link>
@@ -187,7 +187,7 @@ function ResetPasswordContent() {
                     placeholder="Minimal 8 karakter (huruf & angka)"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 pl-11 pr-11 text-xs text-zinc-900 dark:text-white focus:border-red-600 focus:bg-white focus:outline-none"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CFD3DB] bg-[#F6F7F9] py-2.5 pl-11 pr-11 text-xs text-[#24262D] focus:border-[#0F7680] focus:bg-white focus:outline-none"
                   />
                   <button
                     type="button"
@@ -212,7 +212,7 @@ function ResetPasswordContent() {
                     placeholder="Ulangi kata sandi baru"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 pl-11 pr-4 text-xs text-zinc-900 dark:text-white focus:border-red-600 focus:bg-white focus:outline-none"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CFD3DB] bg-[#F6F7F9] py-2.5 pl-11 pr-4 text-xs text-[#24262D] focus:border-[#0F7680] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -220,7 +220,7 @@ function ResetPasswordContent() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-red-600 hover:bg-red-700 py-3.5 text-xs font-bold text-white shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#0F7680] hover:bg-[#0C6068] py-3 text-xs font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <span>
                   {submitting

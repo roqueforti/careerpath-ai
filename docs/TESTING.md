@@ -56,3 +56,16 @@
 - **Blocker (P0):** Any broken core flow (cannot log in, cannot submit assessment, cannot view IDP, crash on missing AI key). **Zero allowable P0 defects at MVP release.**
 - **Critical (P1):** Data inconsistency in scoring or permissions leak. **Zero allowable P1 defects.**
 - **Minor (P2):** Minor stylistic imperfections or advanced filters. Documented in release notes.
+
+---
+
+## 4. Verified Automated QA & Build Results (Phase 12)
+
+> **Environment Scope Note:** All local static checks, automated Node unit/security tests (`tests/phase12-qa.test.ts`), ESLint, TypeScript typecheck, and production `next build` ran cleanly offline without running a local dev server (`dont do check local`). Live end-to-end HTTP requests against a remote PostgreSQL/Supabase instance must be verified after deployment using the staging/production checklist.
+
+| Check | Scope / Target | Result |
+| :--- | :--- | :--- |
+| **Unit & Security Suite (`tests/phase12-qa.test.ts`)** | `gate-href` redirect/open-redirect sanitization, `verifySessionTokenEdge` HS256 JWT validation/tamper/expiry/`alg=none` rejection, `evidence-storage` magic-byte spoofing/5 MB limit/path traversal/round-trip I/O, and `src/proxy.ts` protected route + `no-store` header verification. | **4 / 4 Passed (0 failed, 0 skipped)** |
+| **ESLint (`npx eslint`)** | Phase 12 services, API routes, components (`AccountHistoryTab`, `AccountSettingsTab`, `AppShell`, `profile/page.tsx`), `proxy.ts`, and `tests/phase12-qa.test.ts`. | **0 errors, 0 warnings** (earlier `CareerExplorerGraph.tsx` check had 0 errors, 7 pre-existing unused-var warnings) |
+| **TypeScript (`npx tsc --noEmit`)** | Full codebase strict typecheck. | **Passed (Exit Code 0)** |
+| **Production Build (`npm run build`)** | Next.js 16.4.6 Turbopack full app compile, static prerender (`44/44` pages), dynamic routes (`/api/auth/history`, `/api/auth/settings`, `/api/notifications`, etc.), and `Proxy (Middleware)`. | **Passed (Exit Code 0)** |

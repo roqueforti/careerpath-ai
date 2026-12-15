@@ -138,14 +138,14 @@ export default function CareerCompareModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/70 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A2540]/70 backdrop-blur-xs p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-[28px] border border-stone-200 bg-white p-6 sm:p-8 shadow-2xl dark:border-stone-800 dark:bg-stone-950 space-y-6">
+      <div className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-[24px] border border-[#E4E7EC] bg-white p-6 sm:p-8 shadow-2xl dark:border-stone-800 dark:bg-stone-950 space-y-6">
         <div className="flex items-start justify-between gap-4 border-b border-stone-100 pb-4 dark:border-stone-800">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-red-600">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-[#0F7680]">
               <Scale className="h-3.5 w-3.5" />
               {isEn ? "SIDE-BY-SIDE CAREER COMPARISON" : "PERBANDINGAN JALUR KARIER"}
             </span>
@@ -168,7 +168,7 @@ export default function CareerCompareModal({
 
         {loading ? (
           <div className="py-16 text-center space-y-3">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-stone-300 border-t-red-600 mx-auto" />
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E4E7EC] border-t-[#0F7680] mx-auto" />
             <p className="text-xs font-semibold text-stone-500">
               {isEn
                 ? "Loading competencies, study pathways & skill gap metrics..."
@@ -203,7 +203,7 @@ export default function CareerCompareModal({
                     {/* Card Header */}
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-red-600">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#0F7680]">
                           {item.category}
                         </span>
                         <h3 className="text-lg font-black text-stone-950 dark:text-white leading-snug">
@@ -226,7 +226,7 @@ export default function CareerCompareModal({
                         <span className="font-semibold text-stone-500">
                           {isEn ? "Fit Score" : "Skor Kecocokan"}
                         </span>
-                        <span className="font-black text-red-600">
+                        <span className="font-black text-[#0F7680]">
                           {item.matchScore !== null && item.matchScore !== undefined
                             ? `${item.matchScore}%`
                             : isEn ? "Catalog View" : "Login untuk Skor"}
@@ -269,7 +269,7 @@ export default function CareerCompareModal({
                     {/* Study Pathway */}
                     <div className="space-y-1">
                       <p className="inline-flex items-center gap-1.5 text-[11px] font-bold text-stone-800 dark:text-stone-200">
-                        <GraduationCap className="h-3.5 w-3.5 text-red-600" />
+                        <GraduationCap className="h-3.5 w-3.5 text-[#0F7680]" />
                         {isEn ? "Relevant Study Pathways" : "Jalur Pendidikan Relevan"}
                       </p>
                       <p className="text-[11px] text-stone-600 dark:text-stone-400 leading-relaxed">
@@ -319,7 +319,7 @@ export default function CareerCompareModal({
                         className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-bold transition-colors cursor-pointer ${
                           isTarget
                             ? "bg-emerald-600 text-white"
-                            : "bg-red-600 text-white hover:bg-red-700"
+                            : "bg-[#0F7680] text-white hover:bg-[#0A5A62]"
                         }`}
                       >
                         {isTarget ? (

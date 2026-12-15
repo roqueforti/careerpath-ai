@@ -644,6 +644,24 @@ export async function toggleSaveOpportunity(userId: string, opportunityId: strin
       sql: `INSERT INTO saved_opportunities (id, user_id, opportunity_id) VALUES (?, ?, ?);`,
       args: [`save-opp-${userId}-${opportunityId}`, userId, opportunityId],
     });
+    const oppRes = await db.execute({
+      sql: `SELECT title, deadline FROM opportunities WHERE id = ? LIMIT 1;`,
+      args: [opportunityId],
+    });
+    const oppRow = oppRes.rows[0];
+    if (oppRow) {
+      const { createPreferenceAwareNotification } = await import("./notification.service");
+      await createPreferenceAwareNotification({
+        userId,
+        type: "SYSTEM",
+        preferenceKey: "notifyOpportunity",
+        title: `Peluang Disimpan: ${String(oppRow.title).slice(0, 55)}`,
+        message: oppRow.deadline
+          ? `Tersimpan di daftar peluang Anda. Batas akhir pendaftaran: ${String(oppRow.deadline).slice(0, 10)}.`
+          : "Tersimpan di daftar peluang Anda. Pantau kesesuaian kompetensi di modul MATCH.",
+        linkUrl: `/opportunities/${opportunityId}`,
+      });
+    }
     return true;
   }
 }

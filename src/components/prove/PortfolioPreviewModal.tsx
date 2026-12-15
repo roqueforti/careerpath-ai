@@ -61,12 +61,12 @@ export default function PortfolioPreviewModal({
     : portfolio.items;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/75 backdrop-blur-xs">
-      <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[28px] border border-stone-200 bg-white p-7 sm:p-10 shadow-2xl dark:border-stone-800 dark:bg-stone-950 space-y-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A2540]/75 backdrop-blur-xs">
+      <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[24px] border border-[#E4E7EC] bg-white p-7 sm:p-10 shadow-2xl dark:border-stone-800 dark:bg-stone-950 space-y-8">
         {/* Controls Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 dark:border-stone-800">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-red-600 bg-red-50 px-2.5 py-1 rounded-full">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0F7680] bg-[#E0EEFA] px-2.5 py-1 rounded-full">
               {isEn ? "PORTFOLIO PREVIEW SHEET" : "PRATINJAU PORTOFOLIO RESMI"}
             </span>
             <button
@@ -107,7 +107,7 @@ export default function PortfolioPreviewModal({
           <h2 className="text-3xl font-black tracking-tight text-stone-950 dark:text-white">
             {portfolio.ownerName}
           </h2>
-          <p className="text-sm font-bold text-red-600">{portfolio.title}</p>
+          <p className="text-sm font-bold text-[#0F7680]">{portfolio.title}</p>
           <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed max-w-2xl">
             {portfolio.summary}
           </p>
@@ -122,7 +122,7 @@ export default function PortfolioPreviewModal({
         {passport && (
           <div className="rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 space-y-3">
             <h3 className="text-xs font-mono font-black uppercase tracking-wider text-stone-950 dark:text-white flex items-center gap-2">
-              <Award className="h-4 w-4 text-red-600" />
+              <Award className="h-4 w-4 text-[#0F7680]" />
               {isEn ? "VERIFIED SKILL PASSPORT CREDENTIALS" : "RINGKASAN PASPOR KOMPETENSI TERVERIFIKASI"}
             </h3>
 
@@ -140,7 +140,7 @@ export default function PortfolioPreviewModal({
                   key={c.id}
                   className="inline-flex items-center gap-1 rounded-full bg-white border border-stone-300 px-3 py-1 text-[11px] font-bold text-stone-800"
                 >
-                  <FileText className="h-3 w-3 text-red-600" /> {c.name} (Evidence-Backed)
+                  <FileText className="h-3 w-3 text-[#0F7680]" /> {c.name} (Evidence-Backed)
                 </span>
               ))}
             </div>
@@ -165,7 +165,7 @@ export default function PortfolioPreviewModal({
                   className="rounded-2xl border border-stone-200 p-5 dark:border-stone-800 space-y-2.5"
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="text-[10px] font-mono font-bold uppercase text-red-600">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#0F7680]">
                       {item.category}
                       {item.role ? ` · ${item.role}` : ""}
                     </span>
@@ -173,7 +173,7 @@ export default function PortfolioPreviewModal({
                       {(item.startDate || item.endDate) && (
                         <span className="inline-flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
-                          {item.startDate || "?"} — {item.endDate || "Sekarang"}
+                          {item.startDate || "?"} - {item.endDate || "Sekarang"}
                         </span>
                       )}
                       {!item.isPublic && (
@@ -210,7 +210,7 @@ export default function PortfolioPreviewModal({
                           href={ev.fileUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-red-600 hover:underline"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F7680] hover:underline"
                         >
                           <ExternalLink className="h-3 w-3" />
                           {ev.title} ({ev.validationStatus})

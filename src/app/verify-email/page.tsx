@@ -100,18 +100,18 @@ function VerifyEmailContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] py-10 sm:py-16 px-4">
+    <div className="min-h-screen bg-[#F6F7F9] py-10 sm:py-16 px-4">
       <div className="mx-auto max-w-lg space-y-6">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-200"
+          className="inline-flex items-center gap-2 rounded-[8px] border border-[#CFD3DB] bg-white px-4 py-1.5 text-xs font-bold text-[#2C313A]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>{t("Ke Dashboard", "Go to Dashboard")}</span>
         </Link>
 
-        <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-7 sm:p-9 shadow-xs space-y-6 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 dark:bg-red-950/60 text-red-600">
+        <div className="rounded-[24px] border border-[#E4E7EC] bg-white p-7 sm:p-9 space-y-6 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#E0EEFA] text-[#0F7680]">
             <MailCheck className="h-6 w-6" />
           </div>
 
@@ -129,7 +129,7 @@ function VerifyEmailContent() {
 
           {status === "verifying" && (
             <div className="py-4 space-y-2">
-              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-zinc-300 border-t-red-600" />
+              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#E4E7EC] border-t-[#0F7680]" />
               <p className="text-xs text-zinc-500">
                 {t("Memverifikasi token Anda...", "Verifying your token...")}
               </p>
@@ -156,7 +156,7 @@ function VerifyEmailContent() {
               {devVerificationUrl && (
                 <Link
                   href={devVerificationUrl}
-                  className="inline-flex items-center gap-1 font-bold text-red-600 hover:underline break-all"
+                  className="inline-flex items-center gap-1 font-bold text-[#0F7680] hover:underline break-all"
                 >
                   <span>Buka Tautan Verifikasi (Mode Dev)</span>
                   <ExternalLink className="h-3 w-3 shrink-0" />
@@ -171,7 +171,7 @@ function VerifyEmailContent() {
                 type="button"
                 onClick={handleResend}
                 disabled={resending}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-red-600 hover:bg-red-700 px-6 py-3 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#0F7680] hover:bg-[#0C6068] px-6 py-2.5 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>

@@ -32,12 +32,12 @@ export function LegalDocumentClient({
   const { t } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] py-10 sm:py-16">
+    <div className="min-h-screen bg-[#F6F7F9] dark:bg-[#09090b] py-10 sm:py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:border-red-500 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E4E7EC] dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-1.5 text-xs font-bold text-[#2C313A] dark:text-zinc-200 hover:border-[#0F7680] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{t("Kembali ke Beranda", "Back to Home")}</span>
@@ -46,7 +46,7 @@ export function LegalDocumentClient({
 
         <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-10 shadow-xs space-y-6">
           <div className="space-y-3 border-b border-zinc-100 dark:border-zinc-800 pb-6">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-red-50 dark:bg-red-950/60 px-3 py-1 text-xs font-bold text-red-700 dark:text-red-300">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E0EEFA] dark:bg-[#0F7680]/20 px-3 py-1 text-xs font-bold text-[#0F7680] dark:text-[#5EEAD4]">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>{t(badgeId, badgeEn)}</span>
             </div>
@@ -74,7 +74,7 @@ export function LegalDocumentClient({
           <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
             <span>{t("Kontak Tata Kelola Data: kontak@careerpath.id", "Data Governance Contact: kontak@careerpath.id")}</span>
             <div className="flex items-center gap-3 font-bold">
-              <Link href="/register" className="text-red-600 hover:underline">
+              <Link href="/register" className="text-[#0F7680] hover:underline">
                 {t("Daftar Akun", "Create Account")}
               </Link>
               <Link href="/login" className="text-zinc-700 dark:text-zinc-300 hover:underline">

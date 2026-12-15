@@ -326,12 +326,28 @@ export async function chatWithAiMentor(
 
   const db = getDb();
   const mode: AiMentorMode = options?.mode || "CAREER_GUIDANCE";
-  const prefs: AiContextPreferences = {
-    includeProfile: options?.contextPreferences?.includeProfile !== false,
-    includeAssessments: options?.contextPreferences?.includeAssessments !== false,
-    includeIdp: options?.contextPreferences?.includeIdp !== false,
-    includePortfolio: options?.contextPreferences?.includePortfolio !== false,
-  };
+
+  // Honor persistent account privacy setting: disable all private record slices if opted out
+  const settingsRes = await db.execute({
+    sql: `SELECT ai_context_enabled FROM user_settings WHERE user_id = ? LIMIT 1;`,
+    args: [userId],
+  });
+  const aiContextAllowed =
+    settingsRes.rows.length === 0 || Number(settingsRes.rows[0].ai_context_enabled ?? 1) !== 0;
+
+  const prefs: AiContextPreferences = aiContextAllowed
+    ? {
+        includeProfile: options?.contextPreferences?.includeProfile !== false,
+        includeAssessments: options?.contextPreferences?.includeAssessments !== false,
+        includeIdp: options?.contextPreferences?.includeIdp !== false,
+        includePortfolio: options?.contextPreferences?.includePortfolio !== false,
+      }
+    : {
+        includeProfile: false,
+        includeAssessments: false,
+        includeIdp: false,
+        includePortfolio: false,
+      };
 
   // Verify or create conversation owned strictly by userId
   let cId = options?.conversationId?.trim();

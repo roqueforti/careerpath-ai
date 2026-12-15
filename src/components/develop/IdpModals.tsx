@@ -91,7 +91,7 @@ export function AddActivityModal({
       >
         <div className="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-red-600" />
+            <span className="h-2 w-2 rounded-full bg-[#0F7680]" />
             <h3 className="font-mono text-sm font-black uppercase tracking-wider text-stone-950 dark:text-white">
               {isEn ? "ADD DEVELOPMENT ACTIVITY" : "TAMBAH AKTIVITAS PENGEMBANGAN"}
             </h3>
@@ -116,7 +116,7 @@ export function AddActivityModal({
               placeholder="Misal: Membangun REST API dengan FastAPI & Scikit-Learn"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
             />
           </div>
 
@@ -127,7 +127,7 @@ export function AddActivityModal({
             <select
               value={competencyId}
               onChange={(e) => setCompetencyId(e.target.value)}
-              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
             >
               <option value="">{isEn ? "-- Optional Competency Link --" : "-- Opsional: Pilih Kompetensi --"}</option>
               {competencies.map((c) => (
@@ -148,7 +148,7 @@ export function AddActivityModal({
               placeholder="Rincian modul, praktik proyek, dan standar keluaran..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
             />
           </div>
 
@@ -160,7 +160,7 @@ export function AddActivityModal({
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as "HIGH" | "MEDIUM" | "LOW")}
-                className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               >
                 <option value="HIGH">HIGH</option>
                 <option value="MEDIUM">MEDIUM</option>
@@ -177,7 +177,7 @@ export function AddActivityModal({
                 required
                 value={targetDate}
                 onChange={(e) => setTargetDate(e.target.value)}
-                className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               />
             </div>
           </div>
@@ -191,7 +191,7 @@ export function AddActivityModal({
               placeholder="Misal: Repositori GitHub atau sertifikat terunggah di PROVE"
               value={successIndicators}
               onChange={(e) => setSuccessIndicators(e.target.value)}
-              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
             />
           </div>
         </div>
@@ -207,7 +207,7 @@ export function AddActivityModal({
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-full bg-red-600 px-5 py-2 font-mono text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50 cursor-pointer"
+            className="rounded-full bg-[#0F7680] px-5 py-2 font-mono text-xs font-bold text-white hover:bg-[#0A5A62] disabled:opacity-50 cursor-pointer"
           >
             {submitting ? (isEn ? "Saving..." : "Menyimpan...") : isEn ? "Save Activity" : "Simpan Aktivitas"}
           </button>
@@ -291,7 +291,7 @@ export function SubmitEvidenceModal({
       >
         <div className="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
           <div className="flex items-center gap-2">
-            <UploadCloud className="h-4 w-4 text-red-600" />
+            <UploadCloud className="h-4 w-4 text-[#0F7680]" />
             <h3 className="font-mono text-sm font-black uppercase tracking-wider text-stone-950 dark:text-white">
               {isEn ? "SUBMIT EVIDENCE TO PROVE" : "KIRIM BUKTI PENGEMBANGAN KE PROVE"}
             </h3>
@@ -328,7 +328,7 @@ export function SubmitEvidenceModal({
               required
               value={evidenceTitle}
               onChange={(e) => setEvidenceTitle(e.target.value)}
-              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
             />
           </div>
 
@@ -342,7 +342,7 @@ export function SubmitEvidenceModal({
               placeholder="https://github.com/username/project-repo"
               value={evidenceUrl}
               onChange={(e) => setEvidenceUrl(e.target.value)}
-              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
             />
           </div>
 
@@ -358,7 +358,7 @@ export function SubmitEvidenceModal({
                     e.target.value as "PROJECT" | "CERTIFICATE" | "EXPERIENCE" | "ORGANIZATION" | "WRITING"
                   )
                 }
-                className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               >
                 <option value="PROJECT">PROJECT</option>
                 <option value="CERTIFICATE">CERTIFICATE</option>
@@ -375,7 +375,7 @@ export function SubmitEvidenceModal({
               <select
                 value={competencyId}
                 onChange={(e) => setCompetencyId(e.target.value)}
-                className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               >
                 <option value="">{isEn ? "-- Select Competency --" : "-- Pilih Kompetensi --"}</option>
                 {competencies.map((c) => (
@@ -396,7 +396,7 @@ export function SubmitEvidenceModal({
               placeholder="Jelaskan hasil implementasi atau capaian pembelajaran dari aktivitas ini..."
               value={portfolioDescription}
               onChange={(e) => setPortfolioDescription(e.target.value)}
-              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
             />
           </div>
 
@@ -405,7 +405,7 @@ export function SubmitEvidenceModal({
               type="checkbox"
               checked={markCompleted}
               onChange={(e) => setMarkCompleted(e.target.checked)}
-              className="rounded border-stone-300 text-red-600 focus:ring-red-600"
+              className="rounded border-[#CFD3DB] text-[#0F7680] focus:ring-[#0F7680]"
             />
             {isEn
               ? "Mark this IDP activity as COMPLETED upon submission"
@@ -575,7 +575,7 @@ export function CreatePlanModal({
             <select
               value={targetCareerId}
               onChange={(e) => setTargetCareerId(e.target.value)}
-              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
             >
               {targetCareerOptions.map((o) => (
                 <option key={o.id} value={o.id}>
@@ -596,7 +596,7 @@ export function CreatePlanModal({
                 placeholder="Misal: Roadmap Akselerasi Data Scientist Semester Genap"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               />
             </div>
 
@@ -609,7 +609,7 @@ export function CreatePlanModal({
                 required
                 value={targetEndDate}
                 onChange={(e) => setTargetEndDate(e.target.value)}
-                className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               />
             </div>
           </div>
@@ -623,7 +623,7 @@ export function CreatePlanModal({
               placeholder="Fokus utama pengembangan semester ini..."
               value={rationale}
               onChange={(e) => setRationale(e.target.value)}
-              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-red-600 focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+              className="w-full rounded-2xl border border-stone-200 p-3 text-xs focus:border-[#0F7680] focus:outline-none bg-stone-50/50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
             />
           </div>
 
@@ -683,7 +683,7 @@ export function CreatePlanModal({
                 type="checkbox"
                 checked={includeGapActivities}
                 onChange={(e) => setIncludeGapActivities(e.target.checked)}
-                className="rounded border-stone-300 text-red-600"
+                className="rounded border-[#CFD3DB] text-[#0F7680]"
               />
               {isEn
                 ? `Pre-populate ${Math.min(4, suggestedGapActivities.length)} activities automatically from Skill Gap Analysis`
@@ -703,7 +703,7 @@ export function CreatePlanModal({
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-full bg-red-600 px-5 py-2 font-mono text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50 cursor-pointer"
+            className="rounded-full bg-[#0F7680] px-5 py-2 font-mono text-xs font-bold text-white hover:bg-[#0A5A62] disabled:opacity-50 cursor-pointer"
           >
             {submitting ? (isEn ? "Creating..." : "Membuat...") : isEn ? "Activate IDP" : "Aktifkan IDP"}
           </button>

@@ -326,12 +326,12 @@ export default function CareerMapPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-[#18181b] dark:text-[#fafafa] font-sans pb-20 selection:bg-red-600 selection:text-white">
+    <div className="min-h-screen bg-[#F6F7F9] dark:bg-[#09090b] text-[#24262D] dark:text-[#fafafa] font-sans pb-20 selection:bg-[#0F7680] selection:text-white">
       {/* 1. Telemetry Status Strip */}
-      <div className="w-full bg-stone-950 text-white border-b border-stone-800 px-4 sm:px-6 lg:px-8 py-2 overflow-x-auto">
+      <div className="w-full bg-[#0A2540] text-white border-b border-[#163554] px-4 sm:px-6 lg:px-8 py-2 overflow-x-auto">
         <div className="mx-auto max-w-[1720px] flex items-center gap-6 whitespace-nowrap text-[11px] font-mono tracking-wider">
-          <span className="inline-flex items-center gap-1.5 text-red-400 font-bold">
-            <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 text-[#5EEAD4] font-bold">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#20A4B0] animate-pulse" />
             MODUL MAP // TRAJECTORY RADAR
           </span>
           <span>O*NET & KBJI ALIGNED</span>
@@ -391,7 +391,7 @@ export default function CareerMapPage() {
           <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-red-600 bg-red-50 dark:bg-red-950/60 dark:text-red-300 px-2.5 py-1 rounded-full border border-red-200/60 dark:border-red-900/50">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0F7680] bg-[#E0EEFA] dark:bg-[#0F7680]/20 dark:text-[#5EEAD4] px-2.5 py-1 rounded-full border border-[#B0D8F9] dark:border-[#0F7680]/40">
                   {isEn ? "MAP MODULE // CAREER PATHWAYS" : "MODUL MAP // JALUR & SASARAN KARIER"}
                 </span>
                 <span className="text-[11px] font-mono text-stone-400">·</span>
@@ -402,7 +402,7 @@ export default function CareerMapPage() {
 
               <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-stone-950 dark:text-white leading-[0.98]">
                 {isEn ? "MAP YOUR" : "PETAKAN"} <br />
-                <span className="text-red-600">TRAJECTORY.</span>
+                <span className="text-[#0F7680]">TRAJECTORY.</span>
               </h1>
 
               <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 max-w-xl leading-relaxed">
@@ -420,11 +420,11 @@ export default function CareerMapPage() {
                   onClick={() => setActiveTab("RECOMMENDED")}
                   className={`shrink-0 inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 text-xs font-bold transition-all border cursor-pointer ${
                     activeTab === "RECOMMENDED"
-                      ? "bg-stone-950 text-white border-stone-950 dark:bg-white dark:text-stone-950 shadow-2xs"
+                      ? "bg-[#0A2540] text-white border-[#0A2540] dark:bg-white dark:text-[#0A2540]"
                       : "bg-white text-stone-700 border-stone-200 hover:border-stone-900 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700"
                   }`}
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0F7680]" />
                   <span>
                     {isEn ? `Recommended (${recommendations.length})` : `Rekomendasi Personal (${recommendations.length})`}
                   </span>
@@ -435,7 +435,7 @@ export default function CareerMapPage() {
                   onClick={() => setActiveTab("ALL")}
                   className={`shrink-0 inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 text-xs font-bold transition-all border cursor-pointer ${
                     activeTab === "ALL"
-                      ? "bg-stone-950 text-white border-stone-950 dark:bg-white dark:text-stone-950 shadow-2xs"
+                      ? "bg-[#0A2540] text-white border-[#0A2540] dark:bg-white dark:text-[#0A2540]"
                       : "bg-white text-stone-700 border-stone-200 hover:border-stone-900 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700"
                   }`}
                 >
@@ -450,7 +450,7 @@ export default function CareerMapPage() {
                   onClick={() => setActiveTab("GOALS")}
                   className={`shrink-0 inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 text-xs font-bold transition-all border cursor-pointer ${
                     activeTab === "GOALS"
-                      ? "bg-stone-950 text-white border-stone-950 dark:bg-white dark:text-stone-950 shadow-2xs"
+                      ? "bg-[#0A2540] text-white border-[#0A2540] dark:bg-white dark:text-[#0A2540]"
                       : "bg-white text-stone-700 border-stone-200 hover:border-stone-900 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700"
                   }`}
                 >
@@ -466,7 +466,7 @@ export default function CareerMapPage() {
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full sm:w-auto rounded-full border border-stone-200 bg-white px-4 py-2.5 sm:py-2 text-xs font-semibold text-stone-800 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 shadow-2xs focus:border-red-600 focus:outline-none cursor-pointer"
+                    className="w-full sm:w-auto rounded-full border border-stone-200 bg-white px-4 py-2.5 sm:py-2 text-xs font-semibold text-stone-800 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 shadow-2xs focus:border-[#0F7680] focus:outline-none cursor-pointer"
                   >
                     {categories.map((c) => (
                       <option key={c} value={c}>
@@ -486,7 +486,7 @@ export default function CareerMapPage() {
                       }
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
-                      className="w-full rounded-full border border-stone-200 bg-white pl-9 pr-4 py-2.5 sm:py-2 text-xs font-medium text-stone-900 focus:border-red-600 focus:outline-none dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 shadow-2xs"
+                      className="w-full rounded-full border border-stone-200 bg-white pl-9 pr-4 py-2.5 sm:py-2 text-xs font-medium text-stone-900 focus:border-[#0F7680] focus:outline-none dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 shadow-2xs"
                     />
                   </div>
                 </div>
@@ -507,7 +507,7 @@ export default function CareerMapPage() {
                 />
 
                 <div className="absolute top-4 right-4 flex items-center gap-2 rounded-full bg-white/95 text-stone-900 backdrop-blur-md px-3.5 py-1 text-xs font-semibold shadow-xs border border-stone-200/80 dark:bg-stone-900/95 dark:text-white">
-                  <span className="h-1.5 w-1.5 rounded-full bg-red-600 animate-pulse" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0F7680] animate-pulse" />
                   <span>O*NET & KBJI Verified</span>
                 </div>
 
@@ -516,7 +516,7 @@ export default function CareerMapPage() {
                     <span className="text-[10px] font-mono font-bold uppercase text-stone-400">
                       DETERMINISTIC FIT ENGINE
                     </span>
-                    <span className="font-mono text-xs font-black text-red-600">
+                    <span className="font-mono text-xs font-black text-[#0F7680]">
                       40 / 30 / 20 / 10
                     </span>
                   </div>
@@ -537,7 +537,7 @@ export default function CareerMapPage() {
         {/* 5. Tab Content Area */}
         {loading ? (
           <div className="p-16 text-center">
-            <div className="h-9 w-9 animate-spin rounded-full border-2 border-stone-300 border-t-red-600 mx-auto mb-3" />
+            <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#E4E7EC] border-t-[#0F7680] mx-auto mb-3" />
             <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
               {isEn ? "Calculating Career Fit..." : "Mengalkulasi Kecocokan Algoritma Karier..."}
             </p>
@@ -545,7 +545,7 @@ export default function CareerMapPage() {
         ) : activeTab === "RECOMMENDED" ? (
           <div className="space-y-6">
             <div className="flex items-center justify-between border-b border-stone-200/90 pb-4 dark:border-stone-800">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-red-600">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0F7680]">
                 {isEn
                   ? `RECOMMENDED CAREER STACK (${filteredRecommendations.length} MATCHES)`
                   : `REKOMENDASI KARIER PERSONAL (${filteredRecommendations.length} PROFESI)`}
@@ -569,7 +569,7 @@ export default function CareerMapPage() {
                 <div className="pt-2 flex justify-center gap-3">
                   <Link
                     href="/login"
-                    className="rounded-full bg-red-600 px-5 py-2 text-xs font-bold text-white hover:bg-red-700"
+                    className="rounded-full bg-[#0F7680] px-5 py-2 text-xs font-bold text-white hover:bg-[#0A5A62]"
                   >
                     {isEn ? "Sign In" : "Masuk Sekarang"}
                   </Link>
@@ -608,10 +608,10 @@ export default function CareerMapPage() {
                       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
                         <div className="space-y-2.5 flex-1">
                           <div className="flex items-center gap-2.5 flex-wrap">
-                            <span className="font-mono text-xs font-black text-stone-400 group-hover:text-red-600 transition-colors">
+                            <span className="font-mono text-xs font-black text-stone-400 group-hover:text-[#0F7680] transition-colors">
                               INDEX // {String(idx + 1).padStart(2, "0")}
                             </span>
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 dark:bg-red-950/60 px-3 py-1 text-xs font-black text-red-600 border border-red-200/70 dark:border-red-900">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0EEFA] dark:bg-[#0F7680]/20 px-3 py-1 text-xs font-black text-[#0F7680] dark:text-[#5EEAD4] border border-[#B0D8F9] dark:border-[#0F7680]/40">
                               <Star className="h-3 w-3 text-amber-500 fill-amber-500" />
                               {rec.matchScore}% {isEn ? "FIT" : "KECOCOKAN"}
                             </span>
@@ -685,7 +685,7 @@ export default function CareerMapPage() {
                             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
                               isTarget
                                 ? "bg-emerald-600 text-white hover:bg-emerald-700"
-                                : "bg-white border border-stone-200 text-stone-900 hover:border-red-600 hover:text-red-600 dark:bg-stone-800 dark:border-stone-700 dark:text-stone-200"
+                                : "bg-white border border-[#E4E7EC] text-[#2C313A] hover:border-[#0F7680] hover:text-[#0F7680] dark:bg-stone-800 dark:border-stone-700 dark:text-stone-200"
                             }`}
                           >
                             {isTarget ? (
@@ -695,7 +695,7 @@ export default function CareerMapPage() {
                               </>
                             ) : (
                               <>
-                                <Target className="h-3.5 w-3.5 text-red-600" />{" "}
+                                <Target className="h-3.5 w-3.5 text-[#0F7680]" />{" "}
                                 {isEn ? "Set Goal" : "Jadikan Target"}
                               </>
                             )}
@@ -703,7 +703,7 @@ export default function CareerMapPage() {
 
                           <Link
                             href={`/career-map/${rec.slug}`}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-red-700 transition-all"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[#0F7680] px-4 py-2 text-xs font-bold text-white hover:bg-[#0A5A62] transition-all"
                           >
                             {isEn ? "Details & Pathways" : "Detail & Skill Gap"}{" "}
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -742,7 +742,7 @@ export default function CareerMapPage() {
                               </div>
                               <div className="h-1.5 w-full rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
                                 <div
-                                  className="h-full rounded-full bg-red-600"
+                                  className="h-full rounded-full bg-[#0F7680]"
                                   style={{ width: `${metric.val}%` }}
                                 />
                               </div>
@@ -754,7 +754,7 @@ export default function CareerMapPage() {
                       {/* Explainable AI Factor & Study Pathway Strip */}
                       <div className="rounded-2xl bg-stone-50/80 dark:bg-stone-800/40 p-4 sm:p-5 border border-stone-200/60 dark:border-stone-800 text-xs space-y-3">
                         <div className="flex items-start gap-2.5">
-                          <Sparkles className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
+                          <Sparkles className="h-4 w-4 text-[#0F7680] shrink-0 mt-0.5" />
                           <div className="space-y-1">
                             <p className="font-bold text-stone-950 dark:text-white">
                               {isEn ? "Recommendation Rationale:" : "Rasionalisasi Kecocokan:"}
@@ -762,12 +762,12 @@ export default function CareerMapPage() {
                             <p className="text-stone-600 dark:text-stone-300 text-[11px] leading-relaxed">
                               {rec.factors.interest_fit}
                               {rec.factors.recommendation_explanation
-                                ? ` — ${rec.factors.recommendation_explanation}`
+                                ? `: ${rec.factors.recommendation_explanation}`
                                 : ""}
                             </p>
                             {(rec.educationPaths || rec.factors.education_fit) && (
                               <p className="text-[11px] text-stone-700 dark:text-stone-300 inline-flex items-center gap-1.5 pt-0.5">
-                                <GraduationCap className="h-3.5 w-3.5 text-red-600 shrink-0" />
+                                <GraduationCap className="h-3.5 w-3.5 text-[#0F7680] shrink-0" />
                                 <strong>{isEn ? "Study Pathway:" : "Jalur Studi:"}</strong>{" "}
                                 {rec.educationPaths || rec.factors.education_fit}
                               </p>
@@ -800,7 +800,7 @@ export default function CareerMapPage() {
                               {rec.factors.gap_skills.map((s) => (
                                 <span
                                   key={s}
-                                  className="rounded-full bg-red-50 dark:bg-red-950/60 border border-red-200/80 dark:border-red-900 px-2.5 py-0.5 text-[10px] font-semibold text-red-700 dark:text-red-300"
+                                  className="rounded-full bg-[#FAF4E0] dark:bg-amber-950/50 border border-[#F0DC9B] dark:border-amber-900 px-2.5 py-0.5 text-[10px] font-semibold text-[#7A5200] dark:text-amber-300"
                                 >
                                   • {s}
                                 </span>
@@ -842,7 +842,7 @@ export default function CareerMapPage() {
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[10px] font-bold text-stone-400 group-hover:text-red-600 transition-colors">
+                        <span className="font-mono text-[10px] font-bold text-stone-400 group-hover:text-[#0F7680] transition-colors">
                           OCC // {String(idx + 1).padStart(2, "0")}
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -851,7 +851,7 @@ export default function CareerMapPage() {
                               {hint.matchScore}% FIT
                             </span>
                           )}
-                          <span className="font-mono text-[10px] font-black text-red-600 bg-red-50 dark:bg-red-950/60 px-2 py-0.5 rounded-full border border-red-200/60 dark:border-red-900">
+                          <span className="font-mono text-[10px] font-black text-[#0F7680] bg-[#E0EEFA] dark:bg-[#0F7680]/20 px-2 py-0.5 rounded-full border border-[#B0D8F9] dark:border-[#0F7680]/40">
                             {occ.hollandCode}
                           </span>
                         </div>
@@ -867,7 +867,7 @@ export default function CareerMapPage() {
 
                       <div className="rounded-xl bg-stone-50 dark:bg-stone-800/50 p-3 space-y-1 text-[11px]">
                         <p className="font-bold text-stone-800 dark:text-stone-200 inline-flex items-center gap-1">
-                          <GraduationCap className="h-3 w-3 text-red-600" />{" "}
+                          <GraduationCap className="h-3 w-3 text-[#0F7680]" />{" "}
                           {isEn ? "Study Pathway" : "Jalur Pendidikan"}
                         </p>
                         <p className="text-stone-600 dark:text-stone-400 line-clamp-2">
@@ -922,7 +922,7 @@ export default function CareerMapPage() {
                           className={`rounded-full border p-1.5 transition-colors cursor-pointer ${
                             isTarget
                               ? "border-emerald-600 bg-emerald-600 text-white"
-                              : "border-stone-200 text-stone-500 hover:border-red-600 hover:text-red-600 dark:border-stone-700 dark:text-stone-400"
+                              : "border-[#E4E7EC] text-stone-500 hover:border-[#0F7680] hover:text-[#0F7680] dark:border-stone-700 dark:text-stone-400"
                           }`}
                           title={isEn ? "Set as Target Career" : "Jadikan Target Karier"}
                         >
@@ -936,7 +936,7 @@ export default function CareerMapPage() {
 
                       <Link
                         href={`/career-map/${occ.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-stone-950 hover:text-red-600 dark:text-white transition-colors"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#0A2540] hover:text-[#0F7680] dark:text-white transition-colors"
                       >
                         {isEn ? "Details" : "Detail"} <ArrowRight className="h-3 w-3" />
                       </Link>
@@ -950,7 +950,7 @@ export default function CareerMapPage() {
           /* Saved Pathways & Career Goal Management */
           <div className="space-y-8">
             <div className="flex items-center justify-between border-b border-stone-200/90 pb-4 dark:border-stone-800">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-red-600">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0F7680]">
                 {isEn
                   ? "CAREER GOAL MANAGEMENT & SAVED PATHWAYS"
                   : "MANAJEMEN SASARAN & RENCANA KARIER TERSIMPAN"}
@@ -964,7 +964,7 @@ export default function CareerMapPage() {
                 </p>
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2 text-xs font-bold text-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0F7680] px-5 py-2 text-xs font-bold text-white"
                 >
                   {isEn ? "Sign In" : "Masuk Sekarang"}
                 </Link>
@@ -975,7 +975,7 @@ export default function CareerMapPage() {
                 <div className="rounded-[28px] border border-stone-200 bg-white p-6 sm:p-8 dark:border-stone-800 dark:bg-stone-900 space-y-4">
                   <div className="flex items-center justify-between gap-4 flex-wrap">
                     <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-2xl bg-red-50 dark:bg-red-950/60 flex items-center justify-center text-red-600">
+                      <div className="h-10 w-10 rounded-2xl bg-[#E0EEFA] dark:bg-[#0F7680]/20 flex items-center justify-center text-[#0F7680]">
                         <Target className="h-5 w-5" />
                       </div>
                       <div>
@@ -1002,7 +1002,7 @@ export default function CareerMapPage() {
                         </button>
                         <Link
                           href="/development-plans"
-                          className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-5 py-2 text-xs font-bold text-white hover:bg-red-700"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#0F7680] px-5 py-2 text-xs font-bold text-white hover:bg-[#0A5A62]"
                         >
                           <Briefcase className="h-3.5 w-3.5" />
                           {isEn ? "Create / Open IDP in DEVELOP" : "Susun / Kelola IDP di DEVELOP"}
@@ -1056,7 +1056,7 @@ export default function CareerMapPage() {
                               </span>
                               <div className="flex items-center gap-1.5">
                                 {item.matchScore !== null && (
-                                  <span className="rounded-full bg-red-50 dark:bg-red-950/60 px-2 py-0.5 text-[10px] font-black text-red-600">
+                                  <span className="rounded-full bg-[#E0EEFA] dark:bg-[#0F7680]/20 px-2 py-0.5 text-[10px] font-black text-[#0F7680] dark:text-[#5EEAD4]">
                                     {item.matchScore}% FIT
                                   </span>
                                 )}
@@ -1074,7 +1074,7 @@ export default function CareerMapPage() {
                             </p>
                             <p className="text-[11px] text-stone-700 dark:text-stone-300">
                               <strong className="inline-flex items-center gap-1">
-                                <GraduationCap className="h-3 w-3 text-red-600" /> Studi:
+                                <GraduationCap className="h-3 w-3 text-[#0F7680]" /> Studi:
                               </strong>{" "}
                               {item.educationPaths}
                             </p>
@@ -1088,7 +1088,7 @@ export default function CareerMapPage() {
                                 className={`rounded-full px-3 py-1.5 text-[11px] font-bold cursor-pointer ${
                                   targetCareerId === item.occupationId
                                     ? "bg-emerald-600 text-white"
-                                    : "bg-red-600 text-white hover:bg-red-700"
+                                    : "bg-[#0F7680] text-white hover:bg-[#0A5A62]"
                                 }`}
                               >
                                 {targetCareerId === item.occupationId
@@ -1114,7 +1114,7 @@ export default function CareerMapPage() {
 
                             <Link
                               href={`/career-map/${item.slug}`}
-                              className="text-xs font-bold text-stone-950 hover:text-red-600 dark:text-white inline-flex items-center gap-1"
+                              className="text-xs font-bold text-[#0A2540] hover:text-[#0F7680] dark:text-white inline-flex items-center gap-1"
                             >
                               {isEn ? "Open" : "Detail"} <ArrowRight className="h-3 w-3" />
                             </Link>
@@ -1132,9 +1132,9 @@ export default function CareerMapPage() {
 
       {/* Floating Compare Tray */}
       {compareSlugs.length > 0 && (
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl rounded-full border border-stone-800 bg-stone-950/95 text-white px-5 py-3 shadow-2xl backdrop-blur-md flex items-center justify-between gap-4">
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl rounded-full border border-[#163554] bg-[#0A2540]/95 text-white px-5 py-3 shadow-xl backdrop-blur-md flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
-            <Scale className="h-4 w-4 text-red-400 shrink-0" />
+            <Scale className="h-4 w-4 text-[#5EEAD4] shrink-0" />
             <span className="font-bold whitespace-nowrap">
               {compareSlugs.length}/3 {isEn ? "Selected" : "Dipilih"}:
             </span>
@@ -1165,7 +1165,7 @@ export default function CareerMapPage() {
               type="button"
               onClick={() => setCompareOpen(true)}
               disabled={compareSlugs.length < 2}
-              className="rounded-full bg-red-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50 cursor-pointer"
+              className="rounded-full bg-[#0F7680] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#0A5A62] disabled:opacity-50 cursor-pointer"
             >
               {isEn ? "Compare Now" : "Bandingkan"}
             </button>

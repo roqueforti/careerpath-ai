@@ -1,8 +1,8 @@
 # System Architecture & Technical Design
 ## CareerPath AI-Assisted Mentoring
 
-- **Architecture Pattern:** Modular Monolith (Next.js App Router Full-Stack)
-- **Version:** 1.0.0 (MVP)
+- **Architecture Pattern:** Modular Monolith (Next.js 16 App Router Full-Stack)
+- **Version:** 1.0.0 (Prototype 1 / Phase 12 Finalized)
 
 ---
 
@@ -48,10 +48,9 @@ CareerPath is constructed as a high-cohesion, low-coupling **Modular Monolith**.
                   v                                 v
 +-----------------------------------+   +-------------------------------+
 |      PERSISTENT DATABASE TIER     |   |      AI SERVICE ADAPTER       |
-|  - Prisma ORM (ACID Transactions) |   |  - Google Gemini API Adapter  |
-|  - Persistent SQL Storage         |   |  - OpenAI API Adapter         |
-|  - Foreign Keys & Unique Indexes  |   |  - Rule-Based Simulation      |
-|  - Supabase PostgreSQL / RLS Ready|   |    Fallback (Offline Mode)    |
+|  - Dual SQL Adapter (Pg/LibSQL)   |   |  - Google Gemini API Adapter  |
+|  - Relational Schema + FKs        |   |  - OpenAI API Adapter         |
+|  - Supabase PostgreSQL Compatible |   |  - Deterministic Rule Fallback  |
 +-----------------------------------+   +-------------------------------+
 ```
 
@@ -79,6 +78,9 @@ CareerPath is constructed as a high-cohesion, low-coupling **Modular Monolith**.
 - **`opportunity.service.ts`:** Evaluates candidate eligibility against requirements (Eligible, Potential Match, Not Eligible).
 - **`mentoring.service.ts`:** Mentee assignment checks, asynchronous comment threads, mentor tasks with due dates.
 - **`analytics.service.ts`:** Aggregates career maturity points and computes institution-wide distributions.
+- **`account.service.ts`:** Manages user account/privacy/notification settings (`user_settings`, `user_consents`) and unified 6-module activity history.
+- **`notification.service.ts`:** Preference-aware workflow notifications and deduplicated approaching IDP/task deadline sync.
+- **`career-stage.service.ts`:** Configurable educational-level -> Career Stage (`EXPLORE`, `PLAN`, `DEVELOP`, `TRANSITION`) classifier.
 - **`audit.service.ts`:** Emits immutable audit log entries.
 
 ### 2.4 AI Integration Layer (`src/lib/ai/`)
@@ -120,6 +122,7 @@ CareerPath is constructed as a high-cohesion, low-coupling **Modular Monolith**.
 
 ## 4. Security & Fault Tolerance Design
 
-1. **Authorization at the Gate:** Role checking occurs on the server prior to data queries. Mentors can only query students explicitly assigned in `mentor_assignments`.
-2. **Deterministic Calculations:** Scoring algorithms (Assessment, IDP %, Opportunity Eligibility) run purely on deterministic server code, preventing LLM arithmetic hallucination.
-3. **Resilient AI Calling:** Every AI request has strict timeouts, format validation via Zod, and automatic fallback so the core web application remains completely operational even during external provider outages.
+1. **Proxy Gateway & Session Revocation (`src/proxy.ts`, `src/lib/auth/session.ts`):** Every application page (`/dashboard`, `/onboarding`, `/profile`, `/assessments`, `/assessment-results`, `/career-map`, `/development-plans`, `/portfolio`, `/opportunities`, `/input`, `/output`, `/ai-mentor`, `/mentoring`, `/institution`, `/admin`) and all non-auth API routes require an authenticated HS256 session validated against server-side `auth_sessions` and `users.token_version`, with `Cache-Control: no-store, private, must-revalidate` headers to block post-logout back-navigation caching.
+2. **Authorization at the Gate:** Role and ownership checks occur on the server prior to data queries. Mentors can only query mentees with active `mentor_assignments`.
+3. **Deterministic Calculations:** Scoring algorithms (Assessment, MAP cosine fit, IDP %, Opportunity Eligibility) run purely on deterministic server code, preventing LLM arithmetic hallucination.
+4. **Resilient AI Calling & Privacy Controls:** External AI requests use strict timeouts, respect `user_settings.ai_context_enabled` / `user_consents`, enforce rate limiting (`auth_rate_limits`), and automatically fall back when external provider keys are absent.

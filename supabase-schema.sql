@@ -421,7 +421,21 @@ CREATE TABLE IF NOT EXISTS mentor_feedback (
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- 9. NOTIFICATIONS & AUDIT LOGS
+-- 9. NOTIFICATIONS, USER SETTINGS & AUDIT LOGS
+CREATE TABLE IF NOT EXISTS user_settings (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  preferred_language TEXT NOT NULL DEFAULT 'id' CHECK (preferred_language IN ('id', 'en')),
+  dashboard_compact INTEGER NOT NULL DEFAULT 0,
+  ai_context_enabled INTEGER NOT NULL DEFAULT 1,
+  mentor_access_enabled INTEGER NOT NULL DEFAULT 1,
+  notify_assessment INTEGER NOT NULL DEFAULT 1,
+  notify_idp_deadline INTEGER NOT NULL DEFAULT 1,
+  notify_mentor_feedback INTEGER NOT NULL DEFAULT 1,
+  notify_evidence INTEGER NOT NULL DEFAULT 1,
+  notify_opportunity INTEGER NOT NULL DEFAULT 1,
+  updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS notifications (
   id TEXT PRIMARY KEY,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,

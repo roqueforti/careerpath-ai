@@ -111,8 +111,8 @@ export default function AdminDashboardPage() {
       {/* Top Header Full-Width */}
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-zinc-200/90 pb-6 dark:border-zinc-800">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-red-200/80 bg-red-50/80 px-3 py-1 text-xs font-bold text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300 mb-2.5">
-            <span className="h-2 w-2 rounded-full bg-red-600 animate-pulse" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#B0D8F9] bg-[#E0EEFA] px-3 py-1 text-xs font-bold text-[#0F7680] dark:border-[#0F7680]/40 dark:bg-[#0F7680]/20 dark:text-[#5EEAD4] mb-2.5">
+            <span className="h-2 w-2 rounded-full bg-[#0F7680] animate-pulse" />
             Platform Admin Control Center · Tata Kelola & Keamanan Sistem
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950 dark:text-white">
@@ -127,7 +127,7 @@ export default function AdminDashboardPage() {
           <button
             onClick={loadData}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-2 rounded-xl bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 text-xs font-bold shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0F7680] hover:bg-[#0A5A62] text-white px-4 py-2.5 text-xs font-bold transition-all disabled:opacity-50 cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
             <span>Perbarui Data Real-Time</span>
@@ -138,7 +138,7 @@ export default function AdminDashboardPage() {
       {/* System Security & Integrity Grid (3 Cards Full-Width) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 flex items-start gap-4">
-          <div className="rounded-xl bg-red-50 p-3 text-red-600 dark:bg-red-950/60 dark:text-red-400 shrink-0">
+          <div className="rounded-xl bg-[#E0EEFA] p-3 text-[#0F7680] dark:bg-[#0F7680]/20 dark:text-[#5EEAD4] shrink-0">
             <Lock className="h-5 w-5" />
           </div>
           <div>
@@ -153,7 +153,7 @@ export default function AdminDashboardPage() {
 
         <div className="rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 flex items-start gap-4">
           <div className="rounded-xl bg-zinc-100 p-3 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100 shrink-0">
-            <Database className="h-5 w-5 text-red-600" />
+            <Database className="h-5 w-5 text-[#0F7680]" />
           </div>
           <div>
             <h4 className="text-sm font-bold text-zinc-950 dark:text-white">
@@ -166,7 +166,7 @@ export default function AdminDashboardPage() {
         </div>
 
         <div className="rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 flex items-start gap-4">
-          <div className="rounded-xl bg-red-50 p-3 text-red-600 dark:bg-red-950/60 dark:text-red-400 shrink-0">
+          <div className="rounded-xl bg-[#E0EEFA] p-3 text-[#0F7680] dark:bg-[#0F7680]/20 dark:text-[#5EEAD4] shrink-0">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
@@ -185,7 +185,7 @@ export default function AdminDashboardPage() {
         <div className="rounded-2xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between text-zinc-500 mb-1.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Total Pengguna</span>
-            <Users className="h-4 w-4 text-red-600" />
+            <Users className="h-4 w-4 text-[#0F7680]" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-zinc-950 dark:text-white">
             {stats ? stats.totalUsers : 7}
@@ -198,7 +198,7 @@ export default function AdminDashboardPage() {
         <div className="rounded-2xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between text-zinc-500 mb-1.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Katalog Profesi</span>
-            <Compass className="h-4 w-4 text-red-600" />
+            <Compass className="h-4 w-4 text-[#0F7680]" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-zinc-950 dark:text-white">
             {stats ? stats.totalOccupations : 10}
@@ -222,7 +222,7 @@ export default function AdminDashboardPage() {
         <div className="rounded-2xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between text-zinc-500 mb-1.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Peluang Loker</span>
-            <Briefcase className="h-4 w-4 text-red-600" />
+            <Briefcase className="h-4 w-4 text-[#0F7680]" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-zinc-950 dark:text-white">
             {stats ? stats.totalOpportunities : 6}
@@ -246,7 +246,7 @@ export default function AdminDashboardPage() {
         <div className="rounded-2xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between text-zinc-500 mb-1.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Interaksi AI</span>
-            <Bot className="h-4 w-4 text-red-600" />
+            <Bot className="h-4 w-4 text-[#0F7680]" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-zinc-950 dark:text-white">
             {stats ? stats.totalAiMessages : 8}
@@ -259,13 +259,13 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <a
           href="/career-map"
-          className="group rounded-2xl border border-zinc-200/90 bg-white p-5 hover:border-red-600 hover:shadow-sm transition-all dark:border-zinc-800 dark:bg-zinc-900"
+          className="group rounded-2xl border border-zinc-200/90 bg-white p-5 hover:border-[#0F7680] hover:shadow-sm transition-all dark:border-zinc-800 dark:bg-zinc-900"
         >
           <div className="flex items-center justify-between mb-2.5">
-            <div className="rounded-xl bg-red-50 p-2.5 text-red-600 dark:bg-red-950 dark:text-red-400">
+            <div className="rounded-xl bg-[#E0EEFA] p-2.5 text-[#0F7680] dark:bg-[#0F7680]/20 dark:text-[#5EEAD4]">
               <Compass className="h-4 w-4" />
             </div>
-            <ArrowRight className="h-4 w-4 text-zinc-400 group-hover:text-red-600 group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-zinc-400 group-hover:text-[#0F7680] group-hover:translate-x-1 transition-all" />
           </div>
           <h3 className="text-sm font-bold text-zinc-950 dark:text-white">Katalog Profesi & Jalur O*NET</h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
@@ -275,13 +275,13 @@ export default function AdminDashboardPage() {
 
         <a
           href="/assessments"
-          className="group rounded-2xl border border-zinc-200/90 bg-white p-5 hover:border-red-600 hover:shadow-sm transition-all dark:border-zinc-800 dark:bg-zinc-900"
+          className="group rounded-2xl border border-zinc-200/90 bg-white p-5 hover:border-[#0F7680] hover:shadow-sm transition-all dark:border-zinc-800 dark:bg-zinc-900"
         >
           <div className="flex items-center justify-between mb-2.5">
             <div className="rounded-xl bg-zinc-100 p-2.5 text-zinc-900 dark:bg-zinc-800 dark:text-white">
-              <BookOpen className="h-4 w-4 text-red-600" />
+              <BookOpen className="h-4 w-4 text-[#0F7680]" />
             </div>
-            <ArrowRight className="h-4 w-4 text-zinc-400 group-hover:text-red-600 group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-zinc-400 group-hover:text-[#0F7680] group-hover:translate-x-1 transition-all" />
           </div>
           <h3 className="text-sm font-bold text-zinc-950 dark:text-white">Definisi & Instrumen Asesmen</h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
@@ -291,13 +291,13 @@ export default function AdminDashboardPage() {
 
         <a
           href="/opportunities"
-          className="group rounded-2xl border border-zinc-200/90 bg-white p-5 hover:border-red-600 hover:shadow-sm transition-all dark:border-zinc-800 dark:bg-zinc-900"
+          className="group rounded-2xl border border-zinc-200/90 bg-white p-5 hover:border-[#0F7680] hover:shadow-sm transition-all dark:border-zinc-800 dark:bg-zinc-900"
         >
           <div className="flex items-center justify-between mb-2.5">
-            <div className="rounded-xl bg-red-50 p-2.5 text-red-600 dark:bg-red-950 dark:text-red-400">
+            <div className="rounded-xl bg-[#E0EEFA] p-2.5 text-[#0F7680] dark:bg-[#0F7680]/20 dark:text-[#5EEAD4]">
               <Briefcase className="h-4 w-4" />
             </div>
-            <ArrowRight className="h-4 w-4 text-zinc-400 group-hover:text-red-600 group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-zinc-400 group-hover:text-[#0F7680] group-hover:translate-x-1 transition-all" />
           </div>
           <h3 className="text-sm font-bold text-zinc-950 dark:text-white">Katalog Peluang Magang/Studi</h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
@@ -307,13 +307,13 @@ export default function AdminDashboardPage() {
 
         <a
           href="/institution"
-          className="group rounded-2xl border border-zinc-200/90 bg-white p-5 hover:border-red-600 hover:shadow-sm transition-all dark:border-zinc-800 dark:bg-zinc-900"
+          className="group rounded-2xl border border-zinc-200/90 bg-white p-5 hover:border-[#0F7680] hover:shadow-sm transition-all dark:border-zinc-800 dark:bg-zinc-900"
         >
           <div className="flex items-center justify-between mb-2.5">
             <div className="rounded-xl bg-zinc-100 p-2.5 text-zinc-900 dark:bg-zinc-800 dark:text-white">
-              <Building2 className="h-4 w-4 text-red-600" />
+              <Building2 className="h-4 w-4 text-[#0F7680]" />
             </div>
-            <ArrowRight className="h-4 w-4 text-zinc-400 group-hover:text-red-600 group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-zinc-400 group-hover:text-[#0F7680] group-hover:translate-x-1 transition-all" />
           </div>
           <h3 className="text-sm font-bold text-zinc-950 dark:text-white">Institusi Mitra (Polinema & ITB)</h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
@@ -327,7 +327,7 @@ export default function AdminDashboardPage() {
         <div className="p-5 border-b border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <Activity className="h-5 w-5 text-red-600" />
+              <Activity className="h-5 w-5 text-[#0F7680]" />
               <h2 className="text-base font-extrabold tracking-tight text-zinc-950 dark:text-white">
                 Log Audit & Rekam Jejak Sistem Immutable
               </h2>
@@ -346,14 +346,14 @@ export default function AdminDashboardPage() {
                 placeholder="Cari aksi, user, resource..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="rounded-xl border border-zinc-200 bg-zinc-50/70 py-1.5 pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-red-600 focus:bg-white focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-white transition-all w-64"
+                className="rounded-xl border border-zinc-200 bg-zinc-50/70 py-1.5 pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-[#0F7680] focus:bg-white focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-white transition-all w-64"
               />
             </div>
 
             <select
               value={selectedAction}
               onChange={(e) => setSelectedAction(e.target.value)}
-              className="rounded-xl border border-zinc-200 bg-zinc-50/70 py-1.5 px-3 text-xs font-bold text-zinc-700 focus:border-red-600 focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+              className="rounded-xl border border-zinc-200 bg-zinc-50/70 py-1.5 px-3 text-xs font-bold text-zinc-700 focus:border-[#0F7680] focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
             >
               <option value="ALL">Semua Aksi</option>
               <option value="LOGIN">LOGIN</option>
@@ -388,7 +388,7 @@ export default function AdminDashboardPage() {
                     : actionUpper.includes("CREATE") || actionUpper.includes("SEED")
                     ? "bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800"
                     : actionUpper.includes("UPDATE") || actionUpper.includes("REVIEW")
-                    ? "bg-red-50 text-red-800 border-red-300 dark:bg-red-950/60 dark:text-red-300 dark:border-red-800"
+                    ? "bg-[#E0EEFA] text-[#0F7680] border-[#B0D8F9] dark:bg-[#0F7680]/20 dark:text-[#5EEAD4] dark:border-[#0F7680]/40"
                     : "bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700";
 
                   return (

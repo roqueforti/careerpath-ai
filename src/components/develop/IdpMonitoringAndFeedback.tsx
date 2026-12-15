@@ -129,7 +129,7 @@ export function MilestonesSection({
     <section className="rounded-[28px] border border-stone-200/90 bg-white p-6 sm:p-8 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-5">
       <div className="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
         <div className="flex items-center gap-2">
-          <Flag className="h-4 w-4 text-red-600" />
+          <Flag className="h-4 w-4 text-[#0F7680]" />
           <h3 className="text-sm font-black font-mono uppercase tracking-wider text-stone-950 dark:text-white">
             {isEn ? "MILESTONES & CHECKPOINTS" : "MILESTONE & TENGGAT CAPAIAN"} ({completedCount}/
             {milestones.length})
@@ -161,7 +161,7 @@ export function MilestonesSection({
                   className={`mt-0.5 h-5 w-5 rounded-full flex items-center justify-center border transition-colors cursor-pointer shrink-0 ${
                     m.isCompleted
                       ? "border-emerald-600 bg-emerald-600 text-white"
-                      : "border-stone-300 bg-white hover:border-red-600 dark:border-stone-600 dark:bg-stone-800"
+                      : "border-stone-300 bg-white hover:border-[#0F7680] dark:border-stone-600 dark:bg-stone-800"
                   }`}
                 >
                   {m.isCompleted && <Check className="h-3 w-3" />}
@@ -237,7 +237,7 @@ export function MilestonesSection({
         <button
           type="submit"
           disabled={saving}
-          className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-xl bg-stone-950 px-3 py-2 text-xs font-bold text-white hover:bg-red-600 disabled:opacity-50 cursor-pointer dark:bg-white dark:text-stone-950"
+          className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-xl bg-[#0A2540] px-3 py-2 text-xs font-bold text-white hover:bg-[#0F7680] disabled:opacity-50 cursor-pointer dark:bg-white dark:text-[#0A2540]"
         >
           <Plus className="h-3.5 w-3.5" />
           {isEn ? "Add" : "Tambah"}
@@ -302,7 +302,7 @@ export function IdpMonitoringAndFeedback({
         <section className="rounded-[28px] border border-stone-200/90 bg-white p-6 sm:p-7 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-5">
           <div className="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
             <div className="flex items-center gap-2">
-              <MessageSquare className="h-4 w-4 text-red-600" />
+              <MessageSquare className="h-4 w-4 text-[#0F7680]" />
               <h3 className="text-sm font-black font-mono uppercase tracking-wider text-stone-950 dark:text-white">
                 {isEn ? "MENTOR FEEDBACK ON IDP" : "UMPAN BALIK MENTOR PADA IDP"} ({mentorFeedback.length})
               </h3>
@@ -355,7 +355,7 @@ export function IdpMonitoringAndFeedback({
                         <div className="flex items-center justify-between">
                           <span className="font-bold text-stone-900 dark:text-white">
                             {c.userName}{" "}
-                            <span className="font-mono text-[10px] text-red-600">({c.userRole})</span>
+                            <span className="font-mono text-[10px] text-[#0F7680]">({c.userRole})</span>
                           </span>
                           <span className="text-[10px] font-mono text-stone-400">
                             {new Date(c.createdAt).toLocaleDateString()}
@@ -379,7 +379,7 @@ export function IdpMonitoringAndFeedback({
                       type="button"
                       onClick={() => handleSendReply(d.id)}
                       disabled={sendingDiscId === d.id}
-                      className="inline-flex items-center gap-1 rounded-xl bg-stone-950 px-3.5 py-2 text-xs font-bold text-white hover:bg-red-600 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-xl bg-[#0A2540] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0F7680] cursor-pointer"
                     >
                       <Send className="h-3.5 w-3.5" />
                     </button>
@@ -394,7 +394,7 @@ export function IdpMonitoringAndFeedback({
         <section className="rounded-[28px] border border-stone-200/90 bg-white p-6 sm:p-7 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-5">
           <div className="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
             <div className="flex items-center gap-2">
-              <History className="h-4 w-4 text-red-600" />
+              <History className="h-4 w-4 text-[#0F7680]" />
               <h3 className="text-sm font-black font-mono uppercase tracking-wider text-stone-950 dark:text-white">
                 {isEn ? "HISTORICAL PROGRESS TIMELINE" : "RIWAYAT PROGRES AKTIVITAS"} ({progressLogs.length})
               </h3>
@@ -462,7 +462,7 @@ export function IdpMonitoringAndFeedback({
                         {h.status}
                       </span>
                     </td>
-                    <td className="p-3 font-bold text-red-600">{h.progressPercentage}%</td>
+                    <td className="p-3 font-bold text-[#0F7680]">{h.progressPercentage}%</td>
                     <td className="p-3 font-mono text-stone-500">{h.targetEndDate}</td>
                   </tr>
                 ))}

@@ -150,10 +150,10 @@ export function FlutterMobileBottomBar({
               <div
                 className={`w-12 h-7 rounded-full flex items-center justify-center transition-all duration-200 ${
                   tab.active
-                    ? "bg-gradient-to-tr from-red-600 to-rose-600 text-white shadow-sm shadow-red-600/30 scale-[1.03]"
+                    ? "bg-[#0F7680] text-white scale-[1.03]"
                     : tab.highlight
-                    ? "bg-red-50 text-red-600 group-hover:bg-red-100"
-                    : "text-zinc-500 group-hover:text-zinc-900"
+                    ? "bg-[#E0EEFA] text-[#0F7680] group-hover:bg-[#DEF3F5]"
+                    : "text-[#5E677B] group-hover:text-[#24262D]"
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -161,8 +161,8 @@ export function FlutterMobileBottomBar({
               <span
                 className={`text-[10px] mt-1 tracking-tight leading-none truncate max-w-full px-0.5 ${
                   tab.active
-                    ? "font-extrabold text-red-600"
-                    : "font-semibold text-zinc-500"
+                    ? "font-bold text-[#0F7680]"
+                    : "font-semibold text-[#5E677B]"
                 }`}
               >
                 {tab.label}
@@ -266,8 +266,8 @@ export function FlutterMobileDrawer({
 
       {/* Drawer Panel */}
       <div className="relative w-[84vw] max-w-[320px] h-full bg-white shadow-2xl flex flex-col justify-between rounded-r-3xl border-r border-zinc-200 z-50 overflow-hidden animate-slideInLeft">
-        {/* Drawer Editorial Red Gradient Header */}
-        <div className="bg-gradient-to-br from-zinc-950 via-red-950 to-red-700 p-5 text-white relative shrink-0">
+        {/* Drawer Header styled in Ruangguru Deep Navy -> Teal */}
+        <div className="bg-gradient-to-br from-[#0A2540] via-[#0F7680] to-[#13939E] p-5 text-white relative shrink-0">
           <button
             type="button"
             onClick={onClose}
@@ -289,18 +289,18 @@ export function FlutterMobileDrawer({
                 </div>
               </div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[10px] font-bold uppercase tracking-wider text-white">
-                <Award className="w-3 h-3 text-red-300" />
+                <Award className="w-3 h-3 text-[#5EEAD4]" />
                 <span>{user.role}</span>
               </div>
             </div>
           ) : (
             <div className="space-y-2 pr-8">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0F7680] text-white">
                   <Compass className="h-4 w-4" />
                 </div>
                 <span className="text-lg font-black tracking-tight text-white">
-                  Career<span className="text-red-400">Path.</span>
+                  Career<span className="text-[#5EEAD4]">Path.</span>
                 </span>
               </div>
               <p className="text-[11px] text-zinc-300 leading-relaxed">
@@ -328,23 +328,23 @@ export function FlutterMobileDrawer({
                     key={item.href}
                     href={item.href}
                     onClick={onClose}
-                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs transition-all flutter-press ${
+                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all flutter-press ${
                       active
-                        ? "bg-red-50 text-red-600 font-extrabold border border-red-100"
-                        : "text-zinc-700 font-semibold hover:bg-zinc-50 hover:text-zinc-950"
+                        ? "bg-[#E0EEFA] text-[#0F7680] font-bold border border-[#B0D8F9]"
+                        : "text-[#2C313A] font-semibold hover:bg-[#F2F5FA] hover:text-[#24262D]"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Icon
                         className={`w-4 h-4 shrink-0 ${
-                          active ? "text-red-600" : "text-zinc-400"
+                          active ? "text-[#0F7680]" : "text-[#5E677B]"
                         }`}
                       />
                       <span className="truncate">{item.label}</span>
                     </div>
                     <ChevronRight
                       className={`w-3.5 h-3.5 shrink-0 ${
-                        active ? "text-red-500" : "text-zinc-300"
+                        active ? "text-[#0F7680]" : "text-[#CFD3DB]"
                       }`}
                     />
                   </Link>
@@ -391,7 +391,7 @@ export function FlutterMobileDrawer({
               <Link
                 href="/register"
                 onClick={onClose}
-                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-xs flutter-press"
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#0F7680] hover:bg-[#0C6068] text-white text-xs font-bold shadow-xs flutter-press"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{t("Mulai Sekarang", "Get Started")}</span>
