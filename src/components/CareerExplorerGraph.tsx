@@ -24,6 +24,7 @@ import {
   LogIn,
 } from "lucide-react";
 import { buildLoginGateHref } from "@/lib/auth/gate-href";
+import { useInViewOnce } from "@/components/landing/MotionPrimitives";
 import {
   CuteStudentAvatar,
   IconCoolRocket,
@@ -73,6 +74,7 @@ export default function CareerExplorerGraph({
   const [selectedNode, setSelectedNode] = useState<CareerNodeDetail | null>(null);
   const [activeBranch, setActiveBranch] = useState<string>("se");
   const [authModalNext, setAuthModalNext] = useState<string | null>(null);
+  const [canvasRef, canvasVisible] = useInViewOnce(0.15);
 
   function openNodeOrAuth(node: CareerNodeDetail, nextPath = "/career-map") {
     if (requireAuthForInteraction) {
@@ -410,7 +412,7 @@ export default function CareerExplorerGraph({
       {/* ========================================================= */}
       {/* 2B. INTERACTIVE DESKTOP VISUAL CANVAS (hidden md:block)   */}
       {/* ========================================================= */}
-      <div className="hidden md:block w-full max-w-full overflow-hidden">
+      <div ref={canvasRef} className="hidden md:block w-full max-w-full overflow-hidden">
         <div className="relative w-full rounded-3xl border border-zinc-200/90 bg-gradient-to-br from-[#f8fafc] via-white to-[#f1f5f9] p-6 sm:p-8 shadow-xs overflow-x-auto min-h-[660px]">
         {/* Subtle grid pattern background */}
         <div
@@ -454,7 +456,8 @@ export default function CareerExplorerGraph({
             fill="none"
             strokeLinecap="round"
             filter="url(#glowEffect)"
-            className="transition-all duration-500 opacity-90"
+            className={`transition-opacity duration-500 ${canvasVisible ? "animate-ribbonDraw opacity-90" : "opacity-0"}`}
+            style={{ animationDelay: "0ms" }}
           />
 
           {/* Ribbon 2: Origin Card -> Full-Stack Web Developer (Middle) */}
@@ -464,7 +467,8 @@ export default function CareerExplorerGraph({
             strokeWidth="8"
             fill="none"
             strokeLinecap="round"
-            className="transition-all duration-500 opacity-60"
+            className={`transition-opacity duration-500 ${canvasVisible ? "animate-ribbonDraw opacity-60" : "opacity-0"}`}
+            style={{ animationDelay: "140ms" }}
           />
 
           {/* Ribbon 3: Origin Card -> Cloud & DevOps Engineer (Bottom) */}
@@ -474,7 +478,8 @@ export default function CareerExplorerGraph({
             strokeWidth="6"
             fill="none"
             strokeLinecap="round"
-            className="transition-all duration-500 opacity-70"
+            className={`transition-opacity duration-500 ${canvasVisible ? "animate-ribbonDraw opacity-70" : "opacity-0"}`}
+            style={{ animationDelay: "280ms" }}
           />
 
           {/* Ribbon 4: Origin Card -> Data Architect (Far Bottom) */}
@@ -484,7 +489,8 @@ export default function CareerExplorerGraph({
             strokeWidth="5"
             fill="none"
             strokeLinecap="round"
-            className="transition-all duration-500 opacity-50"
+            className={`transition-opacity duration-500 ${canvasVisible ? "animate-ribbonDraw opacity-50" : "opacity-0"}`}
+            style={{ animationDelay: "420ms" }}
           />
         </svg>
 

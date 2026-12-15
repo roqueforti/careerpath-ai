@@ -13,18 +13,18 @@ export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="mt-auto bg-[#0A2540] text-white border-t border-[#163A5C] font-sans pb-20 lg:pb-0">
+    <footer className="mt-auto bg-[#082442] text-white border-t border-[#143D69] font-sans pb-20 lg:pb-0">
       <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
           {/* Brand & About */}
           <div className="lg:col-span-4 space-y-3.5">
             <Link href="/#home" className="inline-flex items-center gap-2.5 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F7680] text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0C788E] text-white">
                 <Compass className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-lg font-bold tracking-tight text-white">
-                  Career<span className="text-[#20A4B0]">Path.</span>
+                <div className="text-lg font-extrabold tracking-tight text-white">
+                  Career<span className="text-[#FFE07D]">Path.</span>
                 </div>
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-300">
                   AI-Assisted Mentoring
@@ -161,7 +161,7 @@ export default function Footer() {
                 </Link>
                 <Link
                   href="/register"
-                  className="min-h-[38px] inline-flex items-center px-3.5 py-1.5 rounded-[8px] bg-[#F26D0F] hover:bg-[#DF620B] text-[#0A2540] font-bold transition-colors"
+                  className="min-h-[38px] inline-flex items-center px-4 py-1.5 rounded-full bg-[#C84D00] hover:bg-[#AE4200] text-white font-bold transition-colors"
                 >
                   {t("Daftar Gratis", "Get Started Free")}
                 </Link>

@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
+import { Reveal } from "@/components/landing/MotionPrimitives";
 
 export function MentoringEcosystemCtaSection({
   isAuthenticated = false,
@@ -125,44 +126,46 @@ export function MentoringEcosystemCtaSection({
 
   return (
     <>
-      {/* QWYSE HIGHER ED / INSTITUTION BANNER IN RUANGGURU AQUA (#DDF0F5) */}
-      <section className="bg-[#F2F5FA] pb-14 sm:pb-16">
+      {/* QWYSE HIGHER ED / INSTITUTION BANNER IN RUANGGURU AQUA-COBALT TINT */}
+      <section className="bg-[#EDF6FB] pb-14 sm:pb-16">
         <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[20px] bg-[#DDF0F5] border border-[#B0D8F9] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="max-w-xl space-y-2.5">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#0F7680]">
-                {t("CareerPath untuk Sekolah & Kampus", "CareerPath for Institutions")}
+          <Reveal variant="zoom-reveal">
+            <div className="rounded-[24px] bg-gradient-to-r from-[#DCF3FA] via-[#E8F2FF] to-[#FFF2E2] border border-[#9BD7F5] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="max-w-xl space-y-2.5">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#0C788E]">
+                  {t("CareerPath untuk Sekolah & Kampus", "CareerPath for Institutions")}
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#1F2633] tracking-tight">
+                  {t(
+                    "Pantau Kematangan Karier Lintas Angkatan dalam Satu Portal",
+                    "Track Cross-Cohort Career Readiness in One Institutional Portal"
+                  )}
+                </h2>
+                <p className="text-sm text-[#354052] leading-relaxed">
+                  {t(
+                    "Akses analitik agregat distribusi L1-L4, progres IDP, pemetaan kesenjangan keahlian mahasiswa, serta penugasan pembimbing BK dan dosen.",
+                    "Access aggregate L1-L4 maturity distributions, IDP completion tracking, competency gap insights, and advisor assignments."
+                  )}
+                </p>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#24262D] tracking-tight">
-                {t(
-                  "Pantau Kematangan Karier Lintas Angkatan dalam Satu Portal",
-                  "Track Cross-Cohort Career Readiness in One Institutional Portal"
-                )}
-              </h2>
-              <p className="text-sm text-[#2C313A] leading-relaxed">
-                {t(
-                  "Akses analitik agregat distribusi L1-L4, progres IDP, pemetaan kesenjangan keahlian mahasiswa, serta penugasan pembimbing BK dan dosen.",
-                  "Access aggregate L1-L4 maturity distributions, IDP completion tracking, competency gap insights, and advisor assignments."
-                )}
-              </p>
+              <Link
+                href={guardProtectedHref("/institution", isAuthenticated)}
+                className="group flutter-press shrink-0 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#FFF5EB] hover:-translate-y-0.5 border border-[#9BD7F5] px-6 py-3 text-xs font-bold text-[#0C7388] shadow-xs transition-all"
+              >
+                {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#C84D00]" />}
+                <span>{t("Buka Portal Institusi", "Open Institution Portal")}</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#0C788E] transition-transform group-hover:translate-x-1" />
+              </Link>
             </div>
-            <Link
-              href={guardProtectedHref("/institution", isAuthenticated)}
-              className="shrink-0 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#F6F7F9] border border-[#CFD3DB] px-6 py-3 text-xs font-bold text-[#24262D] transition-colors"
-            >
-              {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#0F7680]" />}
-              <span>{t("Buka Portal Institusi", "Open Institution Portal")}</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#0F7680]" />
-            </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* AI-ASSISTED + HUMAN MENTORING SHOWCASE */}
-      <section id="ai-mentoring" className="bg-white border-y border-[#E4E7EC] py-14 sm:py-20 scroll-mt-16">
+      <section id="ai-mentoring" className="bg-white border-y border-[#E4E7EC] py-14 sm:py-20 scroll-mt-16 overflow-x-clip">
         <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-5">
+            <Reveal variant="slide-left" className="lg:col-span-6 space-y-5">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#E0EEFA] border border-[#B0D8F9] px-3.5 py-1 text-xs font-bold text-[#0F7680]">
                 <MessageSquare className="h-3.5 w-3.5" />
                 <span>AI-Assisted Career Mentoring</span>
@@ -185,7 +188,7 @@ export function MentoringEcosystemCtaSection({
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   href={guardProtectedHref("/ai-mentor", isAuthenticated)}
-                  className="min-h-[44px] inline-flex items-center gap-2 rounded-[10px] bg-[#0F7680] hover:bg-[#0C6068] px-5 py-2.5 text-xs font-bold text-white transition-colors"
+                  className="flutter-press min-h-[44px] inline-flex items-center gap-2 rounded-full bg-[#0C788E] hover:bg-[#0A6375] hover:-translate-y-0.5 px-6 py-2.5 text-xs font-bold text-white transition-all"
                 >
                   {!isAuthenticated && <Lock className="h-3.5 w-3.5" />}
                   <Sparkles className="h-4 w-4" />
@@ -193,17 +196,17 @@ export function MentoringEcosystemCtaSection({
                 </Link>
                 <Link
                   href={guardProtectedHref("/mentoring", isAuthenticated)}
-                  className="min-h-[44px] inline-flex items-center gap-2 rounded-[10px] border border-[#CFD3DB] bg-white hover:bg-[#F2F5FA] px-5 py-2.5 text-xs font-bold text-[#24262D] transition-colors"
+                  className="flutter-press min-h-[44px] inline-flex items-center gap-2 rounded-full border border-[#C4D7E5] bg-white hover:bg-[#EDF6FB] hover:-translate-y-0.5 px-6 py-2.5 text-xs font-bold text-[#1F2633] transition-all"
                 >
-                  {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#0F7680]" />}
-                  <Users className="h-4 w-4 text-[#0F7680]" />
+                  {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#0C788E]" />}
+                  <Users className="h-4 w-4 text-[#1471D4]" />
                   <span>{t("Portal Human Mentoring", "Human Mentoring Portal")}</span>
                 </Link>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-6">
-              <div className="qwyse-flat-card p-3">
+            <Reveal variant="slide-right" delayMs={100} className="lg:col-span-6">
+              <div className="group qwyse-flat-card p-3">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px]">
                   <Image
                     src="/collaborative_mentoring_sofa.jpg"
@@ -213,60 +216,69 @@ export function MentoringEcosystemCtaSection({
                     )}
                     fill
                     sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {mentoringPillars.map((pillar) => {
+            {mentoringPillars.map((pillar, idx) => {
               const Icon = pillar.icon;
+              const chipBg = ["bg-[#0C788E]", "bg-[#1471D4]", "bg-[#C84D00]", "bg-[#0B6E5C]"][idx % 4];
               return (
-                <div
-                  key={pillar.title}
-                  className="rounded-2xl border border-[#E4E7EC] bg-[#F6F7F9] p-5 flex flex-col justify-between gap-4 hover:border-[#0F7680] transition-colors"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F7680] text-white">
-                      <Icon className="h-4 w-4" />
+                <Reveal key={pillar.title} variant="clip-up" delayMs={idx * 80}>
+                  <div className="group h-full rounded-2xl border border-[#D9E8F2] bg-[#F4FAFD] p-5 flex flex-col justify-between gap-4 hover:border-[#0C788E] hover:bg-white hover:-translate-y-1 transition-all">
+                    <div className="space-y-2.5">
+                      <div className={`flex h-9 w-9 items-center justify-center rounded-xl text-white transition-transform duration-300 group-hover:scale-110 ${chipBg}`}>
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <h3 className="text-sm font-bold text-[#1F2633]">{pillar.title}</h3>
+                      <p className="text-xs text-[#556277] leading-relaxed">{pillar.desc}</p>
                     </div>
-                    <h3 className="text-sm font-bold text-[#24262D]">{pillar.title}</h3>
-                    <p className="text-xs text-[#5E677B] leading-relaxed">{pillar.desc}</p>
-                  </div>
 
-                  <Link
-                    href={guardProtectedHref(pillar.href, isAuthenticated)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F7680] hover:underline"
-                  >
-                    {!isAuthenticated && <Lock className="h-3 w-3 shrink-0" />}
-                    <span>{pillar.cta}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
+                    <Link
+                      href={guardProtectedHref(pillar.href, isAuthenticated)}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0C788E] hover:underline"
+                    >
+                      {!isAuthenticated && <Lock className="h-3 w-3 shrink-0" />}
+                      <span>{pillar.cta}</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  </div>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* MULTI-STAKEHOLDER ECOSYSTEM (#F6F7F9) */}
-      <section id="ecosystem" className="bg-[#F6F7F9] py-14 sm:py-20 scroll-mt-16">
+      {/* MULTI-STAKEHOLDER ECOSYSTEM (#F4F9FC) */}
+      <section id="ecosystem" className="bg-[#F4F9FC] py-14 sm:py-20 scroll-mt-16">
         <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#CFD3DB] px-3.5 py-1 text-xs font-bold text-[#0F7680]">
-              <Building2 className="h-3.5 w-3.5" />
-              <span>{t("Ekosistem Pemangku Kepentingan", "Multi-Stakeholder Ecosystem")}</span>
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#24262D] tracking-tight">
-              {t("Satu Ekosistem Pendidikan & Dunia Kerja", "Built for Education & Career Ecosystems")}
-            </h2>
-          </div>
+          <Reveal variant="clip-up">
+            <div className="text-center max-w-2xl mx-auto space-y-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#9BD7F5] px-3.5 py-1 text-xs font-bold text-[#0C788E]">
+                <Building2 className="h-3.5 w-3.5" />
+                <span>{t("Ekosistem Pemangku Kepentingan", "Multi-Stakeholder Ecosystem")}</span>
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-bold text-[#1F2633] tracking-tight">
+                {t("Satu Ekosistem Pendidikan & Dunia Kerja", "Built for Education & Career Ecosystems")}
+              </h2>
+            </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {stakeholders.map((item) => {
+            {stakeholders.map((item, idx) => {
               const Icon = item.icon;
+              const chipTone = [
+                "bg-[#DCF3FA] text-[#0C788E]",
+                "bg-[#E8F0FE] text-[#1471D4]",
+                "bg-[#FFF1E3] text-[#C84D00]",
+                "bg-[#E2F6F1] text-[#0B6E5C]",
+                "bg-[#EBF0F7] text-[#0E2954]",
+              ][idx % 5];
               const target =
                 item.href === "/register"
                   ? isAuthenticated
@@ -274,101 +286,106 @@ export function MentoringEcosystemCtaSection({
                     : "/register"
                   : guardProtectedHref(item.href, isAuthenticated);
               return (
-                <div
-                  key={item.role}
-                  className="rounded-2xl border border-[#E4E7EC] bg-white p-5 flex flex-col justify-between gap-4 hover:border-[#0F7680] transition-colors"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E0EEFA] text-[#0F7680]">
-                      <Icon className="h-4 w-4" />
+                <Reveal key={item.role} variant="zoom-reveal" delayMs={idx * 70}>
+                  <div className="group h-full rounded-2xl border border-[#D9E8F2] bg-white p-5 flex flex-col justify-between gap-4 hover:border-[#0C788E] hover:-translate-y-1 transition-all">
+                    <div className="space-y-2.5">
+                      <div className={`flex h-9 w-9 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${chipTone}`}>
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <h3 className="text-sm font-bold text-[#1F2633]">{item.role}</h3>
+                      <p className="text-xs text-[#556277] leading-relaxed">{item.desc}</p>
                     </div>
-                    <h3 className="text-sm font-bold text-[#24262D]">{item.role}</h3>
-                    <p className="text-xs text-[#5E677B] leading-relaxed">{item.desc}</p>
-                  </div>
 
-                  <Link
-                    href={target}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F7680] hover:underline"
-                  >
-                    {!isAuthenticated && item.href !== "/register" && (
-                      <Lock className="h-3 w-3 shrink-0" />
-                    )}
-                    <span>
-                      {item.href === "/register" && isAuthenticated
-                        ? t("Buka Dashboard Peserta", "Open Student Dashboard")
-                        : item.linkText}
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
+                    <Link
+                      href={target}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0C788E] hover:underline"
+                    >
+                      {!isAuthenticated && item.href !== "/register" && (
+                        <Lock className="h-3 w-3 shrink-0" />
+                      )}
+                      <span>
+                        {item.href === "/register" && isAuthenticated
+                          ? t("Buka Dashboard Peserta", "Open Student Dashboard")
+                          : item.linkText}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  </div>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* FINAL CONVERSION BANNER (Ruangguru Teal -> Deep Navy #0A2540 + Orange CTA) */}
-      <section className="bg-[#F6F7F9] pb-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[1280px] mx-auto rounded-[24px] bg-gradient-to-br from-[#0F7680] via-[#13939E] to-[#0A2540] p-8 sm:p-14 text-white text-center space-y-6">
-          <div className="max-w-2xl mx-auto space-y-3">
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">
-              {t(
-                "Mulai Petakan Arah Kariermu Hari Ini",
-                "Take Control of Your Career Journey Today"
-              )}
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">
-              {t(
-                "Buat akun untuk mengikuti asesmen minat, melihat rekomendasi okupasi O*NET & KBJI, menyusun IDP, dan membangun Skill Passport tervalidasi.",
-                "Create an account to complete assessments, map O*NET & KBJI pathways, execute your IDP, and build a verified Skill Passport."
-              )}
-            </p>
-          </div>
+      {/* FINAL CONVERSION BANNER (Ruangguru Cobalt -> Azure -> Cyan-Teal Gradient + Orange Pill CTA) */}
+      <section className="bg-[#F4F9FC] pb-14 px-4 sm:px-6 lg:px-8">
+        <Reveal variant="perspective-lift">
+          <div className="relative overflow-hidden max-w-[1280px] mx-auto rounded-[24px] ruangguru-hero-bg p-8 sm:p-14 text-white text-center space-y-6 shadow-md">
+            <div
+              aria-hidden="true"
+              className="animate-sheenSweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+            />
+            <div className="relative max-w-2xl mx-auto space-y-3">
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                {t(
+                  "Mulai Petakan Arah Kariermu Hari Ini",
+                  "Take Control of Your Career Journey Today"
+                )}
+              </h2>
+              <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
+                {t(
+                  "Buat akun untuk mengikuti asesmen minat, melihat rekomendasi okupasi O*NET & KBJI, menyusun IDP, dan membangun Skill Passport tervalidasi.",
+                  "Create an account to complete assessments, map O*NET & KBJI pathways, execute your IDP, and build a verified Skill Passport."
+                )}
+              </p>
+            </div>
 
-          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-1">
-            {isAuthenticated ? (
-              <>
-                <Link
-                  href="/dashboard"
-                  className="min-h-[46px] px-7 py-3 rounded-[10px] bg-[#F26D0F] hover:bg-[#DF620B] text-[#0A2540] font-bold text-sm transition-colors inline-flex items-center gap-2"
-                >
-                  <span>{t("Lanjut ke Dashboard", "Go to Dashboard")}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/assessments"
-                  className="min-h-[46px] px-6 py-3 rounded-[10px] bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/30 transition-colors inline-flex items-center gap-2"
-                >
-                  <span>{t("Buka Asesmen Minat", "Open Assessments")}</span>
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/register"
-                  className="min-h-[46px] px-7 py-3 rounded-[10px] bg-[#F26D0F] hover:bg-[#DF620B] text-[#0A2540] font-bold text-sm transition-colors inline-flex items-center gap-2"
-                >
-                  <span>{t("Daftar Gratis Sekarang", "Register Free Now")}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/login"
-                  className="min-h-[46px] px-6 py-3 rounded-[10px] bg-white text-[#24262D] hover:bg-[#F2F5FA] font-bold text-sm transition-colors inline-flex items-center gap-2"
-                >
-                  <LogIn className="h-4 w-4 text-[#0F7680]" />
-                  <span>{t("Masuk ke Akun", "Sign In")}</span>
-                </Link>
-                <Link
-                  href={guardProtectedHref("/assessments", isAuthenticated)}
-                  className="min-h-[46px] px-6 py-3 rounded-[10px] bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/30 transition-colors inline-flex items-center gap-2"
-                >
-                  <Lock className="h-3.5 w-3.5" />
-                  <span>{t("Asesmen Minat", "Interest Assessments")}</span>
-                </Link>
-              </>
-            )}
+            <div className="relative flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-1">
+              {isAuthenticated ? (
+                <>
+                  <Link
+                    href="/dashboard"
+                    className="group flutter-press min-h-[46px] px-7 py-3 rounded-full bg-[#C84D00] hover:bg-[#AE4200] hover:-translate-y-0.5 text-white font-extrabold text-sm ring-2 ring-[#FF9E44]/40 transition-all inline-flex items-center gap-2"
+                  >
+                    <span>{t("Lanjut ke Dashboard", "Go to Dashboard")}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <Link
+                    href="/assessments"
+                    className="flutter-press min-h-[46px] px-6 py-3 rounded-full bg-white text-[#0C7388] hover:bg-[#FFF5EB] hover:-translate-y-0.5 font-bold text-sm transition-all inline-flex items-center gap-2"
+                  >
+                    <span>{t("Buka Asesmen Minat", "Open Assessments")}</span>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/register"
+                    className="group flutter-press min-h-[46px] px-7 py-3 rounded-full bg-[#C84D00] hover:bg-[#AE4200] hover:-translate-y-0.5 text-white font-extrabold text-sm ring-2 ring-[#FF9E44]/40 transition-all inline-flex items-center gap-2"
+                  >
+                    <span>{t("Daftar Gratis Sekarang", "Register Free Now")}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <Link
+                    href="/login"
+                    className="flutter-press min-h-[46px] px-6 py-3 rounded-full bg-white text-[#0C7388] hover:bg-[#FFF5EB] hover:-translate-y-0.5 font-bold text-sm transition-all inline-flex items-center gap-2"
+                  >
+                    <LogIn className="h-4 w-4 text-[#0C788E]" />
+                    <span>{t("Masuk ke Akun", "Sign In")}</span>
+                  </Link>
+                  <Link
+                    href={guardProtectedHref("/assessments", isAuthenticated)}
+                    className="flutter-press min-h-[46px] px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 hover:-translate-y-0.5 text-white font-bold text-sm border border-white/40 transition-all inline-flex items-center gap-2"
+                  >
+                    <Lock className="h-3.5 w-3.5 text-[#FFE07D]" />
+                    <span>{t("Asesmen Minat", "Interest Assessments")}</span>
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

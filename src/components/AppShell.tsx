@@ -267,60 +267,60 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   // =========================================================
   if (isPublicPage) {
     return (
-      <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#F6F7F9] text-[#24262D] font-sans antialiased">
-        {/* Qwyse-inspired flat sticky 64px top bar (solid white, hairline border, zero blur) */}
-        <header className="sticky top-0 z-40 w-full max-w-full border-b border-[#E4E7EC] bg-white px-4 sm:px-6 lg:px-8 flutter-top-bar">
+      <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#F4F9FC] text-[#1F2633] font-sans antialiased">
+        {/* Ruangguru cyan-teal top bar carrying Qwyse clean single-row navigation */}
+        <header className="sticky top-0 z-40 w-full max-w-full ruangguru-topbar-bg border-b border-white/20 px-4 sm:px-6 lg:px-8 flutter-top-bar shadow-xs">
           <div className="max-w-[1280px] mx-auto h-16 flex items-center justify-between gap-4">
             {/* Left: Brand Logo */}
             <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-              <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-[#0F7680] text-white transition-colors group-hover:bg-[#0C6068] shrink-0">
+              <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-white text-[#0C7388] transition-transform group-hover:scale-105 shrink-0 shadow-xs">
                 <Compass className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div className="flex flex-col">
-                <span className="text-lg sm:text-xl font-bold tracking-tight text-[#24262D]">
-                  Career<span className="text-[#0F7680]">Path.</span>
+                <span className="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+                  Career<span className="text-[#FFE07D]">Path.</span>
                 </span>
-                <span className="hidden sm:block text-[9px] sm:text-[10px] font-semibold text-[#5E677B] -mt-1 tracking-wider uppercase">
+                <span className="hidden sm:block text-[9px] sm:text-[10px] font-semibold text-white/90 -mt-1 tracking-wider uppercase">
                   AI-Assisted Mentoring
                 </span>
               </div>
             </Link>
 
-            {/* Center: Qwyse-style horizontal nav links */}
+            {/* Center: Qwyse-style horizontal nav links in Ruangguru white tone */}
             <nav
-              className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#2C313A]"
+              className="hidden lg:flex items-center gap-6 text-sm font-semibold text-white/95"
               aria-label={t("Navigasi Utama", "Primary Navigation")}
             >
               <Link
                 href="/#home"
-                className={`py-2 hover:text-[#0F7680] transition-colors ${
-                  pathname === "/" ? "text-[#0F7680] font-semibold" : ""
+                className={`py-2 hover:text-[#FFE07D] transition-colors ${
+                  pathname === "/" ? "text-white font-bold underline decoration-[#FFE07D] decoration-2 underline-offset-4" : ""
                 }`}
               >
                 {t("Beranda", "Home")}
               </Link>
-              <Link href="/#about" className="py-2 hover:text-[#0F7680] transition-colors">
+              <Link href="/#about" className="py-2 hover:text-[#FFE07D] transition-colors">
                 {t("Tentang", "About")}
               </Link>
-              <Link href="/#career-journey" className="py-2 hover:text-[#0F7680] transition-colors">
+              <Link href="/#career-journey" className="py-2 hover:text-[#FFE07D] transition-colors">
                 {t("Kematangan Karier", "Career Journey")}
               </Link>
-              <Link href="/#features" className="py-2 hover:text-[#0F7680] transition-colors">
+              <Link href="/#features" className="py-2 hover:text-[#FFE07D] transition-colors">
                 {t("Fitur", "Features")}
               </Link>
-              <Link href="/#ai-mentoring" className="py-2 hover:text-[#0F7680] transition-colors">
+              <Link href="/#ai-mentoring" className="py-2 hover:text-[#FFE07D] transition-colors">
                 {t("Mentoring", "Mentoring")}
               </Link>
               <Link
                 href={guardProtectedHref("/career-map", Boolean(currentUser))}
-                className="py-2 hover:text-[#0F7680] transition-colors inline-flex items-center gap-1"
+                className="py-2 hover:text-[#FFE07D] transition-colors inline-flex items-center gap-1"
               >
-                {!currentUser && <Lock className="h-3.5 w-3.5 text-[#0F7680]" />}
+                {!currentUser && <Lock className="h-3.5 w-3.5 text-[#FFE07D]" />}
                 <span>{t("Peta Karier", "Career Map")}</span>
               </Link>
               <Link
                 href="/#ecosystem"
-                className="py-2 font-semibold text-[#24262D] underline decoration-[#F26D0F] decoration-2 underline-offset-4 hover:text-[#0F7680] transition-colors"
+                className="py-2 font-bold text-white underline decoration-[#FF9E44] decoration-2 underline-offset-4 hover:text-[#FFE07D] transition-colors"
               >
                 {t("Untuk Institusi", "Higher Ed")}
               </Link>
@@ -328,14 +328,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
             {/* Right: Language Pill, Auth Actions & Mobile Hamburger */}
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-              <div className="flex items-center p-0.5 rounded-[8px] bg-[#F2F5FA] border border-[#CFD3DB] shrink-0">
+              <div className="flex items-center p-0.5 rounded-[8px] bg-white/15 border border-white/30 shrink-0">
                 <button
                   type="button"
                   onClick={() => setLanguage("id")}
                   className={`px-2 py-1 rounded-[6px] transition-all text-[11px] font-bold cursor-pointer ${
                     language === "id"
-                      ? "bg-white text-[#0F7680]"
-                      : "text-[#5E677B] hover:text-[#24262D]"
+                      ? "bg-white text-[#0C7388]"
+                      : "text-white hover:bg-white/15"
                   }`}
                   title="Bahasa Indonesia"
                   aria-label="Ubah ke Bahasa Indonesia"
@@ -347,8 +347,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   onClick={() => setLanguage("en")}
                   className={`px-2 py-1 rounded-[6px] transition-all text-[11px] font-bold cursor-pointer ${
                     language === "en"
-                      ? "bg-white text-[#0F7680]"
-                      : "text-[#5E677B] hover:text-[#24262D]"
+                      ? "bg-white text-[#0C7388]"
+                      : "text-white hover:bg-white/15"
                   }`}
                   title="English"
                   aria-label="Switch to English"
@@ -357,7 +357,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 </button>
               </div>
 
-              {/* Desktop Auth Buttons */}
+              {/* Desktop Auth Buttons (Ruangguru Halo White Pill CTA) */}
               {currentUser ? (
                 <div className="hidden sm:flex items-center gap-2">
                   <Link
@@ -370,7 +370,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                         ? "/mentoring"
                         : "/dashboard"
                     }
-                    className="min-h-[38px] flex items-center gap-1.5 px-4 py-1.5 rounded-[8px] bg-[#0F7680] hover:bg-[#0C6068] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                    className="min-h-[38px] flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white hover:bg-[#E2F4FC] text-[#0C7388] text-xs font-extrabold ring-4 ring-white/25 transition-all cursor-pointer"
                   >
                     <CuteStudentAvatar className="w-4 h-4" showBadge={false} />
                     <span>{t("Dashboard", "Dashboard")}</span>
@@ -380,7 +380,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="p-2 text-[#5E677B] hover:text-[#0F7680] hover:bg-[#E0EEFA] rounded-[8px] transition-colors cursor-pointer"
+                    className="p-2 text-white hover:bg-white/15 rounded-[8px] transition-colors cursor-pointer"
                     title={t("Keluar Akun", "Sign Out")}
                     aria-label={t("Keluar Akun", "Sign Out")}
                   >
@@ -391,14 +391,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <div className="hidden sm:flex items-center gap-3">
                   <Link
                     href="/login"
-                    className="px-3 py-1.5 rounded-[8px] text-xs font-semibold text-[#2C313A] hover:text-[#0F7680] hover:bg-[#F2F5FA] transition-colors flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-full text-xs font-bold text-white hover:bg-white/15 transition-colors flex items-center gap-1.5"
                   >
-                    <LogIn className="w-3.5 h-3.5 text-[#5E677B]" />
+                    <LogIn className="w-3.5 h-3.5 text-[#FFE07D]" />
                     <span>{t("Masuk", "Sign In")}</span>
                   </Link>
                   <Link
                     href="/register"
-                    className="min-h-[38px] px-4 py-1.5 rounded-[8px] bg-[#0F7680] hover:bg-[#0C6068] text-white text-xs font-bold shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-[38px] px-5 py-1.5 rounded-full bg-white hover:bg-[#FFF5EB] text-[#0C7388] text-xs font-extrabold ring-4 ring-white/25 transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>{t("Daftar Gratis", "Get Started Free")}</span>
                   </Link>
@@ -409,10 +409,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setPublicMobileMenuOpen(true)}
-                className="lg:hidden w-10 h-10 rounded-[8px] bg-[#F2F5FA] border border-[#CFD3DB] flex items-center justify-center text-[#24262D] hover:bg-[#E0EEFA] transition-colors cursor-pointer shrink-0"
+                className="lg:hidden w-10 h-10 rounded-[10px] bg-white/15 border border-white/30 flex items-center justify-center text-white hover:bg-white/25 transition-colors cursor-pointer shrink-0"
                 aria-label="Open navigation menu"
               >
-                <Menu className="h-5 w-5 text-[#0F7680]" />
+                <Menu className="h-5 w-5 text-white" />
               </button>
             </div>
           </div>

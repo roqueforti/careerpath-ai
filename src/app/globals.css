@@ -8,21 +8,22 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #F6F7F9;
-  --foreground: #24262D;
-  --primary: #0F7680;
-  --primary-hover: #0C6068;
-  --primary-light: #E0EEFA;
-  --secondary: #0A2540;
-  --accent: #C94E00;
-  --accent-bright: #F26D0F;
-  --sky-active: #1480D8;
-  --aqua-tint: #DEF3F5;
+  --background: #F4F9FC;
+  --foreground: #1F2633;
+  --primary: #0C788E;
+  --primary-hover: #0A6375;
+  --primary-light: #E2F4FC;
+  --secondary: #0E2954;
+  --accent: #C84D00;
+  --accent-bright: #F2761B;
+  --sky-active: #1471D4;
+  --cobalt-hero: #2750D6;
+  --aqua-tint: #DCF3FA;
   --card-bg: #FFFFFF;
-  --card-border: #E4E7EC;
-  --control-border: #CFD3DB;
-  --muted: #5E677B;
-  --muted-light: #F2F5FA;
+  --card-border: #D9E8F2;
+  --control-border: #C4D7E5;
+  --muted: #556277;
+  --muted-light: #EDF6FB;
 }
 
 .dark {
@@ -41,6 +42,10 @@
   --control-border: #2B425E;
   --muted: #94A3B8;
   --muted-light: #0A192B;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -123,19 +128,31 @@ h1, h2, h3, h4, h5, h6 {
   background-color: #0E293D;
 }
 
-/* Qwyse-inspired architectural 80px grid showcase backdrop tinted in Ruangguru sky-aqua */
+/* Qwyse-inspired architectural 80px grid showcase backdrop tinted in Ruangguru cyan-sky */
 .qwyse-showcase-grid {
-  background-color: #E0EEFA;
+  background-color: #E3F4FC;
   background-image:
-    linear-gradient(to right, rgba(19, 147, 158, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(19, 147, 158, 0.12) 1px, transparent 1px);
+    linear-gradient(to right, rgba(20, 113, 212, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 120, 142, 0.12) 1px, transparent 1px);
   background-size: 80px 80px;
+}
+
+/* Ruangguru Hero Cobalt -> Azure -> Cyan-Teal atmospheric backdrop */
+.ruangguru-hero-bg {
+  background-color: #0E7499;
+  background-image: linear-gradient(112deg, #2750D6 0%, #1471D4 46%, #0F7E99 78%, #0C7388 100%);
+}
+
+/* Ruangguru Header Cyan-Teal gradient bar matching reference tone */
+.ruangguru-topbar-bg {
+  background-color: #0E7E94;
+  background-image: linear-gradient(90deg, #0C7388 0%, #0F8198 52%, #0C788E 100%);
 }
 
 /* Flat editorial card token matching Qwyse 24px split containers */
 .qwyse-flat-card {
   background: #FFFFFF;
-  border: 1px solid #E4E7EC;
+  border: 1px solid #D9E8F2;
   border-radius: 24px;
   box-shadow: none;
 }
@@ -235,4 +252,88 @@ button, a, input, select {
 
 .animate-slideInLeft {
   animation: slideInLeft 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Landing Page Varied Motion Keyframes */
+@keyframes heroSettle {
+  0% {
+    opacity: 0.01;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stageSwitch {
+  0% {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.24;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ribbonDraw {
+  from {
+    stroke-dashoffset: 680;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-heroSettle {
+  animation: heroSettle 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-stageSwitch {
+  animation: stageSwitch 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sheenSweep {
+  animation: sheenSweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.25s 1 both;
+}
+
+.animate-ribbonDraw {
+  stroke-dasharray: 680;
+  stroke-dashoffset: 680;
+  animation: ribbonDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-heroSettle,
+  .animate-stageSwitch,
+  .animate-sheenSweep,
+  .animate-ribbonDraw,
+  .animate-fadeIn,
+  .animate-scaleUp,
+  .animate-slideInLeft {
+    animation: none !important;
+    transition: none !important;
+  }
+  .animate-ribbonDraw {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
 }
