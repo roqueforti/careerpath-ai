@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Compass,
@@ -75,6 +75,18 @@ export default function CareerExplorerGraph({
   const [activeBranch, setActiveBranch] = useState<string>("se");
   const [authModalNext, setAuthModalNext] = useState<string | null>(null);
   const [canvasRef, canvasVisible] = useInViewOnce(0.15);
+
+  useEffect(() => {
+    if (!selectedNode && !authModalNext) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        if (authModalNext) setAuthModalNext(null);
+        else if (selectedNode) setSelectedNode(null);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedNode, authModalNext]);
 
   function openNodeOrAuth(node: CareerNodeDetail, nextPath = "/career-map") {
     if (requireAuthForInteraction) {
@@ -250,9 +262,9 @@ export default function CareerExplorerGraph({
       {/* ========================================================= */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950">
+          <h4 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950">
             Start exploring career paths!
-          </h1>
+          </h4>
           <p className="text-xs sm:text-sm text-[#5E677B] mt-1 font-medium">
             Suggestions based on your preferences · Holland RIASEC:{" "}
             <span className="font-bold text-[#0F7680]">Investigative (I) · Enterprising (E) · Realistic (R)</span>
@@ -802,7 +814,12 @@ export default function CareerExplorerGraph({
       {/* 3. INTERACTIVE DETAIL DRAWER / MODAL                      */}
       {/* ========================================================= */}
       {selectedNode && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/40 backdrop-blur-xs animate-fadeIn">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/40 backdrop-blur-xs animate-fadeIn"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="career-node-modal-title"
+        >
           <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-zinc-200 p-6 sm:p-8 shadow-2xl space-y-6 animate-scaleUp">
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-zinc-100 pb-4">
@@ -815,7 +832,7 @@ export default function CareerExplorerGraph({
                     {selectedNode.onetCode}
                   </span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-black text-zinc-950 mt-1">
+                <h2 id="career-node-modal-title" className="text-xl sm:text-2xl font-black text-zinc-950 mt-1">
                   {selectedNode.title}
                 </h2>
                 <p className="text-xs text-zinc-500 font-medium">
@@ -938,15 +955,20 @@ export default function CareerExplorerGraph({
       {/* 4. AUTHENTICATION GATE MODAL (PUBLIC LANDING INTERACTION)  */}
       {/* ========================================================= */}
       {authModalNext && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A2540]/50 backdrop-blur-xs">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A2540]/50 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="career-auth-modal-title"
+        >
           <div className="w-full max-w-md rounded-2xl bg-white border border-[#E4E7EC] p-6 shadow-2xl space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0EEFA] text-[#0F7680] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DCF3FA] text-[#085E70] shrink-0">
                   <Lock className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#24262D]">
+                  <h3 id="career-auth-modal-title" className="text-base font-bold text-[#24262D]">
                     Masuk Akun Diperlukan
                   </h3>
                   <p className="text-xs text-[#5E677B]">
