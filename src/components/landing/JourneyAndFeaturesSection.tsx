@@ -2,28 +2,12 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  Target,
-  GraduationCap,
-  FileCheck,
-  Briefcase,
-  ChevronRight,
-  ArrowRight,
-  TrendingUp,
-  Workflow,
-  Map,
-  Lock,
-  CheckCircle2,
-} from "lucide-react";
+import { Lock } from "lucide-react";
 import CareerExplorerGraph from "@/components/CareerExplorerGraph";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
 import type { PublicOccupationPreview } from "@/lib/services/public-content.service";
-import {
-  Reveal,
-  AnimatedBarFill,
-  AnimatedCounter,
-} from "@/components/landing/MotionPrimitives";
+import { AnimatedBarFill } from "@/components/landing/MotionPrimitives";
 
 export function JourneyAndFeaturesSection({
   featuredOccupations,
@@ -33,382 +17,404 @@ export function JourneyAndFeaturesSection({
   isAuthenticated?: boolean;
 }) {
   const { t } = useLanguage();
+  const [activeTab, setActiveTab] = useState<"assess" | "map" | "develop" | "prove" | "match">("assess");
   const [selectedLevel, setSelectedLevel] = useState<"L1" | "L2" | "L3" | "L4">("L1");
-  const [activeFeatureTab, setActiveFeatureTab] = useState<string>("assess");
+
+  const modules = [
+    {
+      id: "assess" as const,
+      code: "01",
+      tabLabel: t("01. Assess", "01. Assess"),
+      title: t("Asesmen Minat & Potensi Holland RIASEC", "Holland RIASEC Interest & Potential Assessment"),
+      summary: t(
+        "Ukur kecenderungan 6 dimensi minat (Realistic, Investigative, Artistic, Social, Enterprising, Conventional) secara deterministik dengan penyimpanan progres otomatis.",
+        "Measure 6 RIASEC dimensions deterministically with automatic answer saving and full history per account."
+      ),
+      bullets: [
+        t("Kuesioner terstruktur sesuai standar instrumen psikometri.", "Structured inventory built on documented psychometric scoring rules."),
+        t("Simpan jawaban bertahap dan lanjutkan kapan saja sebelum finalisasi.", "Save partial progress and resume anytime before final submission."),
+        t("Skor langsung terhubung sebagai input kalkulasi rekomendasi di MAP.", "Completed scores feed directly into MAP career matching."),
+      ],
+      href: "/assessments",
+      cta: t("Buka Modul Assess", "Open Assess Module"),
+    },
+    {
+      id: "map" as const,
+      code: "02",
+      tabLabel: t("02. Map", "02. Map"),
+      title: t("Pemetaan Okupasi O*NET v31.0 & KBJI", "O*NET v31.0 & KBJI Occupation Mapping"),
+      summary: t(
+        "Bandingkan kecocokan profesi dan jalur studi lengkap dengan alasan skor, rentang kompensasi pasar, dan kompetensi prasyarat.",
+        "Compare compatible careers and study routes complete with match explanations, salary ranges, and required skills."
+      ),
+      bullets: [
+        t("Rekomendasi beralasan berdasarkan profil RIASEC, pendidikan, dan keahlian.", "Explainable recommendations anchored in RIASEC, education, and skills."),
+        t("Bandingkan beberapa target karier sebelum menetapkan tujuan utama.", "Compare multiple occupation options side-by-side before setting a goal."),
+        t("Target terpilih otomatis memicu analisis gap kompetensi di DEVELOP.", "Selected career goals automatically initialize skill-gap checks in DEVELOP."),
+      ],
+      href: "/career-map",
+      cta: t("Buka Peta Karier", "Open Career Map"),
+    },
+    {
+      id: "develop" as const,
+      code: "03",
+      tabLabel: t("03. Develop", "03. Develop"),
+      title: t("Analisis Skill Gap & Individual Development Plan", "Skill Gap Analysis & Individual Development Plan"),
+      summary: t(
+        "Terjemahkan selisih kompetensi saat ini terhadap profesi target menjadi milestone latihan dan jadwal belajar terukur.",
+        "Turn the gap between current skills and target occupation standards into dated milestones and learning tasks."
+      ),
+      bullets: [
+        t("Hitung celah keahlian langsung dari target karier yang disimpan.", "Compute competency gaps directly against saved target careers."),
+        t("Kelola aktivitas belajar, tenggat waktu, dan persentase progres IDP.", "Track learning activities, deadlines, and completion percentages."),
+        t("Kirim bukti penyelesaian aktivitas langsung ke portofolio PROVE.", "Link completed activity deliverables directly into PROVE."),
+      ],
+      href: "/development-plans",
+      cta: t("Kelola Rencana IDP", "Manage IDP Plans"),
+    },
+    {
+      id: "prove" as const,
+      code: "04",
+      tabLabel: t("04. Prove", "04. Prove"),
+      title: t("Portofolio Bukti & Digital Skill Passport", "Evidence Portfolio & Digital Skill Passport"),
+      summary: t(
+        "Dokumentasikan proyek, sertifikat, dan peran Anda dalam penyimpanan terproteksi untuk ditinjau mentor.",
+        "Store projects, certificates, and role descriptions in access-controlled storage ready for mentor verification."
+      ),
+      bullets: [
+        t("Unggah dokumen bukti dengan validasi tipe berkas dan kepemilikan akun.", "Upload artifacts with MIME/size validation and strict account ownership checks."),
+        t("Petakan setiap artefak karya ke kompetensi spesifik yang dikuasai.", "Bind each uploaded work sample to explicit competencies."),
+        t("Hasilkan ringkasan Skill Passport yang dibaca oleh mesin pencocokan MATCH.", "Generate a verifiable Skill Passport consumed by MATCH eligibility scoring."),
+      ],
+      href: "/portfolio",
+      cta: t("Buka Skill Passport", "Open Skill Passport"),
+    },
+    {
+      id: "match" as const,
+      code: "05",
+      tabLabel: t("05. Match", "05. Match"),
+      title: t("Pencocokan Magang, Beasiswa & Karier Transparan", "Transparent Internship, Scholarship & Job Matching"),
+      summary: t(
+        "Evaluasi peluang berdasarkan 4 komponen bobot terbuka, lengkap dengan daftar persyaratan yang belum terpenuhi.",
+        "Score opportunities using 4 explicit deterministic weights alongside clear lists of missing qualifications."
+      ),
+      bullets: [
+        t("Bobot baku: 45% bukti kompetensi, 25% jenjang, 20% target MAP, 10% portofolio.", "Fixed formula: 45% verified skills, 25% education fit, 20% MAP goal, 10% portfolio."),
+        t("Filter peluang berdasarkan kategori magang, beasiswa, atau lowongan kerja.", "Filter opportunities by internship, scholarship, or full-time role."),
+        t("Simpan peluang target dan ikuti tautan pendaftaran resminya.", "Bookmark target openings and jump directly to official application links."),
+      ],
+      href: "/opportunities",
+      cta: t("Jelajahi Peluang Match", "Explore Match Module"),
+    },
+  ];
+
+  const currentModule = modules.find((m) => m.id === activeTab) ?? modules[0];
 
   const journeyStages = [
     {
       code: "L1" as const,
       stage: "EXPLORE",
       audience: "SMP / MTs",
-      focus: t("Minat, potensi, pengenalan profesi", "Interests, potential, profession discovery"),
-      evidence: t(
-        "Penyelesaian asesmen minat awal & eksplorasi ragam profesi",
-        "Completion of baseline interest assessment & career exploration"
-      ),
-      badgeClass: "bg-[#FAF4E0] text-[#9A4200] border-[#F9CBAB]",
+      focus: t("Pengenalan minat, bakat dasar, dan ragam profesi.", "Interest discovery, early potential, and career awareness."),
+      evidence: t("Menyelesaikan asesmen minat awal dan menandai bidang profesi diminati.", "Completed baseline interest assessment and saved exploratory roles."),
       actionHref: "/assessments",
-      actionLabel: t("Mulai Eksplorasi Asesmen", "Start Exploration Assessment"),
+      actionLabel: t("Mulai Asesmen L1", "Start L1 Assessment"),
     },
     {
       code: "L2" as const,
       stage: "PLAN",
       audience: "SMA / SMK / MA",
-      focus: t("Pilihan studi lanjut & target karier", "Study pathway selection & career target"),
-      evidence: t(
-        "Penetapan target profesi di MAP & rencana belajar awal",
-        "Target occupation selection in MAP & initial study plan"
-      ),
-      badgeClass: "bg-[#DCF3FA] text-[#085E70] border-[#9BD7F5]",
+      focus: t("Pemilihan jalur studi lanjut dan sasaran profesi.", "Further study pathway choice and initial career target."),
+      evidence: t("Menetapkan target okupasi pada MAP dan menyusun rencana belajar awal.", "Saved target occupation in MAP and drafted initial study goals."),
       actionHref: "/career-map",
-      actionLabel: t("Susun Target di Peta Karier", "Plan Target in Career Map"),
+      actionLabel: t("Susun Target L2", "Set L2 Target"),
     },
     {
       code: "L3" as const,
       stage: "DEVELOP",
       audience: t("Mahasiswa", "University Students"),
-      focus: t("Skill gap, proyek terapan, & magang", "Skill gaps, applied projects, & internships"),
-      evidence: t(
-        "Progres milestone IDP aktif & dokumentasi karya proyek",
-        "Active IDP milestone progress & documented project artifacts"
-      ),
-      badgeClass: "bg-[#E2F6F1] text-[#085E70] border-[#8EC8F8]",
+      focus: t("Penutupan skill gap, proyek terapan, dan pengalaman magang.", "Closing skill gaps via applied projects and internships."),
+      evidence: t("Menjalankan milestone IDP aktif serta mendokumentasikan artefak proyek.", "Active IDP milestone execution with documented project evidence."),
       actionHref: "/development-plans",
-      actionLabel: t("Kelola Rencana Aksi (IDP)", "Manage Development Plan (IDP)"),
+      actionLabel: t("Kelola IDP L3", "Manage L3 IDP"),
     },
     {
       code: "L4" as const,
       stage: "TRANSITION",
       audience: t("Mahasiswa Akhir", "Final-Year Students"),
-      focus: t("Portofolio tervalidasi, seleksi, & kesiapan kerja", "Validated portfolio, selection, & work readiness"),
-      evidence: t(
-        "Skill Passport tervalidasi mentor & pencocokan peluang MATCH",
-        "Mentor-validated Skill Passport & MATCH opportunity eligibility"
-      ),
-      badgeClass: "bg-[#E5F6E5] text-[#146B3A] border-[#9FD9A5]",
+      focus: t("Validasi Skill Passport, seleksi karier, dan kesiapan kerja.", "Skill Passport verification, selection, and job transition."),
+      evidence: t("Portofolio tervalidasi mentor dan pencocokan aktif peluang MATCH.", "Mentor-verified portfolio and active MATCH opportunity alignment."),
       actionHref: "/portfolio",
-      actionLabel: t("Buka Digital Skill Passport", "Open Digital Skill Passport"),
+      actionLabel: t("Buka Passport L4", "Open L4 Passport"),
     },
   ];
 
-  const activeStage =
-    journeyStages.find((item) => item.code === selectedLevel) ?? journeyStages[0];
-
-  const anchorTabs = [
-    { id: "assess", label: t("01. Asesmen Minat", "01. ASSESS"), href: "#assess" },
-    { id: "map", label: t("02. Peta Karier", "02. MAP"), href: "#map" },
-    { id: "develop", label: t("03. Rencana IDP", "03. DEVELOP"), href: "#develop" },
-    { id: "prove", label: t("04. Skill Passport", "04. PROVE"), href: "#prove" },
-    { id: "match", label: t("05. Peluang Match", "05. MATCH"), href: "#match" },
-  ];
-
-  const miniFrames = [
-    { label: "ASSESS", code: "RIASEC", accentBg: "bg-[#DCF3FA]", accentBar: "bg-[#0C788E]" },
-    { label: "MAP", code: "O*NET", accentBg: "bg-[#E8F0FE]", accentBar: "bg-[#1471D4]" },
-    { label: "DEVELOP", code: "IDP", accentBg: "bg-[#FFF1E3]", accentBar: "bg-[#C84D00]" },
-    { label: "PROVE", code: "PASSPORT", accentBg: "bg-[#E2F6F1]", accentBar: "bg-[#0B6E5C]" },
-    { label: "MATCH", code: "CAREER FIT", accentBg: "bg-[#EEF4FF]", accentBar: "bg-[#2750D6]" },
-  ];
+  const activeStage = journeyStages.find((s) => s.code === selectedLevel) ?? journeyStages[0];
 
   return (
     <>
-      {/* 4. QWYSE OVERVIEW STRIP + MINIATURE CSS FRAMES + ANCHOR TAB BAR */}
-      <section className="bg-white border-y border-[#E4E7EC] pt-14 sm:pt-20 scroll-mt-16" id="features">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
-          <Reveal variant="clip-up">
-            <div className="space-y-3 max-w-3xl mx-auto">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#9BD7F5] bg-[#DCF3FA] px-3.5 py-1 text-xs font-bold text-[#085E70]">
-                <Workflow className="h-3.5 w-3.5" />
-                <span>{t("Arsitektur 5 Modul CareerPath", "5 Core CareerPath Modules")}</span>
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-bold text-[#24262D] tracking-tight">
-                {t(
-                  "Dari Pengenalan Minat hingga Validasi Bukti Kompetensi",
-                  "From Interest Discovery to Verified Competency Proof"
-                )}
+      {/* Hidden anchor targets for clean direct URL jumps (#assess, #develop, #prove, #match) */}
+      <div id="assess" className="sr-only" />
+      <div id="develop" className="sr-only" />
+      <div id="prove" className="sr-only" />
+      <div id="match" className="sr-only" />
+
+      {/* 4. 5-MODULE EDITORIAL WORKBENCH (#features) */}
+      <section id="features" className="bg-[#F5F9FC] border-b border-[#D8E4EE] py-14 sm:py-18 scroll-mt-16">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <h2 className="text-2xl sm:text-4xl font-bold text-[#182230] tracking-tight">
+                {t("Lima tahap dalam satu siklus karier", "Five modules in one connected workflow")}
               </h2>
-              <p className="text-sm sm:text-base text-[#5E677B] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#4A5568]">
                 {t(
-                  "Setiap modul bekerja dalam satu siklus tertutup yang saling terhubung: hasil asesmen membentuk peta karier, mengarahkan rencana IDP, mendokumentasikan portofolio, hingga mencocokkan peluang nyata.",
-                  "All five modules operate as one closed loop: assessment results drive career mapping, generate development plans, collect verified artifacts, and unlock eligible opportunities."
+                  "Pilih setiap tahap untuk melihat cara data asesmen mengalir menjadi bukti kesiapan kerja.",
+                  "Select each stage to inspect how assessment outputs flow into verified career readiness."
                 )}
               </p>
             </div>
-          </Reveal>
-
-          {/* 5 Miniature CSS-drawn screen thumbnails matching the 5 modules */}
-          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-9 py-2">
-            {miniFrames.map((frame, idx) => (
-              <Reveal key={frame.label} variant="zoom-reveal" delayMs={idx * 75}>
-                <div className="group flex flex-col items-center gap-2 cursor-default">
-                  <div className="relative transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:-rotate-1">
-                    <div className={`w-[86px] h-[58px] rounded-[6px] border-[3px] border-[#2C313A] ${frame.accentBg} p-1.5 flex flex-col justify-between`}>
-                      <div className={`h-1.5 w-8 group-hover:w-12 rounded-xs transition-all duration-300 ${frame.accentBar}`} />
-                      <div className="space-y-1">
-                        <div className="h-1 w-full rounded-xs bg-white/90" />
-                        <div className="h-1 w-4/5 group-hover:w-full rounded-xs bg-white/80 transition-all duration-300" />
-                      </div>
-                      <div className="text-[8px] font-bold tracking-wider text-[#24262D] text-right">
-                        {frame.code}
-                      </div>
-                    </div>
-                    <div className="mx-auto w-24 h-1.5 rounded-b-sm bg-[#CFD3DB]" />
-                  </div>
-                  <span className="text-[11px] font-bold text-[#2C313A] group-hover:text-[#085E70] transition-colors">
-                    {frame.label}
-                  </span>
-                </div>
-              </Reveal>
-            ))}
           </div>
 
-          {/* Anchor-Linked Segmented Tab Strip (scroll-clean on mobile, equal 5-col on sm+) */}
-          <div className="pt-2">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#556277] mb-3">
-              {t("Jelajahi Fitur CareerPath", "Explore CareerPath Features")}
-            </p>
-            <div className="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-5 items-stretch rounded-t-[12px] border border-b-0 border-[#D9E8F2] bg-[#EDF6FB]">
-              {anchorTabs.map((tab) => {
-                const active = activeFeatureTab === tab.id;
+          {/* Horizontal Tab Selector */}
+          <div className="border-b border-[#D8E4EE]">
+            <div className="flex overflow-x-auto no-scrollbar gap-2 sm:grid sm:grid-cols-5 sm:gap-0">
+              {modules.map((mod) => {
+                const selected = activeTab === mod.id;
                 return (
-                  <a
-                    key={tab.id}
-                    href={tab.href}
-                    onClick={() => setActiveFeatureTab(tab.id)}
-                    className={`whitespace-nowrap shrink-0 px-4 sm:px-3 py-3 text-xs font-bold text-center transition-colors border-b-2 ${
-                      active
-                        ? "bg-white text-[#085E70] border-[#C84D00]"
-                        : "text-[#556277] border-transparent hover:text-[#1F2633] hover:bg-white/70"
+                  <button
+                    key={mod.id}
+                    type="button"
+                    onClick={() => setActiveTab(mod.id)}
+                    className={`whitespace-nowrap shrink-0 px-4 py-3 text-left sm:text-center text-xs sm:text-sm font-bold border-b-2 transition-colors cursor-pointer ${
+                      selected
+                        ? "border-[#C94D00] text-[#085A6E] bg-white"
+                        : "border-transparent text-[#4A5568] hover:text-[#182230] hover:bg-white/60"
                     }`}
                   >
-                    {tab.label}
-                  </a>
+                    {mod.tabLabel}
+                  </button>
                 );
               })}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 5. FEATURE BAND 1 — ASSESS */}
-      <section id="assess" className="bg-white py-14 sm:py-20 border-b border-[#E4E7EC] scroll-mt-20">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="text-center space-y-4">
-            <span className="inline-flex items-center gap-2.5 rounded-full bg-[#DCF3FA] border border-[#9BD7F5] p-1 pr-4 text-sm font-semibold text-[#1F2633]">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#085E70]">
-                <Target className="h-4 w-4" />
-              </span>
-              <span>ASSESS · {t("Asesmen Minat & Kompetensi", "Interest & Competency Assessment")}</span>
-            </span>
-            <h3 className="text-2xl sm:text-4xl font-bold text-[#24262D] tracking-tight">
-              {t("Ukur Minat Holland RIASEC Secara Objektif", "Measure Holland RIASEC Interests Objectively")}
-            </h3>
-          </div>
-
-          <Reveal variant="perspective-lift">
-            <div className="qwyse-flat-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[minmax(0,452fr)_minmax(0,508fr)] gap-8 lg:gap-12 items-center">
-              <div className="space-y-5">
-                <h4 className="text-xl sm:text-2xl font-bold text-[#24262D]">
-                  {t("Skoring Deterministik & Terdokumentasi", "Deterministic Psychometric Scoring")}
-                </h4>
-                <ul className="divide-y divide-[#E4E7EC] text-sm text-[#333333]">
-                  <li className="py-3 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0F7680] shrink-0 mt-0.5" />
-                    <span>{t("Kuesioner terstruktur mencakup 6 dimensi Realistic, Investigative, Artistic, Social, Enterprising, Conventional.", "Structured inventory across 6 Holland RIASEC dimensions.")}</span>
-                  </li>
-                  <li className="py-3 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0F7680] shrink-0 mt-0.5" />
-                    <span>{t("Penyimpanan progres jawaban otomatis & riwayat asesmen per akun.", "Automatic answer persistence and attempt history per account.")}</span>
-                  </li>
-                  <li className="py-3 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0F7680] shrink-0 mt-0.5" />
-                    <span>{t("Output skor langsung tersambung ke kalkulasi rekomendasi profesi MAP.", "Scores flow directly into downstream MAP occupation recommendations.")}</span>
-                  </li>
-                </ul>
-                <Link
-                  href={guardProtectedHref("/assessments", isAuthenticated)}
-                  className="group flutter-press min-h-[44px] inline-flex items-center gap-2 rounded-full bg-[#0C788E] hover:bg-[#0A6375] px-6 py-2.5 text-xs font-bold text-white transition-all"
-                >
-                  {!isAuthenticated && <Lock className="h-3.5 w-3.5" />}
-                  <span>{t("Buka Modul ASSESS", "Open ASSESS Module")}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
-
-              <div className="rounded-2xl border border-[#E4E7EC] bg-[#F2F5FA] p-5 space-y-3">
-                <div className="flex items-center justify-between text-xs font-bold text-[#24262D]">
-                  <span>Holland RIASEC Snapshot</span>
-                  <span className="rounded-md bg-[#DCF3FA] text-[#085E70] px-2 py-0.5">6 Dimensi</span>
-                </div>
-                <div className="space-y-2.5">
-                  {[
-                    { code: "I", name: "Investigative", width: "w-[88%]", color: "bg-[#0C788E]" },
-                    { code: "E", name: "Enterprising", width: "w-[74%]", color: "bg-[#1471D4]" },
-                    { code: "R", name: "Realistic", width: "w-[68%]", color: "bg-[#C84D00]" },
-                    { code: "S", name: "Social", width: "w-[55%]", color: "bg-[#0E2954]" },
-                  ].map((dim, idx) => (
-                    <div key={dim.code} className="space-y-1">
-                      <div className="flex justify-between text-[11px] font-semibold text-[#2C313A]">
-                        <span>{dim.code} · {dim.name}</span>
-                        <span className="text-[#0F7680]">Terukur</span>
-                      </div>
-                      <AnimatedBarFill widthClass={dim.width} delayMs={idx * 115} barClass={dim.color} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 6. CAREER JOURNEY L1-L4 (Ruangguru Ice-Sky Band #EDF6FB) */}
-      <section id="career-journey" className="bg-[#EDF6FB] py-14 sm:py-20 border-b border-[#D9E8F2] scroll-mt-16 overflow-x-clip">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="text-center space-y-3 max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#9BD7F5] px-3.5 py-1 text-xs font-bold text-[#085E70]">
-              <TrendingUp className="h-3.5 w-3.5" />
-              <span>{t("Kerangka Perjalanan Karier L1-L4", "Career Journey L1-L4 Framework")}</span>
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#1F2633] tracking-tight">
-              {t(
-                "4 Tahapan Kematangan dari SMP hingga Mahasiswa Akhir",
-                "4 Maturity Stages from Secondary School to Final Year"
-              )}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {journeyStages.map((item, idx) => {
-              const selected = selectedLevel === item.code;
-              return (
-                <Reveal key={item.code} variant="zoom-reveal" delayMs={idx * 75}>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedLevel(item.code)}
-                    className={`w-full h-full text-left p-5 rounded-[20px] border transition-all flex flex-col justify-between gap-4 cursor-pointer ${
-                      selected
-                        ? "bg-gradient-to-br from-[#2750D6] via-[#1471D4] to-[#0C7388] text-white border-[#1471D4] shadow-md ring-2 ring-[#1471D4]/25"
-                        : "bg-white text-[#1F2633] border-[#D9E8F2] hover:border-[#0C788E] hover:-translate-y-0.5"
-                    }`}
-                  >
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${item.badgeClass}`}>
-                          {item.code} · {item.stage}
-                        </span>
-                        <span className={`text-[11px] font-bold ${selected ? "text-[#FFF0A8]" : "text-[#556277]"}`}>
-                          {item.audience}
-                        </span>
-                      </div>
-                      <h3 className={`text-base font-bold ${selected ? "text-white" : "text-[#1F2633]"}`}>
-                        {item.stage}
-                      </h3>
-                      <p className={`text-xs leading-relaxed ${selected ? "text-white/90" : "text-[#556277]"}`}>
-                        {item.focus}
-                      </p>
-                    </div>
-                    <div className={`pt-2 border-t text-[11px] font-semibold flex items-center justify-between ${
-                      selected ? "border-white/25 text-[#7DF0E6]" : "border-[#D9E8F2] text-[#085E70]"
-                    }`}>
-                      <span>{t("Lihat indikator bukti", "View evidence milestone")}</span>
-                      <ChevronRight className={`h-3.5 w-3.5 transition-transform ${selected ? "translate-x-0.5" : ""}`} />
-                    </div>
-                  </button>
-                </Reveal>
-              );
-            })}
-          </div>
-
+          {/* Active Module Split View */}
           <div
-            key={activeStage.code}
-            className="animate-stageSwitch rounded-[20px] border border-[#CBE7F5] bg-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            key={currentModule.id}
+            className="animate-stageSwitch rounded-2xl border border-[#D8E4EE] bg-white p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
           >
-            <div className="space-y-1">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#085E70]">
-                {activeStage.code} · {activeStage.stage} ({activeStage.audience})
+            <div className="lg:col-span-6 space-y-5">
+              <div className="space-y-2">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#0C7790]">
+                  {currentModule.tabLabel}
+                </span>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#182230] tracking-tight">
+                  {currentModule.title}
+                </h3>
+                <p className="text-sm text-[#4A5568] leading-relaxed">{currentModule.summary}</p>
               </div>
-              <p className="text-sm font-bold text-[#1F2633]">
-                {t("Indikator Bukti Progres: ", "Progress Evidence Indicator: ")}
-                <span className="font-normal text-[#556277]">{activeStage.evidence}</span>
-              </p>
+
+              <ul className="divide-y divide-[#E5EEF5] border-y border-[#E5EEF5] text-sm text-[#182230]">
+                {currentModule.bullets.map((line) => (
+                  <li key={line} className="py-3 leading-relaxed">
+                    {line}
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href={guardProtectedHref(currentModule.href, isAuthenticated)}
+                className="min-h-[44px] inline-flex items-center gap-2 rounded-[10px] bg-[#0C7790] hover:bg-[#096176] px-6 py-2.5 text-xs font-bold text-white transition-colors"
+              >
+                {!isAuthenticated && <Lock className="h-3.5 w-3.5" />}
+                <span>{currentModule.cta}</span>
+              </Link>
             </div>
-            <Link
-              href={guardProtectedHref(activeStage.actionHref, isAuthenticated)}
-              className="group flutter-press shrink-0 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#C84D00] hover:bg-[#AE4200] px-5 py-2.5 text-xs font-bold text-white transition-all"
-            >
-              {!isAuthenticated && <Lock className="h-3.5 w-3.5" />}
-              <span>{activeStage.actionLabel}</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </div>
-      </section>
 
-      {/* 7. MAP + EXPLORER & FEATURED OCCUPATIONS (#FFFFFF) */}
-      <section id="map" className="bg-white py-14 sm:py-20 border-b border-[#E4E7EC] scroll-mt-20">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="text-center space-y-4">
-            <span className="inline-flex items-center gap-2.5 rounded-full bg-[#DCF3FA] border border-[#9BD7F5] p-1 pr-4 text-sm font-semibold text-[#1F2633]">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#085E70]">
-                <Map className="h-4 w-4" />
-              </span>
-              <span>MAP · {t("Peta Karier & Jalur Studi", "Career & Study Pathway Map")}</span>
-            </span>
-            <h3 className="text-2xl sm:text-4xl font-bold text-[#24262D] tracking-tight">
-              {t("Pemetaan Profesi O*NET & KBJI dengan Penjelasan Terukur", "Explainable O*NET & KBJI Occupation Mapping")}
-            </h3>
-          </div>
-
-          <Reveal variant="blur-clear">
-            <CareerExplorerGraph requireAuthForInteraction={!isAuthenticated} />
-          </Reveal>
-
-          {featuredOccupations.length > 0 && (
-            <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#0F7680]">
-                    {t("Katalog Okupasi Langsung dari Database", "Live Database Occupation Catalog")}
-                  </span>
-                  <h4 className="text-lg sm:text-xl font-bold text-[#24262D]">
-                    {t("Contoh Profesi Terstandar O*NET & KBJI", "Sample Standardized Occupations")}
-                  </h4>
+            {/* Right Visual Specimen Tailored to Active Tab */}
+            <div className="lg:col-span-6">
+              {activeTab === "assess" && (
+                <div className="rounded-xl bg-[#F5F9FC] border border-[#D8E4EE] p-5 sm:p-6 space-y-4">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#182230]">
+                    <span>{t("Contoh Profil Dimensi RIASEC", "Sample RIASEC Dimension Profile")}</span>
+                    <span className="text-[#085A6E]">6 Dimensi Baku</span>
+                  </div>
+                  <div className="space-y-3">
+                    {[
+                      { code: "I", name: "Investigative", width: "w-[88%]", color: "bg-[#0C7790]" },
+                      { code: "E", name: "Enterprising", width: "w-[74%]", color: "bg-[#1A4ED8]" },
+                      { code: "R", name: "Realistic", width: "w-[68%]", color: "bg-[#0C7790]" },
+                      { code: "S", name: "Social", width: "w-[55%]", color: "bg-[#C94D00]" },
+                    ].map((dim, idx) => (
+                      <div key={dim.code} className="space-y-1.5">
+                        <div className="flex justify-between text-xs font-semibold text-[#182230]">
+                          <span>{dim.code} · {dim.name}</span>
+                          <span className="text-[#085A6E]">{t("Terukur", "Scored")}</span>
+                        </div>
+                        <AnimatedBarFill widthClass={dim.width} delayMs={idx * 90} barClass={dim.color} />
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <Link
-                  href={guardProtectedHref("/career-map", isAuthenticated)}
-                  className="group text-xs font-bold text-[#0F7680] hover:underline inline-flex items-center gap-1.5"
-                >
-                  {!isAuthenticated && <Lock className="h-3 w-3 shrink-0" />}
-                  <span>{t("Lihat Semua Okupasi", "View All Occupations")}</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
+              )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {featuredOccupations.map((occ, idx) => (
-                  <Reveal key={occ.id} variant="clip-up" delayMs={idx * 75}>
-                    <Link
-                      href={guardProtectedHref(`/career-map/${occ.slug}`, isAuthenticated)}
-                      className="block h-full p-5 rounded-2xl bg-[#F6F7F9] border border-[#E4E7EC] hover:border-[#0F7680] hover:bg-white hover:-translate-y-1 transition-all group space-y-2.5"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-white border border-[#E4E7EC] text-[#2C313A] truncate">
-                          {occ.onetCode ? `O*NET ${occ.onetCode}` : occ.category}
-                        </span>
-                        <span className="text-[11px] font-bold text-[#0F7680] shrink-0">
+              {activeTab === "map" && (
+                <div className="rounded-xl bg-[#F5F9FC] border border-[#D8E4EE] p-5 sm:p-6 space-y-3">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#182230]">
+                    <span>{t("Sampel Katalog Database", "Live Database Samples")}</span>
+                    <a href="#map" className="text-[#085A6E] hover:underline">
+                      {t("Lihat Grafik Interaktif", "Jump to Graph")}
+                    </a>
+                  </div>
+                  <div className="divide-y divide-[#D8E4EE]">
+                    {featuredOccupations.slice(0, 4).map((occ) => (
+                      <Link
+                        key={occ.id}
+                        href={guardProtectedHref(`/career-map/${occ.slug}`, isAuthenticated)}
+                        className="py-3 flex items-center justify-between gap-3 group"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-sm font-bold text-[#182230] group-hover:text-[#0C7790] truncate">
+                            {occ.title}
+                          </div>
+                          <div className="text-xs text-[#4A5568] truncate">
+                            {occ.onetCode ? `O*NET ${occ.onetCode}` : occ.category}
+                          </div>
+                        </div>
+                        <span className="text-xs font-bold text-[#085A6E] shrink-0">
                           {occ.outlook.replace("_", " ")}
                         </span>
-                      </div>
-                      <h5 className="font-bold text-sm text-[#24262D] group-hover:text-[#0F7680] transition-colors">
-                        {occ.title}
-                      </h5>
-                      <p className="text-xs text-[#5E677B] line-clamp-2">{occ.description}</p>
-                      {occ.salaryRange && (
-                        <div className="text-[11px] font-semibold text-[#2C313A]">{occ.salaryRange}</div>
-                      )}
-                    </Link>
-                  </Reveal>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "develop" && (
+                <div className="rounded-xl bg-[#F5F9FC] border border-[#D8E4EE] p-5 sm:p-6 space-y-3">
+                  <div className="text-xs font-bold text-[#182230]">
+                    {t("Alur Tutup Celah Kompetensi", "Skill-Gap Closure Sequence")}
+                  </div>
+                  <div className="divide-y divide-[#D8E4EE] text-xs sm:text-sm">
+                    <div className="py-3 flex items-center justify-between gap-3">
+                      <span className="font-semibold text-[#182230]">1. Evaluasi Gap terhadap O*NET</span>
+                      <span className="font-bold text-[#085A6E]">MAP Input</span>
+                    </div>
+                    <div className="py-3 flex items-center justify-between gap-3">
+                      <span className="font-semibold text-[#182230]">2. Penyusunan Milestone &amp; Tenggat</span>
+                      <span className="font-bold text-[#9E3B00]">IDP Active</span>
+                    </div>
+                    <div className="py-3 flex items-center justify-between gap-3">
+                      <span className="font-semibold text-[#182230]">3. Tautan Bukti Karya ke PROVE</span>
+                      <span className="font-bold text-[#085A6E]">Verified Ready</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "prove" && (
+                <div className="rounded-xl bg-[#F5F9FC] border border-[#D8E4EE] p-5 sm:p-6 space-y-3">
+                  <div className="text-xs font-bold text-[#182230]">
+                    {t("Struktur Digital Skill Passport", "Digital Skill Passport Structure")}
+                  </div>
+                  <div className="divide-y divide-[#D8E4EE] text-xs sm:text-sm">
+                    <div className="py-3 space-y-0.5">
+                      <div className="font-bold text-[#182230]">{t("Entri Proyek & Peran", "Project & Role Records")}</div>
+                      <div className="text-xs text-[#4A5568]">{t("Konteks proyek, tanggal pelaksanaan, dan tanggung jawab nyata.", "Project context, execution dates, and direct responsibilities.")}</div>
+                    </div>
+                    <div className="py-3 space-y-0.5">
+                      <div className="font-bold text-[#182230]">{t("Lampiran Berkas Terlindungi", "Protected Artifact Storage")}</div>
+                      <div className="text-xs text-[#4A5568]">{t("Validasi tipe MIME, batas ukuran, serta hak akses pemilik akun.", "MIME & size validation with authenticated file access control.")}</div>
+                    </div>
+                    <div className="py-3 space-y-0.5">
+                      <div className="font-bold text-[#182230]">{t("Status Tinjauan Mentor", "Mentor Review Status")}</div>
+                      <div className="text-xs text-[#4A5568]">{t("Catatan validasi langsung memengaruhi kesiapan profil MATCH.", "Verification feedback directly elevates readiness in MATCH.")}</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "match" && (
+                <div className="rounded-xl bg-[#F5F9FC] border border-[#D8E4EE] p-5 sm:p-6 space-y-4">
+                  <div className="text-xs font-bold text-[#182230]">
+                    {t("Bobot Deterministik Pencocokan MATCH", "MATCH Deterministic Weight Breakdown")}
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 pt-1">
+                    <div className="border-t-2 border-[#0C7790] pt-3">
+                      <div className="text-2xl font-extrabold text-[#0C7790] tabular-nums">45%</div>
+                      <div className="text-xs font-semibold text-[#182230]">{t("Bukti Kompetensi", "Skill Evidence")}</div>
+                    </div>
+                    <div className="border-t-2 border-[#1A4ED8] pt-3">
+                      <div className="text-2xl font-extrabold text-[#1A4ED8] tabular-nums">25%</div>
+                      <div className="text-xs font-semibold text-[#182230]">{t("Kesesuaian Jenjang", "Education Fit")}</div>
+                    </div>
+                    <div className="border-t-2 border-[#C94D00] pt-3">
+                      <div className="text-2xl font-extrabold text-[#C94D00] tabular-nums">20%</div>
+                      <div className="text-xs font-semibold text-[#182230]">{t("Target Karier MAP", "MAP Goal Fit")}</div>
+                    </div>
+                    <div className="border-t-2 border-[#182230] pt-3">
+                      <div className="text-2xl font-extrabold text-[#182230] tabular-nums">10%</div>
+                      <div className="text-xs font-semibold text-[#182230]">{t("Kesiapan Portofolio", "Portfolio Proof")}</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. INTERACTIVE OCCUPATION EXPLORER (#map) — DIRECT ON OPEN CANVAS */}
+      <section id="map" className="bg-white py-14 sm:py-18 border-b border-[#D8E4EE] scroll-mt-16">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="space-y-2 max-w-2xl">
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#182230] tracking-tight">
+              {t("Peta Okupasi & Jalur Studi Interaktif", "Interactive Occupation & Study Pathway Map")}
+            </h2>
+            <p className="text-sm sm:text-base text-[#4A5568]">
+              {t(
+                "Pratinjau cabang profesi terhubung ke standar O*NET, KBJI, dan tahapan sertifikasi.",
+                "Preview connected profession pathways mapped to O*NET, KBJI, and certification steps."
+              )}
+            </p>
+          </div>
+
+          <CareerExplorerGraph requireAuthForInteraction={!isAuthenticated} />
+
+          {featuredOccupations.length > 0 && (
+            <div className="pt-4 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[#D8E4EE] pb-3">
+                <h3 className="text-base sm:text-lg font-bold text-[#182230]">
+                  {t("Okupasi Terdaftar di Basis Data", "Standardized Occupations in Database")}
+                </h3>
+                <Link
+                  href={guardProtectedHref("/career-map", isAuthenticated)}
+                  className="text-xs font-bold text-[#085A6E] hover:underline inline-flex items-center gap-1.5"
+                >
+                  {!isAuthenticated && <Lock className="h-3 w-3 shrink-0" />}
+                  <span>{t("Lihat Semua Okupasi", "Browse All Occupations")}</span>
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {featuredOccupations.map((occ) => (
+                  <Link
+                    key={occ.id}
+                    href={guardProtectedHref(`/career-map/${occ.slug}`, isAuthenticated)}
+                    className="group space-y-1.5 border-t border-transparent hover:border-[#0C7790] pt-1 transition-colors"
+                  >
+                    <div className="text-[11px] font-mono font-semibold text-[#085A6E]">
+                      {occ.onetCode ? `O*NET ${occ.onetCode}` : occ.category}
+                    </div>
+                    <div className="text-sm font-bold text-[#182230] group-hover:text-[#0C7790] transition-colors">
+                      {occ.title}
+                    </div>
+                    <p className="text-xs text-[#4A5568] line-clamp-2">{occ.description}</p>
+                    {occ.salaryRange && (
+                      <div className="text-xs font-semibold text-[#182230]">{occ.salaryRange}</div>
+                    )}
+                  </Link>
                 ))}
               </div>
             </div>
@@ -416,139 +422,73 @@ export function JourneyAndFeaturesSection({
         </div>
       </section>
 
-      {/* 8. DEVELOP, PROVE & MATCH ALTERNATING SPLIT SECTIONS (Ruangguru Soft Sky #EDF6FB) */}
-      <section id="develop" className="bg-[#EDF6FB] py-14 sm:py-20 border-b border-[#D9E8F2] scroll-mt-20 overflow-x-clip">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* DEVELOP & PROVE Asymmetric Split */}
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,508fr)_minmax(0,452fr)] gap-8 lg:gap-12 items-center">
-            <Reveal variant="slide-left">
-              <div className="qwyse-flat-card p-6 sm:p-7 space-y-4">
-                <div className="flex items-center justify-between border-b border-[#E4E7EC] pb-3">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold text-[#085E70]">
-                    <GraduationCap className="h-4 w-4" />
-                    <span>DEVELOP · IDP &amp; Skill Gap</span>
-                  </span>
-                  <span className="text-[11px] font-semibold text-[#556277]">3-Tier Evidence Link</span>
-                </div>
-                <div className="divide-y divide-[#E4E7EC] text-xs">
-                  <Reveal variant="zoom-reveal" delayMs={80}>
-                    <div className="py-3 flex items-center justify-between gap-2">
-                      <span className="font-bold text-[#24262D]">1. Analisis Skill Gap Otomatis</span>
-                      <span className="rounded bg-[#DCF3FA] px-2.5 py-0.5 text-[11px] font-bold text-[#085E70]">MAP Target</span>
-                    </div>
-                  </Reveal>
-                  <Reveal variant="zoom-reveal" delayMs={180}>
-                    <div className="py-3 flex items-center justify-between gap-2">
-                      <span className="font-bold text-[#24262D]">2. Rencana Aksi &amp; Milestone IDP</span>
-                      <span className="rounded bg-[#FFF1E3] px-2.5 py-0.5 text-[11px] font-bold text-[#9E3B00]">Terjadwal</span>
-                    </div>
-                  </Reveal>
-                  <Reveal variant="zoom-reveal" delayMs={280}>
-                    <div className="py-3 flex items-center justify-between gap-2">
-                      <span className="font-bold text-[#24262D]">3. Unggah Karya ke PROVE Passport</span>
-                      <span className="rounded bg-[#E5F6E5] px-2.5 py-0.5 text-[11px] font-bold text-[#115E32]">Tervalidasi</span>
-                    </div>
-                  </Reveal>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal variant="slide-right" delayMs={90}>
-              <div className="space-y-4" id="prove">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#9BD7F5] px-3.5 py-1 text-xs font-bold text-[#085E70]">
-                  <FileCheck className="h-3.5 w-3.5" />
-                  <span>DEVELOP &amp; PROVE</span>
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#24262D] tracking-tight">
-                  {t(
-                    "Tutup Kesenjangan Keahlian dan Buktikan Lewat Skill Passport",
-                    "Close Skill Gaps and Verify Evidence in Skill Passport"
-                  )}
-                </h3>
-                <p className="text-sm text-[#5E677B] leading-relaxed">
-                  {t(
-                    "Setiap aktivitas IDP yang selesai dapat langsung dilampirkan artefak bukti proyek maupun sertifikatnya ke portofolio PROVE untuk ditinjau oleh mentor terotorisasi.",
-                    "Completed IDP activities connect directly to verifiable PROVE project artifacts and certificates reviewed by authorized mentors."
-                  )}
-                </p>
-                <div className="flex flex-wrap gap-3 pt-1">
-                  <Link
-                    href={guardProtectedHref("/development-plans", isAuthenticated)}
-                    className="flutter-press min-h-[42px] inline-flex items-center gap-2 rounded-full bg-[#0C788E] hover:bg-[#0A6375] px-5 py-2.5 text-xs font-bold text-white transition-colors"
-                  >
-                    {!isAuthenticated && <Lock className="h-3.5 w-3.5" />}
-                    <span>{t("Buka Modul DEVELOP", "Open DEVELOP")}</span>
-                  </Link>
-                  <Link
-                    href={guardProtectedHref("/portfolio", isAuthenticated)}
-                    className="flutter-press min-h-[42px] inline-flex items-center gap-2 rounded-full bg-white hover:bg-[#DCF3FA] border border-[#C4D7E5] px-5 py-2.5 text-xs font-bold text-[#1F2633] transition-colors"
-                  >
-                    {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#0C788E]" />}
-                    <span>{t("Buka Skill Passport (PROVE)", "Open PROVE")}</span>
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
+      {/* 6. CAREER MATURITY L1-L4 UNIFIED INDEX BAR (#career-journey) */}
+      <section id="career-journey" className="bg-[#F5F9FC] py-14 sm:py-18 border-b border-[#D8E4EE] scroll-mt-16">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="space-y-2 max-w-2xl">
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#182230] tracking-tight">
+              {t("Tahapan Kematangan Karier L1-L4", "Career Maturity Stages L1-L4")}
+            </h2>
+            <p className="text-sm sm:text-base text-[#4A5568]">
+              {t(
+                "Pilih level untuk melihat fokus pembinaan dan bukti progres yang dicatat sistem.",
+                "Select a stage to view focus areas and tracked evidence milestones."
+              )}
+            </p>
           </div>
 
-          {/* MATCH Highlight Split (Flattened metrics layout — zero 3-layer box nesting) */}
-          <Reveal variant="perspective-lift">
-            <div id="match" className="qwyse-flat-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[minmax(0,452fr)_minmax(0,508fr)] gap-8 items-center scroll-mt-20">
-              <div className="space-y-4">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#DCF3FA] border border-[#9BD7F5] px-3.5 py-1 text-xs font-bold text-[#085E70]">
-                  <Briefcase className="h-3.5 w-3.5" />
-                  <span>MATCH · {t("Peluang Magang, Beasiswa & Karier", "Curated Opportunities")}</span>
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#24262D] tracking-tight">
-                  {t("Pencocokan Peluang dengan Skor Transparan", "Transparent Eligibility Matching")}
-                </h3>
-                <p className="text-sm text-[#556277] leading-relaxed">
-                  {t(
-                    "Sistem mengevaluasi kesesuaian peluang berdasarkan 4 faktor deterministik: bukti kompetensi tervalidasi (45%), kesesuaian jenjang (25%), keselarasan target karier (20%), dan kesiapan portofolio (10%).",
-                    "Evaluates opportunity fit transparently using 4 deterministic criteria: verified competency evidence (45%), education fit (25%), goal alignment (20%), and portfolio readiness (10%)."
-                  )}
-                </p>
-                <Link
-                  href={guardProtectedHref("/opportunities", isAuthenticated)}
-                  className="group flutter-press min-h-[44px] inline-flex items-center gap-2 rounded-full bg-[#C84D00] hover:bg-[#AE4200] px-6 py-2.5 text-xs font-bold text-white transition-all"
+          <div className="rounded-2xl border border-[#D8E4EE] bg-white overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#D8E4EE]">
+            {journeyStages.map((item) => {
+              const selected = selectedLevel === item.code;
+              return (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => setSelectedLevel(item.code)}
+                  className={`text-left p-5 sm:p-6 transition-colors flex flex-col justify-between gap-4 cursor-pointer border-t-4 ${
+                    selected
+                      ? "bg-[#E8F6FA] border-t-[#0C7790]"
+                      : "bg-white border-t-transparent hover:bg-[#F5F9FC]"
+                  }`}
                 >
-                  {!isAuthenticated && <Lock className="h-3.5 w-3.5" />}
-                  <span>{t("Jelajahi Modul MATCH", "Explore MATCH Module")}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                      <span className="text-[#085A6E]">{item.code} · {item.stage}</span>
+                      <span className="text-[#4A5568]">{item.audience}</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#182230] font-medium leading-relaxed">
+                      {item.focus}
+                    </p>
+                  </div>
+                  <div className="text-xs font-bold text-[#085A6E]">
+                    {selected ? t("Aktif dipilih", "Selected") : t("Lihat indikator", "View indicator")}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
 
-              <div className="space-y-3 text-xs">
-                <div className="font-bold text-[#1F2633] uppercase tracking-wider text-[11px]">Bobot Metodologi MATCH</div>
-                <div className="grid grid-cols-2 gap-3.5">
-                  <div className="rounded-xl bg-[#F4FAFD] border border-[#CBE7F5] hover:border-[#0C788E] p-4 transition-colors">
-                    <div className="text-2xl font-extrabold text-[#085E70]">
-                      <AnimatedCounter value={45} suffix="%" />
-                    </div>
-                    <div className="text-xs font-semibold text-[#556277] mt-0.5">Bukti Kompetensi</div>
-                  </div>
-                  <div className="rounded-xl bg-[#EEF4FF] border border-[#C7DAFD] hover:border-[#1471D4] p-4 transition-colors">
-                    <div className="text-2xl font-extrabold text-[#0B569E]">
-                      <AnimatedCounter value={25} suffix="%" />
-                    </div>
-                    <div className="text-xs font-semibold text-[#556277] mt-0.5">Kesesuaian Jenjang</div>
-                  </div>
-                  <div className="rounded-xl bg-[#FFF6EC] border border-[#FAD1A7] hover:border-[#C84D00] p-4 transition-colors">
-                    <div className="text-2xl font-extrabold text-[#9E3B00]">
-                      <AnimatedCounter value={20} suffix="%" />
-                    </div>
-                    <div className="text-xs font-semibold text-[#556277] mt-0.5">Target Karier MAP</div>
-                  </div>
-                  <div className="rounded-xl bg-[#F2F5FA] border border-[#CFD8E5] hover:border-[#0E2954] p-4 transition-colors">
-                    <div className="text-2xl font-extrabold text-[#0E2954]">
-                      <AnimatedCounter value={10} suffix="%" />
-                    </div>
-                    <div className="text-xs font-semibold text-[#556277] mt-0.5">Kesiapan Portofolio</div>
-                  </div>
-                </div>
+          <div
+            key={activeStage.code}
+            className="animate-stageSwitch flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-4 border-[#C94D00] bg-white rounded-r-xl border border-l-4 border-[#D8E4EE] border-l-[#C94D00] p-5"
+          >
+            <div className="space-y-1">
+              <div className="text-xs font-bold text-[#085A6E]">
+                {activeStage.code} · {activeStage.stage} ({activeStage.audience})
               </div>
+              <p className="text-sm font-semibold text-[#182230]">
+                {t("Bukti progres: ", "Progress evidence: ")}
+                <span className="font-normal text-[#4A5568]">{activeStage.evidence}</span>
+              </p>
             </div>
-          </Reveal>
+            <Link
+              href={guardProtectedHref(activeStage.actionHref, isAuthenticated)}
+              className="shrink-0 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#AE4200] px-5 py-2.5 text-xs font-bold text-white transition-colors"
+            >
+              {!isAuthenticated && <Lock className="h-3.5 w-3.5" />}
+              <span>{activeStage.actionLabel}</span>
+            </Link>
+          </div>
         </div>
       </section>
     </>
