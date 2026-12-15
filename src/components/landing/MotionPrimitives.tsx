@@ -18,7 +18,7 @@ function prefersReducedMotion(): boolean {
 /**
  * Observes when an element enters the viewport once so animations trigger intentionally.
  */
-export function useInViewOnce(threshold = 0.14): [React.RefObject<HTMLDivElement | null>, boolean] {
+export function useInViewOnce(threshold = 0.05): [React.RefObject<HTMLDivElement | null>, boolean] {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -29,21 +29,50 @@ export function useInViewOnce(threshold = 0.14): [React.RefObject<HTMLDivElement
       return () => cancelAnimationFrame(frame);
     }
 
+    const revealIfInOrAboveViewport = () => {
+      const rect = node.getBoundingClientRect();
+      // Reveal immediately if visible OR already scrolled past during anchor/fast jumps
+      if (rect.top <= window.innerHeight + 120) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 120) {
             setVisible(true);
             observer.disconnect();
             break;
           }
         }
       },
-      { threshold, rootMargin: "0px 0px -40px 0px" }
+      { threshold, rootMargin: "120px 0px -20px 0px" }
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+
+    const frame = requestAnimationFrame(() => {
+      if (revealIfInOrAboveViewport()) {
+        observer.disconnect();
+      }
+    });
+
+    const onScroll = () => {
+      if (revealIfInOrAboveViewport()) {
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [threshold]);
 
   return [ref, visible];
@@ -83,7 +112,7 @@ export function Reveal({
   durationMs?: number;
   className?: string;
 }) {
-  const [ref, visible] = useInViewOnce(0.12);
+  const [ref, visible] = useInViewOnce(0.05);
 
   return (
     <div

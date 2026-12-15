@@ -74,21 +74,7 @@ export function HeroAndAboutSection({
       <section id="home" className="bg-[#E3F4FC] border-b border-[#CBE7F5] scroll-mt-16">
         {/* Top Centered Ruangguru Cobalt-Azure-Teal Hero Band */}
         <div className="relative overflow-hidden ruangguru-hero-bg text-white">
-          {/* Subtle atmospheric circular highlights matching Ruangguru hero tones */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -left-16 h-72 w-72 rounded-full bg-[#6478FF]/30 blur-2xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 left-1/4 h-64 w-64 rounded-full bg-[#38B6FF]/20 blur-2xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-10 -right-12 h-64 w-64 rounded-full bg-[#2DD4BF]/20 blur-2xl"
-          />
-
-          <div className="relative max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-16 sm:pb-20 text-center space-y-6">
+          <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-16 sm:pb-20 text-center space-y-6">
             <h1 className="animate-heroSettle text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-[-0.035em] text-white leading-[1.12] max-w-4xl mx-auto">
               {t(
                 "Temukan Potensi, Kembangkan Kompetensi, dan Siapkan ",
@@ -181,22 +167,10 @@ export function HeroAndAboutSection({
 
         {/* Hero Showcase Band (Qwyse 80px Grid + Ruangguru Floating White Metric Dock) */}
         <div className="qwyse-showcase-grid relative pb-12 sm:pb-16 overflow-x-clip">
-          {/* Crisp geometric accent squares matching Qwyse Hero Showcase in Ruangguru tones */}
-          <div className="hidden md:block absolute top-20 left-12 pointer-events-none" aria-hidden="true">
-            <Reveal variant="slide-left" delayMs={120}>
-              <div className="w-20 h-20 bg-[#9BD7F5]/55 rounded-lg" />
-            </Reveal>
-          </div>
-          <div className="hidden md:block absolute bottom-6 right-12 pointer-events-none" aria-hidden="true">
-            <Reveal variant="slide-right" delayMs={200}>
-              <div className="w-24 h-24 bg-[#FFE1C2]/65 rounded-lg" />
-            </Reveal>
-          </div>
-
-          <div className="relative max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             {/* Floating White Quick-Stats Dock bridging the Ruangguru hero gradient */}
-            <div className="-mt-9 sm:-mt-10 rounded-[22px] bg-white border border-[#CBE7F5] shadow-md p-4 sm:p-5">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#0C788E] mb-3 text-center">
+            <div className="-mt-9 sm:-mt-10 rounded-[20px] bg-white border border-[#CBE7F5] shadow-md p-4 sm:p-6">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#085E70] mb-3.5 text-center">
                 {t("Didukung Basis Data Referensi Karier Terstandar", "Backed by Verified Career Reference Data")}
               </p>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-left">
@@ -248,60 +222,58 @@ export function HeroAndAboutSection({
             </div>
 
             <Reveal variant="perspective-lift" durationMs={650}>
-              <div className="group rounded-[18px] bg-white/75 border border-[#9BD7F5] p-2.5 sm:p-4 shadow-sm">
-                <div className="rounded-[12px] bg-white border border-[#D9E8F2] overflow-hidden">
-                  <div className="border-b border-[#D9E8F2] bg-[#F4FAFD] px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
-                    <div className="flex items-center gap-2 font-bold text-[#1F2633]">
-                      <Image
-                        src="/compass_3d_emblem.png"
-                        alt="CareerPath Compass"
-                        width={22}
-                        height={22}
-                        className="rounded object-contain transition-transform duration-500 group-hover:rotate-45"
-                      />
-                      <span>ASSESS · MAP · DEVELOP · PROVE · MATCH</span>
-                    </div>
-                    <Link
-                      href="/architecture"
-                      className="inline-flex items-center gap-1 font-bold text-[#0C788E] hover:underline shrink-0"
-                    >
-                      <Layers className="h-3.5 w-3.5" />
-                      <span>{t("Arsitektur Sistem", "System Architecture")}</span>
-                    </Link>
-                  </div>
-
-                  <div className="relative aspect-[16/9] w-full bg-[#EDF6FB] overflow-hidden">
+              <div className="group rounded-[20px] bg-white border border-[#9BD7F5] shadow-sm overflow-hidden">
+                <div className="border-b border-[#D9E8F2] bg-[#F4FAFD] px-5 py-3 flex items-center justify-between gap-3 text-xs">
+                  <div className="flex items-center gap-2 font-bold text-[#1F2633]">
                     <Image
-                      src="/hero_editorial_overhead.jpg"
-                      alt={t(
-                        "Siswa dan mahasiswa merencanakan perjalanan karier bersama CareerPath",
-                        "Students and learners planning their career journey with CareerPath"
-                      )}
-                      fill
-                      priority
-                      sizes="(max-width: 1040px) 100vw, 1040px"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                      src="/compass_3d_emblem.png"
+                      alt="CareerPath Compass"
+                      width={22}
+                      height={22}
+                      className="rounded object-contain transition-transform duration-500 group-hover:rotate-45"
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#082442]/92 via-[#0E3668]/65 to-transparent p-4 sm:p-6 text-white">
-                      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                        <div>
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-[#7DF0E6]">
-                            {t("Alur Pembinaan Karier Lintas Jenjang", "Cross-Stage Progression Pipeline")}
-                          </div>
-                          <p className="text-sm sm:text-base font-bold mt-0.5">
-                            {t(
-                              "Dari eksplorasi minat di sekolah hingga Skill Passport tervalidasi untuk masuk dunia kerja.",
-                              "From school interest discovery to mentor-validated Skill Passports for employment readiness."
-                            )}
-                          </p>
+                    <span>ASSESS · MAP · DEVELOP · PROVE · MATCH</span>
+                  </div>
+                  <Link
+                    href="/architecture"
+                    className="inline-flex items-center gap-1 font-bold text-[#085E70] hover:underline shrink-0"
+                  >
+                    <Layers className="h-3.5 w-3.5" />
+                    <span>{t("Arsitektur Sistem", "System Architecture")}</span>
+                  </Link>
+                </div>
+
+                <div className="relative aspect-[16/8] sm:aspect-[16/7.5] w-full bg-[#EDF6FB] overflow-hidden">
+                  <Image
+                    src="/hero_editorial_overhead.jpg"
+                    alt={t(
+                      "Siswa dan mahasiswa merencanakan perjalanan karier bersama CareerPath",
+                      "Students and learners planning their career journey with CareerPath"
+                    )}
+                    fill
+                    priority
+                    sizes="(max-width: 1280px) 100vw, 1216px"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#082442]/92 via-[#0E3668]/65 to-transparent p-4 sm:p-7 text-white">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                      <div>
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#7DF0E6]">
+                          {t("Alur Pembinaan Karier Lintas Jenjang", "Cross-Stage Progression Pipeline")}
                         </div>
-                        <Link
-                          href="/#career-journey"
-                          className="shrink-0 inline-flex items-center justify-center rounded-full bg-[#C84D00] hover:bg-[#AE4200] px-4 py-2 text-xs font-extrabold text-white transition-colors"
-                        >
-                          {t("Tahap L1-L4", "Stages L1-L4")}
-                        </Link>
+                        <p className="text-sm sm:text-base font-bold mt-0.5">
+                          {t(
+                            "Dari eksplorasi minat di sekolah hingga Skill Passport tervalidasi untuk masuk dunia kerja.",
+                            "From school interest discovery to mentor-validated Skill Passports for employment readiness."
+                          )}
+                        </p>
                       </div>
+                      <Link
+                        href="/#career-journey"
+                        className="shrink-0 inline-flex items-center justify-center rounded-full bg-[#C84D00] hover:bg-[#AE4200] px-4 py-2 text-xs font-extrabold text-white transition-colors"
+                      >
+                        {t("Tahap L1-L4", "Stages L1-L4")}
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -314,21 +286,21 @@ export function HeroAndAboutSection({
       {/* 2. RUANGGURU WARM AMBER-CREAM CALLOUT BAND */}
       <section className="bg-[#FFF7E6] border-b border-[#FAD1A7] py-12 sm:py-16">
         <Reveal variant="clip-up" durationMs={600}>
-          <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#B84600]">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#9E3B00]">
               {t("Prinsip Inti Career Maturity", "Core Career Maturity Principle")}
             </div>
-            <p className="text-xl sm:text-3xl font-medium text-[#1F2633] leading-snug tracking-tight">
+            <p className="text-xl sm:text-3xl font-medium text-[#1F2633] leading-snug tracking-tight max-w-4xl mx-auto">
               {t("Kematangan karier tidak diukur dari usia semata, melainkan lewat ", "Career maturity is never measured by age alone, but through ")}
-              <UnderlineSweep delayMs={120} lineClass="bg-[#0C788E]" textClass="text-[#0C788E]">
+              <UnderlineSweep delayMs={120} lineClass="bg-[#0C788E]" textClass="text-[#085E70]">
                 {t("hasil asesmen minat", "validated assessments")}
               </UnderlineSweep>
               {t(", kejelasan ", ", clear ")}
-              <UnderlineSweep delayMs={280} lineClass="bg-[#1471D4]" textClass="text-[#1471D4]">
+              <UnderlineSweep delayMs={280} lineClass="bg-[#1471D4]" textClass="text-[#0B569E]">
                 {t("rencana aksi IDP", "IDP action plans")}
               </UnderlineSweep>
               {t(", dan ", ", and ")}
-              <UnderlineSweep delayMs={440} lineClass="bg-[#C84D00]" textClass="text-[#C84D00]">
+              <UnderlineSweep delayMs={440} lineClass="bg-[#C84D00]" textClass="text-[#9E3B00]">
                 {t("bukti portofolio tervalidasi mentor", "mentor-verified portfolio proof")}
               </UnderlineSweep>.
             </p>
@@ -338,11 +310,11 @@ export function HeroAndAboutSection({
 
       {/* 3. ABOUT CAREERPATH ASYMMETRIC SPLIT (Ruangguru Ice-Aqua Tint) */}
       <section id="about" className="bg-[#F4F9FC] py-14 sm:py-20 scroll-mt-16 overflow-x-clip">
-        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <Reveal variant="slide-left" durationMs={620} className="lg:col-span-5">
-              <div className="group qwyse-flat-card p-3 space-y-3">
-                <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[16px] bg-[#EDF6FB]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <Reveal variant="slide-left" durationMs={620} className="lg:col-span-5 flex">
+              <div className="group qwyse-flat-card p-3 flex flex-col justify-between gap-3 w-full">
+                <div className="relative aspect-[4/3] lg:flex-1 w-full overflow-hidden rounded-[16px] bg-[#EDF6FB]">
                   <Image
                     src="/students_collaborating_floor.jpg"
                     alt={t(
@@ -350,24 +322,26 @@ export function HeroAndAboutSection({
                       "Students collaborating to develop competency portfolios"
                     )}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 420px"
+                    sizes="(max-width: 1024px) 100vw, 500px"
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="px-2 pb-1 flex items-center justify-between text-xs">
+                <div className="px-2 pb-1 flex items-center justify-between text-xs shrink-0">
                   <span className="font-bold text-[#1F2633]">
                     {t("Ekosistem Bimbingan Nasional", "National Guidance System")}
                   </span>
-                  <span className="rounded-full bg-[#DCF3FA] text-[#0C788E] px-2.5 py-0.5 font-bold">L1-L4</span>
+                  <span className="rounded-full bg-[#DCF3FA] text-[#085E70] px-2.5 py-0.5 font-bold">L1-L4</span>
                 </div>
               </div>
             </Reveal>
 
-            <Reveal variant="slide-right" delayMs={90} durationMs={620} className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#9BD7F5] bg-[#DCF3FA] px-3.5 py-1 text-xs font-bold text-[#0C788E]">
-                <Compass className="h-3.5 w-3.5" />
-                <span>{t("Tentang CareerPath", "About CareerPath")}</span>
-              </span>
+            <Reveal variant="slide-right" delayMs={90} durationMs={620} className="lg:col-span-7 space-y-5 flex flex-col justify-center">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#9BD7F5] bg-[#DCF3FA] px-3.5 py-1 text-xs font-bold text-[#085E70]">
+                  <Compass className="h-3.5 w-3.5" />
+                  <span>{t("Tentang CareerPath", "About CareerPath")}</span>
+                </span>
+              </div>
 
               <h2 className="text-2xl sm:text-4xl font-bold text-[#1F2633] tracking-tight leading-tight">
                 {t(

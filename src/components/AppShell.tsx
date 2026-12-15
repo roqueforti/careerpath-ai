@@ -86,7 +86,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     async function fetchMe() {
       try {
-        const res = await fetch("/api/auth/me");
+        const res = await fetch("/api/auth/me?optional=1");
         if (res.ok) {
           const data = await res.json();
           if (data.authenticated && data.user) {
@@ -391,7 +391,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <div className="hidden sm:flex items-center gap-3">
                   <Link
                     href="/login"
-                    className="px-3 py-1.5 rounded-full text-xs font-bold text-white hover:bg-white/15 transition-colors flex items-center gap-1.5"
+                    className="min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold text-white hover:bg-white/15 transition-colors flex items-center gap-1.5"
                   >
                     <LogIn className="w-3.5 h-3.5 text-[#FFE07D]" />
                     <span>{t("Masuk", "Sign In")}</span>

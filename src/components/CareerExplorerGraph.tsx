@@ -259,47 +259,47 @@ export default function CareerExplorerGraph({
           </p>
         </div>
 
-        {/* Filter Pills (All, By Job, By Education, Featured Track) */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        {/* Filter Pills (Single-line chips across all viewports) */}
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 shrink-0">
           <button
             onClick={() => changeFilterOrAuth("all")}
-            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
               filter === "all"
-                ? "bg-[#0F7680] text-white"
-                : "bg-white border border-[#CFD3DB] text-[#5E677B] hover:border-[#0F7680]"
+                ? "bg-[#0C788E] text-white"
+                : "bg-white border border-[#C4D7E5] text-[#455064] hover:border-[#0C788E]"
             }`}
           >
-            All
+            Semua
           </button>
           <button
             onClick={() => changeFilterOrAuth("job")}
-            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
               filter === "job"
-                ? "bg-[#0F7680] text-white"
-                : "bg-white border border-[#CFD3DB] text-[#5E677B] hover:border-[#0F7680]"
+                ? "bg-[#0C788E] text-white"
+                : "bg-white border border-[#C4D7E5] text-[#455064] hover:border-[#0C788E]"
             }`}
           >
-            By Job (O*NET)
+            Profesi (O*NET)
           </button>
           <button
             onClick={() => changeFilterOrAuth("education")}
-            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
               filter === "education"
-                ? "bg-[#0F7680] text-white"
-                : "bg-white border border-[#CFD3DB] text-[#5E677B] hover:border-[#0F7680]"
+                ? "bg-[#0C788E] text-white"
+                : "bg-white border border-[#C4D7E5] text-[#455064] hover:border-[#0C788E]"
             }`}
           >
-            By Education (Vokasi)
+            Jalur Vokasi
           </button>
           <button
             onClick={() => changeFilterOrAuth("featured")}
-            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
               filter === "featured"
-                ? "bg-[#0F7680] text-white"
-                : "bg-white border border-[#CFD3DB] text-[#5E677B] hover:border-[#0F7680]"
+                ? "bg-[#0C788E] text-white"
+                : "bg-white border border-[#C4D7E5] text-[#455064] hover:border-[#0C788E]"
             }`}
           >
-            Peluang Unggulan (Featured)
+            Unggulan
           </button>
         </div>
       </div>
@@ -323,15 +323,15 @@ export default function CareerExplorerGraph({
       )}
 
       {/* ========================================================= */}
-      {/* 2A. MOBILE-OPTIMIZED RESPONSIVE VIEW (md:hidden)          */}
+      {/* 2A. MOBILE & TABLET RESPONSIVE VIEW (lg:hidden)           */}
       {/* ========================================================= */}
-      <div className="md:hidden space-y-4">
+      <div className="lg:hidden space-y-4">
         {/* Candidate Profile Card */}
         <div className="rounded-3xl border-2 border-[#B0D8F9] bg-white p-5 space-y-3">
           <div className="flex items-center gap-3">
             <CuteStudentAvatar className="w-12 h-12" showBadge={true} />
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#0F7680] bg-[#E0EEFA] px-2 py-0.5 rounded-full inline-block">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#085E70] bg-[#DCF3FA] px-2 py-0.5 rounded-full inline-block">
                 {candidateLevel}
               </div>
               <h3 className="font-extrabold text-zinc-950 text-sm mt-0.5">
@@ -366,12 +366,13 @@ export default function CareerExplorerGraph({
         {/* 4 Career Pathway Destination Cards */}
         <div className="space-y-3">
           <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+            <span className="text-xs font-bold uppercase tracking-wider text-zinc-600">
               Rekomendasi Jalur Okupasi ({Object.keys(CAREER_NODES).length})
             </span>
-            <span className="text-[10px] font-semibold text-zinc-400">Ketuk untuk detail</span>
+            <span className="text-[11px] font-semibold text-zinc-500">Ketuk untuk detail</span>
           </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {Object.values(CAREER_NODES).map((node) => (
               <div
                 key={node.id}
@@ -406,13 +407,14 @@ export default function CareerExplorerGraph({
                 </button>
               </div>
           ))}
+          </div>
         </div>
       </div>
 
       {/* ========================================================= */}
-      {/* 2B. INTERACTIVE DESKTOP VISUAL CANVAS (hidden md:block)   */}
+      {/* 2B. INTERACTIVE DESKTOP VISUAL CANVAS (hidden lg:block)   */}
       {/* ========================================================= */}
-      <div ref={canvasRef} className="hidden md:block w-full max-w-full overflow-hidden">
+      <div ref={canvasRef} className="hidden lg:block w-full max-w-full overflow-hidden">
         <div className="relative w-full rounded-3xl border border-zinc-200/90 bg-gradient-to-br from-[#f8fafc] via-white to-[#f1f5f9] p-6 sm:p-8 shadow-xs overflow-x-auto min-h-[660px]">
         {/* Subtle grid pattern background */}
         <div
@@ -505,7 +507,7 @@ export default function CareerExplorerGraph({
               <div className="flex items-center gap-3">
                 <CuteStudentAvatar className="w-13 h-13" showBadge={true} />
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#0F7680] bg-[#E0EEFA] px-2 py-0.5 rounded-full inline-block">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#085E70] bg-[#DCF3FA] px-2 py-0.5 rounded-full inline-block">
                     {candidateLevel}
                   </div>
                   <h3 className="font-bold text-[#24262D] text-sm mt-0.5">
@@ -673,15 +675,15 @@ export default function CareerExplorerGraph({
                   </p>
                 </div>
 
-                {/* Badges */}
+                {/* Badges (WCAG AA >= 4.5:1 text contrast) */}
                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#E5F6E5] text-[#146B3A] border border-[#9FD9A5]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#E5F6E5] text-[#115E32] border border-[#9FD9A5]">
                     Highest Paid
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#E0EEFA] text-[#1480D8] border border-[#B0D8F9]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#E0EEFA] text-[#0B569E] border border-[#B0D8F9]">
                     Most Popular
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FAF4E0] text-[#C94E00] border border-[#F9CBAB]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FFF1E3] text-[#9E3B00] border border-[#F9CBAB]">
                     Recommended
                   </span>
                 </div>

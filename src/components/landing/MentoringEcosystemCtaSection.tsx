@@ -128,11 +128,11 @@ export function MentoringEcosystemCtaSection({
     <>
       {/* QWYSE HIGHER ED / INSTITUTION BANNER IN RUANGGURU AQUA-COBALT TINT */}
       <section className="bg-[#EDF6FB] pb-14 sm:pb-16">
-        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal variant="zoom-reveal">
             <div className="rounded-[24px] bg-gradient-to-r from-[#DCF3FA] via-[#E8F2FF] to-[#FFF2E2] border border-[#9BD7F5] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="max-w-xl space-y-2.5">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#0C788E]">
+              <div className="max-w-2xl space-y-2.5">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#085E70]">
                   {t("CareerPath untuk Sekolah & Kampus", "CareerPath for Institutions")}
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#1F2633] tracking-tight">
@@ -163,10 +163,10 @@ export function MentoringEcosystemCtaSection({
 
       {/* AI-ASSISTED + HUMAN MENTORING SHOWCASE */}
       <section id="ai-mentoring" className="bg-white border-y border-[#E4E7EC] py-14 sm:py-20 scroll-mt-16 overflow-x-clip">
-        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <Reveal variant="slide-left" className="lg:col-span-6 space-y-5">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#E0EEFA] border border-[#B0D8F9] px-3.5 py-1 text-xs font-bold text-[#0F7680]">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#DCF3FA] border border-[#9BD7F5] px-3.5 py-1 text-xs font-bold text-[#085E70]">
                 <MessageSquare className="h-3.5 w-3.5" />
                 <span>AI-Assisted Career Mentoring</span>
               </span>
@@ -240,7 +240,7 @@ export function MentoringEcosystemCtaSection({
 
                     <Link
                       href={guardProtectedHref(pillar.href, isAuthenticated)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0C788E] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#085E70] hover:underline whitespace-nowrap"
                     >
                       {!isAuthenticated && <Lock className="h-3 w-3 shrink-0" />}
                       <span>{pillar.cta}</span>
@@ -254,12 +254,12 @@ export function MentoringEcosystemCtaSection({
         </div>
       </section>
 
-      {/* MULTI-STAKEHOLDER ECOSYSTEM (#F4F9FC) */}
+      {/* MULTI-STAKEHOLDER ECOSYSTEM (#F4F9FC — Balanced 2+3 Bento without skinny columns or tablet orphans) */}
       <section id="ecosystem" className="bg-[#F4F9FC] py-14 sm:py-20 scroll-mt-16">
-        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <Reveal variant="clip-up">
             <div className="text-center max-w-2xl mx-auto space-y-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#9BD7F5] px-3.5 py-1 text-xs font-bold text-[#0C788E]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#9BD7F5] px-3.5 py-1 text-xs font-bold text-[#085E70]">
                 <Building2 className="h-3.5 w-3.5" />
                 <span>{t("Ekosistem Pemangku Kepentingan", "Multi-Stakeholder Ecosystem")}</span>
               </span>
@@ -269,16 +269,22 @@ export function MentoringEcosystemCtaSection({
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
             {stakeholders.map((item, idx) => {
               const Icon = item.icon;
               const chipTone = [
-                "bg-[#DCF3FA] text-[#0C788E]",
-                "bg-[#E8F0FE] text-[#1471D4]",
-                "bg-[#FFF1E3] text-[#C84D00]",
+                "bg-[#DCF3FA] text-[#085E70]",
+                "bg-[#E8F0FE] text-[#0B569E]",
+                "bg-[#FFF1E3] text-[#9E3B00]",
                 "bg-[#E2F6F1] text-[#0B6E5C]",
                 "bg-[#EBF0F7] text-[#0E2954]",
               ][idx % 5];
+              const colSpan =
+                idx < 2
+                  ? "md:col-span-3 lg:col-span-3"
+                  : idx < 4
+                  ? "md:col-span-3 lg:col-span-2"
+                  : "md:col-span-6 lg:col-span-2";
               const target =
                 item.href === "/register"
                   ? isAuthenticated
@@ -286,19 +292,19 @@ export function MentoringEcosystemCtaSection({
                     : "/register"
                   : guardProtectedHref(item.href, isAuthenticated);
               return (
-                <Reveal key={item.role} variant="zoom-reveal" delayMs={idx * 70}>
-                  <div className="group h-full rounded-2xl border border-[#D9E8F2] bg-white p-5 flex flex-col justify-between gap-4 hover:border-[#0C788E] hover:-translate-y-1 transition-all">
-                    <div className="space-y-2.5">
-                      <div className={`flex h-9 w-9 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${chipTone}`}>
-                        <Icon className="h-4 w-4" />
+                <Reveal key={item.role} variant="zoom-reveal" delayMs={idx * 70} className={colSpan}>
+                  <div className="group h-full rounded-2xl border border-[#D9E8F2] bg-white p-6 flex flex-col justify-between gap-4 hover:border-[#0C788E] hover:-translate-y-1 transition-all">
+                    <div className="space-y-3">
+                      <div className={`flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${chipTone}`}>
+                        <Icon className="h-5 w-5" />
                       </div>
-                      <h3 className="text-sm font-bold text-[#1F2633]">{item.role}</h3>
-                      <p className="text-xs text-[#556277] leading-relaxed">{item.desc}</p>
+                      <h3 className="text-base font-bold text-[#1F2633]">{item.role}</h3>
+                      <p className="text-xs sm:text-sm text-[#556277] leading-relaxed">{item.desc}</p>
                     </div>
 
                     <Link
                       href={target}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0C788E] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#085E70] hover:underline whitespace-nowrap"
                     >
                       {!isAuthenticated && item.href !== "/register" && (
                         <Lock className="h-3 w-3 shrink-0" />

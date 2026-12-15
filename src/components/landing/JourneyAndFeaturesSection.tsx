@@ -59,7 +59,7 @@ export function JourneyAndFeaturesSection({
         "Penetapan target profesi di MAP & rencana belajar awal",
         "Target occupation selection in MAP & initial study plan"
       ),
-      badgeClass: "bg-[#E0EEFA] text-[#0F7680] border-[#B0D8F9]",
+      badgeClass: "bg-[#DCF3FA] text-[#085E70] border-[#9BD7F5]",
       actionHref: "/career-map",
       actionLabel: t("Susun Target di Peta Karier", "Plan Target in Career Map"),
     },
@@ -72,7 +72,7 @@ export function JourneyAndFeaturesSection({
         "Progres milestone IDP aktif & dokumentasi karya proyek",
         "Active IDP milestone progress & documented project artifacts"
       ),
-      badgeClass: "bg-[#DEF3F5] text-[#0F7680] border-[#8EC8F8]",
+      badgeClass: "bg-[#E2F6F1] text-[#085E70] border-[#8EC8F8]",
       actionHref: "/development-plans",
       actionLabel: t("Kelola Rencana Aksi (IDP)", "Manage Development Plan (IDP)"),
     },
@@ -107,16 +107,17 @@ export function JourneyAndFeaturesSection({
     { label: "MAP", code: "O*NET", accentBg: "bg-[#E8F0FE]", accentBar: "bg-[#1471D4]" },
     { label: "DEVELOP", code: "IDP", accentBg: "bg-[#FFF1E3]", accentBar: "bg-[#C84D00]" },
     { label: "PROVE", code: "PASSPORT", accentBg: "bg-[#E2F6F1]", accentBar: "bg-[#0B6E5C]" },
+    { label: "MATCH", code: "CAREER FIT", accentBg: "bg-[#EEF4FF]", accentBar: "bg-[#2750D6]" },
   ];
 
   return (
     <>
       {/* 4. QWYSE OVERVIEW STRIP + MINIATURE CSS FRAMES + ANCHOR TAB BAR */}
       <section className="bg-white border-y border-[#E4E7EC] pt-14 sm:pt-20 scroll-mt-16" id="features">
-        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
           <Reveal variant="clip-up">
             <div className="space-y-3 max-w-3xl mx-auto">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B0D8F9] bg-[#E0EEFA] px-3.5 py-1 text-xs font-bold text-[#0F7680]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#9BD7F5] bg-[#DCF3FA] px-3.5 py-1 text-xs font-bold text-[#085E70]">
                 <Workflow className="h-3.5 w-3.5" />
                 <span>{t("Arsitektur 5 Modul CareerPath", "5 Core CareerPath Modules")}</span>
               </span>
@@ -135,10 +136,10 @@ export function JourneyAndFeaturesSection({
             </div>
           </Reveal>
 
-          {/* 4 Miniature CSS-drawn screen thumbnails inspired by qwyse.com */}
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 py-2">
+          {/* 5 Miniature CSS-drawn screen thumbnails matching the 5 modules */}
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-9 py-2">
             {miniFrames.map((frame, idx) => (
-              <Reveal key={frame.label} variant="zoom-reveal" delayMs={idx * 90}>
+              <Reveal key={frame.label} variant="zoom-reveal" delayMs={idx * 75}>
                 <div className="group flex flex-col items-center gap-2 cursor-default">
                   <div className="relative transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:-rotate-1">
                     <div className={`w-[86px] h-[58px] rounded-[6px] border-[3px] border-[#2C313A] ${frame.accentBg} p-1.5 flex flex-col justify-between`}>
@@ -153,7 +154,7 @@ export function JourneyAndFeaturesSection({
                     </div>
                     <div className="mx-auto w-24 h-1.5 rounded-b-sm bg-[#CFD3DB]" />
                   </div>
-                  <span className="text-[11px] font-bold text-[#2C313A] group-hover:text-[#0F7680] transition-colors">
+                  <span className="text-[11px] font-bold text-[#2C313A] group-hover:text-[#085E70] transition-colors">
                     {frame.label}
                   </span>
                 </div>
@@ -161,12 +162,12 @@ export function JourneyAndFeaturesSection({
             ))}
           </div>
 
-          {/* Qwyse Anchor-Linked Segmented Tab Strip */}
+          {/* Anchor-Linked Segmented Tab Strip (scroll-clean on mobile, equal 5-col on sm+) */}
           <div className="pt-2">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#556277] mb-3">
               {t("Jelajahi Fitur CareerPath", "Explore CareerPath Features")}
             </p>
-            <div className="flex flex-wrap sm:flex-nowrap items-stretch justify-center rounded-t-[12px] border border-b-0 border-[#D9E8F2] bg-[#EDF6FB] overflow-hidden">
+            <div className="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-5 items-stretch rounded-t-[12px] border border-b-0 border-[#D9E8F2] bg-[#EDF6FB]">
               {anchorTabs.map((tab) => {
                 const active = activeFeatureTab === tab.id;
                 return (
@@ -174,9 +175,9 @@ export function JourneyAndFeaturesSection({
                     key={tab.id}
                     href={tab.href}
                     onClick={() => setActiveFeatureTab(tab.id)}
-                    className={`flex-1 min-w-[140px] px-3 py-3 text-xs font-bold text-center transition-colors border-b-2 ${
+                    className={`whitespace-nowrap shrink-0 px-4 sm:px-3 py-3 text-xs font-bold text-center transition-colors border-b-2 ${
                       active
-                        ? "bg-white text-[#0C788E] border-[#C84D00]"
+                        ? "bg-white text-[#085E70] border-[#C84D00]"
                         : "text-[#556277] border-transparent hover:text-[#1F2633] hover:bg-white/70"
                     }`}
                   >
@@ -189,12 +190,12 @@ export function JourneyAndFeaturesSection({
         </div>
       </section>
 
-      {/* 5. FEATURE BAND 1 — ASSESS (Light Surface #FFFFFF, Asymmetric 452fr/508fr Split) */}
+      {/* 5. FEATURE BAND 1 — ASSESS */}
       <section id="assess" className="bg-white py-14 sm:py-20 border-b border-[#E4E7EC] scroll-mt-20">
-        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center space-y-4">
-            <span className="inline-flex items-center gap-2.5 rounded-full bg-[#E0EEFA] border border-[#B0D8F9] p-1 pr-4 text-sm font-semibold text-[#24262D]">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#DEF3F5] text-[#0F7680]">
+            <span className="inline-flex items-center gap-2.5 rounded-full bg-[#DCF3FA] border border-[#9BD7F5] p-1 pr-4 text-sm font-semibold text-[#1F2633]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#085E70]">
                 <Target className="h-4 w-4" />
               </span>
               <span>ASSESS · {t("Asesmen Minat & Kompetensi", "Interest & Competency Assessment")}</span>
@@ -237,7 +238,7 @@ export function JourneyAndFeaturesSection({
               <div className="rounded-2xl border border-[#E4E7EC] bg-[#F2F5FA] p-5 space-y-3">
                 <div className="flex items-center justify-between text-xs font-bold text-[#24262D]">
                   <span>Holland RIASEC Snapshot</span>
-                  <span className="rounded-md bg-[#E0EEFA] text-[#0F7680] px-2 py-0.5">6 Dimensi</span>
+                  <span className="rounded-md bg-[#DCF3FA] text-[#085E70] px-2 py-0.5">6 Dimensi</span>
                 </div>
                 <div className="space-y-2.5">
                   {[
@@ -262,10 +263,10 @@ export function JourneyAndFeaturesSection({
       </section>
 
       {/* 6. CAREER JOURNEY L1-L4 (Ruangguru Ice-Sky Band #EDF6FB) */}
-      <section id="career-journey" className="bg-[#EDF6FB] py-14 sm:py-20 border-b border-[#D9E8F2] scroll-mt-16">
-        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <section id="career-journey" className="bg-[#EDF6FB] py-14 sm:py-20 border-b border-[#D9E8F2] scroll-mt-16 overflow-x-clip">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center space-y-3 max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#9BD7F5] px-3.5 py-1 text-xs font-bold text-[#0C788E]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#9BD7F5] px-3.5 py-1 text-xs font-bold text-[#085E70]">
               <TrendingUp className="h-3.5 w-3.5" />
               <span>{t("Kerangka Perjalanan Karier L1-L4", "Career Journey L1-L4 Framework")}</span>
             </span>
@@ -287,7 +288,7 @@ export function JourneyAndFeaturesSection({
                     onClick={() => setSelectedLevel(item.code)}
                     className={`w-full h-full text-left p-5 rounded-[20px] border transition-all flex flex-col justify-between gap-4 cursor-pointer ${
                       selected
-                        ? "bg-gradient-to-br from-[#2750D6] via-[#1471D4] to-[#0C7388] text-white border-[#1471D4] shadow-md scale-[1.02]"
+                        ? "bg-gradient-to-br from-[#2750D6] via-[#1471D4] to-[#0C7388] text-white border-[#1471D4] shadow-md ring-2 ring-[#1471D4]/25"
                         : "bg-white text-[#1F2633] border-[#D9E8F2] hover:border-[#0C788E] hover:-translate-y-0.5"
                     }`}
                   >
@@ -308,7 +309,7 @@ export function JourneyAndFeaturesSection({
                       </p>
                     </div>
                     <div className={`pt-2 border-t text-[11px] font-semibold flex items-center justify-between ${
-                      selected ? "border-white/25 text-[#7DF0E6]" : "border-[#D9E8F2] text-[#0C788E]"
+                      selected ? "border-white/25 text-[#7DF0E6]" : "border-[#D9E8F2] text-[#085E70]"
                     }`}>
                       <span>{t("Lihat indikator bukti", "View evidence milestone")}</span>
                       <ChevronRight className={`h-3.5 w-3.5 transition-transform ${selected ? "translate-x-0.5" : ""}`} />
@@ -324,7 +325,7 @@ export function JourneyAndFeaturesSection({
             className="animate-stageSwitch rounded-[20px] border border-[#CBE7F5] bg-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
           >
             <div className="space-y-1">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#0C788E]">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#085E70]">
                 {activeStage.code} · {activeStage.stage} ({activeStage.audience})
               </div>
               <p className="text-sm font-bold text-[#1F2633]">
@@ -346,10 +347,10 @@ export function JourneyAndFeaturesSection({
 
       {/* 7. MAP + EXPLORER & FEATURED OCCUPATIONS (#FFFFFF) */}
       <section id="map" className="bg-white py-14 sm:py-20 border-b border-[#E4E7EC] scroll-mt-20">
-        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center space-y-4">
-            <span className="inline-flex items-center gap-2.5 rounded-full bg-[#E0EEFA] border border-[#B0D8F9] p-1 pr-4 text-sm font-semibold text-[#24262D]">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#DEF3F5] text-[#0F7680]">
+            <span className="inline-flex items-center gap-2.5 rounded-full bg-[#DCF3FA] border border-[#9BD7F5] p-1 pr-4 text-sm font-semibold text-[#1F2633]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#085E70]">
                 <Map className="h-4 w-4" />
               </span>
               <span>MAP · {t("Peta Karier & Jalur Studi", "Career & Study Pathway Map")}</span>
@@ -360,9 +361,7 @@ export function JourneyAndFeaturesSection({
           </div>
 
           <Reveal variant="blur-clear">
-            <div className="qwyse-flat-card p-5 sm:p-8">
-              <CareerExplorerGraph requireAuthForInteraction={!isAuthenticated} />
-            </div>
+            <CareerExplorerGraph requireAuthForInteraction={!isAuthenticated} />
           </Reveal>
 
           {featuredOccupations.length > 0 && (
@@ -419,35 +418,35 @@ export function JourneyAndFeaturesSection({
 
       {/* 8. DEVELOP, PROVE & MATCH ALTERNATING SPLIT SECTIONS (Ruangguru Soft Sky #EDF6FB) */}
       <section id="develop" className="bg-[#EDF6FB] py-14 sm:py-20 border-b border-[#D9E8F2] scroll-mt-20 overflow-x-clip">
-        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* DEVELOP & PROVE Asymmetric Split */}
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,508fr)_minmax(0,452fr)] gap-8 lg:gap-12 items-center">
             <Reveal variant="slide-left">
               <div className="qwyse-flat-card p-6 sm:p-7 space-y-4">
                 <div className="flex items-center justify-between border-b border-[#E4E7EC] pb-3">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold text-[#0F7680]">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold text-[#085E70]">
                     <GraduationCap className="h-4 w-4" />
                     <span>DEVELOP · IDP &amp; Skill Gap</span>
                   </span>
-                  <span className="text-[11px] font-semibold text-[#5E677B]">3-Tier Evidence Link</span>
+                  <span className="text-[11px] font-semibold text-[#556277]">3-Tier Evidence Link</span>
                 </div>
                 <div className="divide-y divide-[#E4E7EC] text-xs">
                   <Reveal variant="zoom-reveal" delayMs={80}>
                     <div className="py-3 flex items-center justify-between gap-2">
                       <span className="font-bold text-[#24262D]">1. Analisis Skill Gap Otomatis</span>
-                      <span className="rounded bg-[#E0EEFA] px-2 py-0.5 text-[11px] font-semibold text-[#0F7680]">MAP Target</span>
+                      <span className="rounded bg-[#DCF3FA] px-2.5 py-0.5 text-[11px] font-bold text-[#085E70]">MAP Target</span>
                     </div>
                   </Reveal>
                   <Reveal variant="zoom-reveal" delayMs={180}>
                     <div className="py-3 flex items-center justify-between gap-2">
                       <span className="font-bold text-[#24262D]">2. Rencana Aksi &amp; Milestone IDP</span>
-                      <span className="rounded bg-[#FAF4E0] px-2 py-0.5 text-[11px] font-semibold text-[#C94E00]">Terjadwal</span>
+                      <span className="rounded bg-[#FFF1E3] px-2.5 py-0.5 text-[11px] font-bold text-[#9E3B00]">Terjadwal</span>
                     </div>
                   </Reveal>
                   <Reveal variant="zoom-reveal" delayMs={280}>
                     <div className="py-3 flex items-center justify-between gap-2">
                       <span className="font-bold text-[#24262D]">3. Unggah Karya ke PROVE Passport</span>
-                      <span className="rounded bg-[#E5F6E5] px-2 py-0.5 text-[11px] font-semibold text-[#146B3A]">Tervalidasi</span>
+                      <span className="rounded bg-[#E5F6E5] px-2.5 py-0.5 text-[11px] font-bold text-[#115E32]">Tervalidasi</span>
                     </div>
                   </Reveal>
                 </div>
@@ -456,7 +455,7 @@ export function JourneyAndFeaturesSection({
 
             <Reveal variant="slide-right" delayMs={90}>
               <div className="space-y-4" id="prove">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#CFD3DB] px-3.5 py-1 text-xs font-bold text-[#0F7680]">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#9BD7F5] px-3.5 py-1 text-xs font-bold text-[#085E70]">
                   <FileCheck className="h-3.5 w-3.5" />
                   <span>DEVELOP &amp; PROVE</span>
                 </span>
@@ -492,18 +491,18 @@ export function JourneyAndFeaturesSection({
             </Reveal>
           </div>
 
-          {/* MATCH Highlight Split */}
+          {/* MATCH Highlight Split (Flattened metrics layout — zero 3-layer box nesting) */}
           <Reveal variant="perspective-lift">
             <div id="match" className="qwyse-flat-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[minmax(0,452fr)_minmax(0,508fr)] gap-8 items-center scroll-mt-20">
               <div className="space-y-4">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#E0EEFA] border border-[#B0D8F9] px-3.5 py-1 text-xs font-bold text-[#0F7680]">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#DCF3FA] border border-[#9BD7F5] px-3.5 py-1 text-xs font-bold text-[#085E70]">
                   <Briefcase className="h-3.5 w-3.5" />
                   <span>MATCH · {t("Peluang Magang, Beasiswa & Karier", "Curated Opportunities")}</span>
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-bold text-[#24262D] tracking-tight">
                   {t("Pencocokan Peluang dengan Skor Transparan", "Transparent Eligibility Matching")}
                 </h3>
-                <p className="text-sm text-[#5E677B] leading-relaxed">
+                <p className="text-sm text-[#556277] leading-relaxed">
                   {t(
                     "Sistem mengevaluasi kesesuaian peluang berdasarkan 4 faktor deterministik: bukti kompetensi tervalidasi (45%), kesesuaian jenjang (25%), keselarasan target karier (20%), dan kesiapan portofolio (10%).",
                     "Evaluates opportunity fit transparently using 4 deterministic criteria: verified competency evidence (45%), education fit (25%), goal alignment (20%), and portfolio readiness (10%)."
@@ -519,32 +518,32 @@ export function JourneyAndFeaturesSection({
                 </Link>
               </div>
 
-              <div className="rounded-2xl border border-[#D9E8F2] bg-[#F4FAFD] p-5 space-y-3 text-xs">
-                <div className="font-bold text-[#1F2633]">Bobot Metodologi MATCH</div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-white border border-[#D9E8F2] hover:border-[#0C788E] p-3 transition-colors">
-                    <div className="text-lg font-extrabold text-[#0C788E]">
+              <div className="space-y-3 text-xs">
+                <div className="font-bold text-[#1F2633] uppercase tracking-wider text-[11px]">Bobot Metodologi MATCH</div>
+                <div className="grid grid-cols-2 gap-3.5">
+                  <div className="rounded-xl bg-[#F4FAFD] border border-[#CBE7F5] hover:border-[#0C788E] p-4 transition-colors">
+                    <div className="text-2xl font-extrabold text-[#085E70]">
                       <AnimatedCounter value={45} suffix="%" />
                     </div>
-                    <div className="text-[11px] font-semibold text-[#556277]">Bukti Kompetensi</div>
+                    <div className="text-xs font-semibold text-[#556277] mt-0.5">Bukti Kompetensi</div>
                   </div>
-                  <div className="rounded-xl bg-white border border-[#D9E8F2] hover:border-[#1471D4] p-3 transition-colors">
-                    <div className="text-lg font-extrabold text-[#1471D4]">
+                  <div className="rounded-xl bg-[#EEF4FF] border border-[#C7DAFD] hover:border-[#1471D4] p-4 transition-colors">
+                    <div className="text-2xl font-extrabold text-[#0B569E]">
                       <AnimatedCounter value={25} suffix="%" />
                     </div>
-                    <div className="text-[11px] font-semibold text-[#556277]">Kesesuaian Jenjang</div>
+                    <div className="text-xs font-semibold text-[#556277] mt-0.5">Kesesuaian Jenjang</div>
                   </div>
-                  <div className="rounded-xl bg-white border border-[#D9E8F2] hover:border-[#C84D00] p-3 transition-colors">
-                    <div className="text-lg font-extrabold text-[#C84D00]">
+                  <div className="rounded-xl bg-[#FFF6EC] border border-[#FAD1A7] hover:border-[#C84D00] p-4 transition-colors">
+                    <div className="text-2xl font-extrabold text-[#9E3B00]">
                       <AnimatedCounter value={20} suffix="%" />
                     </div>
-                    <div className="text-[11px] font-semibold text-[#556277]">Target Karier MAP</div>
+                    <div className="text-xs font-semibold text-[#556277] mt-0.5">Target Karier MAP</div>
                   </div>
-                  <div className="rounded-xl bg-white border border-[#D9E8F2] hover:border-[#0E2954] p-3 transition-colors">
-                    <div className="text-lg font-extrabold text-[#0E2954]">
+                  <div className="rounded-xl bg-[#F2F5FA] border border-[#CFD8E5] hover:border-[#0E2954] p-4 transition-colors">
+                    <div className="text-2xl font-extrabold text-[#0E2954]">
                       <AnimatedCounter value={10} suffix="%" />
                     </div>
-                    <div className="text-[11px] font-semibold text-[#556277]">Kesiapan Portofolio</div>
+                    <div className="text-xs font-semibold text-[#556277] mt-0.5">Kesiapan Portofolio</div>
                   </div>
                 </div>
               </div>
