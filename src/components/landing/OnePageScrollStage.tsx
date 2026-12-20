@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  ChevronDown,
   Compass,
   Lock,
   Minus,
@@ -21,7 +21,6 @@ import {
   RotatingDialReticle,
   usePinnedScrollProgress,
 } from "@/components/landing/ScrollChoreography";
-import { HeroKineticVisual } from "@/components/landing/HeroKineticVisual";
 
 const CHAPTER_STOPS = [
   { id: "home", target: 0.0, code: "01", labelId: "Pengantar", labelEn: "Intro" },
@@ -32,6 +31,111 @@ const CHAPTER_STOPS = [
   { id: "ch-closing", target: 0.94, code: "06", labelId: "Mulai", labelEn: "Start" },
 ];
 
+const HERO_CARD_STAGES = [
+  { code: "L1", label: "Explore", roleId: "Eksplorasi Minat", roleEn: "Interest Discovery" },
+  { code: "L2", label: "Plan", roleId: "Perencanaan Jalur", roleEn: "Pathway Planning" },
+  { code: "L3", label: "Develop", roleId: "Data Engineer", roleEn: "Data Engineer" },
+  { code: "L4", label: "Ready", roleId: "Siap Rekrutmen", roleEn: "Industry Ready" },
+];
+
+const RIASEC_BARS = [10, 18, 12, 24, 16, 22, 13, 19, 11];
+
+function HeroShowcaseCard({
+  isIndonesian,
+}: {
+  isIndonesian: boolean;
+}) {
+  const [stageIdx, setStageIdx] = useState(2);
+  const currentStage = HERO_CARD_STAGES[stageIdx] ?? HERO_CARD_STAGES[2];
+
+  return (
+    <div className="flex flex-col items-center w-[276px] sm:w-[296px] select-none">
+      <div className="relative w-full rounded-[24px] bg-[#0640E5]/82 backdrop-blur-xl border border-white/25 px-6 pt-6 pb-5 shadow-[0_24px_64px_rgba(8,28,84,0.48)] flex flex-col items-center justify-between min-h-[344px]">
+        <div className="text-center space-y-0.5">
+          <p className="text-[17px] font-medium leading-snug text-white">
+            {isIndonesian ? "Peta potensi." : "Potential map."}
+          </p>
+          <p className="text-[17px] font-medium leading-snug text-[#DBEAFE]">
+            {isIndonesian ? "Temukan arahmu" : "Find your path"}
+          </p>
+        </div>
+
+        {/* Crisp static crystalline Holland RIASEC emblem */}
+        <div className="relative my-3 flex items-center justify-center w-full">
+          <svg
+            className="h-40 w-40 text-white"
+            viewBox="0 0 180 180"
+            fill="none"
+            aria-hidden="true"
+          >
+            <polygon
+              points="90,14 156,52 156,128 90,166 24,128 24,52"
+              stroke="currentColor"
+              strokeOpacity="0.22"
+              strokeWidth="1"
+            />
+            <polygon
+              points="90,34 138,62 138,118 90,146 42,118 42,62"
+              stroke="currentColor"
+              strokeOpacity="0.34"
+              strokeWidth="1"
+              fill="#FFFFFF"
+              fillOpacity="0.06"
+            />
+            <polygon
+              points="90,26 144,68 126,130 90,142 52,114 58,58"
+              fill="#DBEAFE"
+              fillOpacity="0.24"
+              stroke="#FFFFFF"
+              strokeWidth="1.5"
+            />
+            <line x1="90" y1="14" x2="90" y2="166" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" />
+            <line x1="24" y1="52" x2="156" y2="128" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" />
+            <line x1="156" y1="52" x2="24" y2="128" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" />
+            <circle cx="90" cy="26" r="3" fill="#FFFFFF" />
+            <circle cx="144" cy="68" r="3" fill="#FFFFFF" />
+            <circle cx="126" cy="130" r="2.5" fill="#DBEAFE" />
+            <circle cx="52" cy="114" r="2.5" fill="#DBEAFE" />
+          </svg>
+
+          <button
+            type="button"
+            onClick={() => setStageIdx((prev) => (prev + 1) % HERO_CARD_STAGES.length)}
+            className="absolute left-1 top-1/2 -translate-y-1/2 rounded-full bg-[#081C54] hover:bg-[#0B1220] border border-white/25 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-[0_8px_20px_rgba(8,28,84,0.45)] cursor-pointer transition-colors"
+            title={isIndonesian ? "Klik untuk lihat tahap kematangan" : "Click to inspect stage"}
+          >
+            {currentStage.code} · {isIndonesian ? currentStage.roleId : currentStage.roleEn}
+          </button>
+        </div>
+
+        <div className="flex items-center justify-center gap-1.5 w-full pt-1">
+          {HERO_CARD_STAGES.map((st, idx) => {
+            const active = idx === stageIdx;
+            return (
+              <button
+                key={st.code}
+                type="button"
+                onClick={() => setStageIdx(idx)}
+                className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold cursor-pointer transition-colors ${
+                  active
+                    ? "bg-white text-[#081C54]"
+                    : "text-[#DBEAFE]/80 hover:text-white bg-white/10"
+                }`}
+              >
+                {st.code}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <p className="mt-3 text-xs font-medium text-white/90 text-center">
+        {isIndonesian ? "Terhubung ke O*NET & KBJI" : "Aligned with O*NET & KBJI"}
+      </p>
+    </div>
+  );
+}
+
 export function OnePageScrollStage({
   stats,
   featuredOccupations,
@@ -41,7 +145,7 @@ export function OnePageScrollStage({
   featuredOccupations: PublicOccupationPreview[];
   isAuthenticated?: boolean;
 }) {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const progress = usePinnedScrollProgress(stageRef, 0);
 
@@ -49,11 +153,15 @@ export function OnePageScrollStage({
     idx: number;
     anchor: number;
   } | null>(null);
+  const [manualModulePage, setManualModulePage] = useState<{
+    idx: number;
+    anchor: number;
+  } | null>(null);
+  const [mobileDialIdx, setMobileDialIdx] = useState(1);
   const [expandedOccSlug, setExpandedOccSlug] = useState<string | null>(
     featuredOccupations[0]?.slug ?? null
   );
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-  const [cardOffset, setCardOffset] = useState(0);
 
   const activeChapter =
     progress < 0.165
@@ -86,7 +194,7 @@ export function OnePageScrollStage({
   };
 
   const cobaltWavePct = Math.min(100, Math.max(0, (ch1Local - 0.62) / 0.38) * 100);
-  const orbitRadius = 152;
+  const orbitRadius = 176;
   const orbitCircumference = 2 * Math.PI * orbitRadius;
   const orbitArc = orbitCircumference * Math.min(1, Math.max(0.08, ch2Local));
 
@@ -134,7 +242,7 @@ export function OnePageScrollStage({
     {
       step: "05 / MATCH",
       title: t("Peluang Magang & Beasiswa", "Internships & Scholarships"),
-      metric: `${stats.opportunitiesCount}+ Peluang`,
+      metric: `${stats.opportunitiesCount}+ ${t("Peluang", "Roles")}`,
       desc: t(
         "Pencocokan transparan ke peluang industri dari bukti Skill Passport sah.",
         "Transparent opportunity ranking powered by verified Skill Passport records."
@@ -142,6 +250,11 @@ export function OnePageScrollStage({
       href: "/opportunities",
     },
   ];
+
+  const scrollModulePage = Math.min(2, Math.floor(ch3Local * 2.5));
+  const useManualModule =
+    manualModulePage !== null && Math.abs(ch3Local - manualModulePage.anchor) <= 0.08;
+  const activeModulePage = useManualModule ? manualModulePage.idx : scrollModulePage;
 
   const dialStages = [
     {
@@ -264,96 +377,131 @@ export function OnePageScrollStage({
         <div id="ch-closing" className="absolute top-[94%] h-px w-px pointer-events-none" aria-hidden="true" />
 
         <div className="sticky top-0 h-screen w-full overflow-hidden">
-          {/* CHAPTER 01: Editorial Split Hero + Looping Cobalt GIF */}
+          {/* CHAPTER 01: Full-Bleed Editorial Hero (Left Rail + Headline + Portrait Cobalt Card) */}
           <section
             aria-hidden={activeChapter !== 0}
-            className={`absolute inset-0 bg-white pt-20 pb-10 flex items-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#081C54] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
               activeChapter === 0
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
             }`}
           >
-            {/* Precision coordinate grid backdrop unique to pure Cobalt telemetry */}
+            <Image
+              src="/hero-careerpath-bg.jpg"
+              alt={t(
+                "Pelajar CareerPath di ruang belajar modern",
+                "CareerPath student in modern twilight study lounge"
+              )}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center select-none"
+            />
             <div
-              className="pointer-events-none absolute inset-0 opacity-45"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, #EFF6FF 1px, transparent 1px), linear-gradient(to bottom, #EFF6FF 1px, transparent 1px)",
-                backgroundSize: "64px 64px",
-              }}
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#081C54]/82 via-[#081C54]/35 to-[#081C54]/42"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#081C54]/45 via-transparent to-[#081C54]/65"
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 grid grid-cols-12 gap-10 items-center">
+            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 grid grid-cols-12 gap-8 items-center">
+              {/* Left Vertical Editorial Stat Rail */}
+              <div className="hidden xl:flex col-span-2 flex-col justify-center gap-9 text-white/95">
+                <div>
+                  <div className="text-2xl font-medium tracking-tight text-white">5</div>
+                  <div className="text-xs text-[#DBEAFE]/85 mt-0.5">{t("Modul Terpadu", "Core Modules")}</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-medium tracking-tight text-white tabular-nums">
+                    {stats.occupationsCount.toLocaleString("id-ID")}+
+                  </div>
+                  <div className="text-xs text-[#DBEAFE]/85 mt-0.5">{t("Okupasi O*NET", "O*NET Roles")}</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-medium tracking-tight text-white">L1–L4</div>
+                  <div className="text-xs text-[#DBEAFE]/85 mt-0.5">{t("Tahap Kematangan", "Maturity Tiers")}</div>
+                </div>
+              </div>
+
+              {/* Center-Left Display Headline + Pill CTAs */}
               <div
-                className="col-span-5 space-y-6"
+                className="col-span-7 xl:col-span-6 space-y-6"
                 style={{
-                  transform: `translateY(${Math.round(ch1Local * -24)}px)`,
+                  transform: `translateY(${Math.round(ch1Local * -20)}px)`,
                 }}
               >
-                <h1 className="text-[3.1rem] font-semibold tracking-[-0.025em] leading-[1.07] text-[#0B1220]">
-                  {t(
-                    "Membawa kesiapan karier lebih dekat ke bukti nyata",
-                    "Bringing career readiness closer to verified evidence"
-                  )}
-                </h1>
+                <div className="inline-flex items-center gap-3">
+                  <div className="flex items-center gap-[3px] h-7" aria-hidden="true">
+                    {RIASEC_BARS.map((h, i) => (
+                      <span
+                        key={i}
+                        className="w-[2.5px] rounded-full bg-white/90"
+                        style={{ height: `${h}px` }}
+                      />
+                    ))}
+                  </div>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#DBEAFE]">
+                    RIASEC · O*NET · SKILL PASSPORT
+                  </span>
+                </div>
 
-                <p className="text-base text-[#334155] leading-[1.6] max-w-[34rem]">
-                  {t(
-                    "Satu alur bimbingan terstruktur untuk pelajar dan mahasiswa: asesmen Holland RIASEC, katalog profesi O*NET dan KBJI, rencana IDP, Skill Passport, serta tinjauan mentor.",
-                    "One structured guidance loop connecting Holland RIASEC assessments, O*NET and KBJI occupations, IDP plans, Skill Passports, and human advisors."
-                  )}
-                </p>
+                <h1 className="text-[3.35rem] xl:text-[4.15rem] font-medium tracking-[-0.03em] leading-[1.03] text-white">
+                  <span className="block">{t("Bangun", "Shape your")}</span>
+                  <span className="block">{t("kesiapan karier", "verified")}</span>
+                  <span className="block">{t("lebih terukur", "career path")}</span>
+                </h1>
 
                 <div className="flex flex-wrap items-center gap-3.5 pt-1">
                   {isAuthenticated ? (
                     <>
                       <Link
                         href="/dashboard"
-                        className="h-11 px-5 rounded-[8px] bg-[#0640E5] hover:bg-[#0535C2] text-white text-sm font-semibold inline-flex items-center gap-2 shadow-xs"
+                        className="h-12 px-7 rounded-full bg-[#EFF6FF] hover:bg-white text-[#081C54] text-sm font-semibold inline-flex items-center gap-2 shadow-[0_12px_32px_rgba(8,28,84,0.34)] transition-colors"
                       >
                         <span>{t("Buka dashboard saya", "Open my dashboard")}</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
                       <Link
                         href="/assessments"
-                        className="h-11 px-4 rounded-[8px] border border-[#CBD5E1] bg-white hover:bg-[#F4F6FB] text-sm font-semibold text-[#0B1220] inline-flex items-center"
+                        className="h-12 px-5 rounded-full border border-white/30 bg-[#081C54]/45 hover:bg-[#081C54]/75 backdrop-blur-md text-white text-sm font-medium inline-flex items-center transition-colors"
                       >
-                        {t("Asesmen minat", "Interest assessments")}
+                        {t("Asesmen minat", "Assessments")}
                       </Link>
                     </>
                   ) : (
                     <>
                       <Link
                         href="/register"
-                        className="h-11 px-5 rounded-[8px] bg-[#0640E5] hover:bg-[#0535C2] text-white text-sm font-semibold inline-flex items-center shadow-xs"
+                        className="h-12 px-7 rounded-full bg-[#EFF6FF] hover:bg-white text-[#081C54] text-sm font-semibold inline-flex items-center shadow-[0_12px_32px_rgba(8,28,84,0.34)] transition-colors"
                       >
                         {t("Buat akun gratis", "Create free account")}
                       </Link>
                       <Link
                         href={guardProtectedHref("/assessments", isAuthenticated)}
-                        className="h-11 px-4 rounded-[8px] border border-[#CBD5E1] bg-white hover:bg-[#F4F6FB] text-sm font-semibold text-[#0B1220] inline-flex items-center gap-1.5"
+                        className="h-12 px-5 rounded-full border border-white/30 bg-[#081C54]/45 hover:bg-[#081C54]/75 backdrop-blur-md text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
                       >
-                        <Lock className="h-3.5 w-3.5 text-[#0640E5]" strokeWidth={1.75} aria-hidden="true" />
+                        <Lock className="h-3.5 w-3.5 text-[#DBEAFE]" strokeWidth={1.75} aria-hidden="true" />
                         <span>{t("Masuk untuk asesmen", "Sign in to assess")}</span>
                       </Link>
                     </>
                   )}
                 </div>
 
-                <div className="pt-2 flex items-center gap-2 text-xs text-[#475569]">
-                  <ChevronDown className="h-4 w-4 text-[#0640E5]" aria-hidden="true" />
-                  <span>{t("Gulir untuk melihat alur 1-halaman interaktif", "Scroll to drive the interactive 1-page flow")}</span>
-                </div>
+                <p className="text-xs font-medium tracking-wide text-[#DBEAFE]/90 pt-1">
+                  {t("Asesmen. Peta. Bukti.", "Assess. Map. Prove.")}
+                </p>
               </div>
 
+              {/* Right Vertical Frosted Cobalt Card */}
               <div
-                className="col-span-7"
+                className="col-span-5 xl:col-span-4 flex justify-end"
                 style={{
-                  transform: `translateY(${Math.round(ch1Local * 18)}px) scale(${1 - ch1Local * 0.03})`,
+                  transform: `translateY(${Math.round(ch1Local * 14)}px)`,
                 }}
               >
-                <HeroKineticVisual />
+                <HeroShowcaseCard isIndonesian={language === "id"} />
               </div>
             </div>
 
@@ -379,7 +527,7 @@ export function OnePageScrollStage({
           {/* CHAPTER 02: Pinned Royal Cobalt #0640E5 Radial Story Orbit */}
           <section
             aria-hidden={activeChapter !== 1}
-            className={`absolute inset-0 bg-[#0640E5] text-white pt-16 flex items-center justify-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#0640E5] text-white pt-20 pb-24 flex items-center justify-center transition-opacity duration-300 ${
               activeChapter === 1
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
@@ -388,22 +536,31 @@ export function OnePageScrollStage({
             <div className="relative z-10 max-w-3xl mx-auto px-8 flex flex-col items-center justify-center text-center">
               <div className="relative flex items-center justify-center">
                 <svg
-                  className="h-[380px] w-[380px] xl:h-[420px] xl:w-[420px] -rotate-90"
-                  viewBox="0 0 360 360"
+                  className="h-[420px] w-[420px] xl:h-[450px] xl:w-[450px] -rotate-90"
+                  viewBox="0 0 400 400"
                   fill="none"
                   aria-hidden="true"
                 >
                   <circle
-                    cx="180"
-                    cy="180"
+                    cx="200"
+                    cy="200"
+                    r={orbitRadius + 16}
+                    stroke="#FFFFFF"
+                    strokeOpacity="0.08"
+                    strokeWidth="1"
+                    strokeDasharray="4 6"
+                  />
+                  <circle
+                    cx="200"
+                    cy="200"
                     r={orbitRadius}
                     stroke="#FFFFFF"
-                    strokeOpacity="0.16"
+                    strokeOpacity="0.18"
                     strokeWidth="1.5"
                   />
                   <circle
-                    cx="180"
-                    cy="180"
+                    cx="200"
+                    cy="200"
                     r={orbitRadius}
                     stroke="#FFFFFF"
                     strokeWidth="2.5"
@@ -414,14 +571,14 @@ export function OnePageScrollStage({
                   />
                 </svg>
 
-                <div className="absolute inset-0 flex flex-col items-center justify-center px-8 space-y-5">
-                  <p className="text-xl xl:text-2xl font-medium leading-snug text-white max-w-md">
+                <div className="absolute inset-0 flex flex-col items-center justify-center px-10 space-y-5">
+                  <p className="text-xl xl:text-[1.45rem] font-medium leading-snug text-white max-w-[21rem] text-balance">
                     {t(
-                      "Kami menghubungkan asesmen minat, pemetaan O*NET, rencana IDP, dan bukti karya pembimbing agar kesiapan kerja dapat diukur nyata.",
-                      "We connect interest assessments, O*NET mapping, IDP action plans, and advisor verification so work readiness becomes measurable."
+                      "Menyatukan asesmen minat, pemetaan O*NET, rencana IDP, dan validasi pembimbing agar kesiapan karier terukur nyata.",
+                      "Connecting interest testing, O*NET mapping, IDP sprints, and advisor review so career readiness becomes measurable."
                     )}
                   </p>
-                  <div className="flex flex-wrap items-center justify-center gap-2">
+                  <div className="flex flex-wrap items-center justify-center gap-2 max-w-xs">
                     {orbitNodes.map((node) => {
                       const lit = ch2Local >= node.at;
                       return (
@@ -444,10 +601,10 @@ export function OnePageScrollStage({
             </div>
           </section>
 
-          {/* CHAPTER 03: Horizontal Scroll-Scrubbed 5 Modules + Live Database Stats */}
+          {/* CHAPTER 03: Snapped 3-Card Showcase Grid for All 5 Modules (Zero Edge Clipping) */}
           <section
             aria-hidden={activeChapter !== 2}
-            className={`absolute inset-0 bg-white pt-20 pb-14 flex items-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-white pt-20 pb-24 flex items-center transition-opacity duration-300 ${
               activeChapter === 2
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
@@ -468,20 +625,33 @@ export function OnePageScrollStage({
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
+                  <span className="font-mono text-xs text-[#475569] mr-1">
+                    0{activeModulePage + 1} / 03
+                  </span>
                   <button
                     type="button"
-                    onClick={() => setCardOffset((p) => Math.max(0, p - 1))}
-                    disabled={cardOffset === 0}
-                    aria-label={t("Kartu sebelumnya", "Previous card")}
+                    onClick={() =>
+                      setManualModulePage({
+                        idx: Math.max(0, activeModulePage - 1),
+                        anchor: ch3Local,
+                      })
+                    }
+                    disabled={activeModulePage === 0}
+                    aria-label={t("Geser ke modul sebelumnya", "Previous modules")}
                     className="h-9 w-9 rounded-[8px] border border-[#CBD5E1] bg-white hover:bg-[#F4F6FB] flex items-center justify-center text-[#0B1220] disabled:opacity-40 cursor-pointer"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
-                    onClick={() => setCardOffset((p) => Math.min(moduleCards.length - 3, p + 1))}
-                    disabled={cardOffset >= moduleCards.length - 3}
-                    aria-label={t("Kartu berikutnya", "Next card")}
+                    onClick={() =>
+                      setManualModulePage({
+                        idx: Math.min(2, activeModulePage + 1),
+                        anchor: ch3Local,
+                      })
+                    }
+                    disabled={activeModulePage >= 2}
+                    aria-label={t("Geser ke modul berikutnya", "Next modules")}
                     className="h-9 w-9 rounded-[8px] border border-[#CBD5E1] bg-white hover:bg-[#F4F6FB] flex items-center justify-center text-[#0B1220] disabled:opacity-40 cursor-pointer"
                   >
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -498,22 +668,22 @@ export function OnePageScrollStage({
 
               <div className="overflow-hidden">
                 <div
-                  className="grid grid-flow-col auto-cols-[31.8%] gap-5 transition-transform duration-200 ease-out"
+                  className="flex gap-5 transition-transform duration-300 ease-out"
                   style={{
-                    transform: `translateX(-${Math.round(ch3Local * 42 + cardOffset * 32)}%)`,
+                    transform: `translateX(calc(-${activeModulePage} * ((100% + 20px) / 3)))`,
                   }}
                 >
                   {moduleCards.map((card, i) => (
                     <Link
                       key={card.step}
                       href={guardProtectedHref(card.href, isAuthenticated)}
-                      className="group rounded-xl border border-[#E2E8F0] bg-[#F4F6FB] hover:bg-white hover:border-[#0640E5] p-5 flex flex-col justify-between gap-5 transition-colors"
+                      className="w-[calc((100%-40px)/3)] shrink-0 group rounded-xl border border-[#E2E8F0] bg-[#F4F6FB] hover:bg-white hover:border-[#0640E5] p-6 flex flex-col justify-between gap-6 transition-colors"
                     >
                       <div className="space-y-3">
                         <div className="flex items-center justify-between gap-2">
                           <span
                             className={`rounded-[6px] px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
-                              i === 0
+                              i === activeModulePage
                                 ? "bg-[#0640E5] text-white"
                                 : "bg-white text-[#1E40AF] border border-[#BFDBFE]"
                             }`}
@@ -527,7 +697,7 @@ export function OnePageScrollStage({
                         </h3>
                         <p className="text-xs text-[#334155] leading-relaxed">{card.desc}</p>
                       </div>
-                      <div className="pt-2.5 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-semibold text-[#0640E5]">
+                      <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-semibold text-[#0640E5]">
                         <span>{t("Buka modul", "Open workspace")}</span>
                         <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                       </div>
@@ -568,7 +738,7 @@ export function OnePageScrollStage({
           {/* CHAPTER 04: Rotating Dial Wheel L1-L4 + Expandable Occupations Preview */}
           <section
             aria-hidden={activeChapter !== 3}
-            className={`absolute inset-0 bg-[#F4F6FB] pt-20 pb-14 flex items-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#F4F6FB] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
               activeChapter === 3
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
@@ -691,7 +861,7 @@ export function OnePageScrollStage({
           {/* CHAPTER 05: Two-Tone Split Ecosystem + Interactive FAQ */}
           <section
             aria-hidden={activeChapter !== 4}
-            className={`absolute inset-0 bg-white pt-20 pb-14 flex items-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-white pt-20 pb-24 flex items-center transition-opacity duration-300 ${
               activeChapter === 4
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
@@ -801,14 +971,14 @@ export function OnePageScrollStage({
           {/* CHAPTER 06: Closing Horizon + Full Footer + Giant Wordmark */}
           <section
             aria-hidden={activeChapter !== 5}
-            className={`absolute inset-0 bg-[#081C54] text-white pt-20 pb-14 flex flex-col justify-between transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#081C54] text-white pt-20 pb-24 flex flex-col justify-between transition-opacity duration-300 ${
               activeChapter === 5
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
             }`}
           >
-            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 my-auto space-y-10">
-              <div className="grid grid-cols-12 gap-8 items-start border-b border-[#0640E5] pb-10">
+            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 my-auto space-y-9">
+              <div className="grid grid-cols-12 gap-8 items-start border-b border-[#0640E5] pb-9">
                 <div className="col-span-5 space-y-4">
                   <div className="inline-flex items-center gap-2.5">
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0640E5] text-white">
@@ -868,7 +1038,7 @@ export function OnePageScrollStage({
               </div>
 
               <div className="overflow-hidden select-none" aria-hidden="true">
-                <div className="text-[9vw] font-semibold tracking-[-0.04em] leading-[0.86] text-[#93C5FD]/15">
+                <div className="text-[8.5vw] font-semibold tracking-[-0.04em] leading-[0.86] text-[#93C5FD]/15">
                   CAREERPATH
                 </div>
               </div>
@@ -876,8 +1046,8 @@ export function OnePageScrollStage({
           </section>
 
           {/* Bottom Interactive Chapter Dock + Scroll Progress Rail */}
-          <div className="pointer-events-auto absolute bottom-3 inset-x-0 z-30 flex justify-center px-4">
-            <div className="rounded-xl bg-white/95 border border-[#E2E8F0] shadow-[0_8px_24px_rgba(8,28,84,0.12)] px-2.5 py-1.5 flex items-center gap-1">
+          <div className="pointer-events-auto absolute bottom-3.5 inset-x-0 z-30 flex justify-center px-4">
+            <div className="rounded-xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] shadow-[0_8px_24px_rgba(8,28,84,0.12)] px-2.5 py-1.5 flex items-center gap-1">
               {CHAPTER_STOPS.map((stop, idx) => {
                 const active = activeChapter === idx;
                 return (
@@ -910,45 +1080,77 @@ export function OnePageScrollStage({
       </div>
 
       {/* ===================================================================== */}
-      {/* MOBILE (< lg): CLEAN VERTICAL FLOW KEEPING ALL INTERACTIVE CONTROLS   */}
+      {/* MOBILE (< lg): CLEAN VERTICAL FLOW MATCHING EDITORIAL HERO + STAGES  */}
       {/* ===================================================================== */}
       <div className="lg:hidden">
-        <section className="bg-white px-5 pt-8 pb-10 space-y-6 border-b border-[#E2E8F0]">
-          <h1 className="text-3xl font-semibold tracking-tight text-[#0B1220] leading-tight">
-            {t(
-              "Membawa kesiapan karier lebih dekat ke bukti nyata",
-              "Bringing career readiness closer to verified evidence"
-            )}
-          </h1>
-          <p className="text-sm text-[#334155] leading-relaxed">
-            {t(
-              "Satu alur bimbingan terstruktur untuk pelajar dan mahasiswa: asesmen Holland RIASEC, katalog O*NET dan KBJI, IDP, Skill Passport, dan mentor.",
-              "One guidance loop connecting RIASEC testing, O*NET and KBJI maps, IDP plans, Skill Passports, and advisors."
-            )}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href={isAuthenticated ? "/dashboard" : "/register"}
-              className="h-10 px-4 rounded-[8px] bg-[#0640E5] text-white text-xs font-semibold inline-flex items-center"
-            >
-              {isAuthenticated ? t("Buka dashboard", "Open dashboard") : t("Buat akun gratis", "Create free account")}
-            </Link>
-            <Link
-              href={guardProtectedHref("/assessments", isAuthenticated)}
-              className="h-10 px-4 rounded-[8px] border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0B1220] inline-flex items-center gap-1.5"
-            >
-              {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#0640E5]" />}
-              <span>{t("Asesmen minat", "Assessments")}</span>
-            </Link>
+        <section className="relative bg-[#081C54] text-white px-5 pt-24 pb-12 space-y-7 overflow-hidden">
+          <Image
+            src="/hero-careerpath-bg.jpg"
+            alt={t("Pelajar CareerPath di ruang belajar modern", "CareerPath student in study studio")}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center select-none"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#081C54]/80 via-[#081C54]/65 to-[#081C54]/92"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 space-y-5">
+            <div className="flex items-center gap-5 text-xs text-[#DBEAFE] border-b border-white/15 pb-4">
+              <div>
+                <span className="font-semibold text-white mr-1">5</span>
+                <span>{t("Modul", "Modules")}</span>
+              </div>
+              <div>
+                <span className="font-semibold text-white mr-1">{stats.occupationsCount}+</span>
+                <span>{t("Okupasi", "Roles")}</span>
+              </div>
+              <div>
+                <span className="font-semibold text-white mr-1">L1–L4</span>
+                <span>{t("Tahap", "Tiers")}</span>
+              </div>
+            </div>
+
+            <h1 className="text-[2.15rem] font-medium tracking-[-0.025em] text-white leading-[1.06]">
+              {t(
+                "Bangun kesiapan karier lebih terukur",
+                "Shape your verified career path"
+              )}
+            </h1>
+
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={isAuthenticated ? "/dashboard" : "/register"}
+                className="h-11 px-6 rounded-full bg-[#EFF6FF] text-[#081C54] text-xs font-semibold inline-flex items-center"
+              >
+                {isAuthenticated ? t("Buka dashboard", "Open dashboard") : t("Buat akun gratis", "Create free account")}
+              </Link>
+              <Link
+                href={guardProtectedHref("/assessments", isAuthenticated)}
+                className="h-11 px-4 rounded-full border border-white/30 bg-[#081C54]/55 text-xs font-medium text-white inline-flex items-center gap-1.5"
+              >
+                {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#DBEAFE]" />}
+                <span>{t("Asesmen minat", "Assessments")}</span>
+              </Link>
+            </div>
+
+            <p className="text-[11px] font-medium text-[#DBEAFE]">
+              {t("Asesmen. Peta. Bukti.", "Assess. Map. Prove.")}
+            </p>
           </div>
-          <HeroKineticVisual />
+
+          <div className="relative z-10 flex justify-center pt-2">
+            <HeroShowcaseCard isIndonesian={language === "id"} />
+          </div>
         </section>
 
         <section className="bg-[#0640E5] text-white px-5 py-12 text-center space-y-4">
-          <p className="text-base font-medium leading-relaxed">
+          <p className="text-base font-medium leading-relaxed text-balance">
             {t(
-              "Menghubungkan asesmen minat, pemetaan O*NET, rencana IDP, dan bukti karya pembimbing agar kesiapan kerja dapat diukur nyata.",
-              "Connecting assessments, O*NET mapping, IDP action plans, and advisor sign-off so readiness becomes measurable."
+              "Menyatukan asesmen minat, pemetaan O*NET, rencana IDP, dan validasi pembimbing agar kesiapan karier terukur nyata.",
+              "Connecting assessments, O*NET mapping, IDP sprints, and advisor review so readiness becomes measurable."
             )}
           </p>
           <div className="flex flex-wrap justify-center gap-2">
@@ -960,14 +1162,14 @@ export function OnePageScrollStage({
           </div>
         </section>
 
-        <section className="bg-[#F4F6FB] px-5 py-10 space-y-4">
+        <section className="bg-white px-5 py-10 space-y-4">
           <h2 className="text-xl font-semibold text-[#0B1220]">{t("5 Modul Inti", "5 Core Modules")}</h2>
           <div className="space-y-3">
             {moduleCards.map((c) => (
               <Link
                 key={c.step}
                 href={guardProtectedHref(c.href, isAuthenticated)}
-                className="block rounded-xl border border-[#E2E8F0] bg-white p-4 space-y-1.5"
+                className="block rounded-xl border border-[#E2E8F0] bg-[#F4F6FB] p-4 space-y-1.5"
               >
                 <div className="flex items-center justify-between text-[11px] font-mono text-[#0640E5]">
                   <span>{c.step}</span>
@@ -980,6 +1182,34 @@ export function OnePageScrollStage({
           </div>
         </section>
 
+        <section className="bg-[#F4F6FB] px-5 py-10 space-y-4 border-y border-[#E2E8F0]">
+          <h2 className="text-lg font-semibold text-[#0B1220]">{t("Tahap Kematangan L1–L4", "L1–L4 Maturity Stages")}</h2>
+          <div className="flex gap-1.5 overflow-x-auto pb-1">
+            {dialStages.map((st, idx) => (
+              <button
+                key={st.step}
+                type="button"
+                onClick={() => setMobileDialIdx(idx)}
+                className={`px-3 py-1.5 rounded-[8px] text-xs font-semibold whitespace-nowrap cursor-pointer ${
+                  idx === mobileDialIdx
+                    ? "bg-[#0640E5] text-white"
+                    : "bg-white border border-[#E2E8F0] text-[#334155]"
+                }`}
+              >
+                {st.code}
+              </button>
+            ))}
+          </div>
+          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 space-y-2">
+            <div className="flex items-center justify-between text-xs font-mono text-[#0640E5]">
+              <span>{dialStages[mobileDialIdx]?.code}</span>
+              <span>{dialStages[mobileDialIdx]?.gate}</span>
+            </div>
+            <div className="text-sm font-semibold text-[#0B1220]">{dialStages[mobileDialIdx]?.title}</div>
+            <p className="text-xs text-[#334155] leading-relaxed">{dialStages[mobileDialIdx]?.desc}</p>
+          </div>
+        </section>
+
         <section className="bg-[#081C54] text-white px-5 py-10 pb-24 space-y-4">
           <h2 className="text-xl font-semibold">{t("Mulai portofolio terukur", "Start your career dossier")}</h2>
           <p className="text-xs text-[#DBEAFE]">
@@ -989,11 +1219,11 @@ export function OnePageScrollStage({
             )}
           </p>
           <div className="flex gap-3">
-            <Link href={isAuthenticated ? "/dashboard" : "/register"} className="h-9 px-4 rounded-[8px] bg-[#0640E5] text-white text-xs font-semibold inline-flex items-center">
+            <Link href={isAuthenticated ? "/dashboard" : "/register"} className="h-9 px-4 rounded-full bg-[#0640E5] text-white text-xs font-semibold inline-flex items-center">
               {isAuthenticated ? t("Dashboard", "Dashboard") : t("Daftar gratis", "Register free")}
             </Link>
             {!isAuthenticated && (
-              <Link href="/login" className="h-9 px-4 rounded-[8px] border border-white/30 text-xs font-semibold inline-flex items-center">
+              <Link href="/login" className="h-9 px-4 rounded-full border border-white/30 text-xs font-semibold inline-flex items-center">
                 {t("Masuk", "Sign in")}
               </Link>
             )}

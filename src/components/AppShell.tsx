@@ -66,12 +66,34 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   >([]);
   const [unreadCount, setUnreadCount] = useState(0);
 
+  const [heroPassed, setHeroPassed] = useState(false);
+
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setPublicMobileMenuOpen(false);
     setMobileSidebarOpen(false);
   }
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    let rafId = 0;
+    const onScroll = () => {
+      rafId = 0;
+      setHeroPassed(window.scrollY > Math.max(360, window.innerHeight * 0.65));
+    };
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(onScroll);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     async function fetchMe() {
@@ -228,6 +250,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
   }
 
+  const overHero = pathname === "/" && !heroPassed;
+
   if (isPublicPage) {
     return (
       <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-white text-[#0B1220] font-sans antialiased">
@@ -238,52 +262,104 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           {t("Lewati ke konten utama", "Skip to main content")}
         </a>
 
-        <header className="sticky top-0 z-40 w-full max-w-full px-4 sm:px-8 pt-3 pb-2 pointer-events-none flutter-top-bar">
-          <div className="max-w-[1320px] mx-auto h-14 flex items-center justify-between gap-3">
+        <header
+          className={`${
+            pathname === "/" ? "fixed top-0 inset-x-0" : "sticky top-0"
+          } z-40 w-full max-w-full transition-colors duration-300 flutter-top-bar ${
+            overHero
+              ? "bg-gradient-to-b from-[#081C54]/70 via-[#081C54]/30 to-transparent text-white"
+              : "bg-white/92 backdrop-blur-md border-b border-[#E2E8F0] text-[#0B1220] shadow-[0_2px_16px_rgba(8,28,84,0.06)]"
+          }`}
+        >
+          <div className="max-w-[1320px] mx-auto h-16 px-5 sm:px-8 flex items-center justify-between gap-4">
             <Link
               href="/#home"
-              className="pointer-events-auto flex items-center gap-2.5 rounded-xl bg-white/95 border border-[#E2E8F0] px-3.5 py-2 shadow-[0_4px_16px_rgba(8,28,84,0.06)] shrink-0"
+              className="flex items-center gap-2.5 shrink-0"
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0640E5] text-white shrink-0">
+              <div
+                className={`flex h-8 w-8 items-center justify-center rounded-lg shrink-0 transition-colors ${
+                  overHero
+                    ? "bg-white/15 border border-white/25 text-white backdrop-blur-md"
+                    : "bg-[#0640E5] text-white"
+                }`}
+              >
                 <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </div>
-              <span className="text-sm sm:text-base font-semibold tracking-tight text-[#0B1220]">
+              <span
+                className={`text-sm sm:text-base font-semibold tracking-tight ${
+                  overHero ? "text-white" : "text-[#0B1220]"
+                }`}
+              >
                 CareerPath
               </span>
             </Link>
 
             <nav
-              className="pointer-events-auto hidden lg:flex items-center gap-6 rounded-xl bg-white/95 border border-[#E2E8F0] px-6 py-2 shadow-[0_4px_16px_rgba(8,28,84,0.06)] text-xs font-medium text-[#334155]"
+              className={`hidden lg:flex items-center gap-7 text-xs font-medium ${
+                overHero ? "text-white/90" : "text-[#334155]"
+              }`}
               aria-label={t("Navigasi Utama", "Primary Navigation")}
             >
-              <Link href="/#ch-orbit" className="py-1 hover:text-[#0640E5]">
+              <Link
+                href="/#ch-orbit"
+                className={`py-1 transition-colors ${overHero ? "hover:text-white" : "hover:text-[#0640E5]"}`}
+              >
                 {t("Misi", "Mission")}
               </Link>
-              <Link href="/#ch-pipeline" className="py-1 hover:text-[#0640E5]">
+              <Link
+                href="/#ch-pipeline"
+                className={`py-1 transition-colors ${overHero ? "hover:text-white" : "hover:text-[#0640E5]"}`}
+              >
                 {t("Modul", "Modules")}
               </Link>
-              <Link href="/#ch-dial" className="py-1 hover:text-[#0640E5]">
+              <Link
+                href="/#ch-dial"
+                className={`py-1 transition-colors ${overHero ? "hover:text-white" : "hover:text-[#0640E5]"}`}
+              >
                 {t("Tahap L1-L4", "Maturity")}
               </Link>
               <Link
                 href={guardProtectedHref("/career-map", Boolean(currentUser))}
-                className="py-1 hover:text-[#0640E5] inline-flex items-center gap-1.5"
+                className={`py-1 inline-flex items-center gap-1.5 transition-colors ${
+                  overHero ? "hover:text-white" : "hover:text-[#0640E5]"
+                }`}
               >
-                {!currentUser && <Lock className="h-3 w-3 text-[#475569]" strokeWidth={1.75} aria-hidden="true" />}
+                {!currentUser && (
+                  <Lock
+                    className={`h-3 w-3 ${overHero ? "text-[#DBEAFE]" : "text-[#475569]"}`}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                )}
                 <span>{t("Peta Okupasi", "Occupations")}</span>
               </Link>
-              <Link href="/#ch-ecosystem" className="py-1 hover:text-[#0640E5]">
+              <Link
+                href="/#ch-ecosystem"
+                className={`py-1 transition-colors ${overHero ? "hover:text-white" : "hover:text-[#0640E5]"}`}
+              >
                 {t("Ekosistem", "Ecosystem")}
               </Link>
             </nav>
 
-            <div className="pointer-events-auto flex items-center gap-2 rounded-xl bg-white/95 border border-[#E2E8F0] px-2.5 py-1.5 shadow-[0_4px_16px_rgba(8,28,84,0.06)] shrink-0">
-              <div className="flex items-center p-0.5 rounded-[8px] bg-[#EAEEF6] border border-[#E2E8F0] shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0">
+              <div
+                className={`flex items-center p-0.5 rounded-full border shrink-0 ${
+                  overHero
+                    ? "bg-white/10 border-white/20 backdrop-blur-md"
+                    : "bg-[#EAEEF6] border-[#E2E8F0]"
+                }`}
+              >
                 <button
                   type="button"
                   onClick={() => setLanguage("id")}
-                  className={`px-2 py-1 rounded-[6px] text-[11px] font-semibold cursor-pointer ${
-                    language === "id" ? "bg-white text-[#0B1220] shadow-2xs" : "text-[#475569] hover:text-[#0B1220]"
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer ${
+                    language === "id"
+                      ? overHero
+                        ? "bg-white text-[#081C54]"
+                        : "bg-white text-[#0B1220] shadow-2xs"
+                      : overHero
+                      ? "text-white/80 hover:text-white"
+                      : "text-[#475569] hover:text-[#0B1220]"
                   }`}
                   title="Bahasa Indonesia"
                   aria-label="Ubah ke Bahasa Indonesia"
@@ -293,8 +369,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setLanguage("en")}
-                  className={`px-2 py-1 rounded-[6px] text-[11px] font-semibold cursor-pointer ${
-                    language === "en" ? "bg-white text-[#0B1220] shadow-2xs" : "text-[#475569] hover:text-[#0B1220]"
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer ${
+                    language === "en"
+                      ? overHero
+                        ? "bg-white text-[#081C54]"
+                        : "bg-white text-[#0B1220] shadow-2xs"
+                      : overHero
+                      ? "text-white/80 hover:text-white"
+                      : "text-[#475569] hover:text-[#0B1220]"
                   }`}
                   title="English"
                   aria-label="Switch to English"
@@ -304,7 +386,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               </div>
 
               {currentUser ? (
-                <div className="hidden sm:flex items-center gap-1.5">
+                <div className="hidden sm:flex items-center gap-2">
                   <Link
                     href={
                       currentUser.role === "PLATFORM_ADMIN"
@@ -315,7 +397,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                         ? "/mentoring"
                         : "/dashboard"
                     }
-                    className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] bg-[#0640E5] hover:bg-[#0535C2] text-white text-xs font-semibold"
+                    className={`h-9 flex items-center gap-1.5 px-4 rounded-full text-xs font-semibold transition-colors ${
+                      overHero
+                        ? "bg-[#EFF6FF] hover:bg-white text-[#081C54]"
+                        : "bg-[#0640E5] hover:bg-[#0535C2] text-white"
+                    }`}
                   >
                     <span>Dashboard</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -323,7 +409,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="p-1.5 text-[#475569] hover:text-[#0B1220] hover:bg-[#EAEEF6] rounded-[8px] cursor-pointer"
+                    className={`p-2 rounded-full cursor-pointer transition-colors ${
+                      overHero
+                        ? "text-white/80 hover:text-white hover:bg-white/15"
+                        : "text-[#475569] hover:text-[#0B1220] hover:bg-[#EAEEF6]"
+                    }`}
                     title={t("Keluar Akun", "Sign Out")}
                     aria-label={t("Keluar Akun", "Sign Out")}
                   >
@@ -332,12 +422,21 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
               ) : (
                 <div className="hidden sm:flex items-center gap-3 pl-1">
-                  <Link href="/login" className="text-xs font-medium text-[#334155] hover:text-[#0640E5]">
+                  <Link
+                    href="/login"
+                    className={`text-xs font-medium transition-colors ${
+                      overHero ? "text-white/90 hover:text-white" : "text-[#334155] hover:text-[#0640E5]"
+                    }`}
+                  >
                     {t("Masuk", "Sign in")}
                   </Link>
                   <Link
                     href="/register"
-                    className="h-8 px-3.5 rounded-[8px] bg-[#0640E5] hover:bg-[#0535C2] text-white text-xs font-semibold flex items-center"
+                    className={`h-9 px-4 rounded-full text-xs font-semibold flex items-center transition-colors ${
+                      overHero
+                        ? "bg-[#081C54]/75 hover:bg-[#0640E5] border border-white/25 backdrop-blur-md text-white"
+                        : "bg-[#0640E5] hover:bg-[#0535C2] text-white"
+                    }`}
                   >
                     {t("Daftar gratis", "Get started")}
                   </Link>
@@ -347,7 +446,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setPublicMobileMenuOpen(true)}
-                className="lg:hidden w-8 h-8 rounded-[8px] bg-[#F4F6FB] border border-[#E2E8F0] flex items-center justify-center text-[#0B1220] hover:bg-[#EAEEF6] cursor-pointer shrink-0"
+                className={`lg:hidden w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer shrink-0 ${
+                  overHero
+                    ? "bg-white/10 border-white/25 text-white hover:bg-white/20 backdrop-blur-md"
+                    : "bg-[#F4F6FB] border-[#E2E8F0] text-[#0B1220] hover:bg-[#EAEEF6]"
+                }`}
                 aria-label="Open navigation menu"
               >
                 <Menu className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
