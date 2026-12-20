@@ -87,164 +87,138 @@ function HeroShowcaseCard({ isIndonesian }: { isIndonesian: boolean }) {
   );
 
   return (
-    <div className="flex flex-col items-center w-[292px] sm:w-[322px] select-none">
-      <div className="relative w-full overflow-hidden rounded-[26px] bg-[#0B1426]/92 backdrop-blur-xl border border-white/16 shadow-[0_28px_72px_rgba(4,9,20,0.68)]">
-        <div
-          className="h-[2px] w-full bg-gradient-to-r from-[#0640E5] via-[#60A5FA] to-[#FDE68A]/75"
-          aria-hidden="true"
-        />
+    <div className="relative flex flex-col w-[292px] sm:w-[320px] select-none px-2 py-2">
+      <div
+        className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_center,rgba(9,17,31,0.58)_0%,rgba(9,17,31,0.22)_60%,transparent_100%)]"
+        aria-hidden="true"
+      />
 
-        <div className="px-6 pt-5 pb-6 space-y-4">
-          {/* Header */}
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#93C5FD] block">
-                RIASEC · O*NET 15-2051
-              </span>
-              <h3 className="text-lg font-semibold tracking-tight text-white mt-0.5">
-                {isIndonesian ? "Peta Potensi" : "Potential Map"}
-              </h3>
-            </div>
-            <span className="rounded-full border border-[#93C5FD]/30 bg-[#0640E5]/28 px-2.5 py-1 font-mono text-[10px] font-bold text-[#DBEAFE] shrink-0">
-              {currentStage.code} ACTIVE
-            </span>
+      <div className="relative space-y-4">
+        {/* Clean Header without card box, gradient bar, or pill badge */}
+        <div className="flex items-baseline justify-between gap-3">
+          <div>
+            <h3 className="text-base font-medium tracking-tight text-white">
+              {isIndonesian ? "Peta Potensi" : "Potential Map"}
+            </h3>
+            <p className="text-xs text-white/60 mt-0.5">
+              O*NET 15-2051 · Holland RIASEC
+            </p>
           </div>
-
-          {/* Sharp 6-Axis RIASEC Hexagonal Radar */}
-          <div className="flex items-center justify-center py-0.5">
-            <svg className="h-48 w-48 overflow-visible" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="riasecPolygonFill" x1="20%" y1="10%" x2="85%" y2="90%">
-                  <stop offset="0%" stopColor="#0640E5" stopOpacity="0.48" />
-                  <stop offset="100%" stopColor="#60A5FA" stopOpacity="0.20" />
-                </linearGradient>
-              </defs>
-
-              {rings.map((ringPts, rIdx) => (
-                <polygon
-                  key={rIdx}
-                  points={ringPts}
-                  fill="none"
-                  stroke="#93C5FD"
-                  strokeOpacity={rIdx === 2 ? 0.22 : 0.12}
-                  strokeWidth="1"
-                  strokeDasharray={rIdx === 1 ? "3 4" : undefined}
-                />
-              ))}
-
-              {HERO_AXIS_LABELS.map((axisLabel, idx) => {
-                const outer = toHexPoint(maxR, idx);
-                const labelPos = toHexPoint(labelR, idx);
-                const isDominant = idx === dominantIdx;
-                return (
-                  <g key={axisLabel}>
-                    <line
-                      x1={cx}
-                      y1={cy}
-                      x2={outer.x.toFixed(1)}
-                      y2={outer.y.toFixed(1)}
-                      stroke="#93C5FD"
-                      strokeOpacity="0.14"
-                      strokeWidth="1"
-                    />
-                    <text
-                      x={labelPos.x.toFixed(1)}
-                      y={labelPos.y.toFixed(1)}
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                      className="font-mono text-[10px] font-bold"
-                      fill={isDominant ? "#FDE68A" : "rgba(255,255,255,0.58)"}
-                    >
-                      {axisLabel}
-                    </text>
-                  </g>
-                );
-              })}
-
-              <polygon
-                points={polygonPoints}
-                fill="url(#riasecPolygonFill)"
-                stroke="#93C5FD"
-                strokeWidth="1.75"
-                strokeLinejoin="round"
-                style={{ transition: "all 380ms cubic-bezier(0.22, 1, 0.36, 1)" }}
-              />
-
-              {pts.map((pt, idx) => {
-                const isDominant = idx === dominantIdx;
-                return (
-                  <g key={idx}>
-                    {isDominant && (
-                      <circle
-                        cx={pt.x}
-                        cy={pt.y}
-                        r="7"
-                        fill="#FDE68A"
-                        fillOpacity="0.22"
-                        style={{ transition: "all 380ms cubic-bezier(0.22, 1, 0.36, 1)" }}
-                      />
-                    )}
-                    <circle
-                      cx={pt.x}
-                      cy={pt.y}
-                      r={isDominant ? "3.8" : "2.4"}
-                      fill={isDominant ? "#FDE68A" : "#FFFFFF"}
-                      fillOpacity={isDominant ? 1 : 0.85}
-                      style={{ transition: "all 380ms cubic-bezier(0.22, 1, 0.36, 1)" }}
-                    />
-                  </g>
-                );
-              })}
-            </svg>
-          </div>
-
-          {/* Role & Score Readout */}
-          <button
-            type="button"
-            onClick={() => setStageIdx((prev) => (prev + 1) % HERO_CARD_STAGES.length)}
-            className="w-full border-t border-white/12 pt-4 flex items-center justify-between text-left cursor-pointer group"
-            title={isIndonesian ? "Klik untuk ganti tahap" : "Click to switch stage"}
-          >
-            <div>
-              <div className="text-sm font-semibold text-white group-hover:text-[#93C5FD] transition-colors">
-                {currentStage.code} · {isIndonesian ? currentStage.roleId : currentStage.roleEn}
-              </div>
-              <div className="text-[11px] text-white/55 mt-0.5">
-                {isIndonesian ? "Skor kematangan karier" : "Career maturity score"}
-              </div>
-            </div>
-            <div className="text-right tabular-nums">
-              <span className="font-mono text-2xl font-bold text-[#FDE68A]">{currentStage.score}</span>
-              <span className="font-mono text-xs text-white/45">/100</span>
-            </div>
-          </button>
-
-          {/* Segmented Stage Bar */}
-          <div className="grid grid-cols-4 gap-1 rounded-full bg-[#09111F] border border-white/12 p-1">
-            {HERO_CARD_STAGES.map((st, idx) => {
-              const active = idx === stageIdx;
-              return (
-                <button
-                  key={st.code}
-                  type="button"
-                  onClick={() => setStageIdx(idx)}
-                  className={`py-1.5 rounded-full text-[11px] font-mono font-semibold cursor-pointer transition-colors ${
-                    active
-                      ? "bg-[#0640E5] text-white shadow-xs"
-                      : "text-white/60 hover:text-white"
-                  }`}
-                >
-                  {st.code}
-                </button>
-              );
-            })}
+          <div className="text-right tabular-nums shrink-0">
+            <span className="font-mono text-xl font-medium text-white">{currentStage.score}</span>
+            <span className="font-mono text-xs text-white/45">/100</span>
           </div>
         </div>
-      </div>
 
-      <p className="mt-3.5 text-xs font-medium text-white/75 text-center drop-shadow-[0_1px_6px_rgba(9,17,31,0.8)]">
-        {isIndonesian ? "Terhubung ke O*NET dan KBJI" : "Aligned with O*NET and KBJI"}
-      </p>
+        {/* Crisp 6-Axis RIASEC Hexagonal Radar floating directly on scene */}
+        <div className="flex items-center justify-center py-1">
+          <svg className="h-48 w-48 overflow-visible" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            {rings.map((ringPts, rIdx) => (
+              <polygon
+                key={rIdx}
+                points={ringPts}
+                fill="none"
+                stroke="#FFFFFF"
+                strokeOpacity={rIdx === 2 ? 0.24 : 0.12}
+                strokeWidth="1"
+              />
+            ))}
+
+            {HERO_AXIS_LABELS.map((axisLabel, idx) => {
+              const outer = toHexPoint(maxR, idx);
+              const labelPos = toHexPoint(labelR, idx);
+              const isDominant = idx === dominantIdx;
+              return (
+                <g key={axisLabel}>
+                  <line
+                    x1={cx}
+                    y1={cy}
+                    x2={outer.x.toFixed(1)}
+                    y2={outer.y.toFixed(1)}
+                    stroke="#FFFFFF"
+                    strokeOpacity="0.14"
+                    strokeWidth="1"
+                  />
+                  <text
+                    x={labelPos.x.toFixed(1)}
+                    y={labelPos.y.toFixed(1)}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    className="font-mono text-[10px] font-semibold"
+                    fill={isDominant ? "#FDE68A" : "rgba(255,255,255,0.68)"}
+                  >
+                    {axisLabel}
+                  </text>
+                </g>
+              );
+            })}
+
+            <polygon
+              points={polygonPoints}
+              fill="rgba(239, 246, 255, 0.14)"
+              stroke="#EFF6FF"
+              strokeWidth="1.65"
+              strokeLinejoin="round"
+              style={{ transition: "all 320ms cubic-bezier(0.22, 1, 0.36, 1)" }}
+            />
+
+            {pts.map((pt, idx) => {
+              const isDominant = idx === dominantIdx;
+              return (
+                <circle
+                  key={idx}
+                  cx={pt.x}
+                  cy={pt.y}
+                  r={isDominant ? "3.4" : "2.2"}
+                  fill={isDominant ? "#FDE68A" : "#FFFFFF"}
+                  fillOpacity={isDominant ? 1 : 0.85}
+                  style={{ transition: "all 320ms cubic-bezier(0.22, 1, 0.36, 1)" }}
+                />
+              );
+            })}
+          </svg>
+        </div>
+
+        {/* Hairline Target Readout */}
+        <button
+          type="button"
+          onClick={() => setStageIdx((prev) => (prev + 1) % HERO_CARD_STAGES.length)}
+          className="w-full border-t border-white/15 pt-3 flex items-center justify-between text-left cursor-pointer group"
+          title={isIndonesian ? "Klik untuk ganti tahap" : "Click to switch stage"}
+        >
+          <span className="text-sm font-medium text-white group-hover:text-[#DBEAFE] transition-colors">
+            {currentStage.code} · {isIndonesian ? currentStage.roleId : currentStage.roleEn}
+          </span>
+          <span className="text-xs text-white/55">
+            {isIndonesian ? "Ganti tahap" : "Cycle tier"}
+          </span>
+        </button>
+
+        {/* Flat Architectural Hairline Tabs instead of nested pill box */}
+        <div className="grid grid-cols-4 border-b border-white/15">
+          {HERO_CARD_STAGES.map((st, idx) => {
+            const active = idx === stageIdx;
+            return (
+              <button
+                key={st.code}
+                type="button"
+                onClick={() => setStageIdx(idx)}
+                className={`pb-2 text-xs font-mono cursor-pointer border-b-2 -mb-[1px] transition-colors ${
+                  active
+                    ? "border-[#EFF6FF] text-white font-semibold"
+                    : "border-transparent text-white/55 hover:text-white/85 font-normal"
+                }`}
+              >
+                {st.code}
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="text-xs text-white/60 text-center pt-0.5">
+          {isIndonesian ? "Terhubung ke O*NET dan KBJI" : "Aligned with O*NET and KBJI"}
+        </p>
+      </div>
     </div>
   );
 }

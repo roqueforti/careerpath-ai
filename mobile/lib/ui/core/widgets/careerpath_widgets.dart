@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -329,15 +328,34 @@ class _RiasecRadarPainter extends CustomPainter {
     if (count < 3) return;
 
     final center = Offset(size.width / 2, size.height / 2);
-    final maxR = (math.min(size.width, size.height) / 2) - 26;
+    final maxR = (math.min(size.width, size.height) / 2) - 24;
 
     final gridPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.16)
+      ..color = Colors.white.withValues(alpha: 0.14)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
 
-    for (var ring = 1; ring <= 4; ring++) {
-      canvas.drawCircle(center, maxR * (ring / 4), gridPaint);
+    for (final scale in [0.34, 0.67, 1.0]) {
+      final ringPath = Path();
+      for (var i = 0; i < count; i++) {
+        final angle = -math.pi / 2 + (i * 2 * math.pi) / count;
+        final p = Offset(
+          center.dx + math.cos(angle) * maxR * scale,
+          center.dy + math.sin(angle) * maxR * scale,
+        );
+        if (i == 0) {
+          ringPath.moveTo(p.dx, p.dy);
+        } else {
+          ringPath.lineTo(p.dx, p.dy);
+        }
+      }
+      ringPath.close();
+      canvas.drawPath(ringPath, gridPaint);
+    }
+
+    var dominantIdx = 0;
+    for (var i = 1; i < count; i++) {
+      if (values[i] > values[dominantIdx]) dominantIdx = i;
     }
 
     final pts = <Offset>[];
@@ -359,13 +377,16 @@ class _RiasecRadarPainter extends CustomPainter {
         center.dx + math.cos(angle) * (maxR + 15),
         center.dy + math.sin(angle) * (maxR + 15),
       );
+      final isDominant = i == dominantIdx;
       final tp = TextPainter(
         text: TextSpan(
           text: i < labels.length ? labels[i] : '',
-          style: const TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.w700,
-            color: AppColors.inkSecondary,
+          style: TextStyle(
+            fontSize: 10.5,
+            fontWeight: FontWeight.w600,
+            color: isDominant
+                ? AppColors.warmAmber
+                : Colors.white.withValues(alpha: 0.68),
           ),
         ),
         textDirection: TextDirection.ltr,
@@ -380,19 +401,23 @@ class _RiasecRadarPainter extends CustomPainter {
     path.close();
 
     final fillPaint = Paint()
-      ..color = AppColors.skyAccent.withValues(alpha: 0.24)
+      ..color = const Color(0xFFEFF6FF).withValues(alpha: 0.14)
       ..style = PaintingStyle.fill;
     final strokePaint = Paint()
-      ..color = AppColors.skyAccent
+      ..color = const Color(0xFFEFF6FF)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
+      ..strokeWidth = 1.65;
 
     canvas.drawPath(path, fillPaint);
     canvas.drawPath(path, strokePaint);
 
-    final dotPaint = Paint()..color = AppColors.skyAccent;
-    for (final pt in pts) {
-      canvas.drawCircle(pt, 3.8, dotPaint);
+    for (var i = 0; i < pts.length; i++) {
+      final isDominant = i == dominantIdx;
+      final dotPaint = Paint()
+        ..color = isDominant
+            ? AppColors.warmAmber
+            : Colors.white.withValues(alpha: 0.85);
+      canvas.drawCircle(pts[i], isDominant ? 3.4 : 2.2, dotPaint);
     }
   }
 
@@ -580,25 +605,6 @@ class AtmosphericBackdrop extends StatelessWidget {
             ),
           ),
         ),
-        Positioned(
-          top: -90,
-          right: -70,
-          child: IgnorePointer(
-            child: Container(
-              width: 240,
-              height: 240,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    AppColors.royalCobalt.withValues(alpha: 0.30),
-                    AppColors.royalCobalt.withValues(alpha: 0.0),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
         child,
       ],
     );
@@ -623,44 +629,14 @@ class MidnightGlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(borderRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
-        child: Container(
-          decoration: BoxDecoration(
-            color: const Color(0xFF0B1426).withValues(alpha: 0.86),
-            borderRadius: BorderRadius.circular(borderRadius),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.45),
-                blurRadius: 32,
-                offset: const Offset(0, 16),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (showAccentBar)
-                Container(
-                  height: 2.2,
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        Color(0xFF0640E5),
-                        Color(0xFF60A5FA),
-                        Color(0xFFFDE68A),
-                      ],
-                    ),
-                  ),
-                ),
-              Padding(padding: padding, child: child),
-            ],
-          ),
-        ),
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFF0D182C).withValues(alpha: 0.86),
+        borderRadius: BorderRadius.circular(borderRadius > 20 ? 18 : borderRadius),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
       ),
+      padding: padding,
+      child: child,
     );
   }
 }
@@ -718,68 +694,69 @@ class _InteractivePotentialMapCardState
     final t = widget.locale.t;
     final st = _stages[_stageIdx];
 
-    return MidnightGlassCard(
-      showAccentBar: true,
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
             children: [
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'RIASEC · O*NET 15-2051',
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.4,
-                        color: AppColors.skyAccent,
+                    Text(
+                      t('Peta Potensi', 'Potential Map'),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white,
+                        letterSpacing: -0.2,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      t('Peta Potensi', 'Potential Map'),
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                        letterSpacing: -0.3,
+                      'O*NET 15-2051 · Holland RIASEC',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: Colors.white.withValues(alpha: 0.6),
                       ),
                     ),
                   ],
                 ),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF0640E5).withValues(alpha: 0.30),
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(
-                    color: AppColors.skyAccent.withValues(alpha: 0.38),
-                  ),
-                ),
-                child: Text(
-                  '${st.code} ACTIVE',
-                  style: const TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFFDBEAFE),
-                    letterSpacing: 0.6,
-                  ),
+              RichText(
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '${st.score}',
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
+                    ),
+                    TextSpan(
+                      text: '/100',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white.withValues(alpha: 0.48),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           SizedBox(
             height: 168,
             child: TweenAnimationBuilder<double>(
               tween: Tween(begin: 0, end: 1),
-              duration: const Duration(milliseconds: 350),
+              duration: const Duration(milliseconds: 300),
               key: ValueKey(_stageIdx),
               curve: Curves.easeOutCubic,
               builder: (context, anim, _) {
@@ -794,71 +771,42 @@ class _InteractivePotentialMapCardState
               },
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Container(
-            padding: const EdgeInsets.only(top: 12),
+            padding: const EdgeInsets.only(top: 10),
             decoration: BoxDecoration(
               border: Border(
-                top: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+                top: BorderSide(color: Colors.white.withValues(alpha: 0.14)),
               ),
             ),
             child: Row(
               children: [
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${st.code} · ${t(st.roleId, st.roleEn)}',
-                        style: const TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        t('Skor kematangan karier', 'Career maturity score'),
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: Colors.white.withValues(alpha: 0.58),
-                        ),
-                      ),
-                    ],
+                  child: Text(
+                    '${st.code} · ${t(st.roleId, st.roleEn)}',
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
-                RichText(
-                  text: TextSpan(
-                    children: [
-                      TextSpan(
-                        text: '${st.score}',
-                        style: const TextStyle(
-                          fontSize: 23,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.warmAmber,
-                        ),
-                      ),
-                      TextSpan(
-                        text: '/100',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white.withValues(alpha: 0.45),
-                        ),
-                      ),
-                    ],
+                Text(
+                  t('Tahap Kesiapan', 'Readiness Tier'),
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    color: Colors.white.withValues(alpha: 0.56),
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Container(
-            padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: AppColors.midnightCanvas,
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+              border: Border(
+                bottom: BorderSide(color: Colors.white.withValues(alpha: 0.14)),
+              ),
             ),
             child: Row(
               children: List.generate(_stages.length, (idx) {
@@ -866,24 +814,28 @@ class _InteractivePotentialMapCardState
                 return Expanded(
                   child: GestureDetector(
                     onTap: () => setState(() => _stageIdx = idx),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(vertical: 7),
+                    behavior: HitTestBehavior.opaque,
+                    child: Container(
+                      padding: const EdgeInsets.only(bottom: 8),
                       decoration: BoxDecoration(
-                        color: active
-                            ? const Color(0xFF0640E5)
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(999),
+                        border: Border(
+                          bottom: BorderSide(
+                            color: active
+                                ? const Color(0xFFEFF6FF)
+                                : Colors.transparent,
+                            width: 2,
+                          ),
+                        ),
                       ),
                       alignment: Alignment.center,
                       child: Text(
                         _stages[idx].code,
                         style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                          fontWeight: active ? FontWeight.w600 : FontWeight.w400,
                           color: active
                               ? Colors.white
-                              : Colors.white.withValues(alpha: 0.62),
+                              : Colors.white.withValues(alpha: 0.56),
                         ),
                       ),
                     ),

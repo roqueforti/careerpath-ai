@@ -104,12 +104,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                'ASSESS → MAP → DEVELOP → PROVE → MATCH',
-                                style: TextStyle(
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 1.2,
+                              Text(
+                                t(
+                                  'Alur Terintegrasi',
+                                  'Integrated Pipeline',
+                                ),
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
                                   color: AppColors.warmAmber,
                                 ),
                               ),
@@ -226,12 +228,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                'HUMAN-IN-THE-LOOP & AI GUIDANCE',
-                                style: TextStyle(
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 1.2,
+                              Text(
+                                t(
+                                  'Pendampingan Nyata',
+                                  'Human & AI Guidance',
+                                ),
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
                                   color: AppColors.warmAmber,
                                 ),
                               ),
