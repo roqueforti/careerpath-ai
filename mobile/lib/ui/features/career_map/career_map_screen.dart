@@ -13,10 +13,12 @@ class CareerMapScreen extends StatefulWidget {
     super.key,
     required this.repo,
     required this.locale,
+    this.embedded = false,
   });
 
   final ModulesRepository repo;
   final LocaleController locale;
+  final bool embedded;
 
   @override
   State<CareerMapScreen> createState() => _CareerMapScreenState();
@@ -64,25 +66,8 @@ class _CareerMapScreenState extends State<CareerMapScreen> {
     final t = widget.locale.t;
     final visible = _savedOnly ? _items.where((e) => e.isSaved).toList() : _items;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('MAP · ${t('Peta Karier', 'Career Map')}'),
-        actions: [
-          IconButton(
-            onPressed: _refreshing ? null : () => _load(recompute: true),
-            icon: _refreshing
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.auto_awesome_motion_outlined),
-            tooltip: t('Hitung Ulang Rekomendasi', 'Recalculate Fit'),
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
+    final content = Column(
+      children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
             child: Row(
@@ -209,7 +194,34 @@ class _CareerMapScreenState extends State<CareerMapScreen> {
                           ),
           ),
         ],
+      );
+
+    return Scaffold(
+      backgroundColor: widget.embedded ? Colors.transparent : null,
+      appBar: AppBar(
+        backgroundColor: widget.embedded ? Colors.transparent : null,
+        title: Text('MAP · ${t('Peta Karier', 'Career Map')}'),
+        actions: [
+          IconButton(
+            onPressed: _refreshing ? null : () => _load(recompute: true),
+            icon: _refreshing
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.auto_awesome_motion_outlined),
+            tooltip: t('Hitung Ulang Rekomendasi', 'Recalculate Fit'),
+          ),
+        ],
       ),
+      body: widget.embedded
+          ? content
+          : AtmosphericBackdrop(
+              imageAsset: 'assets/images/stage-workbench-bg.jpg',
+              imageOpacity: 0.34,
+              child: content,
+            ),
     );
   }
 }

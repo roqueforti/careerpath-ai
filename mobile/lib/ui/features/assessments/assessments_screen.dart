@@ -13,10 +13,12 @@ class AssessmentsHubScreen extends StatefulWidget {
     super.key,
     required this.repo,
     required this.locale,
+    this.embedded = false,
   });
 
   final ModulesRepository repo;
   final LocaleController locale;
+  final bool embedded;
 
   @override
   State<AssessmentsHubScreen> createState() => _AssessmentsHubScreenState();
@@ -60,44 +62,32 @@ class _AssessmentsHubScreenState extends State<AssessmentsHubScreen> {
   @override
   Widget build(BuildContext context) {
     final t = widget.locale.t;
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text('ASSESS · ${t('Asesmen Karier', 'Assessments')}'),
-          bottom: TabBar(
-            tabs: [
-              Tab(text: t('Instrumen', 'Instruments')),
-              Tab(text: '${t('Riwayat', 'History')} (${_history.length})'),
-            ],
-          ),
-        ),
-        body: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-                ? Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: ErrorBanner(message: _error!, onRetry: _load),
-                  )
-                : TabBarView(
-                    children: [
-                      RefreshIndicator(
-                        onRefresh: _load,
-                        child: ListView.separated(
-                          padding: const EdgeInsets.all(16),
-                          itemCount: _catalog.length,
-                          separatorBuilder: (_, _) => const SizedBox(height: 12),
-                          itemBuilder: (context, idx) {
-                            final item = _catalog[idx];
-                            return Card(
-                              child: Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+    final body = _loading
+        ? const Center(child: CircularProgressIndicator())
+        : _error != null
+            ? Padding(
+                padding: const EdgeInsets.all(20),
+                child: ErrorBanner(message: _error!, onRetry: _load),
+              )
+            : TabBarView(
+                children: [
+                  RefreshIndicator(
+                    onRefresh: _load,
+                    child: ListView.separated(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: _catalog.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 12),
+                      itemBuilder: (context, idx) {
+                        final item = _catalog[idx];
+                        return Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
                                         Container(
                                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                           decoration: BoxDecoration(
@@ -184,7 +174,29 @@ class _AssessmentsHubScreenState extends State<AssessmentsHubScreen> {
                               },
                             ),
                     ],
-                  ),
+                  );
+
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        backgroundColor: widget.embedded ? Colors.transparent : null,
+        appBar: AppBar(
+          backgroundColor: widget.embedded ? Colors.transparent : null,
+          title: Text('ASSESS · ${t('Asesmen Karier', 'Assessments')}'),
+          bottom: TabBar(
+            tabs: [
+              Tab(text: t('Instrumen', 'Instruments')),
+              Tab(text: '${t('Riwayat', 'History')} (${_history.length})'),
+            ],
+          ),
+        ),
+        body: widget.embedded
+            ? body
+            : AtmosphericBackdrop(
+                imageAsset: 'assets/images/stage-workbench-bg.jpg',
+                imageOpacity: 0.34,
+                child: body,
+              ),
       ),
     );
   }

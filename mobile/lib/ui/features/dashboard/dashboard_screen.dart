@@ -97,17 +97,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
         final unreadCount = d?.recentNotifications.where((n) => !n.isRead).length ?? 0;
 
         return Scaffold(
+          backgroundColor: AppColors.midnightCanvas,
+          extendBodyBehindAppBar: true,
           appBar: AppBar(
-            title: const CareerPathBrandMark(size: 30),
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            title: const CareerPathBrandMark(dark: true, size: 30),
             actions: [
-              LanguageTogglePill(locale: widget.locale),
+              LanguageTogglePill(locale: widget.locale, dark: true),
               const SizedBox(width: 4),
               IconButton(
                 onPressed: () => _openNotificationsSheet(d?.recentNotifications ?? const []),
                 icon: Badge(
                   isLabelVisible: unreadCount > 0,
                   label: Text('$unreadCount'),
-                  child: const Icon(Icons.notifications_none_rounded),
+                  child: const Icon(Icons.notifications_none_rounded, color: Colors.white),
                 ),
                 tooltip: t('Notifikasi', 'Notifications'),
               ),
@@ -121,159 +125,181 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       padding: const EdgeInsets.all(20),
                       child: ErrorBanner(message: _error!, onRetry: _load),
                     )
-                  : RefreshIndicator(
-                      onRefresh: _load,
-                      child: ListView(
-                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
-                        children: [
-                          if (d != null) ...[
-                            // 1. Welcome Header
-                            Row(
+                  : Stack(
+                      children: [
+                        // Ambient top editorial hero backdrop behind Welcome & Maturity Hero Card
+                        Positioned(
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          height: 360,
+                          child: IgnorePointer(
+                            child: Stack(
+                              fit: StackFit.expand,
                               children: [
-                                CircleAvatar(
-                                  radius: 24,
-                                  backgroundColor: AppColors.royalCobalt,
-                                  child: Text(
-                                    d.studentName.isNotEmpty
-                                        ? d.studentName[0].toUpperCase()
-                                        : 'C',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w700,
+                                Opacity(
+                                  opacity: 0.45,
+                                  child: Image.asset(
+                                    'assets/images/hero-careerpath-bg.jpg',
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                                DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        AppColors.midnightCanvas.withValues(alpha: 0.72),
+                                        AppColors.midnightCanvas.withValues(alpha: 0.35),
+                                        AppColors.midnightCanvas,
+                                      ],
+                                      stops: const [0.0, 0.5, 1.0],
                                     ),
                                   ),
                                 ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        '${t('Halo', 'Hello')}, ${d.studentName}',
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.w700,
-                                          color: AppColors.inkPrimary,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        '${d.educationLevel} · ${t('Tahap', 'Stage')} ${d.careerStage}',
-                                        style: const TextStyle(
-                                          fontSize: 12,
-                                          color: AppColors.inkSecondary,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                MaturityBadge(maturity: d.careerMaturity),
                               ],
                             ),
-                            const SizedBox(height: 16),
-
-                            // 2. Hero-Styled Luminous Maturity Card
-                            Container(
-                              padding: const EdgeInsets.all(20),
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                  colors: [
-                                    AppColors.midnightCanvas,
-                                    AppColors.midnightSapphire,
-                                    AppColors.royalCobalt,
-                                  ],
-                                ),
-                                borderRadius: BorderRadius.circular(24),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColors.midnightSapphire.withValues(alpha: 0.25),
-                                    blurRadius: 20,
-                                    offset: const Offset(0, 8),
-                                  ),
-                                ],
-                              ),
-                              child: Column(
-                                children: [
+                          ),
+                        ),
+                        SafeArea(
+                          bottom: false,
+                          child: RefreshIndicator(
+                            onRefresh: _load,
+                            child: ListView(
+                              padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
+                              children: [
+                                if (d != null) ...[
+                                  // 1. Welcome Header
                                   Row(
                                     children: [
+                                      CircleAvatar(
+                                        radius: 24,
+                                        backgroundColor: const Color(0xFF0640E5),
+                                        child: Text(
+                                          d.studentName.isNotEmpty
+                                              ? d.studentName[0].toUpperCase()
+                                              : 'C',
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                              t('Kematangan Karier (L1–L4)', 'Career Maturity (L1–L4)'),
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w600,
-                                                color: Colors.white.withValues(alpha: 0.8),
-                                              ),
-                                            ),
-                                            const SizedBox(height: 6),
-                                            Text(
-                                              d.targetCareerTitle ??
-                                                  t(
-                                                    'Belum menetapkan target karier',
-                                                    'No target career selected yet',
-                                                  ),
+                                              '${t('Halo', 'Hello')}, ${d.studentName}',
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
                                               style: const TextStyle(
-                                                fontSize: 17,
+                                                fontSize: 19,
                                                 fontWeight: FontWeight.w700,
                                                 color: Colors.white,
                                               ),
                                             ),
-                                            const SizedBox(height: 6),
-                                            if (d.hollandSummary != null)
-                                              Text(
-                                                'RIASEC: ${d.hollandSummary}',
-                                                style: const TextStyle(
-                                                  fontSize: 12,
-                                                  color: AppColors.warmAmber,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
+                                            const SizedBox(height: 2),
+                                            Text(
+                                              '${d.educationLevel} · ${t('Tahap', 'Stage')} ${d.careerStage}',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                color: Colors.white.withValues(alpha: 0.78),
                                               ),
+                                            ),
                                           ],
                                         ),
                                       ),
-                                      const SizedBox(width: 12),
-                                      MaturityRingGauge(
-                                        score: d.careerMaturityScore,
-                                        levelCode: d.maturityLevelCode,
-                                        size: 92,
-                                      ),
+                                      MaturityBadge(maturity: d.careerMaturity),
                                     ],
                                   ),
                                   const SizedBox(height: 16),
-                                  Row(
-                                    children: [
-                                      _BreakdownChip(
-                                        label: t('Asesmen', 'Assess'),
-                                        pts: '+${d.maturityBreakdown.assessmentPoints}',
-                                      ),
-                                      const SizedBox(width: 6),
-                                      _BreakdownChip(
-                                        label: 'Target',
-                                        pts: '+${d.maturityBreakdown.targetCareerPoints}',
-                                      ),
-                                      const SizedBox(width: 6),
-                                      _BreakdownChip(
-                                        label: 'IDP',
-                                        pts: '+${d.maturityBreakdown.idpPoints}',
-                                      ),
-                                      const SizedBox(width: 6),
-                                      _BreakdownChip(
-                                        label: t('Bukti', 'Proof'),
-                                        pts: '+${d.maturityBreakdown.evidencePoints}',
-                                      ),
-                                    ],
+
+                                  // 2. Luminous Frosted Maturity Hero Card
+                                  MidnightGlassCard(
+                                    showAccentBar: true,
+                                    padding: const EdgeInsets.all(20),
+                                    child: Column(
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    t('Kematangan Karier (L1–L4)', 'Career Maturity (L1–L4)'),
+                                                    style: const TextStyle(
+                                                      fontSize: 11.5,
+                                                      fontWeight: FontWeight.w700,
+                                                      letterSpacing: 0.4,
+                                                      color: AppColors.skyAccent,
+                                                    ),
+                                                  ),
+                                                  const SizedBox(height: 6),
+                                                  Text(
+                                                    d.targetCareerTitle ??
+                                                        t(
+                                                          'Belum menetapkan target karier',
+                                                          'No target career selected yet',
+                                                        ),
+                                                    style: const TextStyle(
+                                                      fontSize: 17.5,
+                                                      fontWeight: FontWeight.w700,
+                                                      color: Colors.white,
+                                                    ),
+                                                  ),
+                                                  const SizedBox(height: 6),
+                                                  if (d.hollandSummary != null)
+                                                    Text(
+                                                      'RIASEC: ${d.hollandSummary}',
+                                                      style: const TextStyle(
+                                                        fontSize: 12,
+                                                        color: AppColors.warmAmber,
+                                                        fontWeight: FontWeight.w600,
+                                                      ),
+                                                    ),
+                                                ],
+                                              ),
+                                            ),
+                                            const SizedBox(width: 12),
+                                            MaturityRingGauge(
+                                              score: d.careerMaturityScore,
+                                              levelCode: d.maturityLevelCode,
+                                              size: 92,
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 16),
+                                        Row(
+                                          children: [
+                                            _BreakdownChip(
+                                              label: t('Asesmen', 'Assess'),
+                                              pts: '+${d.maturityBreakdown.assessmentPoints}',
+                                            ),
+                                            const SizedBox(width: 6),
+                                            _BreakdownChip(
+                                              label: 'Target',
+                                              pts: '+${d.maturityBreakdown.targetCareerPoints}',
+                                            ),
+                                            const SizedBox(width: 6),
+                                            _BreakdownChip(
+                                              label: 'IDP',
+                                              pts: '+${d.maturityBreakdown.idpPoints}',
+                                            ),
+                                            const SizedBox(width: 6),
+                                            _BreakdownChip(
+                                              label: t('Bukti', 'Proof'),
+                                              pts: '+${d.maturityBreakdown.evidencePoints}',
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ],
-                              ),
-                            ),
                             const SizedBox(height: 16),
 
                             // 3. Career Journey Stages
@@ -303,8 +329,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                             decoration: BoxDecoration(
                                               color: active
                                                   ? AppColors.royalCobalt
-                                                  : AppColors.daylightBg,
+                                                  : Colors.white.withValues(alpha: 0.07),
                                               borderRadius: BorderRadius.circular(10),
+                                              border: Border.all(
+                                                color: active
+                                                    ? AppColors.skyAccent.withValues(alpha: 0.6)
+                                                    : Colors.white.withValues(alpha: 0.1),
+                                              ),
                                             ),
                                             alignment: Alignment.center,
                                             child: Text(
@@ -513,6 +544,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ],
                       ),
                     ),
+                  ),
+                ],
+              ),
         );
       },
     );
@@ -640,8 +674,8 @@ class _QuickChip extends StatelessWidget {
       avatar: Icon(icon, size: 16, color: AppColors.skyAccent),
       label: Text(label),
       onPressed: onTap,
-      backgroundColor: AppColors.surfaceWhite,
-      side: const BorderSide(color: AppColors.borderLight),
+      backgroundColor: const Color(0xD90B1426),
+      side: BorderSide(color: Colors.white.withValues(alpha: 0.14)),
       labelStyle: const TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w600,

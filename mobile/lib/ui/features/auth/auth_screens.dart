@@ -72,36 +72,39 @@ class _LoginScreenState extends State<LoginScreen> {
       builder: (context, _) {
         final t = widget.locale.t;
         return Scaffold(
-          backgroundColor: AppColors.daylightBg,
+          backgroundColor: AppColors.midnightCanvas,
+          extendBodyBehindAppBar: true,
           appBar: AppBar(
             backgroundColor: Colors.transparent,
+            elevation: 0,
             actions: [
               Padding(
                 padding: const EdgeInsets.only(right: 16),
-                child: LanguageTogglePill(locale: widget.locale),
+                child: LanguageTogglePill(locale: widget.locale, dark: true),
               ),
             ],
           ),
-          body: SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 460),
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
-                  child: Form(
-                    key: _formKey,
+          body: AtmosphericBackdrop(
+            imageAsset: 'assets/images/hero-careerpath-bg.jpg',
+            imageOpacity: 0.62,
+            child: SafeArea(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 460),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const CareerPathBrandMark(),
-                        const SizedBox(height: 24),
+                        const CareerPathBrandMark(dark: true),
+                        const SizedBox(height: 18),
                         Text(
                           t('Masuk ke akun Anda', 'Sign in to CareerPath'),
                           style: const TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: -0.5,
-                            color: AppColors.inkPrimary,
+                            fontSize: 28,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.7,
+                            color: Colors.white,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -110,78 +113,100 @@ class _LoginScreenState extends State<LoginScreen> {
                             'Lanjutkan asesmen RIASEC, rencana IDP, dan portofolio Skill Passport Anda.',
                             'Resume your RIASEC assessments, IDP milestones, and Skill Passport.',
                           ),
-                          style: const TextStyle(fontSize: 13, color: AppColors.inkSecondary),
-                        ),
-                        const SizedBox(height: 24),
-                        if (_error != null) ...[
-                          ErrorBanner(message: _error!),
-                          const SizedBox(height: 16),
-                        ],
-                        TextFormField(
-                          controller: _emailCtrl,
-                          keyboardType: TextInputType.emailAddress,
-                          textInputAction: TextInputAction.next,
-                          decoration: InputDecoration(
-                            labelText: t('Alamat Email', 'Email Address'),
-                            hintText: 'nama@kampus.ac.id',
-                            prefixIcon: const Icon(Icons.mail_outline_rounded, size: 20),
-                          ),
-                          validator: (v) {
-                            if (v == null || !v.contains('@')) {
-                              return t('Masukkan alamat email yang valid.', 'Enter a valid email.');
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 14),
-                        TextFormField(
-                          controller: _passwordCtrl,
-                          obscureText: _obscure,
-                          textInputAction: TextInputAction.done,
-                          onFieldSubmitted: (_) => _submitting ? null : _submit(),
-                          decoration: InputDecoration(
-                            labelText: t('Kata Sandi', 'Password'),
-                            prefixIcon: const Icon(Icons.lock_outline_rounded, size: 20),
-                            suffixIcon: IconButton(
-                              onPressed: () => setState(() => _obscure = !_obscure),
-                              icon: Icon(
-                                _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                                size: 20,
-                              ),
-                            ),
-                          ),
-                          validator: (v) {
-                            if (v == null || v.isEmpty) {
-                              return t('Kata sandi wajib diisi.', 'Password is required.');
-                            }
-                            return null;
-                          },
-                        ),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton(
-                            onPressed: () => context.push('/forgot-password'),
-                            child: Text(t('Lupa kata sandi?', 'Forgot password?')),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        SizedBox(
-                          width: double.infinity,
-                          child: FilledButton(
-                            onPressed: _submitting ? null : _submit,
-                            child: _submitting
-                                ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: Colors.white,
-                                    ),
-                                  )
-                                : Text(t('Masuk Sekarang', 'Sign In')),
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: Colors.white.withValues(alpha: 0.78),
                           ),
                         ),
                         const SizedBox(height: 20),
+                        MidnightGlassCard(
+                          showAccentBar: true,
+                          padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
+                          child: Form(
+                            key: _formKey,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (_error != null) ...[
+                                  ErrorBanner(message: _error!),
+                                  const SizedBox(height: 16),
+                                ],
+                                TextFormField(
+                                  controller: _emailCtrl,
+                                  keyboardType: TextInputType.emailAddress,
+                                  textInputAction: TextInputAction.next,
+                                  decoration: InputDecoration(
+                                    labelText: t('Alamat Email', 'Email Address'),
+                                    hintText: 'nama@kampus.ac.id',
+                                    prefixIcon: const Icon(Icons.mail_outline_rounded, size: 20),
+                                  ),
+                                  validator: (v) {
+                                    if (v == null || !v.contains('@')) {
+                                      return t('Masukkan alamat email yang valid.', 'Enter a valid email.');
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                const SizedBox(height: 14),
+                                TextFormField(
+                                  controller: _passwordCtrl,
+                                  obscureText: _obscure,
+                                  textInputAction: TextInputAction.done,
+                                  onFieldSubmitted: (_) => _submitting ? null : _submit(),
+                                  decoration: InputDecoration(
+                                    labelText: t('Kata Sandi', 'Password'),
+                                    prefixIcon: const Icon(Icons.lock_outline_rounded, size: 20),
+                                    suffixIcon: IconButton(
+                                      onPressed: () => setState(() => _obscure = !_obscure),
+                                      icon: Icon(
+                                        _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                                        size: 20,
+                                      ),
+                                    ),
+                                  ),
+                                  validator: (v) {
+                                    if (v == null || v.isEmpty) {
+                                      return t('Kata sandi wajib diisi.', 'Password is required.');
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: TextButton(
+                                    onPressed: () => context.push('/forgot-password'),
+                                    style: TextButton.styleFrom(
+                                      foregroundColor: AppColors.skyAccent,
+                                    ),
+                                    child: Text(t('Lupa kata sandi?', 'Forgot password?')),
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: FilledButton(
+                                    onPressed: _submitting ? null : _submit,
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: const Color(0xFFEFF6FF),
+                                      foregroundColor: AppColors.midnightCanvas,
+                                    ),
+                                    child: _submitting
+                                        ? const SizedBox(
+                                            width: 20,
+                                            height: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color: AppColors.midnightCanvas,
+                                            ),
+                                          )
+                                        : Text(t('Masuk Sekarang', 'Sign In')),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 18),
                         Center(
                           child: Wrap(
                             alignment: WrapAlignment.center,
@@ -193,6 +218,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               TextButton(
                                 onPressed: () => context.pushReplacement('/register'),
+                                style: TextButton.styleFrom(foregroundColor: AppColors.skyAccent),
                                 child: Text(t('Daftar gratis', 'Create account')),
                               ),
                             ],
@@ -277,34 +303,37 @@ class _RegisterScreenState extends State<RegisterScreen> {
       builder: (context, _) {
         final t = widget.locale.t;
         return Scaffold(
-          backgroundColor: AppColors.daylightBg,
+          backgroundColor: AppColors.midnightCanvas,
+          extendBodyBehindAppBar: true,
           appBar: AppBar(
             backgroundColor: Colors.transparent,
+            elevation: 0,
             actions: [
               Padding(
                 padding: const EdgeInsets.only(right: 16),
-                child: LanguageTogglePill(locale: widget.locale),
+                child: LanguageTogglePill(locale: widget.locale, dark: true),
               ),
             ],
           ),
-          body: SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 460),
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, 4, 24, 32),
-                  child: Form(
-                    key: _formKey,
+          body: AtmosphericBackdrop(
+            imageAsset: 'assets/images/stage-mentor-bg.jpg',
+            imageOpacity: 0.58,
+            child: SafeArea(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 460),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           t('Buat Akun CareerPath', 'Create CareerPath Account'),
                           style: const TextStyle(
-                            fontSize: 25,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: -0.5,
-                            color: AppColors.inkPrimary,
+                            fontSize: 27,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.7,
+                            color: Colors.white,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -313,112 +342,134 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             'Tahap karier awal disesuaikan otomatis dengan jenjang pendidikan Anda.',
                             'Your starting career stage adapts to your education track.',
                           ),
-                          style: const TextStyle(fontSize: 13, color: AppColors.inkSecondary),
-                        ),
-                        const SizedBox(height: 20),
-                        if (_error != null) ...[
-                          ErrorBanner(message: _error!),
-                          const SizedBox(height: 14),
-                        ],
-                        TextFormField(
-                          controller: _nameCtrl,
-                          textInputAction: TextInputAction.next,
-                          decoration: InputDecoration(
-                            labelText: t('Nama Lengkap', 'Full Name'),
-                            prefixIcon: const Icon(Icons.person_outline_rounded, size: 20),
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: Colors.white.withValues(alpha: 0.78),
                           ),
-                          validator: (v) {
-                            if (v == null || v.trim().length < 2) {
-                              return t('Minimal 2 karakter.', 'At least 2 characters.');
-                            }
-                            return null;
-                          },
                         ),
-                        const SizedBox(height: 12),
-                        TextFormField(
-                          controller: _emailCtrl,
-                          keyboardType: TextInputType.emailAddress,
-                          textInputAction: TextInputAction.next,
-                          decoration: InputDecoration(
-                            labelText: t('Alamat Email', 'Email Address'),
-                            prefixIcon: const Icon(Icons.mail_outline_rounded, size: 20),
-                          ),
-                          validator: (v) {
-                            if (v == null || !v.contains('@')) {
-                              return t('Masukkan alamat email yang valid.', 'Enter a valid email.');
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 12),
-                        DropdownButtonFormField<String>(
-                          initialValue: _educationLevel,
-                          decoration: InputDecoration(
-                            labelText: t('Jenjang Pendidikan Saat Ini', 'Education Level'),
-                            prefixIcon: const Icon(Icons.school_outlined, size: 20),
-                          ),
-                          items: const [
-                            DropdownMenuItem(value: 'SMP', child: Text('SMP / MTs (Explore)')),
-                            DropdownMenuItem(value: 'SMA', child: Text('SMA / MA (Plan)')),
-                            DropdownMenuItem(value: 'SMK', child: Text('SMK Vokasi (Plan)')),
-                            DropdownMenuItem(value: 'MAHASISWA', child: Text('Mahasiswa (Develop)')),
-                            DropdownMenuItem(
-                              value: 'MAHASISWA_AKHIR',
-                              child: Text('Mahasiswa Tingkat Akhir (Transition)'),
+                        const SizedBox(height: 18),
+                        MidnightGlassCard(
+                          showAccentBar: true,
+                          padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+                          child: Form(
+                            key: _formKey,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (_error != null) ...[
+                                  ErrorBanner(message: _error!),
+                                  const SizedBox(height: 14),
+                                ],
+                                TextFormField(
+                                  controller: _nameCtrl,
+                                  textInputAction: TextInputAction.next,
+                                  decoration: InputDecoration(
+                                    labelText: t('Nama Lengkap', 'Full Name'),
+                                    prefixIcon: const Icon(Icons.person_outline_rounded, size: 20),
+                                  ),
+                                  validator: (v) {
+                                    if (v == null || v.trim().length < 2) {
+                                      return t('Minimal 2 karakter.', 'At least 2 characters.');
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                const SizedBox(height: 12),
+                                TextFormField(
+                                  controller: _emailCtrl,
+                                  keyboardType: TextInputType.emailAddress,
+                                  textInputAction: TextInputAction.next,
+                                  decoration: InputDecoration(
+                                    labelText: t('Alamat Email', 'Email Address'),
+                                    prefixIcon: const Icon(Icons.mail_outline_rounded, size: 20),
+                                  ),
+                                  validator: (v) {
+                                    if (v == null || !v.contains('@')) {
+                                      return t('Masukkan alamat email yang valid.', 'Enter a valid email.');
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                const SizedBox(height: 12),
+                                DropdownButtonFormField<String>(
+                                  initialValue: _educationLevel,
+                                  decoration: InputDecoration(
+                                    labelText: t('Jenjang Pendidikan Saat Ini', 'Education Level'),
+                                    prefixIcon: const Icon(Icons.school_outlined, size: 20),
+                                  ),
+                                  items: const [
+                                    DropdownMenuItem(value: 'SMP', child: Text('SMP / MTs (Explore)')),
+                                    DropdownMenuItem(value: 'SMA', child: Text('SMA / MA (Plan)')),
+                                    DropdownMenuItem(value: 'SMK', child: Text('SMK Vokasi (Plan)')),
+                                    DropdownMenuItem(value: 'MAHASISWA', child: Text('Mahasiswa (Develop)')),
+                                    DropdownMenuItem(
+                                      value: 'MAHASISWA_AKHIR',
+                                      child: Text('Mahasiswa Tingkat Akhir (Transition)'),
+                                    ),
+                                  ],
+                                  onChanged: (v) {
+                                    if (v != null) setState(() => _educationLevel = v);
+                                  },
+                                ),
+                                const SizedBox(height: 12),
+                                TextFormField(
+                                  controller: _passwordCtrl,
+                                  obscureText: _obscure,
+                                  decoration: InputDecoration(
+                                    labelText: t('Kata Sandi (Min. 8 huruf & angka)', 'Password (min 8 chars + digit)'),
+                                    prefixIcon: const Icon(Icons.lock_outline_rounded, size: 20),
+                                    suffixIcon: IconButton(
+                                      onPressed: () => setState(() => _obscure = !_obscure),
+                                      icon: Icon(
+                                        _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                                        size: 20,
+                                      ),
+                                    ),
+                                  ),
+                                  validator: (v) {
+                                    if (v == null || v.length < 8 || !RegExp(r'[A-Za-z]').hasMatch(v) || !RegExp(r'[0-9]').hasMatch(v)) {
+                                      return t(
+                                        'Minimal 8 karakter dengan kombinasi huruf dan angka.',
+                                        'At least 8 chars mixing letters and numbers.',
+                                      );
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                const SizedBox(height: 12),
+                                TextFormField(
+                                  controller: _instCodeCtrl,
+                                  decoration: InputDecoration(
+                                    labelText: t('Kode Institusi / Sekolah (Opsional)', 'Institution Code (Optional)'),
+                                    prefixIcon: const Icon(Icons.apartment_rounded, size: 20),
+                                  ),
+                                ),
+                                const SizedBox(height: 20),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: FilledButton(
+                                    onPressed: _submitting ? null : _submit,
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: const Color(0xFFEFF6FF),
+                                      foregroundColor: AppColors.midnightCanvas,
+                                    ),
+                                    child: _submitting
+                                        ? const SizedBox(
+                                            width: 20,
+                                            height: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color: AppColors.midnightCanvas,
+                                            ),
+                                          )
+                                        : Text(t('Daftar & Lanjutkan Onboarding', 'Register & Continue')),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                          onChanged: (v) {
-                            if (v != null) setState(() => _educationLevel = v);
-                          },
-                        ),
-                        const SizedBox(height: 12),
-                        TextFormField(
-                          controller: _passwordCtrl,
-                          obscureText: _obscure,
-                          decoration: InputDecoration(
-                            labelText: t('Kata Sandi (Min. 8 huruf & angka)', 'Password (min 8 chars + digit)'),
-                            prefixIcon: const Icon(Icons.lock_outline_rounded, size: 20),
-                            suffixIcon: IconButton(
-                              onPressed: () => setState(() => _obscure = !_obscure),
-                              icon: Icon(
-                                _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                                size: 20,
-                              ),
-                            ),
-                          ),
-                          validator: (v) {
-                            if (v == null || v.length < 8 || !RegExp(r'[A-Za-z]').hasMatch(v) || !RegExp(r'[0-9]').hasMatch(v)) {
-                              return t(
-                                'Minimal 8 karakter dengan kombinasi huruf dan angka.',
-                                'At least 8 chars mixing letters and numbers.',
-                              );
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 12),
-                        TextFormField(
-                          controller: _instCodeCtrl,
-                          decoration: InputDecoration(
-                            labelText: t('Kode Institusi / Sekolah (Opsional)', 'Institution Code (Optional)'),
-                            prefixIcon: const Icon(Icons.apartment_rounded, size: 20),
                           ),
                         ),
-                        const SizedBox(height: 20),
-                        SizedBox(
-                          width: double.infinity,
-                          child: FilledButton(
-                            onPressed: _submitting ? null : _submit,
-                            child: _submitting
-                                ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                                  )
-                                : Text(t('Daftar & Lanjutkan Onboarding', 'Register & Continue')),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 14),
                         Center(
                           child: Wrap(
                             alignment: WrapAlignment.center,
@@ -430,6 +481,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                               TextButton(
                                 onPressed: () => context.pushReplacement('/login'),
+                                style: TextButton.styleFrom(foregroundColor: AppColors.skyAccent),
                                 child: Text(t('Masuk', 'Sign in')),
                               ),
                             ],
@@ -501,58 +553,96 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Widget build(BuildContext context) {
     final t = widget.locale.t;
     return Scaffold(
-      appBar: AppBar(title: Text(t('Atur Ulang Kata Sandi', 'Reset Password'))),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              t(
-                'Masukkan email terdaftar Anda untuk menerima tautan pemulihan kata sandi.',
-                'Enter your registered email address to receive a password recovery link.',
-              ),
-              style: const TextStyle(fontSize: 13, color: AppColors.inkSecondary, height: 1.5),
-            ),
-            const SizedBox(height: 16),
-            if (_error != null) ...[
-              ErrorBanner(message: _error!),
-              const SizedBox(height: 12),
-            ],
-            if (_statusMessage != null) ...[
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: AppColors.emeraldBg,
-                  borderRadius: BorderRadius.circular(14),
+      backgroundColor: AppColors.midnightCanvas,
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        title: Text(t('Atur Ulang Kata Sandi', 'Reset Password')),
+      ),
+      body: AtmosphericBackdrop(
+        imageAsset: 'assets/images/stage-workbench-bg.jpg',
+        imageOpacity: 0.54,
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 460),
+                child: MidnightGlassCard(
+                  showAccentBar: true,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        t(
+                          'Masukkan email terdaftar Anda untuk menerima tautan pemulihan kata sandi.',
+                          'Enter your registered email address to receive a password recovery link.',
+                        ),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: AppColors.inkSecondary,
+                          height: 1.5,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      if (_error != null) ...[
+                        ErrorBanner(message: _error!),
+                        const SizedBox(height: 12),
+                      ],
+                      if (_statusMessage != null) ...[
+                        Container(
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: AppColors.emeraldBg,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Text(
+                            _statusMessage!,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: AppColors.emeraldValid,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+                      TextField(
+                        controller: _emailCtrl,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          labelText: t('Alamat Email', 'Email Address'),
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          onPressed: _loading ? null : _send,
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(0xFFEFF6FF),
+                            foregroundColor: AppColors.midnightCanvas,
+                          ),
+                          child: _loading
+                              ? const SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: AppColors.midnightCanvas,
+                                  ),
+                                )
+                              : Text(
+                                  t('Kirim Tautan Pemulihan', 'Send Recovery Link'),
+                                ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                child: Text(
-                  _statusMessage!,
-                  style: const TextStyle(fontSize: 13, color: AppColors.emeraldValid),
-                ),
-              ),
-              const SizedBox(height: 12),
-            ],
-            TextField(
-              controller: _emailCtrl,
-              keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(labelText: t('Alamat Email', 'Email Address')),
-            ),
-            const SizedBox(height: 18),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: _loading ? null : _send,
-                child: _loading
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                      )
-                    : Text(t('Kirim Tautan Pemulihan', 'Send Recovery Link')),
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

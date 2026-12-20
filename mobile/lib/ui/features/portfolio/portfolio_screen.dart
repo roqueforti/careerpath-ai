@@ -226,6 +226,7 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                     : TabBarView(
                         children: [
                           Scaffold(
+                            backgroundColor: Colors.transparent,
                             floatingActionButton: FloatingActionButton.extended(
                               onPressed: _openAddItemSheet,
                               icon: const Icon(Icons.upload_file_rounded),

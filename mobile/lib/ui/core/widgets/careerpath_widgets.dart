@@ -1,4 +1,6 @@
 import 'dart:math' as math;
+import 'dart:ui';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/app_strings.dart';
@@ -522,6 +524,375 @@ class EmptyStateView extends StatelessWidget {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+class AtmosphericBackdrop extends StatelessWidget {
+  const AtmosphericBackdrop({
+    super.key,
+    required this.imageAsset,
+    required this.child,
+    this.imageOpacity = 0.72,
+  });
+
+  final String imageAsset;
+  final Widget child;
+  final double imageOpacity;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        ColoredBox(
+          color: AppColors.midnightCanvas,
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 520),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            child: Opacity(
+              key: ValueKey(imageAsset),
+              opacity: imageOpacity,
+              child: Image.asset(
+                imageAsset,
+                fit: BoxFit.cover,
+                width: double.infinity,
+                height: double.infinity,
+                gaplessPlayback: true,
+              ),
+            ),
+          ),
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                AppColors.midnightCanvas.withValues(alpha: 0.72),
+                AppColors.midnightCanvas.withValues(alpha: 0.38),
+                AppColors.midnightCanvas.withValues(alpha: 0.88),
+                AppColors.midnightCanvas,
+              ],
+              stops: const [0.0, 0.34, 0.76, 1.0],
+            ),
+          ),
+        ),
+        Positioned(
+          top: -90,
+          right: -70,
+          child: IgnorePointer(
+            child: Container(
+              width: 240,
+              height: 240,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    AppColors.royalCobalt.withValues(alpha: 0.30),
+                    AppColors.royalCobalt.withValues(alpha: 0.0),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        child,
+      ],
+    );
+  }
+}
+
+class MidnightGlassCard extends StatelessWidget {
+  const MidnightGlassCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(20),
+    this.borderRadius = 26,
+    this.showAccentBar = false,
+    this.blurSigma = 18,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final double borderRadius;
+  final bool showAccentBar;
+  final double blurSigma;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(borderRadius),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
+        child: Container(
+          decoration: BoxDecoration(
+            color: const Color(0xFF0B1426).withValues(alpha: 0.86),
+            borderRadius: BorderRadius.circular(borderRadius),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.45),
+                blurRadius: 32,
+                offset: const Offset(0, 16),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (showAccentBar)
+                Container(
+                  height: 2.2,
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        Color(0xFF0640E5),
+                        Color(0xFF60A5FA),
+                        Color(0xFFFDE68A),
+                      ],
+                    ),
+                  ),
+                ),
+              Padding(padding: padding, child: child),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class InteractivePotentialMapCard extends StatefulWidget {
+  const InteractivePotentialMapCard({
+    super.key,
+    required this.locale,
+  });
+
+  final LocaleController locale;
+
+  @override
+  State<InteractivePotentialMapCard> createState() =>
+      _InteractivePotentialMapCardState();
+}
+
+class _InteractivePotentialMapCardState
+    extends State<InteractivePotentialMapCard> {
+  int _stageIdx = 2;
+
+  static const _stages = [
+    (
+      code: 'L1',
+      score: 28,
+      roleId: 'Eksplorasi Minat',
+      roleEn: 'Interest Discovery',
+      axes: [0.54, 0.72, 0.46, 0.68, 0.42, 0.50],
+    ),
+    (
+      code: 'L2',
+      score: 54,
+      roleId: 'Perencanaan Jalur',
+      roleEn: 'Pathway Planning',
+      axes: [0.64, 0.84, 0.52, 0.70, 0.56, 0.68],
+    ),
+    (
+      code: 'L3',
+      score: 76,
+      roleId: 'Data Engineer',
+      roleEn: 'Data Engineer',
+      axes: [0.76, 0.94, 0.48, 0.60, 0.66, 0.84],
+    ),
+    (
+      code: 'L4',
+      score: 91,
+      roleId: 'Siap Rekrutmen',
+      roleEn: 'Industry Ready',
+      axes: [0.84, 0.96, 0.58, 0.74, 0.76, 0.90],
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.locale.t;
+    final st = _stages[_stageIdx];
+
+    return MidnightGlassCard(
+      showAccentBar: true,
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'RIASEC · O*NET 15-2051',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.4,
+                        color: AppColors.skyAccent,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      t('Peta Potensi', 'Potential Map'),
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                        letterSpacing: -0.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0640E5).withValues(alpha: 0.30),
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: AppColors.skyAccent.withValues(alpha: 0.38),
+                  ),
+                ),
+                child: Text(
+                  '${st.code} ACTIVE',
+                  style: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFFDBEAFE),
+                    letterSpacing: 0.6,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 168,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: 1),
+              duration: const Duration(milliseconds: 350),
+              key: ValueKey(_stageIdx),
+              curve: Curves.easeOutCubic,
+              builder: (context, anim, _) {
+                final animatedVals = st.axes
+                    .map((v) => 0.25 + (v - 0.25) * anim)
+                    .toList();
+                return RiasecRadarChart(
+                  values: animatedVals,
+                  labels: const ['R', 'I', 'A', 'S', 'E', 'C'],
+                  size: 166,
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.only(top: 12),
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+              ),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${st.code} · ${t(st.roleId, st.roleEn)}',
+                        style: const TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        t('Skor kematangan karier', 'Career maturity score'),
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.white.withValues(alpha: 0.58),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                RichText(
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '${st.score}',
+                        style: const TextStyle(
+                          fontSize: 23,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.warmAmber,
+                        ),
+                      ),
+                      TextSpan(
+                        text: '/100',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white.withValues(alpha: 0.45),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: AppColors.midnightCanvas,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+            ),
+            child: Row(
+              children: List.generate(_stages.length, (idx) {
+                final active = idx == _stageIdx;
+                return Expanded(
+                  child: GestureDetector(
+                    onTap: () => setState(() => _stageIdx = idx),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      padding: const EdgeInsets.symmetric(vertical: 7),
+                      decoration: BoxDecoration(
+                        color: active
+                            ? const Color(0xFF0640E5)
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        _stages[idx].code,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: active
+                              ? Colors.white
+                              : Colors.white.withValues(alpha: 0.62),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }),
+            ),
+          ),
+        ],
       ),
     );
   }

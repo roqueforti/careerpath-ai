@@ -264,8 +264,11 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
           ),
         ),
       ),
-      body: Column(
-        children: [
+      body: AtmosphericBackdrop(
+        imageAsset: 'assets/images/stage-mentor-bg.jpg',
+        imageOpacity: 0.36,
+        child: Column(
+          children: [
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
@@ -316,9 +319,13 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                                 maxWidth: MediaQuery.sizeOf(context).width * 0.82,
                               ),
                               decoration: BoxDecoration(
-                                color: msg.isUser ? AppColors.royalCobalt : AppColors.surfaceWhite,
+                                color: msg.isUser
+                                    ? AppColors.royalCobalt
+                                    : const Color(0xD90B1426),
                                 borderRadius: BorderRadius.circular(18),
-                                border: msg.isUser ? null : Border.all(color: AppColors.borderLight),
+                                border: msg.isUser
+                                    ? null
+                                    : Border.all(color: Colors.white.withValues(alpha: 0.14)),
                               ),
                               child: Text(
                                 msg.content,
@@ -337,7 +344,12 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
             top: false,
             child: Container(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              color: AppColors.surfaceWhite,
+              decoration: BoxDecoration(
+                color: const Color(0xE60B1426),
+                border: Border(
+                  top: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+                ),
+              ),
               child: Row(
                 children: [
                   Expanded(
@@ -366,6 +378,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
             ),
           ),
         ],
+      ),
       ),
     );
   }

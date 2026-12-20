@@ -254,10 +254,11 @@ void main() {
       await tester.pumpAndSettle();
 
       // 1. Unauthenticated splash redirects cleanly to /welcome
-      expect(find.text('Sudah Punya Akun? Masuk'), findsOneWidget);
+      expect(find.text('Masuk'), findsOneWidget);
+      expect(find.text('Daftar Gratis'), findsOneWidget);
 
       // 2. Navigate to /login
-      await tester.tap(find.text('Sudah Punya Akun? Masuk'));
+      await tester.tap(find.text('Masuk'));
       await tester.pumpAndSettle();
       expect(find.text('Masuk Sekarang'), findsOneWidget);
 
@@ -285,7 +286,7 @@ void main() {
 
       expect(capturedAuthHeaderOnLogout, 'Bearer jwt.mobile.session.123');
       expect(await storage.readToken(), isNull);
-      expect(find.text('Sudah Punya Akun? Masuk'), findsOneWidget);
+      expect(find.text('Masuk'), findsOneWidget);
       expect(recordedCalls, contains('POST /api/auth/login'));
       expect(recordedCalls, contains('POST /api/auth/logout'));
     });

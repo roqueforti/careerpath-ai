@@ -312,18 +312,25 @@ class _AdaptiveStudentShell extends StatelessWidget {
 
             return Scaffold(
               body: navigationShell,
-              bottomNavigationBar: NavigationBar(
-                selectedIndex: navigationShell.currentIndex,
-                onDestinationSelected: (idx) => navigationShell.goBranch(idx),
-                destinations: destinations
-                    .map(
-                      (d) => NavigationDestination(
-                        icon: Icon(d.icon),
-                        selectedIcon: Icon(d.active),
-                        label: d.label,
-                      ),
-                    )
-                    .toList(),
+              bottomNavigationBar: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border(
+                    top: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+                  ),
+                ),
+                child: NavigationBar(
+                  selectedIndex: navigationShell.currentIndex,
+                  onDestinationSelected: (idx) => navigationShell.goBranch(idx),
+                  destinations: destinations
+                      .map(
+                        (d) => NavigationDestination(
+                          icon: Icon(d.icon),
+                          selectedIcon: Icon(d.active),
+                          label: d.label,
+                        ),
+                      )
+                      .toList(),
+                ),
               ),
             );
           },

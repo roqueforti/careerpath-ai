@@ -307,12 +307,12 @@ class _IdpScreenState extends State<IdpScreen> {
                   : ListView(
                       padding: const EdgeInsets.all(16),
                       children: [
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
+                        MidnightGlassCard(
+                          showAccentBar: true,
+                          padding: const EdgeInsets.all(18),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
@@ -348,7 +348,6 @@ class _IdpScreenState extends State<IdpScreen> {
                               ],
                             ),
                           ),
-                        ),
                         const SizedBox(height: 16),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,

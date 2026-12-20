@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/app_strings.dart';
 import '../../../data/repositories/modules_repository.dart';
+import '../../core/widgets/careerpath_widgets.dart';
 import '../assessments/assessments_screen.dart';
 import '../career_map/career_map_screen.dart';
 import '../idp/idp_screen.dart';
@@ -28,28 +29,32 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
   @override
   Widget build(BuildContext context) {
     final t = widget.locale.t;
-    return Column(
-      children: [
-        SafeArea(
-          bottom: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
-            child: SegmentedButton<int>(
-              segments: [
-                ButtonSegment(value: 0, label: Text('ASSESS · ${t('Asesmen', 'Assess')}')),
-                ButtonSegment(value: 1, label: Text('MAP · ${t('Karier', 'Map')}')),
-              ],
-              selected: {_mode},
-              onSelectionChanged: (s) => setState(() => _mode = s.first),
+    return AtmosphericBackdrop(
+      imageAsset: 'assets/images/stage-workbench-bg.jpg',
+      imageOpacity: 0.36,
+      child: Column(
+        children: [
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+              child: SegmentedButton<int>(
+                segments: [
+                  ButtonSegment(value: 0, label: Text('ASSESS · ${t('Asesmen', 'Assess')}')),
+                  ButtonSegment(value: 1, label: Text('MAP · ${t('Karier', 'Map')}')),
+                ],
+                selected: {_mode},
+                onSelectionChanged: (s) => setState(() => _mode = s.first),
+              ),
             ),
           ),
-        ),
-        Expanded(
-          child: _mode == 0
-              ? AssessmentsHubScreen(repo: widget.repo, locale: widget.locale)
-              : CareerMapScreen(repo: widget.repo, locale: widget.locale),
-        ),
-      ],
+          Expanded(
+            child: _mode == 0
+                ? AssessmentsHubScreen(repo: widget.repo, locale: widget.locale, embedded: true)
+                : CareerMapScreen(repo: widget.repo, locale: widget.locale, embedded: true),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -75,28 +80,32 @@ class _PlanAndProofHubScreenState extends State<PlanAndProofHubScreen> {
   @override
   Widget build(BuildContext context) {
     final t = widget.locale.t;
-    return Column(
-      children: [
-        SafeArea(
-          bottom: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
-            child: SegmentedButton<int>(
-              segments: [
-                ButtonSegment(value: 0, label: Text('DEVELOP · IDP')),
-                ButtonSegment(value: 1, label: Text('PROVE · ${t('Portofolio', 'Proof')}')),
-              ],
-              selected: {_mode},
-              onSelectionChanged: (s) => setState(() => _mode = s.first),
+    return AtmosphericBackdrop(
+      imageAsset: 'assets/images/stage-mentor-bg.jpg',
+      imageOpacity: 0.36,
+      child: Column(
+        children: [
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+              child: SegmentedButton<int>(
+                segments: [
+                  ButtonSegment(value: 0, label: Text('DEVELOP · IDP')),
+                  ButtonSegment(value: 1, label: Text('PROVE · ${t('Portofolio', 'Proof')}')),
+                ],
+                selected: {_mode},
+                onSelectionChanged: (s) => setState(() => _mode = s.first),
+              ),
             ),
           ),
-        ),
-        Expanded(
-          child: _mode == 0
-              ? IdpScreen(repo: widget.repo, locale: widget.locale)
-              : PortfolioScreen(repo: widget.repo, locale: widget.locale),
-        ),
-      ],
+          Expanded(
+            child: _mode == 0
+                ? IdpScreen(repo: widget.repo, locale: widget.locale)
+                : PortfolioScreen(repo: widget.repo, locale: widget.locale),
+          ),
+        ],
+      ),
     );
   }
 }

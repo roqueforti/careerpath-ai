@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,6 +20,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   final PageController _pageController = PageController();
   int _pageIndex = 0;
 
+  static const _slideAssets = [
+    'assets/images/hero-careerpath-bg.jpg',
+    'assets/images/stage-workbench-bg.jpg',
+    'assets/images/stage-mentor-bg.jpg',
+  ];
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -30,186 +38,421 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       listenable: widget.locale,
       builder: (context, _) {
         final t = widget.locale.t;
-        final slides = [
-          (
-            icon: Icons.radar_rounded,
-            eyebrow: t('01 · ASESMEN & PETA KARIER', '01 · ASSESS & CAREER MAP'),
-            title: t('Temukan arah karier\nberbasis bukti.', 'Discover your\nverified career path.'),
-            body: t(
-              'Ukur profil minat Holland RIASEC dan bandingkan kecocokan dengan ratusan okupasi standar O*NET serta KBJI.',
-              'Measure your Holland RIASEC profile and compare fit scores against standardized O*NET and KBJI occupations.',
-            ),
-          ),
-          (
-            icon: Icons.timeline_rounded,
-            eyebrow: t('02 · RENCANA IDP & BUKTI', '02 · DEVELOP & PROVE'),
-            title: t('Tutup celah skill,\nbuktikan karya nyata.', 'Close skill gaps,\nbuild real proof.'),
-            body: t(
-              'Susun Individual Development Plan terstruktur dan unggah proyek atau sertifikat ke Digital Skill Passport.',
-              'Plan actionable milestones in your Individual Development Plan and verify artifacts in your Digital Skill Passport.',
-            ),
-          ),
-          (
-            icon: Icons.hub_rounded,
-            eyebrow: t('03 · MATCH & MENTORING', '03 · MATCH & MENTORING'),
-            title: t('Didampingi AI &\npembimbing asli.', 'Guided by AI &\nhuman mentors.'),
-            body: t(
-              'Konsultasikan CV, latihan wawancara, serta lamar peluang magang dan beasiswa dengan skor kelayakan transparan.',
-              'Practice interviews with AI Career Mentor, receive human advisor feedback, and discover matched opportunities.',
-            ),
-          ),
-        ];
-
         return Scaffold(
           backgroundColor: AppColors.midnightCanvas,
-          body: Stack(
-            children: [
-              Positioned(
-                top: -80,
-                left: -60,
-                child: Container(
-                  width: 300,
-                  height: 300,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.royalCobalt.withValues(alpha: 0.25),
-                  ),
-                ),
-              ),
-              SafeArea(
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const CareerPathBrandMark(dark: true, size: 32),
-                          LanguageTogglePill(locale: widget.locale, dark: true),
-                        ],
-                      ),
+          body: AtmosphericBackdrop(
+            imageAsset: _slideAssets[_pageIndex.clamp(0, _slideAssets.length - 1)],
+            imageOpacity: 0.72,
+            child: SafeArea(
+              bottom: false,
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 6),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const CareerPathBrandMark(dark: true, size: 32),
+                        LanguageTogglePill(locale: widget.locale, dark: true),
+                      ],
                     ),
-                    Expanded(
-                      child: PageView.builder(
-                        controller: _pageController,
-                        itemCount: slides.length,
-                        onPageChanged: (idx) => setState(() => _pageIndex = idx),
-                        itemBuilder: (context, idx) {
-                          final slide = slides[idx];
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  width: 68,
-                                  height: 68,
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                      colors: [
-                                        const Color(0xFF5B83F6).withValues(alpha: 0.42),
-                                        AppColors.royalCobalt.withValues(alpha: 0.36),
+                  ),
+                  Expanded(
+                    child: PageView(
+                      controller: _pageController,
+                      onPageChanged: (idx) => setState(() => _pageIndex = idx),
+                      children: [
+                        // Slide 0: Interactive Potential Map Hero (Web Hero Parity)
+                        SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(20, 10, 20, 14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                t(
+                                  'Bangun kesiapan\nkarier yang nyata.',
+                                  'Shape your verified\ncareer path.',
+                                ),
+                                style: const TextStyle(
+                                  fontSize: 31,
+                                  height: 1.04,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: -0.9,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                t(
+                                  'Asesmen RIASEC, katalog O*NET & KBJI, hingga Skill Passport.',
+                                  'RIASEC profiling, O*NET & KBJI taxonomy, and verified Skill Passport.',
+                                ),
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  height: 1.45,
+                                  color: Colors.white.withValues(alpha: 0.78),
+                                ),
+                              ),
+                              const SizedBox(height: 14),
+                              InteractivePotentialMapCard(locale: widget.locale),
+                            ],
+                          ),
+                        ),
+                        // Slide 1: 5 Connected Modules + Orbit Maturity Showcase
+                        SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(20, 10, 20, 14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'ASSESS → MAP → DEVELOP → PROVE → MATCH',
+                                style: TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.2,
+                                  color: AppColors.warmAmber,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                t(
+                                  'Lima alur terhubung.\nDari minat ke bukti.',
+                                  'Five stages linked.\nFrom insight to proof.',
+                                ),
+                                style: const TextStyle(
+                                  fontSize: 30,
+                                  height: 1.06,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: -0.8,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              MidnightGlassCard(
+                                showAccentBar: true,
+                                padding: const EdgeInsets.all(18),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        const MaturityRingGauge(
+                                          score: 84,
+                                          levelCode: 'L4',
+                                          size: 74,
+                                        ),
+                                        const SizedBox(width: 14),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                t(
+                                                  'Skoring Kematangan Nyata',
+                                                  'Evidence-Based Maturity',
+                                                ),
+                                                style: const TextStyle(
+                                                  fontSize: 14.5,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: Colors.white,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 4),
+                                              Text(
+                                                t(
+                                                  'Dihitung deterministik dari asesmen, target profesi, progres IDP, dan bukti tervalidasi.',
+                                                  'Deterministically scored from tests, goals, IDP milestones, and verified artifacts.',
+                                                ),
+                                                style: TextStyle(
+                                                  fontSize: 12,
+                                                  height: 1.4,
+                                                  color: Colors.white
+                                                      .withValues(alpha: 0.72),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
                                       ],
                                     ),
-                                    borderRadius: BorderRadius.circular(22),
-                                    border: Border.all(
-                                      color: Colors.white.withValues(alpha: 0.25),
+                                    const SizedBox(height: 14),
+                                    Wrap(
+                                      spacing: 8,
+                                      runSpacing: 8,
+                                      children: [
+                                        for (final m in [
+                                          ('01 ASSESS', 'Minat RIASEC'),
+                                          ('02 MAP', 'O*NET & KBJI'),
+                                          ('03 DEVELOP', 'Rencana IDP'),
+                                          ('04 PROVE', 'Skill Passport'),
+                                          ('05 MATCH', 'Peluang Kerja'),
+                                        ])
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 10,
+                                              vertical: 6,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: Colors.white
+                                                  .withValues(alpha: 0.07),
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              border: Border.all(
+                                                color: Colors.white
+                                                    .withValues(alpha: 0.14),
+                                              ),
+                                            ),
+                                            child: Text(
+                                              '${m.$1} · ${m.$2}',
+                                              style: const TextStyle(
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.w600,
+                                                color: AppColors.skyAccent,
+                                              ),
+                                            ),
+                                          ),
+                                      ],
                                     ),
-                                  ),
-                                  child: Icon(slide.icon, color: AppColors.warmAmber, size: 34),
+                                  ],
                                 ),
-                                const SizedBox(height: 24),
-                                Text(
-                                  slide.eyebrow,
-                                  style: const TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 1.4,
-                                    color: AppColors.warmAmber,
+                              ),
+                            ],
+                          ),
+                        ),
+                        // Slide 2: AI Mentor & Human Advisor Showcase
+                        SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(20, 10, 20, 14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'HUMAN-IN-THE-LOOP & AI GUIDANCE',
+                                style: TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.2,
+                                  color: AppColors.warmAmber,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                t(
+                                  'Didampingi AI &\npembimbing asli.',
+                                  'Guided by AI &\nhuman advisors.',
+                                ),
+                                style: const TextStyle(
+                                  fontSize: 30,
+                                  height: 1.06,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: -0.8,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              MidnightGlassCard(
+                                showAccentBar: true,
+                                padding: const EdgeInsets.all(16),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      width: 44,
+                                      height: 44,
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFF0640E5)
+                                            .withValues(alpha: 0.35),
+                                        borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(
+                                          color: AppColors.skyAccent
+                                              .withValues(alpha: 0.35),
+                                        ),
+                                      ),
+                                      child: const Icon(
+                                        Icons.smart_toy_rounded,
+                                        color: AppColors.skyAccent,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 14),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            t(
+                                              'AI Career Mentor Terkontekstual',
+                                              'Context-Grounded AI Mentor',
+                                            ),
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w700,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 3),
+                                          Text(
+                                            t(
+                                              'Latihan wawancara STAR, evaluasi CV, dan analisis celah skill berdasarkan rekam nyata.',
+                                              'STAR interview drills, CV critique, and gap feedback grounded in your data.',
+                                            ),
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              height: 1.4,
+                                              color: Colors.white
+                                                  .withValues(alpha: 0.74),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              MidnightGlassCard(
+                                padding: const EdgeInsets.all(16),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      width: 44,
+                                      height: 44,
+                                      decoration: BoxDecoration(
+                                        color: AppColors.emeraldBg,
+                                        borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(
+                                          color: AppColors.emeraldValid
+                                              .withValues(alpha: 0.35),
+                                        ),
+                                      ),
+                                      child: const Icon(
+                                        Icons.verified_user_rounded,
+                                        color: AppColors.emeraldValid,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 14),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            t(
+                                              'Validasi Mentor & MATCH Peluang',
+                                              'Mentor Review & Opportunity Match',
+                                            ),
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w700,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 3),
+                                          Text(
+                                            t(
+                                              'Guru BK, dosen, dan praktisi meninjau portofolio untuk skor kelayakan magang.',
+                                              'Counselors, lecturers, and practitioners verify artifacts to unlock placements.',
+                                            ),
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              height: 1.4,
+                                              color: Colors.white
+                                                  .withValues(alpha: 0.74),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  ClipRect(
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                      child: Container(
+                        padding: EdgeInsets.fromLTRB(
+                          20,
+                          14,
+                          20,
+                          MediaQuery.paddingOf(context).bottom + 18,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF09111F).withValues(alpha: 0.80),
+                          border: Border(
+                            top: BorderSide(
+                              color: Colors.white.withValues(alpha: 0.12),
+                            ),
+                          ),
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: List.generate(_slideAssets.length, (i) {
+                                final active = i == _pageIndex;
+                                return AnimatedContainer(
+                                  duration: const Duration(milliseconds: 220),
+                                  margin:
+                                      const EdgeInsets.symmetric(horizontal: 4),
+                                  width: active ? 26 : 8,
+                                  height: 6,
+                                  decoration: BoxDecoration(
+                                    color: active
+                                        ? const Color(0xFFEFF6FF)
+                                        : Colors.white.withValues(alpha: 0.28),
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                );
+                              }),
+                            ),
+                            const SizedBox(height: 14),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: OutlinedButton(
+                                    onPressed: () => context.push('/login'),
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: Colors.white,
+                                      side: BorderSide(
+                                        color:
+                                            Colors.white.withValues(alpha: 0.26),
+                                      ),
+                                      backgroundColor:
+                                          Colors.white.withValues(alpha: 0.06),
+                                    ),
+                                    child: Text(t('Masuk', 'Sign In')),
                                   ),
                                 ),
-                                const SizedBox(height: 12),
-                                Text(
-                                  slide.title,
-                                  style: const TextStyle(
-                                    fontSize: 32,
-                                    height: 1.08,
-                                    fontWeight: FontWeight.w600,
-                                    letterSpacing: -0.7,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                const SizedBox(height: 16),
-                                Text(
-                                  slide.body,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    height: 1.55,
-                                    color: Colors.white.withValues(alpha: 0.78),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  flex: 2,
+                                  child: FilledButton(
+                                    onPressed: () => context.push('/register'),
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: const Color(0xFFEFF6FF),
+                                      foregroundColor: AppColors.midnightCanvas,
+                                    ),
+                                    child: Text(
+                                      t('Daftar Gratis', 'Get Started'),
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
-                          );
-                        },
+                          ],
+                        ),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
-                      child: Column(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: List.generate(slides.length, (i) {
-                              final active = i == _pageIndex;
-                              return AnimatedContainer(
-                                duration: const Duration(milliseconds: 220),
-                                margin: const EdgeInsets.symmetric(horizontal: 4),
-                                width: active ? 24 : 8,
-                                height: 8,
-                                decoration: BoxDecoration(
-                                  color: active
-                                      ? AppColors.cobaltSoft
-                                      : Colors.white.withValues(alpha: 0.28),
-                                  borderRadius: BorderRadius.circular(999),
-                                ),
-                              );
-                            }),
-                          ),
-                          const SizedBox(height: 24),
-                          SizedBox(
-                            width: double.infinity,
-                            child: FilledButton(
-                              onPressed: () => context.push('/register'),
-                              style: FilledButton.styleFrom(
-                                backgroundColor: AppColors.cobaltSoft,
-                                foregroundColor: AppColors.midnightCanvas,
-                              ),
-                              child: Text(t('Buat Akun Gratis', 'Create Free Account')),
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          SizedBox(
-                            width: double.infinity,
-                            child: OutlinedButton(
-                              onPressed: () => context.push('/login'),
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: Colors.white,
-                                side: BorderSide(color: Colors.white.withValues(alpha: 0.28)),
-                              ),
-                              child: Text(t('Sudah Punya Akun? Masuk', 'Already have an account? Sign in')),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         );
       },

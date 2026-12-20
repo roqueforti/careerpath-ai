@@ -88,8 +88,11 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen> {
           ),
         ],
       ),
-      body: Column(
-        children: [
+      body: AtmosphericBackdrop(
+        imageAsset: 'assets/images/stage-workbench-bg.jpg',
+        imageOpacity: 0.34,
+        child: Column(
+          children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
             child: TextField(
@@ -241,6 +244,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen> {
                           ),
           ),
         ],
+      ),
       ),
     );
   }

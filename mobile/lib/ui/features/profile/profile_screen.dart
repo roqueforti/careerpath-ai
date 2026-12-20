@@ -232,13 +232,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   padding: const EdgeInsets.all(20),
                   child: ErrorBanner(message: _error!, onRetry: _load),
                 )
-              : ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    if (p != null) ...[
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
+              : AtmosphericBackdrop(
+                  imageAsset: 'assets/images/hero-careerpath-bg.jpg',
+                  imageOpacity: 0.34,
+                  child: ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: [
+                      if (p != null) ...[
+                        MidnightGlassCard(
+                          showAccentBar: true,
+                          padding: const EdgeInsets.all(18),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -278,9 +281,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ],
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 14),
-                    ],
+                        const SizedBox(height: 14),
+                      ],
                     Card(
                       child: Column(
                         children: [
@@ -349,6 +351,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ),
                   ],
+                ),
                 ),
     );
   }
