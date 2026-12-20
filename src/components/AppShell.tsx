@@ -258,58 +258,58 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isPublicPage) {
     return (
-      <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#FFFFFF] text-[#111827] font-sans antialiased">
+      <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#FFFFFF] text-[#111827] font-sans antialiased">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[8px] focus:bg-[#111827] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
         >
           {t("Lewati ke konten utama", "Skip to main content")}
         </a>
-        <header className="sticky top-0 z-40 w-full max-w-full bg-white/95 border-b border-[#E5E8EF] px-5 sm:px-8 flutter-top-bar">
-          <div className="max-w-[1320px] mx-auto h-16 flex items-center justify-between gap-4">
-            <Link href="/" className="flex items-center gap-2.5 shrink-0">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#115E3F] text-white shrink-0">
+        <header className="sticky top-0 z-40 w-full max-w-full px-4 sm:px-8 pt-3 pb-2 pointer-events-none flutter-top-bar">
+          <div className="max-w-[1320px] mx-auto h-14 flex items-center justify-between gap-3">
+            <Link href="/" className="pointer-events-auto flex items-center gap-2.5 rounded-xl bg-white/95 border border-[#E5E8EF] px-3.5 py-2 shadow-[0_4px_16px_rgba(15,23,42,0.06)] shrink-0">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0B462E] text-[#FEF3C7] shrink-0">
                 <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </div>
-              <span className="text-base font-semibold tracking-tight text-[#111827]">
+              <span className="text-sm sm:text-base font-semibold tracking-tight text-[#0F172A]">
                 CareerPath
               </span>
             </Link>
 
             <nav
-              className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#4B5565]"
+              className="pointer-events-auto hidden lg:flex items-center gap-6 rounded-xl bg-white/95 border border-[#E5E8EF] px-6 py-2 shadow-[0_4px_16px_rgba(15,23,42,0.06)] text-xs font-medium text-[#334155]"
               aria-label={t("Navigasi Utama", "Primary Navigation")}
             >
-              <Link href="/#pipeline" className="py-2 hover:text-[#111827]">
+              <Link href="/#about" className="py-1 hover:text-[#115E3F]">
+                {t("Tentang", "About")}
+              </Link>
+              <Link href="/#pipeline" className="py-1 hover:text-[#115E3F]">
                 {t("Alur modul", "Workflow")}
               </Link>
-              <Link href="/#maturity" className="py-2 hover:text-[#111827]">
-                {t("Tahapan L1-L4", "L1-L4 Maturity")}
+              <Link href="/#maturity" className="py-1 hover:text-[#115E3F]">
+                {t("Tahapan L1-L4", "L1-L4 Dial")}
               </Link>
               <Link
                 href={guardProtectedHref("/career-map", Boolean(currentUser))}
-                className="py-2 hover:text-[#111827] inline-flex items-center gap-1.5"
+                className="py-1 hover:text-[#115E3F] inline-flex items-center gap-1.5"
               >
-                {!currentUser && <Lock className="h-3.5 w-3.5 text-[#5B6472]" strokeWidth={1.5} aria-hidden="true" />}
-                <span>{t("Peta okupasi", "Career map")}</span>
+                {!currentUser && <Lock className="h-3 w-3 text-[#C2410C]" strokeWidth={1.75} aria-hidden="true" />}
+                <span>{t("Peta okupasi", "Occupations")}</span>
               </Link>
-              <Link href="/#mentoring" className="py-2 hover:text-[#111827]">
+              <Link href="/#mentoring" className="py-1 hover:text-[#115E3F]">
                 {t("Mentoring", "Mentoring")}
-              </Link>
-              <Link href="/#ecosystem" className="py-2 hover:text-[#111827]">
-                {t("Institusi", "Institutions")}
               </Link>
             </nav>
 
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="pointer-events-auto flex items-center gap-2 rounded-xl bg-white/95 border border-[#E5E8EF] px-2.5 py-1.5 shadow-[0_4px_16px_rgba(15,23,42,0.06)] shrink-0">
               <div className="flex items-center p-0.5 rounded-[8px] bg-[#ECEFF4] border border-[#E5E8EF] shrink-0">
                 <button
                   type="button"
                   onClick={() => setLanguage("id")}
                   className={`px-2 py-1 rounded-[6px] text-[11px] font-semibold cursor-pointer ${
                     language === "id"
-                      ? "bg-white text-[#111827] shadow-2xs"
-                      : "text-[#4B5565] hover:text-[#111827]"
+                      ? "bg-white text-[#0F172A] shadow-2xs"
+                      : "text-[#4B5565] hover:text-[#0F172A]"
                   }`}
                   title="Bahasa Indonesia"
                   aria-label="Ubah ke Bahasa Indonesia"
@@ -321,8 +321,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   onClick={() => setLanguage("en")}
                   className={`px-2 py-1 rounded-[6px] text-[11px] font-semibold cursor-pointer ${
                     language === "en"
-                      ? "bg-white text-[#111827] shadow-2xs"
-                      : "text-[#4B5565] hover:text-[#111827]"
+                      ? "bg-white text-[#0F172A] shadow-2xs"
+                      : "text-[#4B5565] hover:text-[#0F172A]"
                   }`}
                   title="English"
                   aria-label="Switch to English"
@@ -332,7 +332,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               </div>
 
               {currentUser ? (
-                <div className="hidden sm:flex items-center gap-2">
+                <div className="hidden sm:flex items-center gap-1.5">
                   <Link
                     href={
                       currentUser.role === "PLATFORM_ADMIN"
@@ -343,7 +343,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                         ? "/mentoring"
                         : "/dashboard"
                     }
-                    className="h-9 flex items-center gap-1.5 px-3.5 rounded-[8px] bg-[#115E3F] hover:bg-[#0D4A31] text-white text-xs font-semibold cursor-pointer"
+                    className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] bg-[#115E3F] hover:bg-[#0B462E] text-white text-xs font-semibold cursor-pointer"
                   >
                     <span>{t("Dashboard", "Dashboard")}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -352,7 +352,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="p-2 text-[#4B5565] hover:text-[#111827] hover:bg-[#ECEFF4] rounded-[8px] cursor-pointer"
+                    className="p-1.5 text-[#4B5565] hover:text-[#0F172A] hover:bg-[#ECEFF4] rounded-[8px] cursor-pointer"
                     title={t("Keluar Akun", "Sign Out")}
                     aria-label={t("Keluar Akun", "Sign Out")}
                   >
@@ -360,18 +360,18 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   </button>
                 </div>
               ) : (
-                <div className="hidden sm:flex items-center gap-4">
+                <div className="hidden sm:flex items-center gap-3 pl-1">
                   <Link
                     href="/login"
-                    className="text-xs font-medium text-[#4B5565] hover:text-[#111827]"
+                    className="text-xs font-medium text-[#334155] hover:text-[#0F172A]"
                   >
                     {t("Masuk", "Sign in")}
                   </Link>
                   <Link
                     href="/register"
-                    className="h-9 px-4 rounded-[8px] bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold flex items-center cursor-pointer shadow-xs"
+                    className="h-8 px-3.5 rounded-[8px] bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold flex items-center cursor-pointer shadow-2xs"
                   >
-                    {t("Daftar gratis", "Create account")}
+                    {t("Daftar gratis", "Get started")}
                   </Link>
                 </div>
               )}
@@ -379,16 +379,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setPublicMobileMenuOpen(true)}
-                className="lg:hidden w-9 h-9 rounded-[8px] bg-[#F5F7FA] border border-[#E5E8EF] flex items-center justify-center text-[#111827] hover:bg-[#ECEFF4] cursor-pointer shrink-0"
+                className="lg:hidden w-8 h-8 rounded-[8px] bg-[#F5F7FA] border border-[#E5E8EF] flex items-center justify-center text-[#0F172A] hover:bg-[#ECEFF4] cursor-pointer shrink-0"
                 aria-label="Open navigation menu"
               >
-                <Menu className="h-5 w-5 text-[#111827]" strokeWidth={1.5} aria-hidden="true" />
+                <Menu className="h-4 w-4 text-[#0F172A]" strokeWidth={1.5} aria-hidden="true" />
               </button>
             </div>
           </div>
         </header>
 
-        <main id="main-content" className="flex-1 w-full max-w-full overflow-x-hidden">{children}</main>
+        <main id="main-content" className="flex-1 w-full max-w-full overflow-x-clip">{children}</main>
 
         <FlutterMobileDrawer
           isOpen={publicMobileMenuOpen}
