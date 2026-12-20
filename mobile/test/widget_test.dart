@@ -1,0 +1,351 @@
+import 'dart:convert';
+
+import 'package:careerpath_mobile/core/l10n/app_strings.dart';
+import 'package:careerpath_mobile/core/network/api_client.dart';
+import 'package:careerpath_mobile/core/storage/session_storage.dart';
+import 'package:careerpath_mobile/data/models/assessment_model.dart';
+import 'package:careerpath_mobile/data/models/career_model.dart';
+import 'package:careerpath_mobile/data/models/dashboard_model.dart';
+import 'package:careerpath_mobile/data/models/opportunity_model.dart';
+import 'package:careerpath_mobile/data/models/user_model.dart';
+import 'package:careerpath_mobile/data/repositories/auth_repository.dart';
+import 'package:careerpath_mobile/data/repositories/career_workspace_repository.dart';
+import 'package:careerpath_mobile/data/repositories/modules_repository.dart';
+import 'package:careerpath_mobile/main.dart';
+import 'package:careerpath_mobile/routing/app_router.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
+
+class InMemorySessionStorage implements SessionStorage {
+  String? _token;
+
+  @override
+  Future<String?> readToken() async => _token;
+
+  @override
+  Future<void> writeToken(String token) async => _token = token;
+
+  @override
+  Future<void> clearToken() async => _token = null;
+}
+
+void main() {
+  group('DTO Serialization', () {
+    test('parses StudentDashboardData and MaturityBreakdown cleanly', () {
+      final dashboard = StudentDashboardData.fromJson({
+        'userId': 'u-1',
+        'studentName': 'Bagas Mahendra',
+        'educationLevel': 'MAHASISWA',
+        'careerStage': 'DEVELOP',
+        'careerMaturity': 'READY',
+        'careerMaturityScore': 88,
+        'maturityBreakdown': {
+          'assessmentPoints': 20,
+          'targetCareerPoints': 20,
+          'idpPoints': 28,
+          'evidencePoints': 20,
+          'totalScore': 88,
+        },
+        'profileCompletion': 95,
+        'onboardingCompleted': true,
+        'assessmentCompleted': true,
+        'assessmentCount': 2,
+        'skillGapCount': 1,
+        'portfolioItemsCount': 3,
+        'evidenceFilesCount': 2,
+        'validatedEvidenceCount': 1,
+        'pendingTasksCount': 0,
+      });
+
+      expect(dashboard.studentName, 'Bagas Mahendra');
+      expect(dashboard.maturityLevelCode, 'L4');
+      expect(dashboard.maturityBreakdown.assessmentPoints, 20);
+      expect(dashboard.careerMaturityScore, 88);
+    });
+
+    test('parses AssessmentDetailBundle, CareerRecommendationItem, and OpportunityItem', () {
+      final assess = AssessmentDetailBundle.fromJson({
+        'assessment': {
+          'id': 'a-1',
+          'title': 'Holland RIASEC',
+          'slug': 'holland-riasec',
+          'description': 'Minat karier',
+          'assessmentType': 'INTEREST_RIASEC',
+          'instruction': 'Jawab 1-5',
+          'minEducationLevel': 'SMP',
+          'questionCount': 1,
+        },
+        'questions': [
+          {
+            'id': 'q-1',
+            'questionText': 'Merakit sistem komputer?',
+            'questionType': 'LIKERT',
+            'dimension': 'R',
+            'orderNum': 1,
+            'options': [
+              {'label': 'Sangat Tertarik', 'value': '5', 'score': 5},
+            ],
+          },
+        ],
+        'draft': {
+          'attemptId': 'att-99',
+          'answers': [
+            {'questionId': 'q-1', 'selectedValue': '5'},
+          ],
+        },
+      });
+      expect(assess.draftAttemptId, 'att-99');
+      expect(assess.draftAnswers['q-1'], '5');
+
+      final career = CareerRecommendationItem.fromJson({
+        'id': 'occ-1',
+        'occupationId': 'occ-1',
+        'title': 'Data Engineer',
+        'slug': 'data-engineer',
+        'category': 'Teknologi',
+        'hollandCode': 'IRC',
+        'educationPaths': 'S1 Informatika',
+        'outlook': 'Tinggi',
+        'description': 'Membangun pipeline data.',
+        'matchScore': 91,
+        'isSaved': true,
+        'isTarget': true,
+        'factors': {
+          'matched_skills': ['SQL', 'Python'],
+          'gap_skills': ['Airflow'],
+          'recommendation_explanation': 'Kecocokan RIASEC tinggi.',
+        },
+      });
+      expect(career.matchScore, 91);
+      expect(career.isTarget, isTrue);
+
+      final opp = OpportunityItem.fromJson({
+        'id': 'opp-1',
+        'title': 'Beasiswa Data Nusantara',
+        'type': 'SCHOLARSHIP',
+        'organization': 'Kemendikbud',
+        'location': 'Jakarta',
+        'workType': 'HYBRID',
+        'educationLevel': 'MAHASISWA',
+        'description': 'Program beasiswa.',
+        'url': 'https://example.com',
+        'isSaved': false,
+        'proveMatchScore': 84,
+      });
+      expect(opp.proveMatchScore, 84);
+      expect(opp.copyWith(isSaved: true).isSaved, isTrue);
+    });
+  });
+
+  group('E2E Auth & Navigation Lifecycle', () {
+    testWidgets('Splash -> Welcome -> Login -> Dashboard -> Logout -> Welcome', (tester) async {
+      final storage = InMemorySessionStorage();
+      final recordedCalls = <String>[];
+      String? capturedAuthHeaderOnLogout;
+
+      final mockClient = MockClient((request) async {
+        recordedCalls.add('${request.method} ${request.url.path}');
+        final path = request.url.path;
+
+        if (path == '/api/auth/login' && request.method == 'POST') {
+          expect(request.headers['X-Client-Platform'], 'mobile');
+          return http.Response(
+            jsonEncode({
+              'success': true,
+              'token': 'jwt.mobile.session.123',
+              'user': const UserSession(
+                id: 'usr-1',
+                email: 'bagas@kampus.ac.id',
+                fullName: 'Bagas Mahendra',
+                role: 'STUDENT',
+                educationLevel: 'MAHASISWA',
+                onboardingCompleted: true,
+              ).toJson(),
+            }),
+            200,
+          );
+        }
+
+        if (path == '/api/analytics/dashboard') {
+          return http.Response(
+            jsonEncode({
+              'success': true,
+              'dashboard': {
+                'userId': 'usr-1',
+                'studentName': 'Bagas Mahendra',
+                'educationLevel': 'MAHASISWA',
+                'careerStage': 'DEVELOP',
+                'careerMaturity': 'DEVELOP',
+                'careerMaturityScore': 76,
+                'maturityBreakdown': {
+                  'assessmentPoints': 20,
+                  'targetCareerPoints': 20,
+                  'idpPoints': 26,
+                  'evidencePoints': 10,
+                  'totalScore': 76,
+                },
+                'profileCompletion': 90,
+                'onboardingCompleted': true,
+                'targetCareerTitle': 'Data Engineer',
+                'hollandSummary': 'IRC',
+                'assessmentCompleted': true,
+                'assessmentCount': 1,
+                'skillGapCount': 2,
+                'portfolioItemsCount': 1,
+                'evidenceFilesCount': 1,
+                'validatedEvidenceCount': 0,
+                'pendingTasksCount': 0,
+              },
+            }),
+            200,
+          );
+        }
+
+        if (path == '/api/auth/profile') {
+          return http.Response(
+            jsonEncode({
+              'success': true,
+              'profile': {
+                'id': 'usr-1',
+                'email': 'bagas@kampus.ac.id',
+                'fullName': 'Bagas Mahendra',
+                'role': 'STUDENT',
+                'educationLevel': 'MAHASISWA',
+                'careerStage': 'DEVELOP',
+                'careerMaturity': 'DEVELOP',
+                'careerMaturityScore': 76,
+                'schoolName': 'ITS',
+                'onboardingCompleted': true,
+              },
+            }),
+            200,
+          );
+        }
+
+        if (path == '/api/auth/settings') {
+          return http.Response(jsonEncode({'success': true, 'settings': {}}), 200);
+        }
+
+        if (path == '/api/auth/logout' && request.method == 'POST') {
+          capturedAuthHeaderOnLogout = request.headers['authorization'];
+          return http.Response(jsonEncode({'success': true}), 200);
+        }
+
+        return http.Response(jsonEncode({'success': true}), 200);
+      });
+
+      late final AuthRepository authRepo;
+      final api = ApiClient(
+        httpClient: mockClient,
+        tokenProvider: () => storage.readToken(),
+        onUnauthorized: () {},
+      );
+      authRepo = AuthRepository(storage: storage, apiClient: api);
+      final deps = AppDependencies(
+        authRepo: authRepo,
+        workspaceRepo: CareerWorkspaceRepository(apiClient: api),
+        modulesRepo: ModulesRepository(apiClient: api),
+        locale: LocaleController(),
+      );
+
+      await tester.pumpWidget(CareerPathMobileApp(deps: deps));
+      await tester.pumpAndSettle();
+
+      // 1. Unauthenticated splash redirects cleanly to /welcome
+      expect(find.text('Sudah Punya Akun? Masuk'), findsOneWidget);
+
+      // 2. Navigate to /login
+      await tester.tap(find.text('Sudah Punya Akun? Masuk'));
+      await tester.pumpAndSettle();
+      expect(find.text('Masuk Sekarang'), findsOneWidget);
+
+      // 3. Submit credentials and assert redirect to Dashboard (/home)
+      await tester.enterText(find.byType(TextFormField).at(0), 'bagas@kampus.ac.id');
+      await tester.enterText(find.byType(TextFormField).at(1), 'Password123');
+      await tester.tap(find.text('Masuk Sekarang'));
+      await tester.pumpAndSettle();
+
+      expect(await storage.readToken(), 'jwt.mobile.session.123');
+      expect(find.text('Halo, Bagas Mahendra'), findsOneWidget);
+      expect(find.text('Data Engineer'), findsOneWidget);
+
+      // 4. Switch to Akun tab and execute full Logout flow
+      await tester.tap(find.text('Akun'));
+      await tester.pumpAndSettle();
+      expect(find.text('Keluar dari Akun'), findsOneWidget);
+
+      await tester.scrollUntilVisible(find.text('Keluar dari Akun'), 200);
+      await tester.tap(find.text('Keluar dari Akun'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Ya, Keluar'));
+      await tester.pumpAndSettle();
+
+      expect(capturedAuthHeaderOnLogout, 'Bearer jwt.mobile.session.123');
+      expect(await storage.readToken(), isNull);
+      expect(find.text('Sudah Punya Akun? Masuk'), findsOneWidget);
+      expect(recordedCalls, contains('POST /api/auth/login'));
+      expect(recordedCalls, contains('POST /api/auth/logout'));
+    });
+
+    testWidgets('Resumes persisted onboarding when authenticated user has not completed it', (tester) async {
+      final storage = InMemorySessionStorage();
+      await storage.writeToken('jwt.pending.onboarding');
+
+      final mockClient = MockClient((request) async {
+        if (request.url.path == '/api/auth/me') {
+          return http.Response(
+            jsonEncode({
+              'authenticated': true,
+              'user': {
+                'id': 'usr-2',
+                'email': 'sinta@sma.sch.id',
+                'fullName': 'Sinta Dewi',
+                'role': 'STUDENT',
+                'onboardingCompleted': false,
+              },
+            }),
+            200,
+          );
+        }
+        if (request.url.path == '/api/auth/onboarding') {
+          return http.Response(
+            jsonEncode({
+              'success': true,
+              'profile': {
+                'id': 'usr-2',
+                'email': 'sinta@sma.sch.id',
+                'fullName': 'Sinta Dewi',
+                'educationLevel': 'SMA',
+                'onboardingStep': 2,
+                'onboardingCompleted': false,
+              },
+            }),
+            200,
+          );
+        }
+        return http.Response(jsonEncode({'success': true}), 200);
+      });
+
+      final api = ApiClient(
+        httpClient: mockClient,
+        tokenProvider: () => storage.readToken(),
+      );
+      final authRepo = AuthRepository(storage: storage, apiClient: api);
+      final deps = AppDependencies(
+        authRepo: authRepo,
+        workspaceRepo: CareerWorkspaceRepository(apiClient: api),
+        modulesRepo: ModulesRepository(apiClient: api),
+        locale: LocaleController(),
+      );
+
+      await tester.pumpWidget(CareerPathMobileApp(deps: deps));
+      await tester.pumpAndSettle();
+
+      expect(find.text('2. Profil Pendidikan'), findsOneWidget);
+      expect(find.textContaining('PLAN'), findsOneWidget);
+    });
+  });
+}

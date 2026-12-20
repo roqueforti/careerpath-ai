@@ -1,0 +1,372 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/l10n/app_strings.dart';
+import '../../../core/network/api_client.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../data/models/mentor_model.dart';
+import '../../../data/repositories/modules_repository.dart';
+import '../../core/widgets/careerpath_widgets.dart';
+
+class AiMentorScreen extends StatefulWidget {
+  const AiMentorScreen({
+    super.key,
+    required this.repo,
+    required this.locale,
+  });
+
+  final ModulesRepository repo;
+  final LocaleController locale;
+
+  @override
+  State<AiMentorScreen> createState() => _AiMentorScreenState();
+}
+
+class _AiMentorScreenState extends State<AiMentorScreen> {
+  final _inputCtrl = TextEditingController();
+  final _scrollCtrl = ScrollController();
+
+  List<AiConversationSummary> _conversations = const [];
+  final List<AiChatMessage> _messages = [];
+  String? _conversationId;
+  String _mode = 'CAREER_GUIDANCE';
+
+  bool _includeProfile = true;
+  bool _includeAssessments = true;
+  bool _includeIdp = true;
+  bool _includePortfolio = true;
+
+  bool _loading = true;
+  bool _sending = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadConversations();
+  }
+
+  @override
+  void dispose() {
+    _inputCtrl.dispose();
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _loadConversations() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final convs = await widget.repo.fetchAiConversations();
+      if (mounted) {
+        setState(() => _conversations = convs);
+        if (convs.isNotEmpty && _conversationId == null) {
+          await _selectConversation(convs.first.id);
+        }
+      }
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _selectConversation(String id) async {
+    try {
+      final msgs = await widget.repo.fetchAiMessages(id);
+      if (mounted) {
+        setState(() {
+          _conversationId = id;
+          _messages
+            ..clear()
+            ..addAll(msgs);
+        });
+      }
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    }
+  }
+
+  Future<void> _sendMessage() async {
+    final text = _inputCtrl.text.trim();
+    if (text.isEmpty || _sending) return;
+
+    setState(() {
+      _sending = true;
+      _error = null;
+      _inputCtrl.clear();
+      _messages.add(
+        AiChatMessage(
+          id: 'local-u-${DateTime.now().millisecondsSinceEpoch}',
+          sender: 'USER',
+          content: text,
+          createdAt: DateTime.now().toIso8601String(),
+        ),
+      );
+    });
+
+    try {
+      final reply = await widget.repo.sendAiChat(
+        message: text,
+        conversationId: _conversationId,
+        mode: _mode,
+        includeProfile: _includeProfile,
+        includeAssessments: _includeAssessments,
+        includeIdp: _includeIdp,
+        includePortfolio: _includePortfolio,
+      );
+      if (mounted) {
+        setState(() {
+          _conversationId = reply.conversationId;
+          _messages.add(
+            AiChatMessage(
+              id: 'local-a-${DateTime.now().millisecondsSinceEpoch}',
+              sender: 'ASSISTANT',
+              content: reply.response,
+              createdAt: DateTime.now().toIso8601String(),
+            ),
+          );
+        });
+      }
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  void _openContextPrefs() {
+    final t = widget.locale.t;
+    showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setModalState) {
+            return Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    t('Izin Konteks AI Mentor', 'AI Context Controls'),
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 8),
+                  SwitchListTile(
+                    title: Text(t('Profil & Tujuan Karier', 'Profile & Career Goals')),
+                    value: _includeProfile,
+                    onChanged: (v) {
+                      setState(() => _includeProfile = v);
+                      setModalState(() {});
+                    },
+                  ),
+                  SwitchListTile(
+                    title: Text(t('Hasil Asesmen RIASEC', 'RIASEC Assessment Results')),
+                    value: _includeAssessments,
+                    onChanged: (v) {
+                      setState(() => _includeAssessments = v);
+                      setModalState(() {});
+                    },
+                  ),
+                  SwitchListTile(
+                    title: Text(t('Rencana IDP Aktif', 'Active IDP Plan')),
+                    value: _includeIdp,
+                    onChanged: (v) {
+                      setState(() => _includeIdp = v);
+                      setModalState(() {});
+                    },
+                  ),
+                  SwitchListTile(
+                    title: Text(t('Portofolio & Skill Passport', 'Portfolio & Skill Passport')),
+                    value: _includePortfolio,
+                    onChanged: (v) {
+                      setState(() => _includePortfolio = v);
+                      setModalState(() {});
+                    },
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.locale.t;
+    final modes = [
+      ('CAREER_GUIDANCE', t('Bimbingan Karier', 'Career Guidance')),
+      ('SKILL_GAP', t('Analisis Skill Gap', 'Skill Gap')),
+      ('LEARNING_PLAN', t('Rencana Belajar', 'Learning Plan')),
+      ('CV_PORTFOLIO_FEEDBACK', t('Ulasan CV & Karya', 'CV Feedback')),
+      ('INTERVIEW_SIMULATION', t('Simulasi Wawancara', 'Interview Prep')),
+    ];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('AI Career Mentor'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              setState(() {
+                _conversationId = null;
+                _messages.clear();
+              });
+            },
+            icon: const Icon(Icons.add_comment_outlined),
+            tooltip: t('Percakapan Baru', 'New Chat'),
+          ),
+          IconButton(
+            onPressed: _openContextPrefs,
+            icon: const Icon(Icons.tune_rounded),
+            tooltip: t('Kontrol Konteks', 'Context Settings'),
+          ),
+        ],
+      ),
+      drawer: Drawer(
+        child: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  t('Riwayat Konsultasi', 'Conversations'),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                ),
+              ),
+              const Divider(),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: _conversations.length,
+                  itemBuilder: (context, idx) {
+                    final c = _conversations[idx];
+                    return ListTile(
+                      selected: c.id == _conversationId,
+                      title: Text(c.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      subtitle: Text(c.mode, style: const TextStyle(fontSize: 11)),
+                      onTap: () {
+                        Navigator.pop(context);
+                        _selectConversation(c.id);
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      body: Column(
+        children: [
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+            child: Row(
+              children: modes
+                  .map(
+                    (m) => Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: Text(m.$2),
+                        selected: _mode == m.$1,
+                        onSelected: (_) => setState(() => _mode = m.$1),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: ErrorBanner(message: _error!),
+            ),
+          Expanded(
+            child: _loading
+                ? const Center(child: CircularProgressIndicator())
+                : _messages.isEmpty
+                    ? EmptyStateView(
+                        icon: Icons.smart_toy_outlined,
+                        title: t('Konsultasi AI Berbasis Profil Nyata', 'Profile-Grounded AI Mentor'),
+                        description: t(
+                          'Tanyakan strategi menutup celah kompetensi, evaluasi portofolio, atau latihan wawancara sesuai target karier Anda.',
+                          'Ask about skill gaps, portfolio review, or interview prep tailored to your verified CareerPath profile.',
+                        ),
+                      )
+                    : ListView.builder(
+                        controller: _scrollCtrl,
+                        padding: const EdgeInsets.all(16),
+                        itemCount: _messages.length,
+                        itemBuilder: (context, idx) {
+                          final msg = _messages[idx];
+                          return Align(
+                            alignment: msg.isUser ? Alignment.centerRight : Alignment.centerLeft,
+                            child: Container(
+                              margin: const EdgeInsets.only(bottom: 10),
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                              constraints: BoxConstraints(
+                                maxWidth: MediaQuery.sizeOf(context).width * 0.82,
+                              ),
+                              decoration: BoxDecoration(
+                                color: msg.isUser ? AppColors.royalCobalt : AppColors.surfaceWhite,
+                                borderRadius: BorderRadius.circular(18),
+                                border: msg.isUser ? null : Border.all(color: AppColors.borderLight),
+                              ),
+                              child: Text(
+                                msg.content,
+                                style: TextStyle(
+                                  fontSize: 13.5,
+                                  height: 1.48,
+                                  color: msg.isUser ? Colors.white : AppColors.inkPrimary,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+          ),
+          SafeArea(
+            top: false,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+              color: AppColors.surfaceWhite,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _inputCtrl,
+                      maxLines: 3,
+                      minLines: 1,
+                      decoration: InputDecoration(
+                        hintText: t('Tulis pertanyaan untuk AI Mentor…', 'Ask AI Career Mentor…'),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filled(
+                    onPressed: _sending ? null : _sendMessage,
+                    icon: _sending
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                          )
+                        : const Icon(Icons.send_rounded),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
