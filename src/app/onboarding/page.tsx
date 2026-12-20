@@ -288,8 +288,8 @@ function OnboardingWizardContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F4F6FB] dark:bg-[#0B1220]">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5]" />
+      <div className="min-h-screen flex items-center justify-center bg-[#09111F]">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-[#5B83F6]" />
       </div>
     );
   }
@@ -314,34 +314,34 @@ function OnboardingWizardContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F4F6FB] dark:bg-[#0B1220] py-8 sm:py-12 px-4">
+    <div className="min-h-screen bg-[#09111F] text-white py-8 sm:py-12 px-4">
       <div className="mx-auto max-w-4xl space-y-6">
         {/* Header Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] dark:bg-[#0640E5]/20 px-3 py-1 text-[11px] font-bold text-[#0640E5] dark:text-[#6EE7B7]">
-              <Compass className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#93C5FD]/30 bg-[#0640E5]/25 px-3 py-1 text-[11px] font-bold text-[#DBEAFE]">
+              <Compass className="h-3.5 w-3.5 text-[#93C5FD]" />
               <span>{t("Onboarding Profil Karier", "Career Profile Onboarding")} · {step}/6</span>
             </div>
-            <h1 className="mt-2 text-2xl sm:text-3xl font-black text-zinc-950 dark:text-white tracking-tight">
+            <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-white tracking-tight">
               {t("Bangun Profil Awal Perjalanan Kariermu", "Establish Your Career Profile")}
             </h1>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="rounded-2xl border border-[#E2E8F0] dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2 text-right">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#475569]">
+            <div className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl px-4 py-2 text-right">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-white/55">
                 {t("Kelengkapan", "Completion")}
               </div>
-              <div className="text-sm font-black text-zinc-950 dark:text-white">
+              <div className="text-sm font-black text-white">
                 {profileCompletion}%
               </div>
             </div>
-            <div className="rounded-2xl border border-[#BFDBFE] dark:border-[#0640E5]/40 bg-[#EFF6FF] dark:bg-[#0640E5]/20 px-4 py-2 text-right">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#0640E5] dark:text-[#6EE7B7]">
+            <div className="rounded-2xl border border-[#93C5FD]/30 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/28 to-[#0B1736]/55 backdrop-blur-xl px-4 py-2 text-right">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#93C5FD]">
                 Career Stage
               </div>
-              <div className="text-sm font-black text-[#0B1220] dark:text-white">
+              <div className="text-sm font-black text-[#FDE68A]">
                 {careerStage}
               </div>
             </div>
@@ -362,10 +362,10 @@ function OnboardingWizardContent() {
                 disabled={savingDraft || submitting}
                 className={`rounded-2xl border p-2.5 text-left transition-colors cursor-pointer ${
                   isActive
-                    ? "border-[#0640E5] bg-[#0640E5] text-white"
+                    ? "border-[#93C5FD]/60 bg-[#0640E5]/45 text-white shadow-sm"
                     : isDone
-                    ? "border-emerald-200 bg-emerald-50/70 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
-                    : "border-[#E2E8F0] bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 hover:border-[#0640E5]"
+                    ? "border-emerald-400/30 bg-emerald-500/15 text-emerald-200"
+                    : "border-white/12 bg-[#0F1B33]/75 text-white/65 hover:border-white/30 hover:text-white"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -379,9 +379,9 @@ function OnboardingWizardContent() {
         </div>
 
         {!emailVerified && (
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="rounded-2xl border border-amber-400/30 bg-amber-500/15 p-4 text-xs text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-start gap-2">
-              <MailCheck className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+              <MailCheck className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
               <span>
                 {verifyPending
                   ? t(`Email (${userEmail}) menunggu verifikasi.`, `Email (${userEmail}) verification pending.`)
@@ -389,11 +389,11 @@ function OnboardingWizardContent() {
               </span>
             </div>
             <div className="flex items-center gap-3 shrink-0 font-bold">
-              <button type="button" onClick={handleResendVerify} className="text-[#0640E5] hover:underline cursor-pointer">
+              <button type="button" onClick={handleResendVerify} className="text-[#93C5FD] hover:text-white hover:underline cursor-pointer">
                 {t("Kirim Ulang Link", "Resend Link")}
               </button>
               {devVerifyLink && (
-                <Link href={devVerifyLink} className="inline-flex items-center gap-1 text-emerald-700 hover:underline">
+                <Link href={devVerifyLink} className="inline-flex items-center gap-1 text-emerald-300 hover:underline">
                   <span>Verifikasi (Dev)</span>
                   <ExternalLink className="h-3 w-3" />
                 </Link>
@@ -403,17 +403,17 @@ function OnboardingWizardContent() {
         )}
 
         {/* Main Card */}
-        <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-9 shadow-xs space-y-6">
+        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-2xl p-6 sm:p-9 shadow-2xl space-y-6">
           {error && (
-            <div className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
-              <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+            <div className="flex items-start gap-2.5 rounded-2xl border border-red-400/35 bg-red-500/15 p-4 text-xs font-medium text-red-200">
+              <AlertCircle className="h-4 w-4 shrink-0 text-red-300 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           {draftSavedMsg && (
-            <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+            <div className="flex items-center gap-2 rounded-2xl border border-emerald-400/30 bg-emerald-500/15 p-3 text-xs font-semibold text-emerald-200">
+              <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" />
               <span>{draftSavedMsg}</span>
             </div>
           )}
@@ -422,17 +422,17 @@ function OnboardingWizardContent() {
           {step === 1 && (
             <div className="space-y-5">
               <div>
-                <h2 className="text-xl font-black text-zinc-950 dark:text-white">
+                <h2 className="text-xl font-bold text-white">
                   {t("Langkah 1: Informasi Pribadi", "Step 1: Personal Information")}
                 </h2>
-                <p className="text-xs text-zinc-500 mt-1">
+                <p className="text-xs text-white/65 mt-1">
                   {t("Identitas personal Anda untuk personalisasi mentoring dan portofolio.", "Your personal details for mentoring and portfolio identity.")}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="onb-fullname" className="block text-xs font-bold text-[#0B1220] mb-1.5">
+                  <label htmlFor="onb-fullname" className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Nama Lengkap *", "Full Name *")}
                   </label>
                   <input
@@ -442,12 +442,12 @@ function OnboardingWizardContent() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder={t("Nama lengkap Anda", "Your full name")}
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F4F6FB] py-2.5 px-4 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F] transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="onb-avatar" className="block text-xs font-bold text-[#0B1220] mb-1.5">
+                  <label htmlFor="onb-avatar" className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("URL Foto Profil (Opsional)", "Profile Picture URL (Optional)")}
                   </label>
                   <input
@@ -456,12 +456,12 @@ function OnboardingWizardContent() {
                     value={avatarUrl}
                     onChange={(e) => setAvatarUrl(e.target.value)}
                     placeholder="https://..."
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F4F6FB] py-2.5 px-4 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F] transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="onb-phone" className="block text-xs font-bold text-[#0B1220] mb-1.5">
+                  <label htmlFor="onb-phone" className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Nomor Telepon / WhatsApp", "Phone Number")}
                   </label>
                   <input
@@ -470,12 +470,12 @@ function OnboardingWizardContent() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="0812xxxxxxxx"
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F4F6FB] py-2.5 px-4 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F] transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="onb-location" className="block text-xs font-bold text-[#0B1220] mb-1.5">
+                  <label htmlFor="onb-location" className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Kota / Domisili", "City / Location")}
                   </label>
                   <input
@@ -484,13 +484,13 @@ function OnboardingWizardContent() {
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="Kota, Provinsi"
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F4F6FB] py-2.5 px-4 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F] transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="onb-bio" className="block text-xs font-bold text-[#0B1220] mb-1.5">
+                <label htmlFor="onb-bio" className="block text-xs font-semibold text-white/85 mb-1.5">
                   {t("Ringkasan Diri / Latar Belakang Singkat", "Short Personal Bio")}
                 </label>
                 <textarea
@@ -499,7 +499,7 @@ function OnboardingWizardContent() {
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder={t("Ceritakan secara singkat latar belakang belajar dan ketertarikanmu...", "Briefly describe your learning background and motivation...")}
-                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F4F6FB] py-3 px-4 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white transition-colors"
+                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F] transition-colors"
                 />
               </div>
             </div>
@@ -509,10 +509,10 @@ function OnboardingWizardContent() {
           {step === 2 && (
             <div className="space-y-5">
               <div>
-                <h2 className="text-xl font-black text-zinc-950 dark:text-white">
+                <h2 className="text-xl font-bold text-white">
                   {t("Langkah 2: Profil Pendidikan & Tahapan Karier", "Step 2: Education Profile & Career Stage")}
                 </h2>
-                <p className="text-xs text-zinc-500 mt-1">
+                <p className="text-xs text-white/65 mt-1">
                   {t(
                     "Menentukan Career Stage awal (EXPLORE / PLAN / DEVELOP / TRANSITION) tanpa bergantung pada usia. Career Maturity tetap dinilai terpisah lewat bukti progres.",
                     "Determines your initial Career Stage without relying on age. Career Maturity is evaluated separately from progress evidence."
@@ -530,13 +530,13 @@ function OnboardingWizardContent() {
                       onClick={() => handleEducationChange(opt.value)}
                       className={`text-left rounded-2xl border p-3.5 transition-colors cursor-pointer ${
                         active
-                          ? "border-[#0640E5] bg-[#EFF6FF]/70 dark:bg-[#0640E5]/20 ring-1 ring-[#0640E5]"
-                          : "border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/50"
+                          ? "border-[#93C5FD]/60 bg-[#0640E5]/35 ring-1 ring-[#5B83F6]"
+                          : "border-white/12 bg-white/5 hover:border-white/25"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-black text-zinc-950 dark:text-white">{opt.label}</span>
-                        <span className="text-[10px] font-mono font-bold text-[#0640E5]">{opt.stage}</span>
+                        <span className="text-xs font-bold text-white">{opt.label}</span>
+                        <span className="text-[10px] font-mono font-bold text-[#FDE68A]">{opt.stage}</span>
                       </div>
                     </button>
                   );
@@ -545,7 +545,7 @@ function OnboardingWizardContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Nama Sekolah / Universitas", "School or University")}
                   </label>
                   <input
@@ -553,12 +553,12 @@ function OnboardingWizardContent() {
                     value={schoolName}
                     onChange={(e) => setSchoolName(e.target.value)}
                     placeholder="Contoh: Politeknik Negeri Malang / SMAN 1 Jakarta"
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Program Studi / Jurusan / Peminatan", "Study Program or Major")}
                   </label>
                   <input
@@ -566,12 +566,12 @@ function OnboardingWizardContent() {
                     value={studyProgram}
                     onChange={(e) => setStudyProgram(e.target.value)}
                     placeholder="Contoh: D4 Sistem Informasi Bisnis / IPA / TKJ"
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Tahun / Perkiraan Tahun Lulus", "Graduation / Expected Year")}
                   </label>
                   <input
@@ -581,12 +581,12 @@ function OnboardingWizardContent() {
                     value={graduationYear}
                     onChange={(e) => setGraduationYear(e.target.value)}
                     placeholder="Contoh: 2027"
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Kode Institusi Terdaftar (Opsional)", "Institution Code (Optional)")}
                   </label>
                   <input
@@ -594,23 +594,24 @@ function OnboardingWizardContent() {
                     value={institutionCode}
                     onChange={(e) => setInstitutionCode(e.target.value)}
                     placeholder="Contoh: ITB-CDC atau SMAN1-JKT"
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                   />
                 </div>
               </div>
 
               {/* Configurable Career Stage Confirmation / Override */}
-              <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/40 p-4 space-y-2">
+              <div className="rounded-2xl border border-white/12 bg-white/5 p-4 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-zinc-900 dark:text-white">
+                  <span className="text-xs font-bold text-white">
                     {t("Klasifikasi Career Stage Awal:", "Initial Career Stage Classification:")}{" "}
-                    <span className="text-[#0640E5]">{careerStage}</span>
+                    <span className="text-[#FDE68A]">{careerStage}</span>
                   </span>
-                  <label className="inline-flex items-center gap-2 text-[11px] font-semibold text-zinc-600 cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-[11px] font-semibold text-white/70 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={customStageOverride}
                       onChange={(e) => setCustomStageOverride(e.target.checked)}
+                      className="rounded border-white/30 bg-[#09111F] text-[#0640E5]"
                     />
                     <span>{t("Sesuaikan Tahapan Secara Manual", "Configure Stage Manually")}</span>
                   </label>
@@ -619,7 +620,7 @@ function OnboardingWizardContent() {
                   <select
                     value={careerStage}
                     onChange={(e) => setCareerStage(e.target.value as CareerStage)}
-                    className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-xs font-bold"
+                    className="w-full rounded-xl border border-white/18 bg-[#09111F]/80 px-3 py-2 text-xs font-bold text-white focus:border-[#5B83F6]"
                   >
                     <option value="EXPLORE">EXPLORE: Eksplorasi Minat & Profesi</option>
                     <option value="PLAN">PLAN: Perencanaan Studi & Target</option>
@@ -635,16 +636,16 @@ function OnboardingWizardContent() {
           {step === 3 && (
             <div className="space-y-5">
               <div>
-                <h2 className="text-xl font-black text-zinc-950 dark:text-white">
+                <h2 className="text-xl font-bold text-white">
                   {t("Langkah 3: Minat & Bidang Karier", "Step 3: Career Interests")}
                 </h2>
-                <p className="text-xs text-zinc-500 mt-1">
+                <p className="text-xs text-white/65 mt-1">
                   {t("Tentukan area minat dan bidang profesi yang ingin dieksplorasi.", "Specify your areas of interest and preferred professional fields.")}
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                <label className="block text-xs font-semibold text-white/85 mb-1.5">
                   {t("Area Minat Utama", "Areas of Interest")}
                 </label>
                 <input
@@ -652,12 +653,12 @@ function OnboardingWizardContent() {
                   value={interests}
                   onChange={(e) => setInterests(e.target.value)}
                   placeholder="Contoh: Teknologi Informasi, Analisis Data, Desain Produk, Pendidikan"
-                  className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                <label className="block text-xs font-semibold text-white/85 mb-1.5">
                   {t("Bidang Profesi yang Diminati", "Preferred Professional Fields")}
                 </label>
                 <input
@@ -665,12 +666,12 @@ function OnboardingWizardContent() {
                   value={preferredFields}
                   onChange={(e) => setPreferredFields(e.target.value)}
                   placeholder="Contoh: Software Engineering, UI/UX Design, Data Science"
-                  className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                <label className="block text-xs font-semibold text-white/85 mb-1.5">
                   {t("Ketertarikan Karier Awal / Catatan Eksplorasi", "Initial Career Interests")}
                 </label>
                 <input
@@ -678,19 +679,19 @@ function OnboardingWizardContent() {
                   value={initialCareerInterests}
                   onChange={(e) => setInitialCareerInterests(e.target.value)}
                   placeholder="Contoh: Ingin mengetahui peran Product Engineer di industri digital"
-                  className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                 />
               </div>
 
               {careers.length > 0 && (
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Target Profesi Awal dari Katalog O*NET (Opsional)", "Initial Target Occupation from O*NET (Optional)")}
                   </label>
                   <select
                     value={targetCareerId}
                     onChange={(e) => setTargetCareerId(e.target.value)}
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white focus:border-[#5B83F6]"
                   >
                     <option value="">-- {t("Belum memilih / Eksplorasi setelah asesmen", "Decide after assessment")} --</option>
                     {careers.map((c) => (
@@ -708,17 +709,17 @@ function OnboardingWizardContent() {
           {step === 4 && (
             <div className="space-y-5">
               <div>
-                <h2 className="text-xl font-black text-zinc-950 dark:text-white">
+                <h2 className="text-xl font-bold text-white">
                   {t("Langkah 4: Tujuan Studi & Karier", "Step 4: Career Goals")}
                 </h2>
-                <p className="text-xs text-zinc-500 mt-1">
+                <p className="text-xs text-white/65 mt-1">
                   {t("Merumuskan arah studi, aspirasi profesi, target jangka pendek dan jangka panjang.", "Articulate your study goal, career aspiration, short-term and long-term targets.")}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Tujuan Studi / Akademik", "Study Goal")}
                   </label>
                   <textarea
@@ -726,12 +727,12 @@ function OnboardingWizardContent() {
                     value={studyGoal}
                     onChange={(e) => setStudyGoal(e.target.value)}
                     placeholder="Contoh: Lulus tepat waktu dengan fokus proyek sistem terintegrasi / Masuk jurusan Informatika"
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Aspirasi Karier Utama", "Career Aspiration")}
                   </label>
                   <textarea
@@ -739,12 +740,12 @@ function OnboardingWizardContent() {
                     value={careerAspiration}
                     onChange={(e) => setCareerAspiration(e.target.value)}
                     placeholder="Contoh: Menjadi Full-Stack Software Engineer yang berdampak pada layanan publik"
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Target Jangka Pendek (3–6 Bulan)", "Short-Term Goals (3–6 Months)")}
                   </label>
                   <textarea
@@ -752,12 +753,12 @@ function OnboardingWizardContent() {
                     value={shortTermGoal}
                     onChange={(e) => setShortTermGoal(e.target.value)}
                     placeholder="Contoh: Menyelesaikan asesmen RIASEC, membuat 2 proyek web, dan mengikuti program magang"
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Target Jangka Panjang (1–3 Tahun)", "Long-Term Goals (1–3 Years)")}
                   </label>
                   <textarea
@@ -765,7 +766,7 @@ function OnboardingWizardContent() {
                     value={longTermGoal}
                     onChange={(e) => setLongTermGoal(e.target.value)}
                     placeholder="Contoh: Diterima bekerja di perusahaan teknologi atau meraih beasiswa studi lanjut"
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                   />
                 </div>
               </div>
@@ -776,16 +777,16 @@ function OnboardingWizardContent() {
           {step === 5 && (
             <div className="space-y-5">
               <div>
-                <h2 className="text-xl font-black text-zinc-950 dark:text-white">
+                <h2 className="text-xl font-bold text-white">
                   {t("Langkah 5: Keterampilan & Pengalaman Awal", "Step 5: Skills & Experience")}
                 </h2>
-                <p className="text-xs text-zinc-500 mt-1">
+                <p className="text-xs text-white/65 mt-1">
                   {t("Catat keahlian saat ini, proyek, pengalaman organisasi/magang, maupun sertifikasi.", "Record existing skills, projects, relevant experiences, and certifications.")}
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                <label className="block text-xs font-semibold text-white/85 mb-1.5">
                   {t("Keahlian yang Sudah Dimiliki", "Existing Skills")}
                 </label>
                 <input
@@ -793,13 +794,13 @@ function OnboardingWizardContent() {
                   value={existingSkills}
                   onChange={(e) => setExistingSkills(e.target.value)}
                   placeholder="Contoh: Python, TypeScript, SQL, Figma, Komunikasi Publik"
-                  className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Proyek yang Pernah Dibuat", "Projects")}
                   </label>
                   <textarea
@@ -807,12 +808,12 @@ function OnboardingWizardContent() {
                     value={projectsSummary}
                     onChange={(e) => setProjectsSummary(e.target.value)}
                     placeholder="Contoh: Aplikasi manajemen tugas kelas, riset data cuaca lokal..."
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Pengalaman Organisasi / Magang / Lomba", "Relevant Experiences")}
                   </label>
                   <textarea
@@ -820,13 +821,13 @@ function OnboardingWizardContent() {
                     value={experienceSummary}
                     onChange={(e) => setExperienceSummary(e.target.value)}
                     placeholder="Contoh: Pengurus OSIS / Himpunan Mahasiswa, Magang Web Developer..."
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                <label className="block text-xs font-semibold text-white/85 mb-1.5">
                   {t("Sertifikasi (Jika Tersedia)", "Certifications (If Available)")}
                 </label>
                 <input
@@ -834,7 +835,7 @@ function OnboardingWizardContent() {
                   value={certificationsSummary}
                   onChange={(e) => setCertificationsSummary(e.target.value)}
                   placeholder="Contoh: BNSP Junior Web Developer, Google Data Analytics"
-                  className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
                 />
               </div>
             </div>
@@ -844,10 +845,10 @@ function OnboardingWizardContent() {
           {step === 6 && (
             <div className="space-y-5">
               <div>
-                <h2 className="text-xl font-black text-zinc-950 dark:text-white">
+                <h2 className="text-xl font-bold text-white">
                   {t("Langkah 6: Konfirmasi & Tinjau Profil", "Step 6: Confirmation & Review")}
                 </h2>
-                <p className="text-xs text-zinc-500 mt-1">
+                <p className="text-xs text-white/65 mt-1">
                   {t(
                     "Periksa kembali seluruh informasi yang Anda isi sebelum dikirim ke profil utama.",
                     "Review all entered details and edit any section before submitting."
@@ -855,36 +856,36 @@ function OnboardingWizardContent() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-white/80">
+                <div className="rounded-2xl border border-white/12 bg-white/5 p-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-zinc-950 dark:text-white">1. {t("Data Pribadi", "Personal Information")}</span>
-                    <button type="button" onClick={() => setStep(1)} className="inline-flex items-center gap-1 font-bold text-[#0640E5] hover:underline cursor-pointer">
+                    <span className="font-bold text-white">1. {t("Data Pribadi", "Personal Information")}</span>
+                    <button type="button" onClick={() => setStep(1)} className="inline-flex items-center gap-1 font-bold text-[#93C5FD] hover:text-white hover:underline cursor-pointer">
                       <Pencil className="h-3 w-3" /> Edit
                     </button>
                   </div>
                   <p><strong>{t("Nama:", "Name:")}</strong> {fullName || "-"}</p>
                   <p><strong>{t("Lokasi:", "Location:")}</strong> {location || "-"}</p>
                   <p><strong>{t("Telepon:", "Phone:")}</strong> {phone || "-"}</p>
-                  <p className="text-zinc-500 line-clamp-2">{bio || "-"}</p>
+                  <p className="text-white/55 line-clamp-2">{bio || "-"}</p>
                 </div>
 
-                <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2">
+                <div className="rounded-2xl border border-white/12 bg-white/5 p-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-zinc-950 dark:text-white">2. {t("Pendidikan & Stage", "Education & Stage")}</span>
-                    <button type="button" onClick={() => setStep(2)} className="inline-flex items-center gap-1 font-bold text-[#0640E5] hover:underline cursor-pointer">
+                    <span className="font-bold text-white">2. {t("Pendidikan & Stage", "Education & Stage")}</span>
+                    <button type="button" onClick={() => setStep(2)} className="inline-flex items-center gap-1 font-bold text-[#93C5FD] hover:text-white hover:underline cursor-pointer">
                       <Pencil className="h-3 w-3" /> Edit
                     </button>
                   </div>
-                  <p><strong>{t("Jenjang:", "Level:")}</strong> {educationLevel} · <span className="text-[#0640E5] font-bold">Stage: {careerStage}</span></p>
+                  <p><strong>{t("Jenjang:", "Level:")}</strong> {educationLevel} · <span className="text-[#FDE68A] font-bold">Stage: {careerStage}</span></p>
                   <p><strong>{t("Institusi:", "School/Univ:")}</strong> {schoolName || "-"}</p>
                   <p><strong>{t("Jurusan/Prodi:", "Major:")}</strong> {studyProgram || "-"} ({graduationYear || "-"})</p>
                 </div>
 
-                <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2">
+                <div className="rounded-2xl border border-white/12 bg-white/5 p-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-zinc-950 dark:text-white">3. {t("Minat Karier", "Career Interests")}</span>
-                    <button type="button" onClick={() => setStep(3)} className="inline-flex items-center gap-1 font-bold text-[#0640E5] hover:underline cursor-pointer">
+                    <span className="font-bold text-white">3. {t("Minat Karier", "Career Interests")}</span>
+                    <button type="button" onClick={() => setStep(3)} className="inline-flex items-center gap-1 font-bold text-[#93C5FD] hover:text-white hover:underline cursor-pointer">
                       <Pencil className="h-3 w-3" /> Edit
                     </button>
                   </div>
@@ -893,10 +894,10 @@ function OnboardingWizardContent() {
                   <p><strong>{t("Eksplorasi:", "Initial:")}</strong> {initialCareerInterests || "-"}</p>
                 </div>
 
-                <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2">
+                <div className="rounded-2xl border border-white/12 bg-white/5 p-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-zinc-950 dark:text-white">4. {t("Tujuan Karier", "Career Goals")}</span>
-                    <button type="button" onClick={() => setStep(4)} className="inline-flex items-center gap-1 font-bold text-[#0640E5] hover:underline cursor-pointer">
+                    <span className="font-bold text-white">4. {t("Tujuan Karier", "Career Goals")}</span>
+                    <button type="button" onClick={() => setStep(4)} className="inline-flex items-center gap-1 font-bold text-[#93C5FD] hover:text-white hover:underline cursor-pointer">
                       <Pencil className="h-3 w-3" /> Edit
                     </button>
                   </div>
@@ -906,10 +907,10 @@ function OnboardingWizardContent() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 text-xs space-y-2">
+              <div className="rounded-2xl border border-white/12 bg-white/5 p-4 text-xs text-white/80 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-black text-zinc-950 dark:text-white">5. {t("Skill & Pengalaman", "Skills & Experience")}</span>
-                  <button type="button" onClick={() => setStep(5)} className="inline-flex items-center gap-1 font-bold text-[#0640E5] hover:underline cursor-pointer">
+                  <span className="font-bold text-white">5. {t("Skill & Pengalaman", "Skills & Experience")}</span>
+                  <button type="button" onClick={() => setStep(5)} className="inline-flex items-center gap-1 font-bold text-[#93C5FD] hover:text-white hover:underline cursor-pointer">
                     <Pencil className="h-3 w-3" /> Edit
                   </button>
                 </div>
@@ -922,14 +923,14 @@ function OnboardingWizardContent() {
           )}
 
           {/* Footer Navigation Controls */}
-          <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-4 border-t border-white/12 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               {step > 1 && (
                 <button
                   type="button"
                   onClick={() => saveDraftAndGo(step - 1)}
                   disabled={savingDraft || submitting}
-                  className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-700 px-5 py-2.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 px-5 py-2.5 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer transition-colors"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>{t("Sebelumnya", "Previous")}</span>
@@ -939,9 +940,9 @@ function OnboardingWizardContent() {
                 type="button"
                 onClick={() => saveDraftAndGo(step)}
                 disabled={savingDraft || submitting}
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 dark:border-zinc-700 px-4 py-2.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer transition-colors"
               >
-                <Save className="h-3.5 w-3.5 text-[#0640E5]" />
+                <Save className="h-3.5 w-3.5 text-[#93C5FD]" />
                 <span>{savingDraft ? t("Menyimpan...", "Saving...") : t("Simpan Draf", "Save Draft")}</span>
               </button>
             </div>
@@ -951,7 +952,7 @@ function OnboardingWizardContent() {
                 type="button"
                 onClick={() => saveDraftAndGo(step + 1)}
                 disabled={savingDraft}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0640E5] hover:bg-[#1E40AF] px-6 py-3 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-6 py-3 text-xs font-semibold text-[#09111F] shadow-xs transition-colors cursor-pointer disabled:opacity-50"
               >
                 <span>{savingDraft ? t("Menyimpan...", "Saving...") : t("Simpan & Lanjut", "Save & Continue")}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -961,7 +962,7 @@ function OnboardingWizardContent() {
                 type="button"
                 onClick={handleFinalSubmit}
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#0640E5] hover:bg-[#0369A1] px-7 py-3.5 text-xs font-bold text-white shadow-md transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-7 py-3.5 text-xs font-semibold text-[#09111F] shadow-md transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Check className="h-4 w-4" />
                 <span>

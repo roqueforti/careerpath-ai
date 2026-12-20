@@ -327,7 +327,7 @@ class _IdpScreenState extends State<IdpScreen> {
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w700,
-                                        color: AppColors.royalCobalt,
+                                        color: AppColors.skyAccent,
                                       ),
                                     ),
                                   ],
@@ -341,7 +341,7 @@ class _IdpScreenState extends State<IdpScreen> {
                                 LinearProgressIndicator(
                                   value: idp.progressPercentage / 100.0,
                                   backgroundColor: AppColors.cobaltSoft,
-                                  color: AppColors.royalCobalt,
+                                  color: AppColors.skyAccent,
                                   minHeight: 8,
                                   borderRadius: BorderRadius.circular(999),
                                 ),
@@ -405,7 +405,7 @@ class _IdpScreenState extends State<IdpScreen> {
                           ...idp.mentorFeedback.map(
                             (fb) => Card(
                               child: ListTile(
-                                leading: const Icon(Icons.rate_review_outlined, color: AppColors.royalCobalt),
+                                leading: const Icon(Icons.rate_review_outlined, color: AppColors.skyAccent),
                                 title: Text(fb.mentorName, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
                                 subtitle: Text(fb.feedbackText, style: const TextStyle(fontSize: 12.5)),
                               ),

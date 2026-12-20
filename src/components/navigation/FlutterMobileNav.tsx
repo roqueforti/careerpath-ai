@@ -87,7 +87,7 @@ export function FlutterMobileBottomBar({
 
   return (
     <nav
-      className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-[#E2E8F0] flutter-bottom-bar"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-[#0B1426]/92 backdrop-blur-xl border-t border-white/12 flutter-bottom-bar"
       aria-label={t("Navigasi Utama Mobile", "Mobile Primary Navigation")}
     >
       <div className="grid grid-cols-5 items-center px-1.5 pt-1.5 pb-1 max-w-lg mx-auto">
@@ -96,15 +96,15 @@ export function FlutterMobileBottomBar({
           return (
             <Link key={tab.href} href={tab.href} className="flex flex-col items-center justify-center py-0.5 flutter-press">
               <div
-                className={`w-11 h-7 rounded-lg flex items-center justify-center ${
-                  tab.active ? "bg-[#0640E5] text-white" : "text-[#475569]"
+                className={`w-11 h-7 rounded-full flex items-center justify-center ${
+                  tab.active ? "bg-[#EFF6FF] text-[#09111F]" : "text-white/70"
                 }`}
               >
                 <Icon className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               </div>
               <span
                 className={`text-[10px] mt-1 leading-none truncate max-w-full px-0.5 ${
-                  tab.active ? "font-semibold text-[#0640E5]" : "font-medium text-[#475569]"
+                  tab.active ? "font-semibold text-[#FDE68A]" : "font-medium text-white/65"
                 }`}
               >
                 {tab.label}
@@ -191,20 +191,20 @@ export function FlutterMobileDrawer({
 
   return (
     <div className="lg:hidden fixed inset-0 z-50 flex" role="dialog" aria-modal="true" aria-label={t("Menu Navigasi", "Navigation Menu")}>
-      <div className="fixed inset-0 bg-[#081C54]/50 animate-fadeIn" aria-hidden="true" onClick={onClose} />
-      <div className="relative w-[84vw] max-w-[310px] h-full bg-white shadow-2xl flex flex-col justify-between z-50 overflow-hidden overscroll-contain animate-slideInLeft">
-        <div className="bg-[#081C54] p-5 text-white relative shrink-0">
+      <div className="fixed inset-0 bg-[#09111F]/75 backdrop-blur-xs animate-fadeIn" aria-hidden="true" onClick={onClose} />
+      <div className="relative w-[84vw] max-w-[310px] h-full bg-[#09111F] border-r border-white/14 text-white shadow-2xl flex flex-col justify-between z-50 overflow-hidden overscroll-contain animate-slideInLeft">
+        <div className="bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/24 to-[#0B1736] border-b border-white/12 p-5 text-white relative shrink-0">
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-lg bg-white/15 hover:bg-white/25 text-white cursor-pointer"
+            className="absolute top-4 right-4 p-2 rounded-full bg-white/12 hover:bg-white/22 text-white cursor-pointer"
             aria-label={t("Tutup Menu", "Close Menu")}
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
           <div className="font-semibold text-base pr-8">{user ? user.fullName : "CareerPath"}</div>
-          <div className="text-[11px] text-[#DBEAFE] truncate mt-0.5">
+          <div className="text-[11px] text-[#DBEAFE]/80 truncate mt-0.5">
             {user ? user.email : t("Platform Karier L1-L4", "L1-L4 Career Guidance")}
           </div>
         </div>
@@ -218,24 +218,24 @@ export function FlutterMobileDrawer({
                 key={item.href}
                 href={item.href}
                 onClick={onClose}
-                className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-xs ${
-                  active ? "bg-[#EFF6FF] text-[#0640E5] font-semibold" : "text-[#0B1220] hover:bg-[#F4F6FB]"
+                className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs ${
+                  active ? "bg-[#0640E5]/30 border border-white/20 text-white font-semibold" : "text-white/80 hover:bg-white/6 hover:text-white"
                 }`}
               >
                 <span className="flex items-center gap-3">
-                  <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[#FDE68A]" : ""}`} strokeWidth={1.5} aria-hidden="true" />
                   <span>{item.label}</span>
                 </span>
-                <ChevronRight className="w-3.5 h-3.5 text-[#475569]" aria-hidden="true" />
+                <ChevronRight className="w-3.5 h-3.5 text-white/45" aria-hidden="true" />
               </Link>
             );
           })}
         </div>
 
-        <div className="p-3.5 border-t border-[#E2E8F0] bg-[#F4F6FB] shrink-0">
+        <div className="p-3.5 border-t border-white/12 bg-[#0B1426] shrink-0">
           {user ? (
             <div className="grid grid-cols-2 gap-2">
-              <Link href="/profile" onClick={onClose} className="h-9 flex items-center justify-center rounded-lg bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0B1220]">
+              <Link href="/profile" onClick={onClose} className="h-9 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-white">
                 {t("Profil", "Profile")}
               </Link>
               <button
@@ -244,7 +244,7 @@ export function FlutterMobileDrawer({
                   onClose();
                   onLogout();
                 }}
-                className="h-9 flex items-center justify-center gap-1 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-semibold text-[#0640E5] cursor-pointer"
+                className="h-9 flex items-center justify-center gap-1 rounded-full bg-[#EFF6FF] text-xs font-semibold text-[#09111F] cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t("Keluar", "Sign Out")}</span>
@@ -252,11 +252,11 @@ export function FlutterMobileDrawer({
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-2">
-              <Link href="/login" onClick={onClose} className="h-9 flex items-center justify-center gap-1 rounded-lg bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0B1220]">
+              <Link href="/login" onClick={onClose} className="h-9 flex items-center justify-center gap-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-white">
                 <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t("Masuk", "Sign in")}</span>
               </Link>
-              <Link href="/register" onClick={onClose} className="h-9 flex items-center justify-center rounded-lg bg-[#0640E5] text-white text-xs font-semibold">
+              <Link href="/register" onClick={onClose} className="h-9 flex items-center justify-center rounded-full bg-[#EFF6FF] text-[#09111F] text-xs font-semibold">
                 {t("Daftar", "Register")}
               </Link>
             </div>

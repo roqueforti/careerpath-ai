@@ -61,27 +61,27 @@ export default function PortfolioPreviewModal({
     : portfolio.items;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/75" role="dialog" aria-modal="true" aria-label="Pratinjau Portofolio Resmi">
-      <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-[24px] border border-[#E2E8F0] bg-white p-7 sm:p-10 shadow-2xl dark:border-stone-800 dark:bg-stone-950 space-y-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040914]/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Pratinjau Portofolio Resmi">
+      <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-3xl border border-white/18 bg-[#0F1B33]/95 backdrop-blur-2xl p-7 sm:p-10 shadow-2xl text-white space-y-8">
         {/* Controls Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 dark:border-stone-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0640E5] bg-[#EFF6FF] px-2.5 py-1 rounded-full">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest border border-[#93C5FD]/30 bg-[#0640E5]/28 text-[#DBEAFE] px-3 py-1 rounded-full">
               {isEn ? "PORTFOLIO PREVIEW SHEET" : "PRATINJAU PORTOFOLIO RESMI"}
             </span>
             <button
               type="button"
               onClick={() => setPublicOnlyMode(!publicOnlyMode)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 px-3 py-1 text-[11px] font-bold text-stone-700 dark:border-stone-700 dark:text-stone-300 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/8 hover:bg-white/15 px-3 py-1 text-[11px] font-bold text-white/90 transition-colors cursor-pointer"
             >
               {publicOnlyMode ? (
                 <>
-                  <Globe className="h-3 w-3 text-emerald-600" />
+                  <Globe className="h-3 w-3 text-emerald-300" />
                   {isEn ? "Public Showcase Filter" : "Filter Publik Aktif"}
                 </>
               ) : (
                 <>
-                  <Lock className="h-3 w-3 text-amber-600" />
+                  <Lock className="h-3 w-3 text-[#FDE68A]" />
                   {isEn ? "All Items (Owner View)" : "Semua Item (Termasuk Privat)"}
                 </>
               )}
@@ -91,7 +91,7 @@ export default function PortfolioPreviewModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-stone-200 p-2 text-stone-500 hover:text-stone-950 dark:border-stone-700 cursor-pointer"
+            className="rounded-full border border-white/18 bg-white/8 p-2 text-white/70 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -99,20 +99,20 @@ export default function PortfolioPreviewModal({
 
         {/* Portfolio Candidate Header */}
         <div className="space-y-2">
-          <p className="text-xs font-mono font-bold text-stone-500 uppercase">
+          <p className="text-xs font-mono font-bold text-white/55 uppercase">
             {portfolio.ownerEducationLevel}
             {portfolio.ownerSchoolName ? ` · ${portfolio.ownerSchoolName}` : ""}
             {portfolio.ownerStudyProgram ? ` · ${portfolio.ownerStudyProgram}` : ""}
           </p>
-          <h2 className="text-3xl font-black tracking-tight text-stone-950 dark:text-white">
+          <h2 className="text-3xl font-black tracking-tight text-white">
             {portfolio.ownerName}
           </h2>
-          <p className="text-sm font-bold text-[#0640E5]">{portfolio.title}</p>
-          <p className="text-xs text-stone-600 dark:text-[#475569] leading-relaxed max-w-2xl">
+          <p className="text-sm font-bold text-[#93C5FD]">{portfolio.title}</p>
+          <p className="text-xs text-white/75 leading-relaxed max-w-2xl">
             {portfolio.summary}
           </p>
           {portfolio.ownerTargetCareerTitle && (
-            <p className="text-xs font-semibold text-stone-700 dark:text-stone-300 pt-1">
+            <p className="text-xs font-semibold text-white/85 pt-1">
               {isEn ? "Target Profession:" : "Fokus Karier:"} {portfolio.ownerTargetCareerTitle}
             </p>
           )}
@@ -120,9 +120,9 @@ export default function PortfolioPreviewModal({
 
         {/* Skill Passport Summary Block */}
         {passport && (
-          <div className="rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 space-y-3">
-            <h3 className="text-xs font-mono font-black uppercase tracking-wider text-stone-950 dark:text-white flex items-center gap-2">
-              <Award className="h-4 w-4 text-[#0640E5]" />
+          <div className="rounded-2xl bg-white/6 border border-white/12 p-5 space-y-3">
+            <h3 className="text-xs font-mono font-black uppercase tracking-wider text-white flex items-center gap-2">
+              <Award className="h-4 w-4 text-[#93C5FD]" />
               {isEn ? "VERIFIED SKILL PASSPORT CREDENTIALS" : "RINGKASAN PASPOR KOMPETENSI TERVERIFIKASI"}
             </h3>
 
@@ -130,17 +130,17 @@ export default function PortfolioPreviewModal({
               {passport.mentorValidatedCompetencies.map((c) => (
                 <span
                   key={c.id}
-                  className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-bold text-emerald-800"
+                  className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-[11px] font-bold text-emerald-200"
                 >
-                  <CheckCircle2 className="h-3 w-3" /> {c.name} (Mentor Validated)
+                  <CheckCircle2 className="h-3 w-3 text-emerald-300" /> {c.name} (Mentor Validated)
                 </span>
               ))}
               {passport.evidenceBackedCompetencies.map((c) => (
                 <span
                   key={c.id}
-                  className="inline-flex items-center gap-1 rounded-full bg-white border border-stone-300 px-3 py-1 text-[11px] font-bold text-stone-800"
+                  className="inline-flex items-center gap-1 rounded-full bg-white/8 border border-white/18 px-3 py-1 text-[11px] font-bold text-white/90"
                 >
-                  <FileText className="h-3 w-3 text-[#0640E5]" /> {c.name} (Evidence-Backed)
+                  <FileText className="h-3 w-3 text-[#93C5FD]" /> {c.name} (Evidence-Backed)
                 </span>
               ))}
             </div>
@@ -149,12 +149,12 @@ export default function PortfolioPreviewModal({
 
         {/* Portfolio Items */}
         <div className="space-y-4">
-          <h3 className="text-xs font-mono font-black uppercase tracking-wider text-stone-500">
+          <h3 className="text-xs font-mono font-black uppercase tracking-wider text-white/55">
             {isEn ? `EXHIBITS (${visibleItems.length})` : `DAFTAR KARYA & PENGALAMAN (${visibleItems.length})`}
           </h3>
 
           {visibleItems.length === 0 ? (
-            <p className="text-xs text-stone-500 italic">
+            <p className="text-xs text-white/60 italic">
               {isEn ? "No public items visible in this preview mode." : "Belum ada item publik pada mode pratinjau ini."}
             </p>
           ) : (
@@ -162,14 +162,14 @@ export default function PortfolioPreviewModal({
               {visibleItems.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-stone-200 p-5 dark:border-stone-800 space-y-2.5"
+                  className="rounded-2xl border border-white/14 bg-white/5 p-5 space-y-2.5"
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="text-[10px] font-mono font-bold uppercase text-[#0640E5]">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#93C5FD]">
                       {item.category}
                       {item.role ? ` · ${item.role}` : ""}
                     </span>
-                    <div className="flex items-center gap-2 text-[11px] font-mono text-[#475569]">
+                    <div className="flex items-center gap-2 text-[11px] font-mono text-white/60">
                       {(item.startDate || item.endDate) && (
                         <span className="inline-flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
@@ -177,15 +177,15 @@ export default function PortfolioPreviewModal({
                         </span>
                       )}
                       {!item.isPublic && (
-                        <span className="rounded-full bg-amber-100 text-amber-800 px-2 py-0.5 text-[10px] font-bold">
+                        <span className="rounded-full bg-amber-500/15 border border-amber-400/30 text-[#FDE68A] px-2.5 py-0.5 text-[10px] font-bold">
                           PRIVATE
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <h4 className="text-base font-black text-stone-950 dark:text-white">{item.title}</h4>
-                  <p className="text-xs text-stone-600 dark:text-[#475569] leading-relaxed">
+                  <h4 className="text-base font-black text-white">{item.title}</h4>
+                  <p className="text-xs text-white/75 leading-relaxed">
                     {item.description}
                   </p>
 
@@ -194,7 +194,7 @@ export default function PortfolioPreviewModal({
                       {item.toolsUsed.map((t) => (
                         <span
                           key={t}
-                          className="rounded-full bg-stone-100 dark:bg-stone-800 px-2 py-0.5 text-[10px] font-mono text-stone-600 dark:text-stone-300"
+                          className="rounded-full bg-white/8 border border-white/12 px-2.5 py-0.5 text-[10px] font-mono text-white/75"
                         >
                           #{t}
                         </span>
@@ -203,14 +203,14 @@ export default function PortfolioPreviewModal({
                   )}
 
                   {item.evidence.length > 0 && (
-                    <div className="pt-2 border-t border-stone-100 dark:border-stone-800 flex flex-wrap gap-2">
+                    <div className="pt-2 border-t border-white/10 flex flex-wrap gap-2">
                       {item.evidence.map((ev) => (
                         <a
                           key={ev.id}
                           href={ev.fileUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0640E5] hover:underline"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#93C5FD] hover:text-white hover:underline"
                         >
                           <ExternalLink className="h-3 w-3" />
                           {ev.title} ({ev.validationStatus})

@@ -60,7 +60,7 @@ export default async function RootLayout({
 
   return (
     <html lang="id" className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} h-full antialiased font-sans overflow-x-clip`}>
-      <body className="min-h-full w-full max-w-full overflow-x-clip flex flex-col bg-[#F4F6FB] text-[#0B1220] font-sans">
+      <body className="min-h-full w-full max-w-full overflow-x-clip flex flex-col bg-[#09111F] text-white font-sans">
         <Suspense fallback={null}>
           <LanguageProvider>
             <AppShell>

@@ -162,9 +162,9 @@ class MaturityBadge extends StatelessWidget {
       case 'READY':
         return AppColors.emeraldValid;
       case 'DEVELOP':
-        return AppColors.royalCobalt;
+        return AppColors.skyAccent;
       case 'PLAN':
-        return const Color(0xFF1E40AF);
+        return AppColors.skyAccent;
       default:
         return AppColors.inkSecondary;
     }
@@ -330,7 +330,7 @@ class _RiasecRadarPainter extends CustomPainter {
     final maxR = (math.min(size.width, size.height) / 2) - 26;
 
     final gridPaint = Paint()
-      ..color = AppColors.borderLight
+      ..color = Colors.white.withValues(alpha: 0.16)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
 
@@ -378,17 +378,17 @@ class _RiasecRadarPainter extends CustomPainter {
     path.close();
 
     final fillPaint = Paint()
-      ..color = AppColors.royalCobalt.withValues(alpha: 0.20)
+      ..color = AppColors.skyAccent.withValues(alpha: 0.24)
       ..style = PaintingStyle.fill;
     final strokePaint = Paint()
-      ..color = AppColors.royalCobalt
+      ..color = AppColors.skyAccent
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
 
     canvas.drawPath(path, fillPaint);
     canvas.drawPath(path, strokePaint);
 
-    final dotPaint = Paint()..color = AppColors.royalCobalt;
+    final dotPaint = Paint()..color = AppColors.skyAccent;
     for (final pt in pts) {
       canvas.drawCircle(pt, 3.8, dotPaint);
     }
@@ -491,7 +491,7 @@ class EmptyStateView extends StatelessWidget {
                 color: AppColors.cobaltSoft,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Icon(icon, color: AppColors.royalCobalt, size: 28),
+              child: Icon(icon, color: AppColors.skyAccent, size: 28),
             ),
             const SizedBox(height: 14),
             Text(

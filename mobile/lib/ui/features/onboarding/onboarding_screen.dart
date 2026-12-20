@@ -219,7 +219,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     LinearProgressIndicator(
                       value: _step / 6.0,
                       backgroundColor: AppColors.cobaltSoft,
-                      color: AppColors.royalCobalt,
+                      color: AppColors.skyAccent,
                     ),
                     Expanded(
                       child: SingleChildScrollView(
@@ -289,7 +289,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
-                                    color: AppColors.royalCobalt,
+                                    color: AppColors.skyAccent,
                                   ),
                                 ),
                               ),

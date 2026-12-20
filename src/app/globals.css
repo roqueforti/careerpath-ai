@@ -6,25 +6,27 @@
 }
 
 :root {
-  --background: #F4F6FB;
-  --foreground: #0B1220;
-  --surface: #FFFFFF;
-  --surface-raised: #EAEEF6;
+  --background: #09111F;
+  --foreground: #FFFFFF;
+  --surface: rgba(15, 27, 51, 0.84);
+  --surface-raised: rgba(255, 255, 255, 0.06);
   --primary: #0640E5;
-  --primary-hover: #0535C2;
+  --primary-hover: #1D4ED8;
   --primary-deep: #081C54;
-  --primary-ink: #1E40AF;
-  --primary-tint: #EFF6FF;
-  --secondary: #334155;
-  --muted: #475569;
-  --border-hairline: #E2E8F0;
-  --border-control: #CBD5E1;
-  --growth: #047857;
-  --growth-tint: #ECFDF5;
+  --primary-ink: #DBEAFE;
+  --primary-tint: rgba(6, 64, 229, 0.22);
+  --secondary: rgba(255, 255, 255, 0.78);
+  --muted: #94A3B8;
+  --border-hairline: rgba(255, 255, 255, 0.14);
+  --border-control: rgba(255, 255, 255, 0.22);
+  --growth: #34D399;
+  --growth-tint: rgba(16, 185, 129, 0.14);
+  --amber: #FDE68A;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 html,
@@ -37,6 +39,11 @@ body {
   width: 100%;
   position: relative;
   -webkit-font-smoothing: antialiased;
+}
+
+select option {
+  background-color: #0B1736;
+  color: #FFFFFF;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -54,12 +61,22 @@ h1, h2 {
 }
 
 .clean-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 14px;
-  transition-property: border-color, box-shadow;
-  transition-duration: 160ms;
+  background: rgba(15, 27, 51, 0.78);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  color: #FFFFFF;
+  transition-property: border-color, box-shadow, background-color;
+  transition-duration: 180ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cobalt-glass {
+  background: linear-gradient(135deg, rgba(91, 131, 246, 0.34), rgba(27, 76, 226, 0.30) 52%, rgba(11, 23, 54, 0.56));
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 24px;
+  box-shadow: 0 24px 64px rgba(9, 17, 31, 0.48);
 }
 
 ::-webkit-scrollbar {
@@ -70,7 +87,7 @@ h1, h2 {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: rgba(148, 163, 184, 0.35);
   border-radius: 9999px;
 }
 

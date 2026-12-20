@@ -304,9 +304,9 @@ export default function PortfolioPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-24 text-center font-sans">
-        <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5] mx-auto mb-4" />
-        <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
+      <div className="min-h-screen bg-[#09111F] text-white mx-auto px-4 py-24 text-center font-sans">
+        <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/15 border-t-[#5B83F6] mx-auto mb-4" />
+        <p className="text-xs font-bold uppercase tracking-wider text-white/60">
           {isEn ? "Synchronizing Portfolio & Skill Passport..." : "Sinkronisasi Bukti Karya & Paspor Kompetensi..."}
         </p>
       </div>
@@ -319,29 +319,29 @@ export default function PortfolioPage() {
     (passport?.mentorValidatedCompetencies.length || 0);
 
   return (
-    <div className="min-h-screen bg-[#F4F6FB] text-[#0B1220] font-sans pb-16 selection:bg-[#0640E5] selection:text-white">
-      <div className="w-full bg-white text-[#0B1220] border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
-        <div className="mx-auto max-w-7xl flex items-center gap-5 whitespace-nowrap text-xs font-semibold text-[#475569]">
-          <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1E40AF] border border-[#A7F3D0]">
+    <div className="min-h-screen bg-[#09111F] text-white font-sans pb-16 selection:bg-[#0640E5] selection:text-white">
+      <div className="w-full bg-[#0B1426]/90 backdrop-blur-xl text-white border-b border-white/10 px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
+        <div className="mx-auto max-w-7xl flex items-center gap-5 whitespace-nowrap text-xs font-semibold text-white/75">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0640E5]/28 px-3 py-0.5 text-[11px] font-bold text-[#DBEAFE] border border-[#93C5FD]/30">
             MODUL 04 · PROVE
           </span>
-          <span>Kredensial: {totalCompetencies}</span>
-          <span className="text-[#CBD5E1]">|</span>
-          <span>Validasi Mentor: {passport?.mentorValidatedCompetencies.length || 0}</span>
-          <span className="text-[#CBD5E1]">|</span>
-          <span>Karya: {portfolio?.items.length || 0}</span>
-          <span className="text-[#CBD5E1]">|</span>
+          <span>Kredensial: <strong className="text-white">{totalCompetencies}</strong></span>
+          <span className="text-white/25">|</span>
+          <span>Validasi Mentor: <strong className="text-emerald-300">{passport?.mentorValidatedCompetencies.length || 0}</strong></span>
+          <span className="text-white/25">|</span>
+          <span>Karya: <strong className="text-white">{portfolio?.items.length || 0}</strong></span>
+          <span className="text-white/25">|</span>
           <span>
-            Akses: {portfolio?.isPublic ? "Pratinjau Publik Aktif" : "Penyimpanan Privat"}
+            Akses: <strong className="text-[#93C5FD]">{portfolio?.isPublic ? "Pratinjau Publik Aktif" : "Penyimpanan Privat"}</strong>
           </span>
         </div>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 space-y-10">
         {statusBanner && (
-          <div role="status" aria-live="polite" className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-5 py-3 text-xs font-semibold text-[#1E40AF] flex items-center justify-between">
+          <div role="status" aria-live="polite" className="rounded-2xl border border-[#93C5FD]/30 bg-[#0640E5]/25 px-5 py-3 text-xs font-semibold text-[#DBEAFE] flex items-center justify-between">
             <span>{statusBanner}</span>
-            <button type="button" onClick={() => setStatusBanner(null)} className="underline cursor-pointer">
+            <button type="button" onClick={() => setStatusBanner(null)} className="underline text-white cursor-pointer">
               {isEn ? "Close" : "Tutup"}
             </button>
           </div>
@@ -351,20 +351,20 @@ export default function PortfolioPage() {
           <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E40AF] bg-[#EFF6FF] px-2.5 py-1 rounded-[8px] border border-[#A7F3D0]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#DBEAFE] bg-[#0640E5]/28 px-3 py-1 rounded-full border border-[#93C5FD]/30">
                   MODUL PROVE · DIGITAL PORTFOLIO &amp; PASSPORT
                 </span>
-                <span className="text-xs font-semibold text-[#475569]">
+                <span className="text-xs font-semibold text-white/65">
                   {isEn ? "Secure Evidence & Competency Credentials" : "Kredensial & Bukti Karya Terverifikasi"}
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#0B1220] leading-[0.98]">
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[0.98]">
                 PROVE YOUR <br />
-                <span className="text-[#0640E5]">CRAFT.</span>
+                <span className="text-[#93C5FD]">CRAFT.</span>
               </h1>
 
-              <p className="text-xs sm:text-sm text-[#475569] max-w-xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-white/70 max-w-xl leading-relaxed">
                 {isEn
                   ? "Document projects, certificates, and experiences backed by secure file uploads, link verified competencies to your Skill Passport, and unlock opportunities in MATCH."
                   : "Dokumentasikan proyek, sertifikat, dan pengalaman dengan unggahan berkas aman tervalidasi MIME/ukuran, hubungkan ke Paspor Kompetensi, dan buka peluang di MATCH."}
@@ -378,7 +378,7 @@ export default function PortfolioPage() {
                   setEditingItem(null);
                   setItemModalOpen(true);
                 }}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#0640E5] hover:bg-[#0369A1] px-5 py-2.5 text-xs font-bold text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2.5 text-xs font-semibold text-[#09111F] transition-colors cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{isEn ? "Add Entry & Evidence" : "Tambah Karya & Bukti"}</span>
@@ -387,9 +387,9 @@ export default function PortfolioPage() {
               <button
                 type="button"
                 onClick={() => setPreviewOpen(true)}
-                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-5 py-2.5 text-xs font-bold text-[#0B1220] hover:border-[#0640E5] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 hover:bg-white/15 px-5 py-2.5 text-xs font-semibold text-white transition-colors cursor-pointer"
               >
-                <Eye className="h-3.5 w-3.5 text-[#0640E5]" />
+                <Eye className="h-3.5 w-3.5 text-[#93C5FD]" />
                 <span>{isEn ? "Preview Portfolio" : "Pratinjau Portofolio"}</span>
               </button>
 
@@ -397,24 +397,24 @@ export default function PortfolioPage() {
                 type="button"
                 onClick={handleAiReviewPortfolio}
                 disabled={aiReviewLoading}
-                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#0B1220] hover:border-[#0640E5] cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 hover:bg-white/15 px-4 py-2.5 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-50"
               >
-                <Bot className="h-3.5 w-3.5 text-[#0640E5]" />
+                <Bot className="h-3.5 w-3.5 text-[#93C5FD]" />
                 <span>{aiReviewLoading ? "Menganalisis..." : "AI Review"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setShowInterviewModal(true)}
-                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#0B1220] hover:border-[#0640E5] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 hover:bg-white/15 px-4 py-2.5 text-xs font-semibold text-white transition-colors cursor-pointer"
               >
-                <MessageSquare className="h-3.5 w-3.5 text-[#475569]" />
+                <MessageSquare className="h-3.5 w-3.5 text-white/80" />
                 <span>{isEn ? "Interview Sim" : "Simulasi Wawancara"}</span>
               </button>
 
               <Link
                 href="/opportunities"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E40AF] hover:underline px-2 py-2"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#93C5FD] hover:text-white hover:underline px-2 py-2"
               >
                 <Compass className="h-3.5 w-3.5" /> MATCH Opportunities <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -422,7 +422,7 @@ export default function PortfolioPage() {
           </div>
 
           <div className="lg:col-span-5 flex flex-col">
-            <div className="rounded-2xl border border-[#0640E5]/30 bg-[#0B1220] text-white p-6 sm:p-7 h-full flex flex-col justify-between space-y-6 relative overflow-hidden">
+            <div className="rounded-3xl border border-white/25 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/24 to-[#0B1736]/75 backdrop-blur-2xl shadow-2xl text-white p-6 sm:p-7 h-full flex flex-col justify-between space-y-6 relative overflow-hidden">
               <div className="absolute -right-8 -bottom-8 opacity-10 pointer-events-none">
                 <Award className="h-48 w-48 text-white" />
               </div>
@@ -430,15 +430,15 @@ export default function PortfolioPage() {
               <div>
                 <div className="flex items-center justify-between border-b border-white/15 pb-4">
                   <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-[#6EE7B7]" />
-                    <span className="font-mono text-xs font-bold tracking-widest text-[#EFF6FF]">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                    <span className="font-mono text-xs font-bold tracking-widest text-[#DBEAFE]">
                       OFFICIAL SKILL PASSPORT
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setEditingSettings(!editingSettings)}
-                    className="inline-flex items-center gap-1 text-[11px] font-mono text-stone-300 hover:text-white cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-mono text-white/70 hover:text-white cursor-pointer"
                   >
                     <SlidersHorizontal className="h-3 w-3" /> {isEn ? "Edit" : "Ubah"}
                   </button>
@@ -450,17 +450,17 @@ export default function PortfolioPage() {
                       type="text"
                       value={settingsTitle}
                       onChange={(e) => setSettingsTitle(e.target.value)}
-                      className="w-full rounded-xl bg-stone-900 border border-stone-700 px-3 py-2 text-white"
+                      className="w-full rounded-[10px] bg-[#09111F]/75 border border-white/18 px-3 py-2 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
                       placeholder="Judul Portofolio"
                     />
                     <textarea
                       rows={2}
                       value={settingsSummary}
                       onChange={(e) => setSettingsSummary(e.target.value)}
-                      className="w-full rounded-xl bg-stone-900 border border-stone-700 px-3 py-2 text-white"
+                      className="w-full rounded-[10px] bg-[#09111F]/75 border border-white/18 px-3 py-2 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
                       placeholder="Ringkasan Portofolio"
                     />
-                    <label className="flex items-center gap-2 text-[11px] text-stone-300 cursor-pointer">
+                    <label className="flex items-center gap-2 text-[11px] text-white/80 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={settingsPublic}
@@ -469,13 +469,13 @@ export default function PortfolioPage() {
                       {isEn ? "Public Preview Enabled" : "Aktifkan Mode Pratinjau Publik"}
                     </label>
                     <div className="flex gap-2">
-                      <button type="submit" className="rounded-full bg-[#0640E5] px-4 py-1.5 font-bold text-white cursor-pointer">
+                      <button type="submit" className="rounded-full bg-[#EFF6FF] hover:bg-white px-4 py-1.5 font-semibold text-[#09111F] cursor-pointer">
                         {isEn ? "Save" : "Simpan"}
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditingSettings(false)}
-                        className="rounded-full border border-stone-700 px-3 py-1.5 text-stone-300 cursor-pointer"
+                        className="rounded-full border border-white/20 bg-white/8 px-3 py-1.5 text-white hover:bg-white/15 cursor-pointer"
                       >
                         {isEn ? "Cancel" : "Batal"}
                       </button>
@@ -483,13 +483,13 @@ export default function PortfolioPage() {
                   </form>
                 ) : (
                   <div className="mt-5 space-y-1">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-200">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-white/75">
                       <span>PASSPORT HOLDER</span>
                       <span className="inline-flex items-center gap-1">
                         {portfolio?.isPublic ? (
-                          <Globe className="h-3 w-3 text-emerald-400" />
+                          <Globe className="h-3 w-3 text-emerald-300" />
                         ) : (
-                          <Lock className="h-3 w-3 text-amber-400" />
+                          <Lock className="h-3 w-3 text-[#FDE68A]" />
                         )}
                         {portfolio?.isPublic ? "PUBLIC" : "PRIVATE"}
                       </span>
@@ -497,7 +497,7 @@ export default function PortfolioPage() {
                     <p className="text-xl sm:text-2xl font-black text-white tracking-tight">
                       {portfolio?.title || "CareerPath Portfolio"}
                     </p>
-                    <p className="text-xs text-slate-200 leading-relaxed pt-1">
+                    <p className="text-xs text-white/75 leading-relaxed pt-1">
                       {portfolio?.summary ||
                         "Rekam jejak kompetensi terverifikasi untuk peluang magang, beasiswa, dan rekrutmen."}
                     </p>
@@ -505,9 +505,9 @@ export default function PortfolioPage() {
                 )}
               </div>
 
-              <div className="grid grid-cols-3 gap-3 border-t border-stone-800 pt-5">
+              <div className="grid grid-cols-3 gap-3 border-t border-white/15 pt-5">
                 <div>
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-slate-200">
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-white/65">
                     TIER 1 (KLAIM)
                   </span>
                   <p className="text-2xl font-black text-white mt-0.5">
@@ -515,7 +515,7 @@ export default function PortfolioPage() {
                   </p>
                 </div>
                 <div>
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-slate-200">
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-white/65">
                     TIER 2 (BUKTI)
                   </span>
                   <p className="text-2xl font-black text-white mt-0.5">
@@ -523,10 +523,10 @@ export default function PortfolioPage() {
                   </p>
                 </div>
                 <div>
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-[#6EE7B7]">
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-300">
                     TIER 3 (MENTOR)
                   </span>
-                  <p className="text-2xl font-black text-[#6EE7B7] mt-0.5">
+                  <p className="text-2xl font-black text-emerald-300 mt-0.5">
                     {passport?.mentorValidatedCompetencies.length || 0}
                   </p>
                 </div>
@@ -536,35 +536,35 @@ export default function PortfolioPage() {
         </div>
 
         {aiReviewResult && (
-          <div className="rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-6 sm:p-7">
+          <div className="rounded-3xl border border-[#93C5FD]/30 bg-[#0640E5]/20 backdrop-blur-xl p-6 sm:p-7">
             <div className="flex items-center justify-between mb-3">
-              <span className="flex items-center gap-2 text-xs font-bold text-[#1E40AF]">
-                <Bot className="h-4 w-4 text-[#0640E5]" />
+              <span className="flex items-center gap-2 text-xs font-bold text-[#DBEAFE]">
+                <Bot className="h-4 w-4 text-[#93C5FD]" />
                 {isEn ? "AI Mentor Portfolio Review" : "Hasil Evaluasi AI Mentor Terhadap Portofolio"}
               </span>
               <button
                 type="button"
                 aria-label={isEn ? "Close review banner" : "Tutup banner evaluasi"}
                 onClick={() => setAiReviewResult(null)}
-                className="text-[#475569] hover:text-[#0B1220] cursor-pointer"
+                className="text-white/65 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="text-xs text-[#0B1220] dark:text-stone-200 leading-relaxed whitespace-pre-line">
+            <div className="text-xs text-white/90 leading-relaxed whitespace-pre-line">
               {aiReviewResult}
             </div>
           </div>
         )}
 
         {/* 3. Three-Tier Skill Passport + Development History */}
-        <div className="rounded-[32px] border border-stone-200/90 bg-white p-7 sm:p-9 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-5 dark:border-stone-800">
+        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-7 sm:p-9 shadow-xl space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/12 pb-5">
             <div>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0640E5]">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#93C5FD]">
                 SKILL PASSPORT // VERIFIED COMPETENCY LEDGER
               </span>
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-stone-950 dark:text-white mt-1">
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-1">
                 {isEn ? "Multi-Tier Competency Passport" : "Paspor Kompetensi & Riwayat Pengembangan"}
               </h2>
             </div>
@@ -574,7 +574,7 @@ export default function PortfolioPage() {
               <select
                 value={claimCompId}
                 onChange={(e) => setClaimCompId(e.target.value)}
-                className="rounded-full border border-stone-200 bg-stone-50 px-3.5 py-1.5 text-xs dark:border-stone-700 dark:bg-stone-800"
+                className="rounded-full border border-white/18 bg-[#09111F]/75 px-3.5 py-1.5 text-xs text-white focus:border-[#5B83F6] focus:outline-none"
               >
                 <option value="">{isEn ? "+ Claim Competency" : "+ Klaim Kompetensi"}</option>
                 {competencies.map((c) => (
@@ -587,7 +587,7 @@ export default function PortfolioPage() {
                 type="button"
                 onClick={handleClaimCompetency}
                 disabled={!claimCompId}
-                className="rounded-full bg-[#0B1220] px-3.5 py-1.5 text-xs font-bold text-white disabled:opacity-40 cursor-pointer dark:bg-white dark:text-[#0B1220]"
+                className="rounded-full bg-[#EFF6FF] hover:bg-white px-4 py-1.5 text-xs font-semibold text-[#09111F] disabled:opacity-40 cursor-pointer"
               >
                 {isEn ? "Add" : "Tambah"}
               </button>
@@ -596,10 +596,10 @@ export default function PortfolioPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {/* Tier 1 */}
-            <div className="rounded-2xl bg-stone-50/80 dark:bg-stone-950/60 p-5 border border-stone-200/80 dark:border-stone-800 space-y-3">
+            <div className="rounded-2xl bg-white/5 p-5 border border-white/12 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold text-stone-500">TIER 01 // CLAIMED</span>
-                <span className="rounded-full bg-stone-200 text-stone-800 dark:bg-stone-700 dark:text-stone-200 px-2 py-0.5 text-xs font-black">
+                <span className="font-mono text-xs font-bold text-white/65">TIER 01 // CLAIMED</span>
+                <span className="rounded-full bg-white/12 text-white px-2.5 py-0.5 text-xs font-black">
                   {passport?.claimedCompetencies.length || 0}
                 </span>
               </div>
@@ -607,14 +607,14 @@ export default function PortfolioPage() {
                 {passport?.claimedCompetencies.map((c) => (
                   <div
                     key={c.id}
-                    className="rounded-xl bg-white dark:bg-stone-900 p-2.5 border border-stone-200/80 dark:border-stone-800 text-xs"
+                    className="rounded-xl bg-[#09111F]/70 p-2.5 border border-white/12 text-xs"
                   >
-                    <p className="font-bold text-stone-950 dark:text-white">{c.name}</p>
-                    <p className="text-[10px] text-[#475569]">{c.category} · {c.code}</p>
+                    <p className="font-bold text-white">{c.name}</p>
+                    <p className="text-[10px] text-white/55">{c.category} · {c.code}</p>
                   </div>
                 ))}
                 {(!passport?.claimedCompetencies || passport.claimedCompetencies.length === 0) && (
-                  <p className="text-xs text-[#475569] italic py-2">
+                  <p className="text-xs text-white/50 italic py-2">
                     {isEn ? "No unverified claims." : "Belum ada klaim tanpa bukti."}
                   </p>
                 )}
@@ -622,12 +622,12 @@ export default function PortfolioPage() {
             </div>
 
             {/* Tier 2 */}
-            <div className="rounded-2xl bg-stone-50/80 dark:bg-stone-950/60 p-5 border border-stone-200/80 dark:border-stone-800 space-y-3">
+            <div className="rounded-2xl bg-white/6 p-5 border border-white/14 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold text-stone-800 dark:text-stone-200">
+                <span className="font-mono text-xs font-bold text-white/85">
                   TIER 02 // EVIDENCE-BACKED
                 </span>
-                <span className="rounded-full bg-[#0B1220] text-white dark:bg-white dark:text-[#0B1220] px-2 py-0.5 text-xs font-black">
+                <span className="rounded-full bg-[#EFF6FF] text-[#09111F] px-2.5 py-0.5 text-xs font-black">
                   {passport?.evidenceBackedCompetencies.length || 0}
                 </span>
               </div>
@@ -635,25 +635,25 @@ export default function PortfolioPage() {
                 {passport?.evidenceBackedCompetencies.map((c) => (
                   <div
                     key={c.id}
-                    className="rounded-xl bg-white dark:bg-stone-900 p-2.5 border border-stone-200/80 dark:border-stone-800 text-xs space-y-1"
+                    className="rounded-xl bg-[#09111F]/70 p-2.5 border border-white/12 text-xs space-y-1"
                   >
-                    <p className="font-bold text-stone-950 dark:text-white">{c.name}</p>
+                    <p className="font-bold text-white">{c.name}</p>
                     {c.evidenceUrl ? (
                       <a
                         href={c.evidenceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[10px] text-[#0640E5] font-semibold hover:underline inline-flex items-center gap-1"
+                        className="text-[10px] text-[#93C5FD] font-semibold hover:text-white hover:underline inline-flex items-center gap-1"
                       >
                         {c.evidenceTitle} <ExternalLink className="h-2.5 w-2.5" />
                       </a>
                     ) : (
-                      <p className="text-[10px] text-[#0640E5] font-medium">{c.evidenceTitle}</p>
+                      <p className="text-[10px] text-[#93C5FD] font-medium">{c.evidenceTitle}</p>
                     )}
                   </div>
                 ))}
                 {(!passport?.evidenceBackedCompetencies || passport.evidenceBackedCompetencies.length === 0) && (
-                  <p className="text-xs text-[#475569] italic py-2">
+                  <p className="text-xs text-white/50 italic py-2">
                     {isEn ? "Upload evidence to unlock Tier 2." : "Unggah berkas/tautan untuk naik ke Tier 2."}
                   </p>
                 )}
@@ -661,12 +661,12 @@ export default function PortfolioPage() {
             </div>
 
             {/* Tier 3 */}
-            <div className="rounded-2xl bg-[#EFF6FF]/60 dark:bg-[#0640E5]/20 p-5 border border-[#A7F3D0] dark:border-[#0640E5]/40 space-y-3">
+            <div className="rounded-2xl bg-[#0640E5]/20 p-5 border border-[#93C5FD]/30 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold text-[#0640E5] dark:text-[#6EE7B7]">
+                <span className="font-mono text-xs font-bold text-emerald-300">
                   TIER 03 // MENTOR VALIDATED
                 </span>
-                <span className="rounded-full bg-[#0640E5] text-white px-2 py-0.5 text-xs font-black">
+                <span className="rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 px-2.5 py-0.5 text-xs font-black">
                   {passport?.mentorValidatedCompetencies.length || 0}
                 </span>
               </div>
@@ -674,21 +674,21 @@ export default function PortfolioPage() {
                 {passport?.mentorValidatedCompetencies.map((c) => (
                   <div
                     key={c.id}
-                    className="rounded-xl bg-white dark:bg-stone-900 p-2.5 border border-stone-200/80 dark:border-stone-800 text-xs space-y-1"
+                    className="rounded-xl bg-[#09111F]/70 p-2.5 border border-white/12 text-xs space-y-1"
                   >
                     <div className="flex items-center justify-between">
-                      <p className="font-bold text-stone-950 dark:text-white">{c.name}</p>
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                      <p className="font-bold text-white">{c.name}</p>
+                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300 shrink-0" />
                     </div>
-                    <p className="text-[10px] text-[#475569]">
-                      Mentor: <span className="text-stone-800 dark:text-stone-200 font-semibold">{c.mentorName || "Mentor Terverifikasi"}</span>
+                    <p className="text-[10px] text-white/60">
+                      Mentor: <span className="text-white/90 font-semibold">{c.mentorName || "Mentor Terverifikasi"}</span>
                     </p>
                     {c.evidenceUrl && (
                       <a
                         href={c.evidenceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[10px] text-[#0640E5] hover:underline inline-flex items-center gap-1"
+                        className="text-[10px] text-[#93C5FD] hover:text-white hover:underline inline-flex items-center gap-1"
                       >
                         {c.evidenceTitle || "Dokumen Valid"} <ExternalLink className="h-2.5 w-2.5" />
                       </a>
@@ -696,7 +696,7 @@ export default function PortfolioPage() {
                   </div>
                 ))}
                 {(!passport?.mentorValidatedCompetencies || passport.mentorValidatedCompetencies.length === 0) && (
-                  <p className="text-xs text-[#475569] italic py-2">
+                  <p className="text-xs text-white/50 italic py-2">
                     {isEn ? "Awaiting mentor review." : "Menunggu validasi dari mentor pembimbing."}
                   </p>
                 )}
@@ -706,30 +706,30 @@ export default function PortfolioPage() {
 
           {/* Integrated Development History inside Skill Passport */}
           {passport?.developmentHistory && passport.developmentHistory.length > 0 && (
-            <div className="pt-4 border-t border-stone-100 dark:border-stone-800 space-y-3">
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-500">
+            <div className="pt-4 border-t border-white/12 space-y-3">
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white/55">
                 {isEn ? "CONNECTED DEVELOP HISTORY (IDP ACTIVITIES)" : "RIWAYAT PENGEMBANGAN TERKAIT (MODUL DEVELOP)"}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {passport.developmentHistory.slice(0, 6).map((act) => (
                   <div
                     key={act.id}
-                    className="rounded-xl border border-stone-200/80 bg-stone-50/70 p-3 text-xs dark:border-stone-800 dark:bg-stone-950/60 space-y-1"
+                    className="rounded-xl border border-white/12 bg-white/5 p-3 text-xs space-y-1"
                   >
                     <div className="flex items-center justify-between">
                       <span
                         className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${
                           act.status === "COMPLETED"
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-stone-200 text-stone-700"
+                            ? "bg-emerald-500/15 border border-emerald-400/30 text-emerald-200"
+                            : "bg-white/10 text-white/80"
                         }`}
                       >
                         {act.status}
                       </span>
-                      <span className="font-mono text-[10px] text-[#475569]">{act.targetDate}</span>
+                      <span className="font-mono text-[10px] text-white/55">{act.targetDate}</span>
                     </div>
-                    <p className="font-bold text-stone-900 dark:text-white line-clamp-1">{act.title}</p>
-                    <p className="text-[10px] text-stone-500 line-clamp-1">
+                    <p className="font-bold text-white line-clamp-1">{act.title}</p>
+                    <p className="text-[10px] text-white/60 line-clamp-1">
                       {act.competencyName || act.planTitle}
                     </p>
                   </div>
@@ -741,12 +741,12 @@ export default function PortfolioPage() {
 
         {/* 4. Portfolio Items & Evidence Gallery */}
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/90 pb-5 dark:border-stone-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/12 pb-5">
             <div>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0640E5]">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#93C5FD]">
                 CURATED EXHIBITION // PROOF GALLERY
               </span>
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-stone-950 dark:text-white mt-1">
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-1">
                 {isEn
                   ? `Portfolio Exhibits & Verified Evidence (${portfolio?.items.length || 0})`
                   : `Galeri Karya & Artefak Portofolio (${portfolio?.items.length || 0})`}
@@ -759,7 +759,7 @@ export default function PortfolioPage() {
                 setEditingItem(null);
                 setItemModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0B1220] hover:bg-[#1F2937] text-white px-4 py-2 text-xs font-bold self-start transition-colors cursor-pointer dark:bg-white dark:text-[#0B1220]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] px-4 py-2 text-xs font-semibold self-start transition-colors cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" /> {isEn ? "New Entry" : "Tambah Entri Baru"}
             </button>
@@ -770,38 +770,38 @@ export default function PortfolioPage() {
               {portfolio.items.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="rounded-[32px] border border-stone-200/90 bg-white p-7 sm:p-8 shadow-xs hover:border-stone-900 transition-colors dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between space-y-5 group"
+                  className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-7 sm:p-8 shadow-xl hover:border-white/30 transition-colors flex flex-col justify-between space-y-5 group"
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-black text-[#475569] group-hover:text-[#0640E5] transition-colors">
+                      <span className="font-mono text-xs font-black text-white/55 group-hover:text-[#93C5FD] transition-colors">
                         EXHIBIT // {String(idx + 1).padStart(2, "0")}
                       </span>
                       <div className="flex items-center gap-1.5">
-                        <span className="rounded-full border border-stone-200 bg-stone-50 px-2.5 py-0.5 text-[10px] font-bold text-stone-800 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200">
+                        <span className="rounded-full border border-white/15 bg-white/8 px-2.5 py-0.5 text-[10px] font-bold text-white/90">
                           {item.category}
                         </span>
-                        <span className="rounded-full border border-stone-200 px-2 py-0.5 text-[10px] font-mono text-stone-500 dark:border-stone-700">
+                        <span className="rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-mono text-white/60">
                           {item.isPublic ? "PUBLIC" : "PRIVATE"}
                         </span>
                       </div>
                     </div>
 
-                    <h3 className="text-xl font-black tracking-tight text-stone-950 dark:text-white leading-tight">
+                    <h3 className="text-xl font-black tracking-tight text-white leading-tight">
                       {item.title}
                     </h3>
 
                     <div className="flex flex-wrap items-center gap-3 text-xs">
-                      {item.role && <span className="font-semibold text-[#0640E5]">{item.role}</span>}
+                      {item.role && <span className="font-semibold text-[#93C5FD]">{item.role}</span>}
                       {(item.startDate || item.endDate) && (
-                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#475569]">
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-white/60">
                           <Calendar className="h-3 w-3" />
                           {item.startDate || "?"} - {item.endDate || "Now"}
                         </span>
                       )}
                     </div>
 
-                    <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+                    <p className="text-xs text-white/70 leading-relaxed">
                       {item.description}
                     </p>
 
@@ -810,7 +810,7 @@ export default function PortfolioPage() {
                         {item.competencies.map((c) => (
                           <span
                             key={c.id}
-                            className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-200"
+                            className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200"
                           >
                             ✓ {c.name}
                           </span>
@@ -823,7 +823,7 @@ export default function PortfolioPage() {
                         {item.toolsUsed.map((tool) => (
                           <span
                             key={tool}
-                            className="font-mono text-[10px] font-semibold text-stone-600 bg-stone-100 dark:bg-stone-800 dark:text-stone-300 px-2 py-0.5 rounded-full"
+                            className="font-mono text-[10px] font-semibold text-white/75 bg-white/8 border border-white/12 px-2 py-0.5 rounded-full"
                           >
                             #{tool}
                           </span>
@@ -832,50 +832,50 @@ export default function PortfolioPage() {
                     )}
 
                     {/* Attached Evidence Files List */}
-                    <div className="rounded-2xl border border-stone-100 bg-stone-50/80 p-3.5 text-xs dark:border-stone-800 dark:bg-stone-950/50 space-y-2.5">
+                    <div className="rounded-2xl border border-white/12 bg-white/5 p-3.5 text-xs space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] font-bold uppercase text-[#475569]">
+                        <span className="font-mono text-[10px] font-bold uppercase text-white/60">
                           {isEn ? `SUPPORTING EVIDENCE (${item.evidence.length})` : `DOKUMEN BUKTI (${item.evidence.length})`}
                         </span>
                         <button
                           type="button"
                           onClick={() => setAttachTargetItem({ id: item.id, title: item.title })}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0640E5] hover:underline cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#93C5FD] hover:text-white hover:underline cursor-pointer"
                         >
                           <UploadCloud className="h-3 w-3" /> {isEn ? "Upload Evidence" : "Unggah Bukti"}
                         </button>
                       </div>
 
                       {item.evidence.length === 0 ? (
-                        <p className="text-[11px] text-[#475569] italic">
+                        <p className="text-[11px] text-white/50 italic">
                           {isEn
                             ? "No file or URL evidence uploaded yet."
                             : "Belum ada file sertifikat atau dokumen bukti terlampir."}
                         </p>
                       ) : (
                         item.evidence.map((ev) => (
-                          <div key={ev.id} className="rounded-xl bg-white dark:bg-stone-900 border border-stone-200/70 dark:border-stone-800 p-2.5 space-y-1">
+                          <div key={ev.id} className="rounded-xl bg-[#09111F]/70 border border-white/12 p-2.5 space-y-1">
                             <div className="flex items-center justify-between gap-2">
                               <a
                                 href={ev.fileUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="font-bold text-stone-900 dark:text-stone-100 hover:text-[#0640E5] inline-flex items-center gap-1 truncate"
+                                className="font-bold text-white hover:text-[#93C5FD] inline-flex items-center gap-1 truncate"
                               >
-                                {ev.hasStoredFile && <Lock className="h-3 w-3 text-emerald-600 shrink-0" />}
+                                {ev.hasStoredFile && <Lock className="h-3 w-3 text-emerald-300 shrink-0" />}
                                 <span className="truncate">{ev.title}</span>
                                 <ExternalLink className="h-3 w-3 shrink-0" />
                               </a>
 
                               <div className="flex items-center gap-1.5 shrink-0">
-                                <span className="font-mono text-[9px] text-[#475569]">{ev.evidenceCategory}</span>
+                                <span className="font-mono text-[9px] text-white/55">{ev.evidenceCategory}</span>
                                 <span
                                   className={`rounded-full px-2 py-0.5 text-[9px] font-bold border ${
                                     ev.validationStatus === "VALIDATED"
-                                      ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                                      ? "border-emerald-400/35 bg-emerald-500/15 text-emerald-200"
                                       : ev.validationStatus === "REJECTED"
-                                        ? "border-red-300 bg-red-50 text-red-800"
-                                        : "border-stone-300 bg-stone-100 text-stone-700"
+                                        ? "border-red-400/35 bg-red-500/15 text-red-200"
+                                        : "border-white/20 bg-white/10 text-white/75"
                                   }`}
                                 >
                                   {ev.validationStatus}
@@ -883,7 +883,7 @@ export default function PortfolioPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteEvidence(ev.id)}
-                                  className="text-[#475569] hover:text-red-600 p-0.5 cursor-pointer"
+                                  className="text-white/55 hover:text-red-300 p-0.5 cursor-pointer"
                                   title={isEn ? "Delete evidence" : "Hapus bukti"}
                                 >
                                   <Trash2 className="h-3 w-3" />
@@ -892,12 +892,12 @@ export default function PortfolioPage() {
                             </div>
 
                             {ev.competencyName && (
-                              <p className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                              <p className="text-[10px] font-semibold text-emerald-300">
                                 Competency: {ev.competencyName}
                               </p>
                             )}
                             {ev.reviewFeedback && (
-                              <p className="text-[11px] text-stone-500 italic leading-relaxed">
+                              <p className="text-[11px] text-white/60 italic leading-relaxed">
                                 Mentor: &ldquo;{ev.reviewFeedback}&rdquo;
                               </p>
                             )}
@@ -908,18 +908,18 @@ export default function PortfolioPage() {
                   </div>
 
                   {/* Card Footer */}
-                  <div className="pt-4 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between gap-2">
+                  <div className="pt-4 border-t border-white/12 flex items-center justify-between gap-2">
                     {item.projectUrl ? (
                       <a
                         href={item.projectUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0640E5] hover:text-[#1E40AF]"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#93C5FD] hover:text-white"
                       >
                         {isEn ? "Open Project URL" : "Buka Tautan Karya"} <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     ) : (
-                      <span className="text-xs text-[#475569] font-mono">
+                      <span className="text-xs text-white/50 font-mono">
                         {isEn ? "Stored in PROVE" : "Tersimpan di PROVE"}
                       </span>
                     )}
@@ -931,14 +931,14 @@ export default function PortfolioPage() {
                           setEditingItem(item);
                           setItemModalOpen(true);
                         }}
-                        className="rounded-full border border-stone-200 px-3 py-1 text-[11px] font-bold text-stone-700 hover:border-stone-950 dark:border-stone-700 dark:text-stone-200 inline-flex items-center gap-1 cursor-pointer"
+                        className="rounded-full border border-white/18 bg-white/8 px-3 py-1 text-[11px] font-bold text-white hover:bg-white/15 inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Pencil className="h-3 w-3" /> {isEn ? "Edit" : "Ubah"}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDeleteItem(item.id)}
-                        className="rounded-full border border-stone-200 p-1.5 text-[#475569] hover:border-red-600 hover:text-red-600 dark:border-stone-700 cursor-pointer"
+                        className="rounded-full border border-white/18 bg-white/8 p-1.5 text-white/65 hover:border-red-400/50 hover:text-red-300 cursor-pointer"
                         title={isEn ? "Delete entry" : "Hapus entri"}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -949,9 +949,9 @@ export default function PortfolioPage() {
               ))}
             </div>
           ) : (
-            <div className="rounded-[32px] border border-dashed border-stone-200 dark:border-stone-800 p-12 text-center space-y-3">
-              <FileCheck className="h-10 w-10 text-stone-300 mx-auto" />
-              <p className="text-sm font-bold text-stone-900 dark:text-stone-200">
+            <div className="rounded-3xl border border-dashed border-white/20 bg-[#0F1B33]/60 p-12 text-center space-y-3">
+              <FileCheck className="h-10 w-10 text-white/30 mx-auto" />
+              <p className="text-sm font-bold text-white">
                 {isEn ? "No portfolio exhibits yet" : "Belum ada karya atau artefak portofolio"}
               </p>
               <button
@@ -960,7 +960,7 @@ export default function PortfolioPage() {
                   setEditingItem(null);
                   setItemModalOpen(true);
                 }}
-                className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#0640E5] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1E40AF] cursor-pointer"
+                className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2.5 text-xs font-semibold text-[#09111F] cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" /> {isEn ? "Create First Entry" : "Unggah Karya Pertamamu"}
               </button>
@@ -1017,16 +1017,16 @@ export default function PortfolioPage() {
 
       {showInterviewModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/60 font-sans"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040914]/80 backdrop-blur-sm font-sans"
           role="dialog"
           aria-modal="true"
           aria-label={isEn ? "AI Interview Practice" : "Simulasi Pertanyaan Wawancara AI"}
         >
-          <div className="relative w-full max-w-lg rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+          <div className="relative w-full max-w-lg rounded-3xl border border-white/18 bg-[#0F1B33]/95 backdrop-blur-2xl p-7 shadow-2xl text-white space-y-4">
+            <div className="flex items-center justify-between border-b border-white/12 pb-3">
               <div className="flex items-center gap-2">
-                <Bot className="h-4 w-4 text-[#0640E5]" />
-                <h3 className="text-base font-black text-[#0B1220]">
+                <Bot className="h-4 w-4 text-[#93C5FD]" />
+                <h3 className="text-base font-black text-white">
                   {isEn ? "AI Interview Practice" : "Simulasi Pertanyaan Wawancara AI"}
                 </h3>
               </div>
@@ -1034,15 +1034,15 @@ export default function PortfolioPage() {
                 type="button"
                 aria-label={isEn ? "Close modal" : "Tutup modal"}
                 onClick={() => setShowInterviewModal(false)}
-                className="text-[#475569] hover:text-[#0B1220] cursor-pointer"
+                className="text-white/60 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="rounded-2xl bg-stone-50 p-4 border border-stone-200 text-xs dark:bg-stone-800 dark:border-stone-700">
-              <p className="font-bold text-stone-900 dark:text-white mb-1">Pertanyaan Simulasi:</p>
-              <p className="text-stone-600 dark:text-stone-300 italic">
+            <div className="rounded-2xl bg-white/6 p-4 border border-white/12 text-xs">
+              <p className="font-bold text-white mb-1">Pertanyaan Simulasi:</p>
+              <p className="text-white/75 italic">
                 &ldquo;Ceritakan salah satu tantangan teknis terbesar yang Anda hadapi saat mengerjakan proyek portofolio Anda, dan bagaimana Anda mengatasinya?&rdquo;
               </p>
             </div>
@@ -1052,12 +1052,12 @@ export default function PortfolioPage() {
               placeholder="Tuliskan jawaban Anda secara lugas dan terstruktur..."
               value={interviewAnswer}
               onChange={(e) => setInterviewAnswer(e.target.value)}
-              className="w-full rounded-xl border border-[#CBD5E1] bg-[#F4F6FB] p-3 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white"
+              className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 p-3 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
             />
 
             {interviewFeedback && (
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 text-xs text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-200 leading-relaxed whitespace-pre-line">
-                <p className="font-bold mb-1">Evaluasi AI Mentor:</p>
+              <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/15 p-4 text-xs text-emerald-200 leading-relaxed whitespace-pre-line">
+                <p className="font-bold text-emerald-300 mb-1">Evaluasi AI Mentor:</p>
                 {interviewFeedback}
               </div>
             )}
@@ -1066,7 +1066,7 @@ export default function PortfolioPage() {
               <button
                 type="button"
                 onClick={() => setShowInterviewModal(false)}
-                className="rounded-full border border-stone-200 px-5 py-2 text-xs font-semibold text-stone-600 hover:text-stone-950 dark:border-stone-700 dark:text-stone-300 cursor-pointer"
+                className="rounded-full border border-white/20 bg-white/8 px-5 py-2 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer"
               >
                 {isEn ? "Close" : "Tutup"}
               </button>
@@ -1074,7 +1074,7 @@ export default function PortfolioPage() {
                 type="button"
                 onClick={handleInterviewSubmit}
                 disabled={interviewLoading || !interviewAnswer.trim()}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0640E5] px-6 py-2 text-xs font-bold text-white hover:bg-[#1E40AF] cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-6 py-2 text-xs font-semibold text-[#09111F] cursor-pointer disabled:opacity-50"
               >
                 {interviewLoading ? "Mengevaluasi..." : "Kirim Jawaban"}
                 <Send className="h-3 w-3" />

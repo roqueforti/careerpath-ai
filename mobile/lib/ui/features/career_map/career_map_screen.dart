@@ -159,7 +159,7 @@ class _CareerMapScreenState extends State<CareerMapScreen> {
                                                     fontWeight: FontWeight.w700,
                                                     color: c.isTarget
                                                         ? AppColors.emeraldValid
-                                                        : AppColors.royalCobalt,
+                                                        : AppColors.skyAccent,
                                                   ),
                                                 ),
                                               ),
@@ -179,7 +179,7 @@ class _CareerMapScreenState extends State<CareerMapScreen> {
                                                       ? Icons.bookmark_rounded
                                                       : Icons.bookmark_border_rounded,
                                                   color: c.isSaved
-                                                      ? AppColors.royalCobalt
+                                                      ? AppColors.skyAccent
                                                       : AppColors.inkMuted,
                                                 ),
                                               ),
@@ -315,7 +315,7 @@ class _CareerDetailScreenState extends State<CareerDetailScreen> {
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.royalCobalt,
+                                color: AppColors.skyAccent,
                               ),
                             ),
                             const SizedBox(height: 10),

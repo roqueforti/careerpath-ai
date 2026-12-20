@@ -56,9 +56,9 @@ export default function AccountHistoryTab() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-stone-200 bg-white p-10 text-center dark:border-stone-800 dark:bg-stone-900">
-        <div className="inline-flex h-8 w-8 animate-spin rounded-full border-2 border-[#0640E5] border-t-transparent" />
-        <p className="mt-3 text-xs font-semibold text-stone-600 dark:text-stone-300">
+      <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-10 text-center text-white">
+        <div className="inline-flex h-8 w-8 animate-spin rounded-full border-2 border-[#5B83F6] border-t-transparent" />
+        <p className="mt-3 text-xs font-semibold text-white/70">
           Memuat riwayat lintas modul CareerPath...
         </p>
       </div>
@@ -67,50 +67,50 @@ export default function AccountHistoryTab() {
 
   if (error || !history) {
     return (
-      <div className="rounded-2xl border border-red-200 bg-red-50 p-6 flex items-center gap-3 text-xs font-semibold text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
-        <AlertCircle className="h-5 w-5 shrink-0 text-red-600" />
+      <div className="rounded-2xl border border-red-400/35 bg-red-500/15 p-6 flex items-center gap-3 text-xs font-semibold text-red-200">
+        <AlertCircle className="h-5 w-5 shrink-0 text-red-300" />
         <span>{error || "Riwayat tidak tersedia."}</span>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-white">
       {/* 1. Assessment History */}
-      <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-stone-800">
+      <section className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/12">
           <div className="flex items-center gap-2">
-            <Target className="h-4 w-4 text-[#0640E5] shrink-0" />
-            <h3 className="text-sm font-bold text-stone-950 dark:text-white">
+            <Target className="h-4 w-4 text-[#93C5FD] shrink-0" />
+            <h3 className="text-sm font-bold text-white">
               Riwayat Asesmen ({history.assessments.length})
             </h3>
           </div>
-          <Link href="/assessments" className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1">
+          <Link href="/assessments" className="text-xs font-bold text-[#93C5FD] hover:text-white hover:underline inline-flex items-center gap-1">
             <span>Buka ASSESS</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
         {history.assessments.length === 0 ? (
-          <p className="text-xs text-stone-600 dark:text-stone-400">
+          <p className="text-xs text-white/60">
             Belum ada asesmen yang diselesaikan.
           </p>
         ) : (
-          <ul className="divide-y divide-stone-100 dark:divide-stone-800">
+          <ul className="divide-y divide-white/10">
             {history.assessments.map((item) => (
               <li key={item.attemptId} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                 <div className="min-w-0">
                   <Link
                     href={`/assessment-results/${item.attemptId}`}
-                    className="font-bold text-stone-900 hover:text-[#0640E5] dark:text-stone-100 block truncate"
+                    className="font-bold text-white hover:text-[#93C5FD] block truncate"
                   >
                     {item.assessmentTitle}
                   </Link>
-                  <p className="text-[11px] text-stone-600 dark:text-stone-400 mt-0.5">
+                  <p className="text-[11px] text-white/60 mt-0.5">
                     Dominan: {item.primaryDimension}
                     {item.secondaryDimension ? ` / ${item.secondaryDimension}` : ""}
                   </p>
                 </div>
-                <span className="text-[11px] font-mono text-stone-600 dark:text-stone-400 shrink-0">
+                <span className="text-[11px] font-mono text-white/55 shrink-0">
                   {formatIdDate(item.completedAt)}
                 </span>
               </li>
@@ -120,40 +120,40 @@ export default function AccountHistoryTab() {
       </section>
 
       {/* 2. Career Recommendation History */}
-      <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-stone-800">
+      <section className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/12">
           <div className="flex items-center gap-2">
-            <Map className="h-4 w-4 text-[#0640E5] shrink-0" />
-            <h3 className="text-sm font-bold text-stone-950 dark:text-white">
+            <Map className="h-4 w-4 text-[#93C5FD] shrink-0" />
+            <h3 className="text-sm font-bold text-white">
               Riwayat Peta &amp; Rekomendasi Karier ({history.careerRecommendations.length})
             </h3>
           </div>
-          <Link href="/career-map" className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1">
+          <Link href="/career-map" className="text-xs font-bold text-[#93C5FD] hover:text-white hover:underline inline-flex items-center gap-1">
             <span>Buka MAP</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
         {history.careerRecommendations.length === 0 ? (
-          <p className="text-xs text-stone-600 dark:text-stone-400">
+          <p className="text-xs text-white/60">
             Belum ada rekomendasi karier tersimpan. Selesaikan asesmen untuk memetakan kecocokan O*NET.
           </p>
         ) : (
-          <ul className="divide-y divide-stone-100 dark:divide-stone-800">
+          <ul className="divide-y divide-white/10">
             {history.careerRecommendations.map((rec) => (
               <li key={rec.id} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                 <div className="min-w-0">
                   <Link
                     href={`/career-map/${rec.slug}`}
-                    className="font-bold text-stone-900 hover:text-[#0640E5] dark:text-stone-100 block truncate"
+                    className="font-bold text-white hover:text-[#93C5FD] block truncate"
                   >
                     {rec.title}
                   </Link>
-                  <p className="text-[11px] text-stone-600 dark:text-stone-400 mt-0.5">
+                  <p className="text-[11px] text-white/60 mt-0.5">
                     {rec.category}
                     {rec.isTarget ? " · Target Utama" : rec.isSaved ? " · Tersimpan" : ""}
                   </p>
                 </div>
-                <span className="text-xs font-black text-[#0640E5] shrink-0">
+                <span className="text-xs font-black text-[#93C5FD] shrink-0">
                   {rec.matchScore}% Fit
                 </span>
               </li>
@@ -163,36 +163,36 @@ export default function AccountHistoryTab() {
       </section>
 
       {/* 3. IDP History */}
-      <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-stone-800">
+      <section className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/12">
           <div className="flex items-center gap-2">
-            <GraduationCap className="h-4 w-4 text-[#0640E5] shrink-0" />
-            <h3 className="text-sm font-bold text-stone-950 dark:text-white">
+            <GraduationCap className="h-4 w-4 text-[#93C5FD] shrink-0" />
+            <h3 className="text-sm font-bold text-white">
               Riwayat Rencana Aksi IDP ({history.idps.length})
             </h3>
           </div>
-          <Link href="/development-plans" className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1">
+          <Link href="/development-plans" className="text-xs font-bold text-[#93C5FD] hover:text-white hover:underline inline-flex items-center gap-1">
             <span>Buka DEVELOP</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
         {history.idps.length === 0 ? (
-          <p className="text-xs text-stone-600 dark:text-stone-400">
+          <p className="text-xs text-white/60">
             Belum ada Individual Development Plan yang dibuat.
           </p>
         ) : (
-          <ul className="divide-y divide-stone-100 dark:divide-stone-800">
+          <ul className="divide-y divide-white/10">
             {history.idps.map((plan) => (
               <li key={plan.id} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                 <div className="min-w-0">
-                  <p className="font-bold text-stone-900 dark:text-stone-100 truncate">
+                  <p className="font-bold text-white truncate">
                     {plan.title}
                   </p>
-                  <p className="text-[11px] text-stone-600 dark:text-stone-400 mt-0.5">
+                  <p className="text-[11px] text-white/60 mt-0.5">
                     Status: {plan.status} · Aktivitas: {plan.completedActivityCount}/{plan.activityCount}
                   </p>
                 </div>
-                <span className="text-xs font-bold text-stone-800 dark:text-stone-200 shrink-0">
+                <span className="text-xs font-bold text-emerald-300 shrink-0">
                   {plan.progressPercentage}%
                 </span>
               </li>
@@ -202,36 +202,36 @@ export default function AccountHistoryTab() {
       </section>
 
       {/* 4. Portfolio History */}
-      <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-stone-800">
+      <section className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/12">
           <div className="flex items-center gap-2">
-            <FileCheck className="h-4 w-4 text-[#0640E5] shrink-0" />
-            <h3 className="text-sm font-bold text-stone-950 dark:text-white">
+            <FileCheck className="h-4 w-4 text-[#93C5FD] shrink-0" />
+            <h3 className="text-sm font-bold text-white">
               Riwayat Portofolio &amp; Bukti ({history.portfolio.length})
             </h3>
           </div>
-          <Link href="/portfolio" className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1">
+          <Link href="/portfolio" className="text-xs font-bold text-[#93C5FD] hover:text-white hover:underline inline-flex items-center gap-1">
             <span>Buka PROVE</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
         {history.portfolio.length === 0 ? (
-          <p className="text-xs text-stone-600 dark:text-stone-400">
+          <p className="text-xs text-white/60">
             Belum ada karya atau sertifikat di Skill Passport Anda.
           </p>
         ) : (
-          <ul className="divide-y divide-stone-100 dark:divide-stone-800">
+          <ul className="divide-y divide-white/10">
             {history.portfolio.map((entry) => (
               <li key={entry.id} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                 <div className="min-w-0">
-                  <p className="font-bold text-stone-900 dark:text-stone-100 truncate">
+                  <p className="font-bold text-white truncate">
                     {entry.title}
                   </p>
-                  <p className="text-[11px] text-stone-600 dark:text-stone-400 mt-0.5">
+                  <p className="text-[11px] text-white/60 mt-0.5">
                     {entry.category} · {entry.evidenceCount} bukti ({entry.validatedCount} tervalidasi)
                   </p>
                 </div>
-                <span className="text-[11px] font-mono text-stone-600 dark:text-stone-400 shrink-0">
+                <span className="text-[11px] font-mono text-white/55 shrink-0">
                   {formatIdDate(entry.createdAt)}
                 </span>
               </li>
@@ -241,37 +241,37 @@ export default function AccountHistoryTab() {
       </section>
 
       {/* 5. Mentoring History */}
-      <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-stone-800">
+      <section className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/12">
           <div className="flex items-center gap-2">
-            <MessageSquare className="h-4 w-4 text-[#0640E5] shrink-0" />
-            <h3 className="text-sm font-bold text-stone-950 dark:text-white">
+            <MessageSquare className="h-4 w-4 text-[#93C5FD] shrink-0" />
+            <h3 className="text-sm font-bold text-white">
               Riwayat Mentoring ({history.mentoring.length})
             </h3>
           </div>
-          <Link href="/mentoring" className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1">
+          <Link href="/mentoring" className="text-xs font-bold text-[#93C5FD] hover:text-white hover:underline inline-flex items-center gap-1">
             <span>Buka Portal</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
         {history.mentoring.length === 0 ? (
-          <p className="text-xs text-stone-600 dark:text-stone-400">
+          <p className="text-xs text-white/60">
             Belum ada riwayat permintaan, tugas, atau umpan balik mentoring.
           </p>
         ) : (
-          <ul className="divide-y divide-stone-100 dark:divide-stone-800">
+          <ul className="divide-y divide-white/10">
             {history.mentoring.map((m) => (
               <li key={m.id} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                 <div className="min-w-0">
-                  <p className="font-bold text-stone-900 dark:text-stone-100 truncate">
+                  <p className="font-bold text-white truncate">
                     {m.title}
                   </p>
-                  <p className="text-[11px] text-stone-600 dark:text-stone-400 mt-0.5">
+                  <p className="text-[11px] text-white/60 mt-0.5">
                     {m.recordType} · {m.status}
                     {m.counterpartName ? ` · ${m.counterpartName}` : ""}
                   </p>
                 </div>
-                <span className="text-[11px] font-mono text-stone-600 dark:text-stone-400 shrink-0">
+                <span className="text-[11px] font-mono text-white/55 shrink-0">
                   {formatIdDate(m.createdAt)}
                 </span>
               </li>
@@ -281,39 +281,39 @@ export default function AccountHistoryTab() {
       </section>
 
       {/* 6. Opportunity History */}
-      <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-stone-800">
+      <section className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/12">
           <div className="flex items-center gap-2">
-            <Briefcase className="h-4 w-4 text-[#0640E5] shrink-0" />
-            <h3 className="text-sm font-bold text-stone-950 dark:text-white">
+            <Briefcase className="h-4 w-4 text-[#93C5FD] shrink-0" />
+            <h3 className="text-sm font-bold text-white">
               Riwayat Peluang Tersimpan ({history.opportunities.length})
             </h3>
           </div>
-          <Link href="/opportunities" className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1">
+          <Link href="/opportunities" className="text-xs font-bold text-[#93C5FD] hover:text-white hover:underline inline-flex items-center gap-1">
             <span>Buka MATCH</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
         {history.opportunities.length === 0 ? (
-          <p className="text-xs text-stone-600 dark:text-stone-400">
+          <p className="text-xs text-white/60">
             Belum ada peluang magang, beasiswa, atau lowongan yang disimpan.
           </p>
         ) : (
-          <ul className="divide-y divide-stone-100 dark:divide-stone-800">
+          <ul className="divide-y divide-white/10">
             {history.opportunities.map((opp) => (
               <li key={opp.id} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                 <div className="min-w-0">
                   <Link
                     href={`/opportunities/${opp.opportunityId}`}
-                    className="font-bold text-stone-900 hover:text-[#0640E5] dark:text-stone-100 block truncate"
+                    className="font-bold text-white hover:text-[#93C5FD] block truncate"
                   >
                     {opp.title}
                   </Link>
-                  <p className="text-[11px] text-stone-600 dark:text-stone-400 mt-0.5">
+                  <p className="text-[11px] text-white/60 mt-0.5">
                     {opp.type} · {opp.organization}
                   </p>
                 </div>
-                <span className="text-[11px] font-mono text-stone-600 dark:text-stone-400 shrink-0">
+                <span className="text-[11px] font-mono text-white/55 shrink-0">
                   {formatIdDate(opp.savedAt)}
                 </span>
               </li>

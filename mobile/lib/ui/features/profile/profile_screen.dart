@@ -197,7 +197,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t('Batal', 'Cancel'))),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            style: FilledButton.styleFrom(backgroundColor: AppColors.crimsonAlert),
+            style: FilledButton.styleFrom(backgroundColor: AppColors.crimsonSolid, foregroundColor: Colors.white),
             child: Text(t('Ya, Keluar', 'Sign Out')),
           ),
         ],

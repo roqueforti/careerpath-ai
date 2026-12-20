@@ -109,7 +109,7 @@ class _AssessmentsHubScreenState extends State<AssessmentsHubScreen> {
                                             style: const TextStyle(
                                               fontSize: 10,
                                               fontWeight: FontWeight.w700,
-                                              color: AppColors.royalCobalt,
+                                              color: AppColors.skyAccent,
                                             ),
                                           ),
                                         ),
@@ -336,7 +336,7 @@ class _AssessmentTakeScreenState extends State<AssessmentTakeScreen> {
                                         style: const TextStyle(
                                           fontSize: 12,
                                           fontWeight: FontWeight.w600,
-                                          color: AppColors.royalCobalt,
+                                          color: AppColors.skyAccent,
                                         ),
                                       ),
                                     ],
@@ -365,7 +365,7 @@ class _AssessmentTakeScreenState extends State<AssessmentTakeScreen> {
                                   ? 0
                                   : _answers.length / bundle.questions.length,
                               backgroundColor: AppColors.cobaltSoft,
-                              color: AppColors.royalCobalt,
+                              color: AppColors.skyAccent,
                             ),
                             Expanded(
                               child: SingleChildScrollView(
@@ -386,7 +386,7 @@ class _AssessmentTakeScreenState extends State<AssessmentTakeScreen> {
                                           style: const TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w600,
-                                            color: AppColors.royalCobalt,
+                                            color: AppColors.skyAccent,
                                           ),
                                         ),
                                         const SizedBox(height: 10),
@@ -421,7 +421,7 @@ class _AssessmentTakeScreenState extends State<AssessmentTakeScreen> {
                                                   borderRadius: BorderRadius.circular(14),
                                                   border: Border.all(
                                                     color: isSelected
-                                                        ? AppColors.royalCobalt
+                                                        ? AppColors.skyAccent
                                                         : AppColors.borderLight,
                                                     width: isSelected ? 1.8 : 1,
                                                   ),
@@ -433,7 +433,7 @@ class _AssessmentTakeScreenState extends State<AssessmentTakeScreen> {
                                                           ? Icons.radio_button_checked_rounded
                                                           : Icons.radio_button_off_rounded,
                                                       color: isSelected
-                                                          ? AppColors.royalCobalt
+                                                          ? AppColors.skyAccent
                                                           : AppColors.inkMuted,
                                                       size: 20,
                                                     ),
@@ -606,7 +606,7 @@ class _AssessmentResultScreenState extends State<AssessmentResultScreen> {
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.royalCobalt,
+                                color: AppColors.skyAccent,
                               ),
                             ),
                             if (normalized.length >= 3) ...[
@@ -644,14 +644,14 @@ class _AssessmentResultScreenState extends State<AssessmentResultScreen> {
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(key, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600)),
-                                        Text('$pct%', style: const TextStyle(fontSize: 12, color: AppColors.royalCobalt)),
+                                        Text('$pct%', style: const TextStyle(fontSize: 12, color: AppColors.skyAccent)),
                                       ],
                                     ),
                                     const SizedBox(height: 4),
                                     LinearProgressIndicator(
                                       value: normalized[entry.key],
                                       backgroundColor: AppColors.cobaltSoft,
-                                      color: AppColors.royalCobalt,
+                                      color: AppColors.skyAccent,
                                       minHeight: 7,
                                       borderRadius: BorderRadius.circular(999),
                                     ),

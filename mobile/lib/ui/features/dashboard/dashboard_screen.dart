@@ -415,7 +415,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                                 style: const TextStyle(
                                                   fontSize: 10,
                                                   fontWeight: FontWeight.w700,
-                                                  color: AppColors.royalCobalt,
+                                                  color: AppColors.skyAccent,
                                                 ),
                                               ),
                                             ),
@@ -599,7 +599,7 @@ class _MetricTile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 4),
-                Icon(icon, size: 17, color: AppColors.royalCobalt),
+                Icon(icon, size: 17, color: AppColors.skyAccent),
               ],
             ),
             Text(
@@ -637,7 +637,7 @@ class _QuickChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ActionChip(
-      avatar: Icon(icon, size: 16, color: AppColors.royalCobalt),
+      avatar: Icon(icon, size: 16, color: AppColors.skyAccent),
       label: Text(label),
       onPressed: onTap,
       backgroundColor: AppColors.surfaceWhite,
@@ -748,7 +748,7 @@ class _NotificationsSheetState extends State<_NotificationsSheet> {
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(
                           n.isRead ? Icons.notifications_none_rounded : Icons.notifications_active_rounded,
-                          color: n.isRead ? AppColors.inkMuted : AppColors.royalCobalt,
+                          color: n.isRead ? AppColors.inkMuted : AppColors.skyAccent,
                         ),
                         title: Text(
                           n.title,

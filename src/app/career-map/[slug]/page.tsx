@@ -11,9 +11,9 @@ export default async function OccupationDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-5xl px-4 py-20 text-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5] mx-auto mb-3" />
-          <p className="text-xs font-semibold tracking-tight text-stone-500">
+        <div className="mx-auto max-w-5xl px-4 py-20 text-center text-white">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-[#5B83F6] mx-auto mb-3" />
+          <p className="text-xs font-semibold tracking-tight text-white/65">
             Memuat rincian peta profesi...
           </p>
         </div>

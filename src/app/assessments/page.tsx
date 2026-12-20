@@ -77,12 +77,12 @@ export default function AssessmentsPage() {
   }, [t]);
 
   const riasecDimensions = [
-    { code: "R", name: "Realistic", label: "Praktis & Fisik", color: "bg-stone-900 text-white" },
-    { code: "I", name: "Investigative", label: "Analitis & Riset", color: "bg-blue-600 text-white" },
-    { code: "A", name: "Artistic", label: "Kreatif & Ekspresif", color: "bg-purple-600 text-white" },
-    { code: "S", name: "Social", label: "Edukasi & Relasi", color: "bg-emerald-600 text-white" },
-    { code: "E", name: "Enterprising", label: "Kepemimpinan & Bisnis", color: "bg-[#0640E5] text-white" },
-    { code: "C", name: "Conventional", label: "Struktur & Data", color: "bg-stone-700 text-white" },
+    { code: "R", name: "Realistic", label: "Praktis & Fisik", color: "bg-slate-600/40 text-white border border-white/15" },
+    { code: "I", name: "Investigative", label: "Analitis & Riset", color: "bg-[#0640E5]/55 text-white border border-[#93C5FD]/30" },
+    { code: "A", name: "Artistic", label: "Kreatif & Ekspresif", color: "bg-indigo-500/40 text-indigo-100 border border-indigo-400/30" },
+    { code: "S", name: "Social", label: "Edukasi & Relasi", color: "bg-emerald-500/30 text-emerald-200 border border-emerald-400/30" },
+    { code: "E", name: "Enterprising", label: "Kepemimpinan & Bisnis", color: "bg-amber-500/30 text-[#FDE68A] border border-amber-400/30" },
+    { code: "C", name: "Conventional", label: "Struktur & Data", color: "bg-cyan-500/30 text-cyan-200 border border-cyan-400/30" },
   ];
 
   const categories = [
@@ -100,17 +100,17 @@ export default function AssessmentsPage() {
   const totalQuestions = assessments.reduce((sum, item) => sum + item.questionCount, 0);
 
   return (
-    <div className="min-h-screen bg-[#F4F6FB] text-[#0B1220] font-sans pb-24 lg:pb-12 selection:bg-[#0640E5] selection:text-white">
-      <div className="w-full bg-white text-[#0B1220] border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
-        <div className="mx-auto max-w-7xl flex items-center gap-5 whitespace-nowrap text-xs font-semibold text-[#475569]">
-          <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1E40AF] border border-[#A7F3D0]">
+    <div className="min-h-screen bg-[#09111F] text-white font-sans pb-24 lg:pb-12 selection:bg-[#0640E5] selection:text-white">
+      <div className="w-full bg-[#0B1426]/90 text-white border-b border-white/10 px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
+        <div className="mx-auto max-w-7xl flex items-center gap-5 whitespace-nowrap text-xs font-semibold text-white/65">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0640E5]/30 px-2.5 py-0.5 text-[11px] font-bold text-[#DBEAFE] border border-[#93C5FD]/30">
             MODUL 01 · ASSESS
           </span>
           <span>Minat, Potensi &amp; Kompetensi</span>
-          <span className="text-[#CBD5E1]">|</span>
+          <span className="text-white/25">|</span>
           <span>Skoring Deterministik</span>
-          <span className="text-[#CBD5E1]">|</span>
-          <span>{assessments.length} Instrumen · {totalQuestions} Soal</span>
+          <span className="text-white/25">|</span>
+          <span className="text-[#FDE68A]">{assessments.length} Instrumen · {totalQuestions} Soal</span>
         </div>
       </div>
 
@@ -119,21 +119,21 @@ export default function AssessmentsPage() {
           <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E40AF] bg-[#EFF6FF] px-2.5 py-1 rounded-[8px] border border-[#A7F3D0]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#DBEAFE] bg-[#0640E5]/30 px-3 py-1 rounded-full border border-[#93C5FD]/30">
                   MODUL 01 · ASSESS
                 </span>
-                <span className="text-xs text-[#475569]" aria-hidden="true">·</span>
-                <span className="text-xs font-semibold text-[#475569]">
+                <span className="text-xs text-white/40" aria-hidden="true">·</span>
+                <span className="text-xs font-semibold text-white/70">
                   {t("Evaluasi Minat, Potensi & Kompetensi", "Interest, Potential & Competency Evaluation")}
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#0B1220] leading-[0.98]">
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[0.98]">
                 DECODE YOUR <br />
-                <span className="text-[#0640E5]">CAREER DNA.</span>
+                <span className="text-[#93C5FD]">CAREER DNA.</span>
               </h1>
 
-              <p className="text-xs sm:text-sm text-[#475569] max-w-xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-white/70 max-w-xl leading-relaxed">
                 {t(
                   "Selesaikan asesmen minat Holland RIASEC, kesiapan kompetensi, dan nilai kerja secara objektif. Hasil asesmen langsung tersimpan dan terhubung ke rekomendasi profesi pada modul MAP.",
                   "Complete standardized Holland RIASEC interest, competency, and work values assessments. Outcomes feed directly into MAP career recommendations."
@@ -142,14 +142,14 @@ export default function AssessmentsPage() {
             </div>
 
             <div className="space-y-2 pt-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#475569]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-white/55">
                 6 DIMENSI RIASEC HOLLAND CODE
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {riasecDimensions.map((dim) => (
                   <div
                     key={dim.code}
-                    className="flex items-center gap-2.5 rounded-xl bg-white border border-[#E2E8F0] p-2.5 shadow-2xs"
+                    className="flex items-center gap-2.5 rounded-2xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 p-2.5"
                   >
                     <div
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-black ${dim.color}`}
@@ -157,10 +157,10 @@ export default function AssessmentsPage() {
                       {dim.code}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#0B1220] truncate">
+                      <p className="text-xs font-bold text-white truncate">
                         {dim.name}
                       </p>
-                      <p className="text-[11px] text-[#475569] truncate">{dim.label}</p>
+                      <p className="text-[11px] text-white/60 truncate">{dim.label}</p>
                     </div>
                   </div>
                 ))}
@@ -169,41 +169,41 @@ export default function AssessmentsPage() {
           </div>
 
           <div className="lg:col-span-5 flex flex-col">
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 space-y-5 h-full flex flex-col justify-between">
+            <div className="rounded-3xl border border-white/25 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/24 to-[#0B1736]/75 backdrop-blur-2xl p-6 space-y-5 h-full flex flex-col justify-between shadow-2xl">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E40AF]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
                     STANDAR PSIKOMETRIK
                   </span>
-                  <span className="rounded-md bg-[#ECFDF5] border border-[#A7F3D0] px-2.5 py-0.5 text-[11px] font-bold text-[#047857]">
+                  <span className="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
                     Server-Verified Scoring
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-[#F4F6FB] border border-[#E2E8F0] p-3.5">
-                    <div className="text-[11px] font-semibold text-[#475569]">
+                  <div className="rounded-2xl bg-white/8 border border-white/14 p-3.5">
+                    <div className="text-[11px] font-semibold text-white/65">
                       {t("Instrumen Tersedia", "Available Suites")}
                     </div>
-                    <div className="text-2xl font-extrabold text-[#0640E5] tabular-nums mt-0.5">
+                    <div className="text-2xl font-extrabold text-[#93C5FD] tabular-nums mt-0.5">
                       {assessments.length}
                     </div>
                   </div>
-                  <div className="rounded-xl bg-[#F4F6FB] border border-[#E2E8F0] p-3.5">
-                    <div className="text-[11px] font-semibold text-[#475569]">
+                  <div className="rounded-2xl bg-white/8 border border-white/14 p-3.5">
+                    <div className="text-[11px] font-semibold text-white/65">
                       {t("Total Butir Soal", "Total Questions")}
                     </div>
-                    <div className="text-2xl font-extrabold text-[#0B1220] tabular-nums mt-0.5">
+                    <div className="text-2xl font-extrabold text-[#FDE68A] tabular-nums mt-0.5">
                       {totalQuestions}
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-xs font-bold text-[#0B1220]">
+                  <p className="text-xs font-bold text-white">
                     {t("Skoring Deterministik & Terhubung ke MAP", "Deterministic Scoring Connected to MAP")}
                   </p>
-                  <p className="text-xs text-[#475569] leading-relaxed">
+                  <p className="text-xs text-white/75 leading-relaxed">
                     {t(
                       "Jawaban divalidasi di server, mendukung simpan draf sementara, tinjauan akhir sebelum submit, dan riwayat hasil lengkap.",
                       "Answers are validated server-side with draft saving, final review before submit, and persistent attempt history."
@@ -212,14 +212,14 @@ export default function AssessmentsPage() {
                 </div>
               </div>
 
-              <div className="divide-y divide-[#E2E8F0] border-t border-[#E2E8F0] pt-2 text-[11px]">
+              <div className="divide-y divide-white/12 border-t border-white/12 pt-2 text-[11px]">
                 <div className="py-2 flex items-center justify-between">
-                  <span className="font-semibold text-[#475569]">Holland Code (RIASEC)</span>
-                  <span className="font-bold text-[#0640E5]">6 Dimensi Baku</span>
+                  <span className="font-semibold text-white/65">Holland Code (RIASEC)</span>
+                  <span className="font-bold text-[#93C5FD]">6 Dimensi Baku</span>
                 </div>
                 <div className="py-2 flex items-center justify-between">
-                  <span className="font-semibold text-[#475569]">Integrasi Modul Berikutnya</span>
-                  <span className="font-bold text-[#047857]">Otomatis ke MAP &amp; IDP</span>
+                  <span className="font-semibold text-white/65">Integrasi Modul Berikutnya</span>
+                  <span className="font-bold text-emerald-300">Otomatis ke MAP &amp; IDP</span>
                 </div>
               </div>
             </div>
@@ -227,18 +227,18 @@ export default function AssessmentsPage() {
         </div>
 
         {error && (
-          <div role="alert" aria-live="polite" className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
-            <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
+          <div role="alert" aria-live="polite" className="flex items-center gap-2 rounded-2xl border border-red-400/35 bg-red-500/15 p-4 text-xs font-medium text-red-200">
+            <AlertCircle className="h-4 w-4 text-red-300 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {/* 3. Assessment Categories & Launch Pad */}
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200/90 pb-4 dark:border-stone-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
             <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4 text-[#0640E5]" />
-              <span className="text-xs font-black uppercase tracking-wider text-stone-900 dark:text-white">
+              <Filter className="h-4 w-4 text-[#93C5FD]" />
+              <span className="text-xs font-bold uppercase tracking-wider text-white">
                 {t("Pilih Kategori & Instrumen Asesmen", "Select Assessment Category")} ({filteredAssessments.length})
               </span>
             </div>
@@ -249,10 +249,10 @@ export default function AssessmentsPage() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition-colors cursor-pointer ${
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                     selectedCategory === cat.id
-                      ? "bg-[#0640E5] border-[#0640E5] text-white"
-                      : "bg-white dark:bg-stone-900 border-[#E2E8F0] dark:border-stone-700 text-[#0B1220] dark:text-stone-300 hover:border-[#0640E5]"
+                      ? "bg-[#EFF6FF] border-[#EFF6FF] text-[#09111F]"
+                      : "bg-white/6 border-white/14 text-white/75 hover:border-white/35 hover:text-white"
                   }`}
                 >
                   {cat.label}
@@ -263,13 +263,13 @@ export default function AssessmentsPage() {
 
           {loading ? (
             <div className="p-16 text-center">
-              <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5] mx-auto mb-3" />
-              <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
+              <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/20 border-t-[#5B83F6] mx-auto mb-3" />
+              <p className="text-xs font-bold uppercase tracking-wider text-white/60">
                 {t("Memuat Instrumen Asesmen...", "Loading Assessment Instruments...")}
               </p>
             </div>
           ) : filteredAssessments.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-stone-200 dark:border-stone-800 p-10 text-center text-xs text-stone-500">
+            <div className="rounded-3xl border border-dashed border-white/18 p-10 text-center text-xs text-white/60">
               {t("Tidak ada instrumen aktif pada kategori ini.", "No active instruments in this category.")}
             </div>
           ) : (
@@ -277,47 +277,47 @@ export default function AssessmentsPage() {
               {filteredAssessments.map((a, idx) => (
                 <div
                   key={a.id}
-                  className="rounded-[24px] border border-[#E2E8F0] bg-white p-6 sm:p-7 hover:border-[#0640E5] transition-colors dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between space-y-6 group"
+                  className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 sm:p-7 hover:border-[#93C5FD]/50 transition-colors flex flex-col justify-between space-y-6 group shadow-xl"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-black text-[#475569] group-hover:text-[#0640E5] transition-colors">
+                      <span className="font-mono text-xs font-bold text-[#93C5FD] transition-colors">
                         INSTRUMENT // {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span className="rounded-full bg-stone-100 dark:bg-stone-800 px-2.5 py-0.5 text-[10px] font-bold text-stone-800 dark:text-stone-200">
+                      <span className="rounded-full bg-white/10 border border-white/12 px-2.5 py-0.5 text-[10px] font-bold text-white/85">
                         {a.assessmentType}
                       </span>
                     </div>
 
-                    <h2 className="text-xl font-black tracking-tight text-stone-950 dark:text-white leading-tight">
+                    <h2 className="text-xl font-bold tracking-tight text-white leading-tight">
                       {a.title}
                     </h2>
 
-                    <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+                    <p className="text-xs text-white/70 leading-relaxed">
                       {a.description}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-stone-500 pt-1">
-                      <span className="flex items-center gap-1.5 font-bold text-stone-900 dark:text-stone-200 font-sans">
-                        <BookOpen className="h-3.5 w-3.5 text-[#0640E5]" />
+                    <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-white/55 pt-1">
+                      <span className="flex items-center gap-1.5 font-bold text-white font-sans">
+                        <BookOpen className="h-3.5 w-3.5 text-[#93C5FD]" />
                         {a.questionCount} {t("Pertanyaan", "Questions")}
                       </span>
                       <span>·</span>
-                      <span className="flex items-center gap-1.5 font-bold text-stone-700 dark:text-stone-300 font-sans">
-                        <Clock className="h-3.5 w-3.5 text-[#475569]" />
+                      <span className="flex items-center gap-1.5 font-bold text-white/80 font-sans">
+                        <Clock className="h-3.5 w-3.5 text-white/55" />
                         ~{Math.max(5, Math.round(a.questionCount * 0.5))} {t("Menit", "Min")}
                       </span>
                       <span>·</span>
-                      <span className="text-[11px] text-[#475569] font-sans">
+                      <span className="text-[11px] text-white/60 font-sans">
                         Min: {a.minEducationLevel}
                       </span>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-stone-100 dark:border-stone-800">
+                  <div className="pt-4 border-t border-white/10">
                     <Link
                       href={`/assessments/${a.slug}`}
-                      className="inline-flex items-center justify-center gap-2 w-full rounded-full bg-[#0640E5] py-3 text-xs font-bold text-white hover:bg-[#1E40AF] active:scale-95 transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 w-full rounded-full bg-[#EFF6FF] py-3 text-xs font-semibold text-[#09111F] hover:bg-white active:scale-95 transition-colors cursor-pointer"
                     >
                       <span>{t("Buka & Kerjakan Asesmen", "Start Assessment")}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -330,29 +330,29 @@ export default function AssessmentsPage() {
         </div>
 
         {/* 4. Assessment History */}
-        <section id="history" className="rounded-[28px] border border-stone-200/90 bg-white dark:border-stone-800 dark:bg-stone-900 p-6 sm:p-8 shadow-xs space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 dark:border-stone-800 pb-4">
+        <section id="history" className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 sm:p-8 shadow-xl space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
             <div className="flex items-center gap-2.5">
-              <History className="h-5 w-5 text-[#0640E5]" />
+              <History className="h-5 w-5 text-[#93C5FD]" />
               <div>
-                <h2 className="text-lg font-black text-stone-950 dark:text-white">
+                <h2 className="text-lg font-bold text-white">
                   {t("Riwayat Asesmen Saya", "Assessment History")}
                 </h2>
-                <p className="text-xs text-stone-500">
+                <p className="text-xs text-white/60">
                   {t("Daftar percobaan asesmen yang telah selesai dan terhubung ke profil MAP Anda.", "Completed assessment records linked to your MAP profile.")}
                 </p>
               </div>
             </div>
             {isAuthenticated && (
-              <span className="text-xs font-mono font-bold text-stone-500">
+              <span className="text-xs font-mono font-bold text-white/60">
                 {history.length} {t("HASIL TERSIMPAN", "SAVED RESULTS")}
               </span>
             )}
           </div>
 
           {!isAuthenticated ? (
-            <div className="rounded-2xl border border-dashed border-stone-200 dark:border-stone-800 p-6 text-center space-y-3">
-              <p className="text-xs text-stone-600 dark:text-stone-400">
+            <div className="rounded-2xl border border-dashed border-white/18 p-6 text-center space-y-3">
+              <p className="text-xs text-white/70">
                 {t(
                   "Masuk ke akun Anda untuk menyimpan progres jawaban, melihat riwayat hasil asesmen, dan menyinkronkannya ke modul MAP.",
                   "Sign in to persist assessment progress, view past results, and sync outcomes with MAP."
@@ -360,15 +360,15 @@ export default function AssessmentsPage() {
               </p>
               <Link
                 href="/login?next=/assessments"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0640E5] hover:bg-[#1E40AF] px-5 py-2.5 text-xs font-bold text-white"
+                className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2.5 text-xs font-semibold text-[#09111F] transition-colors"
               >
                 <span>{t("Masuk untuk Akses Riwayat", "Login to View History")}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           ) : history.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-stone-200 dark:border-stone-800 p-6 text-center text-xs text-stone-500">
-              <Award className="h-6 w-6 text-stone-300 mx-auto mb-2" />
+            <div className="rounded-2xl border border-dashed border-white/18 p-6 text-center text-xs text-white/60">
+              <Award className="h-6 w-6 text-white/35 mx-auto mb-2" />
               {t(
                 "Anda belum memiliki hasil asesmen yang selesai. Pilih instrumen di atas untuk memulai.",
                 "No completed assessments yet. Pick an instrument above to begin."
@@ -379,14 +379,14 @@ export default function AssessmentsPage() {
               {history.map((item) => (
                 <div
                   key={item.attemptId}
-                  className="rounded-2xl border border-stone-200/80 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/40 p-4 flex flex-col justify-between gap-3"
+                  className="rounded-2xl border border-white/12 bg-white/6 p-4 flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 inline-flex items-center gap-1">
+                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 inline-flex items-center gap-1">
                         <CheckCircle2 className="h-3 w-3" /> {item.assessmentType}
                       </span>
-                      <span className="text-[11px] font-mono text-[#475569]">
+                      <span className="text-[11px] font-mono text-white/55">
                         {new Date(item.completedAt).toLocaleDateString("id-ID", {
                           day: "numeric",
                           month: "short",
@@ -394,19 +394,19 @@ export default function AssessmentsPage() {
                         })}
                       </span>
                     </div>
-                    <h3 className="text-sm font-black text-stone-950 dark:text-white">
+                    <h3 className="text-sm font-bold text-white">
                       {item.assessmentTitle}
                     </h3>
-                    <p className="text-xs font-semibold text-[#0640E5]">{item.summary}</p>
+                    <p className="text-xs font-semibold text-[#93C5FD]">{item.summary}</p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-stone-200/60 dark:border-stone-700 text-xs">
-                    <span className="text-stone-500">
-                      Dimensi Utama: <strong>{item.primaryDimension}</strong>
+                  <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
+                    <span className="text-white/65">
+                      Dimensi Utama: <strong className="text-[#FDE68A]">{item.primaryDimension}</strong>
                     </span>
                     <Link
                       href={`/assessment-results/${item.attemptId}`}
-                      className="inline-flex items-center gap-1 font-bold text-[#0640E5] hover:underline"
+                      className="inline-flex items-center gap-1 font-bold text-[#93C5FD] hover:text-white hover:underline"
                     >
                       <span>{t("Lihat Hasil", "View Report")}</span>
                       <ArrowRight className="h-3.5 w-3.5" />

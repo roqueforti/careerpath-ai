@@ -412,10 +412,10 @@ export default function DevelopmentPlansPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F4F6FB] flex items-center justify-center">
+      <div className="min-h-screen bg-[#09111F] flex items-center justify-center text-white">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#0640E5] border-t-transparent" />
-          <span className="text-xs uppercase tracking-wider text-[#475569] font-bold">
+          <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#5B83F6] border-t-transparent" />
+          <span className="text-xs uppercase tracking-wider text-white/65 font-bold">
             {isEn ? "Synchronizing DEVELOP Workspace..." : "Memuat Ruang Kerja DEVELOP..."}
           </span>
         </div>
@@ -428,30 +428,30 @@ export default function DevelopmentPlansPage() {
   const totalCount = idp?.activities.length || 0;
 
   return (
-    <div className="min-h-screen bg-[#F4F6FB] text-[#0B1220] selection:bg-[#0640E5] selection:text-white pb-16 font-sans">
-      <div className="border-b border-[#E2E8F0] bg-white text-[#0B1220] overflow-x-auto px-4 sm:px-6 lg:px-8 py-2.5">
-        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-5 text-xs font-semibold text-[#475569] items-center">
-          <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1E40AF] border border-[#A7F3D0]">
+    <div className="min-h-screen bg-[#09111F] text-white selection:bg-[#0640E5] selection:text-white pb-16 font-sans">
+      <div className="border-b border-white/10 bg-[#0B1426]/90 text-white overflow-x-auto px-4 sm:px-6 lg:px-8 py-2.5">
+        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-5 text-xs font-semibold text-white/65 items-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0640E5]/30 px-2.5 py-0.5 text-[11px] font-bold text-[#DBEAFE] border border-[#93C5FD]/30">
             MODUL 03 · DEVELOP
           </span>
-          <span className="flex items-center gap-1 text-[#1E40AF] font-bold">
-            <Zap className="h-3.5 w-3.5 text-[#0640E5]" />
+          <span className="flex items-center gap-1 text-[#93C5FD] font-bold">
+            <Zap className="h-3.5 w-3.5 text-[#FDE68A]" />
             {idp?.targetCareerTitle || targetCareerFromMap?.title || "Rencana Pengembangan Personal"}
           </span>
-          <span className="text-[#CBD5E1]">|</span>
-          <span>Milestone: {idp?.milestones.length || 0}</span>
-          <span className="text-[#CBD5E1]">|</span>
-          <span className="flex items-center gap-1 text-[#0B1220]">
-            <CheckCircle2 className="h-3.5 w-3.5 text-[#0640E5]" /> Terhubung ke PROVE
+          <span className="text-white/25">|</span>
+          <span>Milestone: <strong className="text-white">{idp?.milestones.length || 0}</strong></span>
+          <span className="text-white/25">|</span>
+          <span className="flex items-center gap-1 text-emerald-300">
+            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" /> Terhubung ke PROVE
           </span>
         </div>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 space-y-10">
         {toastMsg && (
-          <div role="status" aria-live="polite" className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-5 py-3 text-xs font-semibold text-[#1E40AF] flex items-center justify-between">
+          <div role="status" aria-live="polite" className="rounded-2xl border border-[#93C5FD]/30 bg-[#0640E5]/20 px-5 py-3 text-xs font-semibold text-[#DBEAFE] flex items-center justify-between">
             <span>{toastMsg}</span>
-            <button type="button" onClick={() => setToastMsg(null)} className="underline cursor-pointer">
+            <button type="button" onClick={() => setToastMsg(null)} className="text-white hover:underline cursor-pointer">
               {isEn ? "Close" : "Tutup"}
             </button>
           </div>
@@ -459,27 +459,27 @@ export default function DevelopmentPlansPage() {
 
         {/* 2. Editorial Masthead */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#E2E8F0] pb-8 lg:pb-0 lg:pr-10">
+          <div className="lg:col-span-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10 pb-8 lg:pb-0 lg:pr-10">
             <div className="space-y-5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider bg-[#0B1220] text-white px-2.5 py-1 rounded-[8px]">
+                <span className="text-[11px] font-bold uppercase tracking-wider bg-[#0640E5]/30 border border-[#93C5FD]/30 text-[#DBEAFE] px-3 py-1 rounded-full">
                   DEVELOP · INDIVIDUAL DEVELOPMENT PLAN
                 </span>
                 {idp && (
-                  <span className="text-[11px] font-bold text-[#1E40AF] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-1 rounded-[8px]">
+                  <span className="text-[11px] font-bold text-[#FDE68A] bg-amber-500/15 border border-amber-400/30 px-2.5 py-1 rounded-full">
                     STATUS: {idp.status}
                   </span>
                 )}
               </div>
 
               <div>
-                <h1 className="text-5xl sm:text-6xl font-black tracking-tighter text-[#0B1220] leading-[0.94]">
+                <h1 className="text-5xl sm:text-6xl font-black tracking-tighter text-white leading-[0.94]">
                   DEVELOP YOUR <br />
-                  <span className="text-[#0640E5]">
+                  <span className="text-[#93C5FD]">
                     POTENTIAL.
                   </span>
                 </h1>
-                <p className="mt-4 text-sm text-[#475569] max-w-xl leading-relaxed">
+                <p className="mt-4 text-sm text-white/70 max-w-xl leading-relaxed">
                   {isEn
                     ? "Connect career goals and skill gap analysis from MAP into concrete activities, curated training resources, milestone deadlines, mentor feedback, and verified PROVE artifacts."
                     : "Hubungkan sasaran karier dan analisis skill gap dari MAP menjadi aktivitas terukur, materi pembelajaran terkurasi, milestone, umpan balik mentor, dan bukti karya nyata di PROVE."}
@@ -487,21 +487,21 @@ export default function DevelopmentPlansPage() {
               </div>
 
               {idp ? (
-                <div className="p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 shadow-xs space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-stone-500 border-b border-stone-100 dark:border-stone-800 pb-2">
-                    <span className="flex items-center gap-1.5 font-bold text-stone-900 dark:text-white">
-                      <Target className="h-4 w-4 text-[#0640E5]" /> TARGET: {idp.targetCareerTitle}
+                <div className="p-5 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-white/60 border-b border-white/10 pb-2">
+                    <span className="flex items-center gap-1.5 font-bold text-white">
+                      <Target className="h-4 w-4 text-[#93C5FD]" /> TARGET: {idp.targetCareerTitle}
                     </span>
-                    <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-1 text-[#FDE68A]">
                       <Calendar className="h-3.5 w-3.5" /> {isEn ? "DEADLINE" : "TENGGAT"}: {idp.targetEndDate}
                     </span>
                   </div>
-                  <h3 className="text-base font-black text-stone-950 dark:text-white">{idp.title}</h3>
-                  <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">{idp.rationale}</p>
+                  <h3 className="text-base font-bold text-white">{idp.title}</h3>
+                  <p className="text-xs text-white/70 leading-relaxed">{idp.rationale}</p>
 
                   {idp.goals.length > 0 && (
-                    <div className="pt-2 border-t border-stone-100 dark:border-stone-800 space-y-1.5">
-                      <span className="font-mono text-[10px] font-bold uppercase text-[#475569] block">
+                    <div className="pt-2 border-t border-white/10 space-y-1.5">
+                      <span className="font-mono text-[10px] font-bold uppercase text-white/55 block">
                         {isEn ? "DEVELOPMENT GOALS (CLICK TO TOGGLE)" : "SASARAN PENGEMBANGAN"}
                       </span>
                       <div className="flex flex-wrap gap-2">
@@ -510,14 +510,14 @@ export default function DevelopmentPlansPage() {
                             key={g.id}
                             type="button"
                             onClick={() => handleToggleGoalStatus(g.id)}
-                            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                               g.status === "ACHIEVED"
-                                ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200"
-                                : "border-[#E2E8F0] bg-stone-50 text-stone-700 hover:border-[#0640E5] dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
+                                ? "border-emerald-400/40 bg-emerald-500/20 text-emerald-200"
+                                : "border-white/18 bg-white/8 text-white/85 hover:border-[#93C5FD]"
                             }`}
                             title={g.metric}
                           >
-                            {g.status === "ACHIEVED" ? <Check className="h-3 w-3" /> : <Target className="h-3 w-3 text-[#0640E5]" />}
+                            {g.status === "ACHIEVED" ? <Check className="h-3 w-3" /> : <Target className="h-3 w-3 text-[#93C5FD]" />}
                             {g.title}
                           </button>
                         ))}
@@ -526,8 +526,8 @@ export default function DevelopmentPlansPage() {
                   )}
                 </div>
               ) : (
-                <div className="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs space-y-2">
-                  <p className="font-bold text-amber-900 dark:text-amber-200">
+                <div className="p-5 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-xs space-y-2">
+                  <p className="font-bold text-[#FDE68A]">
                     {targetCareerFromMap
                       ? isEn
                         ? `Ready to plan for your MAP target: ${targetCareerFromMap.title}`
@@ -540,12 +540,12 @@ export default function DevelopmentPlansPage() {
               )}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-2.5 pt-5 border-t border-[#E2E8F0]">
+            <div className="mt-6 flex flex-wrap items-center gap-2.5 pt-5 border-t border-white/10">
               <button
                 type="button"
                 onClick={handleGenerateAiDraft}
                 disabled={aiDraftLoading}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#0640E5] hover:bg-[#0369A1] px-5 py-2.5 text-xs font-bold tracking-wide uppercase text-white transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2.5 text-xs font-semibold tracking-wide text-[#09111F] transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Bot className="h-4 w-4" />
                 {aiDraftLoading
@@ -556,9 +556,9 @@ export default function DevelopmentPlansPage() {
               <button
                 type="button"
                 onClick={() => setShowCreatePlanModal(true)}
-                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#0B1220] hover:border-[#0640E5] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer transition-colors"
               >
-                <Plus className="h-4 w-4 text-[#0640E5]" />
+                <Plus className="h-4 w-4 text-[#93C5FD]" />
                 {idp ? (isEn ? "New IDP" : "Buat IDP Baru") : isEn ? "Create IDP" : "Buat IDP Manual"}
               </button>
 
@@ -566,7 +566,7 @@ export default function DevelopmentPlansPage() {
                 <button
                   type="button"
                   onClick={() => setShowAddActivityModal(true)}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#0B1220] bg-[#0B1220] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0640E5] hover:border-[#0640E5] transition-colors cursor-pointer dark:bg-white dark:text-[#0B1220]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#93C5FD]/30 bg-[#0640E5]/30 px-4 py-2.5 text-xs font-semibold text-[#DBEAFE] hover:bg-[#0640E5]/45 transition-colors cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
                   {isEn ? "Add Activity" : "Tambah Aktivitas"}
@@ -575,7 +575,7 @@ export default function DevelopmentPlansPage() {
 
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#475569] hover:text-[#0640E5] dark:text-stone-400 px-2 py-2"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#93C5FD] hover:text-white px-2 py-2"
               >
                 <Award className="h-3.5 w-3.5" /> PROVE Portfolio <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -583,12 +583,12 @@ export default function DevelopmentPlansPage() {
           </div>
 
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 space-y-5">
+            <div className="rounded-3xl border border-white/25 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/24 to-[#0B1736]/75 backdrop-blur-2xl p-6 space-y-5 shadow-2xl">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E40AF]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
                   IDP EXECUTION PROGRESS
                 </span>
-                <span className="rounded-md bg-[#ECFDF5] border border-[#A7F3D0] px-2.5 py-0.5 text-[11px] font-bold text-[#047857]">
+                <span className="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
                   {gapAnalysis?.targetCareerId
                     ? `READINESS: ${gapAnalysis.completionPercentage}%`
                     : "ACTIVE SPRINT CYCLE"}
@@ -597,37 +597,37 @@ export default function DevelopmentPlansPage() {
 
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-3xl font-black text-[#0B1220] flex items-baseline gap-1.5 tabular-nums">
+                  <div className="text-3xl font-black text-white flex items-baseline gap-1.5 tabular-nums">
                     {idp?.progressPercentage || 0}%
-                    <span className="text-xs font-bold text-[#1E40AF]">
+                    <span className="text-xs font-bold text-[#FDE68A]">
                       ({completedCount}/{totalCount})
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#475569] mt-0.5">
+                  <p className="text-[11px] text-white/70 mt-0.5">
                     {isEn ? "Measurable IDP activity progress from database records." : "Progres aktivitas IDP terukur dari rekaman database."}
                   </p>
                 </div>
 
-                <div className="w-32 bg-[#EFF6FF] rounded-full h-3 overflow-hidden border border-[#A7F3D0] shrink-0">
+                <div className="w-32 bg-white/12 rounded-full h-3 overflow-hidden border border-white/15 shrink-0">
                   <div
-                    className="h-full bg-[#0640E5] rounded-full transition-[width] duration-700"
+                    className="h-full bg-[#5B83F6] rounded-full transition-[width] duration-700"
                     style={{ width: `${idp?.progressPercentage || 0}%` }}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3 text-center pt-1">
-                <div className="p-3 bg-[#F4F6FB] border border-[#E2E8F0] rounded-xl">
-                  <span className="text-[10px] font-bold text-[#475569] block uppercase">IN PROGRESS</span>
-                  <span className="text-xl font-black text-[#0B1220] tabular-nums">{inProgressCount}</span>
+                <div className="p-3 bg-white/8 border border-white/12 rounded-2xl">
+                  <span className="text-[10px] font-bold text-white/60 block uppercase">IN PROGRESS</span>
+                  <span className="text-xl font-black text-white tabular-nums">{inProgressCount}</span>
                 </div>
-                <div className="p-3 bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl">
-                  <span className="text-[10px] font-bold text-[#047857] block uppercase">COMPLETED</span>
-                  <span className="text-xl font-black text-[#047857] tabular-nums">{completedCount}</span>
+                <div className="p-3 bg-emerald-500/15 border border-emerald-400/30 rounded-2xl">
+                  <span className="text-[10px] font-bold text-emerald-300 block uppercase">COMPLETED</span>
+                  <span className="text-xl font-black text-emerald-200 tabular-nums">{completedCount}</span>
                 </div>
-                <div className="p-3 bg-[#E0F2FE] border border-[#BAE6FD] rounded-xl">
-                  <span className="text-[10px] font-bold text-[#0369A1] block uppercase">GAP SKILLS</span>
-                  <span className="text-xl font-black text-[#0640E5] tabular-nums">
+                <div className="p-3 bg-[#0640E5]/28 border border-[#93C5FD]/30 rounded-2xl">
+                  <span className="text-[10px] font-bold text-[#DBEAFE] block uppercase">GAP SKILLS</span>
+                  <span className="text-xl font-black text-[#FDE68A] tabular-nums">
                     {gapAnalysis?.gapRecommendations.length || 0}
                   </span>
                 </div>
@@ -637,30 +637,30 @@ export default function DevelopmentPlansPage() {
         </section>
 
         {/* 3. Workspace Navigation Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-stone-200 dark:border-stone-800 pb-3">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-white/10 pb-3">
           <button
             type="button"
             onClick={() => setActiveTab("EXECUTION")}
-            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold border transition-colors cursor-pointer ${
+            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold border transition-colors cursor-pointer ${
               activeTab === "EXECUTION"
-                ? "bg-[#0B1220] text-white border-[#0B1220] dark:bg-white dark:text-[#0B1220]"
-                : "bg-white text-stone-700 border-stone-200 hover:border-stone-950 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700"
+                ? "bg-[#EFF6FF] text-[#09111F] border-[#EFF6FF]"
+                : "bg-white/8 text-white/75 border-white/16 hover:border-white/35"
             }`}
           >
-            <Layers className="h-3.5 w-3.5 text-[#0640E5]" />
+            <Layers className={`h-3.5 w-3.5 ${activeTab === "EXECUTION" ? "text-[#0640E5]" : "text-[#93C5FD]"}`} />
             {isEn ? `Activities & Milestones (${totalCount})` : `Aktivitas & Milestone (${totalCount})`}
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab("GAP_LEARNING")}
-            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold border transition-colors cursor-pointer ${
+            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold border transition-colors cursor-pointer ${
               activeTab === "GAP_LEARNING"
-                ? "bg-[#0B1220] text-white border-[#0B1220] dark:bg-white dark:text-[#0B1220]"
-                : "bg-white text-stone-700 border-stone-200 hover:border-stone-950 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700"
+                ? "bg-[#EFF6FF] text-[#09111F] border-[#EFF6FF]"
+                : "bg-white/8 text-white/75 border-white/16 hover:border-white/35"
             }`}
           >
-            <BookOpen className="h-3.5 w-3.5 text-[#0640E5]" />
+            <BookOpen className={`h-3.5 w-3.5 ${activeTab === "GAP_LEARNING" ? "text-[#0640E5]" : "text-[#93C5FD]"}`} />
             {isEn
               ? `Skill Gap & Learning (${gapAnalysis?.gapRecommendations.length || 0})`
               : `Skill Gap & Materi Belajar (${gapAnalysis?.gapRecommendations.length || 0})`}
@@ -669,13 +669,13 @@ export default function DevelopmentPlansPage() {
           <button
             type="button"
             onClick={() => setActiveTab("MONITORING")}
-            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold border transition-colors cursor-pointer ${
+            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold border transition-colors cursor-pointer ${
               activeTab === "MONITORING"
-                ? "bg-[#0B1220] text-white border-[#0B1220] dark:bg-white dark:text-[#0B1220]"
-                : "bg-white text-stone-700 border-stone-200 hover:border-stone-950 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700"
+                ? "bg-[#EFF6FF] text-[#09111F] border-[#EFF6FF]"
+                : "bg-white/8 text-white/75 border-white/16 hover:border-white/35"
             }`}
           >
-            <MessageSquare className="h-3.5 w-3.5 text-[#0640E5]" />
+            <MessageSquare className={`h-3.5 w-3.5 ${activeTab === "MONITORING" ? "text-[#0640E5]" : "text-[#93C5FD]"}`} />
             {isEn
               ? `Progress Logs & Mentor Feedback (${idp?.mentorFeedback.length || 0})`
               : `Riwayat & Feedback Mentor (${idp?.mentorFeedback.length || 0})`}
@@ -706,18 +706,18 @@ export default function DevelopmentPlansPage() {
             {/* Sequential Subway Track */}
             {idp.activities.length > 0 && (
               <section className="space-y-4">
-                <div className="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 bg-[#0640E5] rounded-full" />
-                    <h2 className="text-sm font-black font-mono uppercase tracking-widest text-stone-950 dark:text-white">
+                    <span className="h-2.5 w-2.5 bg-[#93C5FD] rounded-full" />
+                    <h2 className="text-sm font-bold font-mono uppercase tracking-widest text-white">
                       SUBWAY TRACK // EXECUTION TIMELINE
                     </h2>
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 rounded-3xl p-6 overflow-x-auto shadow-2xs">
+                <div className="bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 rounded-3xl p-6 overflow-x-auto shadow-xl">
                   <div className="flex items-center min-w-[650px] justify-between relative py-4 gap-4">
-                    <div className="absolute top-1/2 left-8 right-8 h-1 bg-stone-200 dark:bg-stone-800 -translate-y-1/2 z-0" />
+                    <div className="absolute top-1/2 left-8 right-8 h-1 bg-white/12 -translate-y-1/2 z-0" />
                     {idp.activities.map((act, idx) => {
                       const isDone = act.status === "COMPLETED";
                       const isCurrent = act.status === "IN_PROGRESS";
@@ -729,10 +729,10 @@ export default function DevelopmentPlansPage() {
                           <div
                             className={`h-11 w-11 rounded-full flex items-center justify-center font-mono font-black text-xs shadow-sm ${
                               isDone
-                                ? "bg-emerald-600 text-white ring-4 ring-emerald-100 dark:ring-emerald-950"
+                                ? "bg-emerald-500 text-[#09111F] ring-4 ring-emerald-500/20"
                                 : isCurrent
-                                  ? "bg-[#0640E5] text-white ring-4 ring-[#EFF6FF] dark:ring-[#0640E5]/30"
-                                  : "bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-200 border-2 border-stone-300 dark:border-stone-600"
+                                  ? "bg-[#EFF6FF] text-[#09111F] ring-4 ring-[#5B83F6]/30"
+                                  : "bg-[#09111F] text-white border-2 border-white/25"
                             }`}
                           >
                             {isDone ? <Check className="h-5 w-5" /> : String(idx + 1).padStart(2, "0")}
@@ -741,18 +741,18 @@ export default function DevelopmentPlansPage() {
                             <span
                               className={`font-mono text-[9px] uppercase font-bold px-2 py-0.5 rounded-full ${
                                 isDone
-                                  ? "bg-emerald-100 text-emerald-800"
+                                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"
                                   : isCurrent
-                                    ? "bg-[#EFF6FF] text-[#0640E5]"
-                                    : "bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300"
+                                    ? "bg-[#0640E5]/35 text-[#DBEAFE] border border-[#93C5FD]/35"
+                                    : "bg-white/10 text-white/65"
                               }`}
                             >
                               {act.status.replace("_", " ")}
                             </span>
-                            <p className="mt-1 text-xs font-bold text-stone-900 dark:text-white line-clamp-2 leading-tight">
+                            <p className="mt-1.5 text-xs font-bold text-white line-clamp-2 leading-tight">
                               {act.title}
                             </p>
-                            <span className="font-mono text-[10px] text-[#475569] block mt-0.5">
+                            <span className="font-mono text-[10px] text-white/50 block mt-0.5">
                               {act.targetDate}
                             </span>
                           </div>
@@ -766,10 +766,10 @@ export default function DevelopmentPlansPage() {
 
             {/* Development Activities with PROVE Submission */}
             <section className="space-y-4">
-              <div className="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2">
-                  <Layers className="h-4 w-4 text-[#0640E5]" />
-                  <h2 className="text-sm font-black font-mono uppercase tracking-widest text-stone-950 dark:text-white">
+                  <Layers className="h-4 w-4 text-[#93C5FD]" />
+                  <h2 className="text-sm font-bold font-mono uppercase tracking-widest text-white">
                     {isEn ? "DEVELOPMENT ACTIVITIES & PROVE LINKS" : "AKTIVITAS PENGEMBANGAN & BUKTI PROVE"} (
                     {idp.activities.length})
                   </h2>
@@ -777,7 +777,7 @@ export default function DevelopmentPlansPage() {
                 <button
                   type="button"
                   onClick={() => setShowAddActivityModal(true)}
-                  className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#93C5FD] hover:text-white hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" /> {isEn ? "Add Activity" : "Tambah Aktivitas"}
                 </button>
@@ -792,66 +792,66 @@ export default function DevelopmentPlansPage() {
                   return (
                     <div
                       key={act.id}
-                      className={`rounded-3xl border transition-colors relative overflow-hidden bg-white dark:bg-stone-900 shadow-2xs ${
+                      className={`rounded-3xl border transition-colors relative overflow-hidden bg-[#0F1B33]/85 backdrop-blur-xl shadow-xl ${
                         isCompleted
-                          ? "border-emerald-200 dark:border-emerald-900/60"
+                          ? "border-emerald-400/35"
                           : isInProgress
-                            ? "border-[#0640E5]/50 dark:border-[#0640E5]/60"
-                            : "border-[#E2E8F0] dark:border-stone-800"
+                            ? "border-[#93C5FD]/45"
+                            : "border-white/14"
                       }`}
                     >
                       <div
-                        className={`absolute left-0 top-0 bottom-0 w-2 ${
-                          isCompleted ? "bg-emerald-500" : isInProgress ? "bg-[#0640E5]" : "bg-stone-300"
+                        className={`absolute left-0 top-0 bottom-0 w-1.5 ${
+                          isCompleted ? "bg-emerald-400" : isInProgress ? "bg-[#5B83F6]" : "bg-white/25"
                         }`}
                       />
 
                       <div className="p-5 sm:p-6 pl-6 sm:pl-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
                         <div className="space-y-2.5 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-[10px] font-black uppercase tracking-wider text-[#475569]">
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#93C5FD]">
                               ACT // #{String(index + 1).padStart(2, "0")}
                             </span>
                             <span
                               className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold ${
                                 act.priority === "HIGH"
-                                  ? "bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD]"
-                                  : "bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300"
+                                  ? "bg-amber-500/20 text-[#FDE68A] border border-amber-400/30"
+                                  : "bg-white/10 text-white/75"
                               }`}
                             >
                               {act.priority}
                             </span>
                             {act.competencyName && (
-                              <span className="font-mono text-[10px] font-bold text-stone-700 bg-stone-100 dark:bg-stone-800 dark:text-stone-200 px-2.5 py-0.5 rounded-full">
+                              <span className="font-mono text-[10px] font-bold text-[#DBEAFE] bg-[#0640E5]/30 border border-[#93C5FD]/30 px-2.5 py-0.5 rounded-full">
                                 {act.competencyName}
                               </span>
                             )}
-                            <span className="font-mono text-[10px] text-stone-500 flex items-center gap-1">
-                              <Calendar className="h-3 w-3 text-[#475569]" /> {act.targetDate}
+                            <span className="font-mono text-[10px] text-white/55 flex items-center gap-1">
+                              <Calendar className="h-3 w-3 text-white/45" /> {act.targetDate}
                             </span>
                           </div>
 
                           <h3
-                            className={`text-lg font-black tracking-tight ${
+                            className={`text-lg font-bold tracking-tight ${
                               isCompleted
-                                ? "line-through text-[#475569]"
-                                : "text-stone-950 dark:text-white"
+                                ? "line-through text-white/50"
+                                : "text-white"
                             }`}
                           >
                             {act.title}
                           </h3>
 
-                          <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed max-w-4xl">
+                          <p className="text-xs sm:text-sm text-white/70 leading-relaxed max-w-4xl">
                             {act.description}
                           </p>
 
-                          <div className="rounded-2xl bg-stone-50 dark:bg-stone-950/60 border border-stone-200/80 dark:border-stone-800 p-3 flex items-start gap-2.5 text-xs text-stone-700 dark:text-stone-300">
-                            <FileText className="h-4 w-4 text-[#0640E5] shrink-0 mt-0.5" />
+                          <div className="rounded-2xl bg-white/5 border border-white/10 p-3 flex items-start gap-2.5 text-xs text-white/75">
+                            <FileText className="h-4 w-4 text-[#93C5FD] shrink-0 mt-0.5" />
                             <div>
-                              <span className="font-mono text-[10px] font-black uppercase text-stone-500 block">
+                              <span className="font-mono text-[10px] font-bold uppercase text-white/55 block">
                                 {isEn ? "SUCCESS INDICATOR:" : "INDIKATOR KEBERHASILAN:"}
                               </span>
-                              <span className="font-medium text-stone-900 dark:text-stone-200">
+                              <span className="font-medium text-white">
                                 {act.successIndicators}
                               </span>
                             </div>
@@ -864,7 +864,7 @@ export default function DevelopmentPlansPage() {
                                 <Link
                                   key={ev.id}
                                   href="/portfolio"
-                                  className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/70 px-3 py-1 text-[11px] font-bold text-emerald-800 hover:border-emerald-500 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200"
+                                  className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-[11px] font-bold text-emerald-200 hover:border-emerald-300"
                                 >
                                   <CheckCircle2 className="h-3 w-3" />
                                   PROVE: {ev.title} ({ev.validationStatus})
@@ -875,18 +875,18 @@ export default function DevelopmentPlansPage() {
                         </div>
 
                         {/* Actions Column */}
-                        <div className="flex flex-wrap lg:flex-col items-stretch lg:items-end gap-2 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-stone-100 dark:border-stone-800">
+                        <div className="flex flex-wrap lg:flex-col items-stretch lg:items-end gap-2 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-white/10">
                           <div className="flex flex-wrap items-center gap-2">
                             {isCompleted ? (
                               <>
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3.5 py-2 font-mono text-[11px] font-black text-emerald-800">
-                                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> TUNTAS
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-2 font-mono text-[11px] font-bold text-emerald-200">
+                                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" /> TUNTAS
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => handleUpdateStatus(act.id, "IN_PROGRESS")}
                                   disabled={isUpdating}
-                                  className="font-mono text-[11px] text-stone-500 hover:text-stone-900 underline cursor-pointer"
+                                  className="font-mono text-[11px] text-white/60 hover:text-white underline cursor-pointer"
                                 >
                                   {isEn ? "Reopen" : "Koreksi"}
                                 </button>
@@ -897,7 +897,7 @@ export default function DevelopmentPlansPage() {
                                   type="button"
                                   onClick={() => handleUpdateStatus(act.id, "COMPLETED")}
                                   disabled={isUpdating}
-                                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 font-mono text-xs font-black uppercase text-white hover:bg-emerald-700 cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-4 py-2 font-mono text-xs font-bold uppercase text-[#09111F] hover:bg-white cursor-pointer"
                                 >
                                   <Check className="h-3.5 w-3.5" /> {isEn ? "Complete" : "Selesaikan"}
                                 </button>
@@ -905,7 +905,7 @@ export default function DevelopmentPlansPage() {
                                   type="button"
                                   onClick={() => handleUpdateStatus(act.id, "NOT_STARTED")}
                                   disabled={isUpdating}
-                                  className="rounded-full border border-stone-200 px-3 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 cursor-pointer"
+                                  className="rounded-full border border-white/20 bg-white/8 px-3 py-2 text-xs font-semibold text-white/80 hover:bg-white/15 cursor-pointer"
                                 >
                                   {isEn ? "Pause" : "Tunda"}
                                 </button>
@@ -915,7 +915,7 @@ export default function DevelopmentPlansPage() {
                                 type="button"
                                 onClick={() => handleUpdateStatus(act.id, "IN_PROGRESS")}
                                 disabled={isUpdating}
-                                className="inline-flex items-center gap-2 rounded-full bg-[#0B1220] px-4 py-2 font-mono text-xs font-black uppercase text-white hover:bg-[#0640E5] transition-colors cursor-pointer dark:bg-white dark:text-[#0B1220]"
+                                className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] px-4 py-2 font-mono text-xs font-bold uppercase text-[#09111F] hover:bg-white transition-colors cursor-pointer"
                               >
                                 {isEn ? "Start Activity" : "Mulai Kerjakan"} <ArrowRight className="h-3.5 w-3.5" />
                               </button>
@@ -925,7 +925,7 @@ export default function DevelopmentPlansPage() {
                               type="button"
                               onClick={() => handleDeleteActivity(act.id)}
                               disabled={isUpdating}
-                              className="rounded-full border border-stone-200 p-2 text-[#475569] hover:border-red-600 hover:text-red-600 dark:border-stone-700 cursor-pointer"
+                              className="rounded-full border border-white/18 bg-white/6 p-2 text-white/60 hover:border-red-400/50 hover:text-red-300 cursor-pointer"
                               title={isEn ? "Delete activity" : "Hapus aktivitas"}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -935,7 +935,7 @@ export default function DevelopmentPlansPage() {
                           <button
                             type="button"
                             onClick={() => setEvidenceTargetActivity(act)}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-1.5 text-[11px] font-bold text-[#0640E5] hover:bg-[#0640E5] hover:text-white transition-colors cursor-pointer dark:border-[#0640E5]/40 dark:bg-[#0640E5]/20 dark:text-[#6EE7B7]"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#93C5FD]/35 bg-[#0640E5]/28 px-4 py-1.5 text-[11px] font-bold text-[#DBEAFE] hover:bg-[#0640E5]/45 transition-colors cursor-pointer"
                           >
                             <UploadCloud className="h-3.5 w-3.5" />
                             {isEn ? "Submit Evidence to PROVE" : "Kirim Bukti ke PROVE"}
@@ -959,14 +959,14 @@ export default function DevelopmentPlansPage() {
           </div>
         ) : (
           /* Empty State Blueprint */
-          <div className="rounded-3xl border-2 border-dashed border-stone-300 dark:border-stone-700 p-12 sm:p-16 text-center bg-white dark:bg-stone-900 space-y-4">
-            <div className="h-14 w-14 rounded-full bg-[#EFF6FF] text-[#0640E5] flex items-center justify-center mx-auto">
+          <div className="rounded-3xl border border-dashed border-white/18 p-12 sm:p-16 text-center bg-[#0F1B33]/65 space-y-4">
+            <div className="h-14 w-14 rounded-full bg-[#0640E5]/28 border border-[#93C5FD]/30 text-[#93C5FD] flex items-center justify-center mx-auto">
               <Target className="h-7 w-7" />
             </div>
-            <h2 className="text-2xl font-black tracking-tight text-stone-950 dark:text-white">
+            <h2 className="text-2xl font-bold tracking-tight text-white">
               {isEn ? "NO ACTIVE IDP SCHEDULED YET" : "BELUM ADA SPRINT IDP AKTIF"}
             </h2>
-            <p className="text-xs sm:text-sm text-stone-500 max-w-md mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-white/65 max-w-md mx-auto leading-relaxed">
               {isEn
                 ? "Create your Individual Development Plan manually or auto-generate one from your MAP target career and skill gap report."
                 : "Buat Individual Development Plan secara manual atau generate otomatis berdasarkan target karier MAP dan laporan skill gap Anda."}
@@ -976,7 +976,7 @@ export default function DevelopmentPlansPage() {
                 type="button"
                 onClick={handleGenerateAiDraft}
                 disabled={aiDraftLoading}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#0640E5] hover:bg-[#0369A1] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#09111F] cursor-pointer transition-colors"
               >
                 <Bot className="h-4 w-4" />
                 {isEn ? "Generate AI Blueprint" : "Generate Blueprint AI"}
@@ -984,14 +984,14 @@ export default function DevelopmentPlansPage() {
               <button
                 type="button"
                 onClick={() => setShowCreatePlanModal(true)}
-                className="rounded-[10px] border border-[#CBD5E1] bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#0B1220] hover:border-[#0640E5] cursor-pointer"
+                className="rounded-full border border-white/20 bg-white/8 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-white/15 cursor-pointer transition-colors"
               >
                 {isEn ? "Create IDP Manually" : "Buat IDP Manual"}
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("GAP_LEARNING")}
-                className="rounded-full border border-stone-300 bg-stone-50 px-6 py-3 font-mono text-xs font-black uppercase tracking-wider text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-white cursor-pointer"
+                className="rounded-full border border-white/20 bg-white/8 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-white/85 hover:bg-white/15 cursor-pointer transition-colors"
               >
                 <History className="inline h-3.5 w-3.5 mr-1" />
                 {isEn ? "View Skill Gap Report" : "Lihat Laporan Skill Gap"}

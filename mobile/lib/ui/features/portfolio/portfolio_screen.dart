@@ -335,7 +335,7 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                                 const SizedBox(height: 12),
                                 _PassportTierCard(
                                   title: t('Didukung Bukti Karya', 'Evidence Backed'),
-                                  color: AppColors.royalCobalt,
+                                  color: AppColors.skyAccent,
                                   bg: AppColors.cobaltSoft,
                                   items: _passport?.evidenceBacked ?? const [],
                                 ),

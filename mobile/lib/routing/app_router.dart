@@ -287,7 +287,12 @@ class _AdaptiveStudentShell extends StatelessWidget {
                       selectedIndex: navigationShell.currentIndex,
                       onDestinationSelected: (idx) => navigationShell.goBranch(idx),
                       labelType: NavigationRailLabelType.all,
-                      backgroundColor: AppColors.surfaceWhite,
+                      backgroundColor: const Color(0xFF0B1426),
+                      indicatorColor: AppColors.cobaltSoft,
+                      selectedIconTheme: const IconThemeData(color: AppColors.skyAccent),
+                      unselectedIconTheme: const IconThemeData(color: AppColors.inkMuted),
+                      selectedLabelTextStyle: const TextStyle(color: AppColors.skyAccent, fontWeight: FontWeight.w600),
+                      unselectedLabelTextStyle: const TextStyle(color: AppColors.inkMuted),
                       destinations: destinations
                           .map(
                             (d) => NavigationRailDestination(

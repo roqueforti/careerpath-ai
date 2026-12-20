@@ -187,7 +187,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen> {
                                                   style: const TextStyle(
                                                     fontSize: 11,
                                                     fontWeight: FontWeight.w700,
-                                                    color: AppColors.royalCobalt,
+                                                    color: AppColors.skyAccent,
                                                   ),
                                                 ),
                                               ),
@@ -208,7 +208,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen> {
                                                 },
                                                 icon: Icon(
                                                   opp.isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-                                                  color: opp.isSaved ? AppColors.royalCobalt : AppColors.inkMuted,
+                                                  color: opp.isSaved ? AppColors.skyAccent : AppColors.inkMuted,
                                                 ),
                                               ),
                                             ],
@@ -277,7 +277,7 @@ class OpportunityDetailScreen extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     '${opportunity.organization} · ${opportunity.location} · ${opportunity.workType}',
-                    style: const TextStyle(fontSize: 13, color: AppColors.royalCobalt, fontWeight: FontWeight.w600),
+                    style: const TextStyle(fontSize: 13, color: AppColors.skyAccent, fontWeight: FontWeight.w600),
                   ),
                   if (opportunity.proveMatchScore != null) ...[
                     const SizedBox(height: 10),

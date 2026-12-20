@@ -202,9 +202,9 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-20 text-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5] mx-auto mb-3" />
-        <p className="text-xs font-semibold tracking-tight text-stone-500">
+      <div className="mx-auto max-w-4xl px-4 py-20 text-center text-white">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-[#5B83F6] mx-auto mb-3" />
+        <p className="text-xs font-semibold tracking-tight text-white/65">
           Menyiapkan instrumen asesmen...
         </p>
       </div>
@@ -220,25 +220,25 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
     questions.length > 0 ? Math.round((answeredCount / questions.length) * 100) : 0;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 pb-24 lg:pb-12 space-y-6">
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 pb-24 lg:pb-12 space-y-6 text-white">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/90 pb-4 dark:border-stone-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
         <Link
           href="/assessments"
-          className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-700 hover:border-stone-900 hover:text-stone-950 transition-colors dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300"
+          className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/8 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/15 transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Kembali ke Katalog Asesmen
         </Link>
-        <span className="text-xs font-bold text-stone-900 dark:text-white">
+        <span className="text-xs font-bold text-[#FDE68A]">
           Progres: {answeredCount} dari {questions.length} Soal ({progressPercent}%)
         </span>
       </div>
 
       {/* Authentication Notice for Guests */}
       {!authenticated && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/15 p-4 text-xs text-amber-200">
           <div className="flex items-start gap-2.5">
-            <Lock className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+            <Lock className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
             <span>
               {t(
                 "Anda sedang melihat mode pratinjau tamu. Untuk menyimpan jawaban dan memproses hasil asesmen ke profil Anda, silakan masuk terlebih dahulu.",
@@ -248,7 +248,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
           </div>
           <Link
             href={`/login?next=/assessments/${assessmentId}`}
-            className="shrink-0 rounded-full bg-[#0640E5] hover:bg-[#1E40AF] px-4 py-2 font-bold text-white text-center"
+            className="shrink-0 rounded-full bg-[#EFF6FF] hover:bg-white px-4 py-2 font-semibold text-[#09111F] text-center transition-colors"
           >
             {t("Masuk Akun", "Login")}
           </Link>
@@ -258,27 +258,27 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
       {/* Title & Instructions */}
       <div className="space-y-3">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#0640E5] border border-[#A7F3D0]">
+          <span className="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#0640E5]/30 text-[#DBEAFE] border border-[#93C5FD]/30">
             {assessment?.assessmentType || "ASSESSMENT"}
           </span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-stone-950 dark:text-white">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
           {assessment?.title || "Instrumen Asesmen"}
         </h1>
-        <div className="flex items-start gap-3 rounded-2xl border border-stone-200/90 bg-stone-50 p-4 text-xs font-medium text-stone-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300">
-          <HelpCircle className="h-4 w-4 shrink-0 text-[#0640E5] mt-0.5" />
+        <div className="flex items-start gap-3 rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 text-xs font-medium text-white/80">
+          <HelpCircle className="h-4 w-4 shrink-0 text-[#93C5FD] mt-0.5" />
           <div>
-            <span className="font-bold text-stone-950 dark:text-white">Petunjuk Pengisian: </span>
+            <span className="font-bold text-white">Petunjuk Pengisian: </span>
             {assessment?.instruction}
           </div>
         </div>
       </div>
 
       {/* Sticky Progress Bar + Question Navigator Pills */}
-      <div className="sticky top-16 z-20 bg-white p-3.5 rounded-2xl border border-[#E2E8F0] shadow-xs space-y-2.5">
-        <div className="h-2 w-full rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
+      <div className="sticky top-16 z-20 bg-[#0B1426]/95 backdrop-blur-xl p-3.5 rounded-2xl border border-white/14 shadow-lg space-y-2.5">
+        <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
           <div
-            className="h-full rounded-full bg-[#0640E5] transition-[width] duration-300"
+            className="h-full rounded-full bg-[#5B83F6] transition-[width] duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -294,10 +294,10 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
                 onClick={() => handleGoToPage(targetPage)}
                 className={`h-6 w-6 rounded-lg text-[10px] font-bold transition-colors cursor-pointer ${
                   isAnswered
-                    ? "bg-emerald-600 text-white"
+                    ? "bg-emerald-500/80 text-[#09111F]"
                     : isCurrentSlice
-                    ? "bg-[#0640E5] text-white"
-                    : "bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200"
+                    ? "bg-[#EFF6FF] text-[#09111F]"
+                    : "bg-white/8 text-white/70 hover:bg-white/18"
                 }`}
                 title={`Soal ${idx + 1}`}
               >
@@ -310,8 +310,8 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
             onClick={handleEnterReview}
             className={`ml-auto inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
               reviewMode
-                ? "bg-[#0B1220] text-white"
-                : "bg-stone-100 text-stone-800 hover:bg-stone-200"
+                ? "bg-[#EFF6FF] text-[#09111F]"
+                : "bg-white/10 text-white hover:bg-white/18"
             }`}
           >
             <Eye className="h-3 w-3" />
@@ -322,15 +322,15 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
 
       {/* Feedback Alerts */}
       {errorMsg && (
-        <div className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-700 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300">
-          <AlertCircle className="h-4 w-4 shrink-0" />
+        <div className="flex items-center gap-2 rounded-2xl border border-red-400/35 bg-red-500/15 p-4 text-xs font-medium text-red-200">
+          <AlertCircle className="h-4 w-4 shrink-0 text-red-300" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       {draftNotice && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+        <div className="flex items-center gap-2 rounded-2xl border border-emerald-400/30 bg-emerald-500/15 p-3 text-xs font-semibold text-emerald-200">
+          <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" />
           <span>{draftNotice}</span>
         </div>
       )}
@@ -343,24 +343,24 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
             return (
               <div
                 key={q.id}
-                className={`rounded-[28px] border p-6 sm:p-7 transition-colors ${
+                className={`rounded-3xl border p-6 sm:p-7 transition-colors bg-[#0F1B33]/85 backdrop-blur-xl ${
                   selected
-                    ? "border-stone-950/40 bg-white shadow-xs dark:border-stone-700 dark:bg-stone-900"
-                    : "border-stone-200/90 bg-white shadow-xs dark:border-stone-800 dark:bg-stone-900"
+                    ? "border-[#93C5FD]/45 shadow-lg"
+                    : "border-white/14 shadow-md"
                 }`}
               >
                 <div className="flex items-start gap-3.5">
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black transition-colors ${
                       selected
-                        ? "bg-[#0B1220] text-white dark:bg-white dark:text-[#0B1220]"
-                        : "bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300"
+                        ? "bg-[#EFF6FF] text-[#09111F]"
+                        : "bg-white/10 text-white/80"
                     }`}
                   >
                     {q.orderNum}
                   </span>
                   <div className="flex-1">
-                    <p className="text-sm font-bold text-stone-950 dark:text-white leading-relaxed">
+                    <p className="text-sm font-bold text-white leading-relaxed">
                       {q.questionText}
                     </p>
 
@@ -374,8 +374,8 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
                             onClick={() => handleSelectOption(q.id, opt.value, opt.score)}
                             className={`flex flex-row sm:flex-col items-center justify-between sm:justify-center rounded-2xl px-4 py-2.5 sm:p-3 text-left sm:text-center text-xs font-medium border transition-colors cursor-pointer ${
                               isSelected
-                                ? "border-[#0640E5] bg-[#0640E5] text-white font-bold"
-                                : "border-stone-200 bg-stone-50/70 text-stone-700 hover:border-stone-900 hover:bg-white dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
+                                ? "border-[#93C5FD] bg-[#0640E5] text-white font-bold shadow-md"
+                                : "border-white/14 bg-white/5 text-white/75 hover:border-white/35 hover:bg-white/10 hover:text-white"
                             }`}
                           >
                             <span className="text-sm sm:text-base font-black sm:mb-0.5">
@@ -396,34 +396,34 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
         </div>
       ) : (
         /* Review Answers Screen before Submit */
-        <div className="rounded-[28px] border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 sm:p-8 shadow-xs space-y-5">
-          <div className="border-b border-stone-100 dark:border-stone-800 pb-4 flex items-center justify-between">
+        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 sm:p-8 shadow-xl space-y-5">
+          <div className="border-b border-white/10 pb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-black text-stone-950 dark:text-white">
+              <h2 className="text-lg font-bold text-white">
                 {t("Tinjau Jawaban Sebelum Pengolahan Hasil", "Review Your Answers Before Submitting")}
               </h2>
-              <p className="text-xs text-stone-500 mt-0.5">
+              <p className="text-xs text-white/60 mt-0.5">
                 {t("Pastikan seluruh pilihan sesuai sebelum sistem menghitung profil asesmen Anda.", "Confirm your selections before submitting for scoring.")}
               </p>
             </div>
-            <span className="text-xs font-mono font-bold text-emerald-600">
+            <span className="text-xs font-mono font-bold text-emerald-300">
               {answeredCount}/{questions.length} TERJAWAB
             </span>
           </div>
 
-          <div className="divide-y divide-stone-100 dark:divide-stone-800">
+          <div className="divide-y divide-white/10">
             {questions.map((q, idx) => {
               const ans = answers[q.id];
               const matchedOpt = q.options.find((o) => o.value === ans?.value);
               return (
                 <div key={q.id} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                   <div className="space-y-0.5">
-                    <span className="font-bold text-stone-900 dark:text-white">
+                    <span className="font-bold text-white">
                       {q.orderNum}. {q.questionText}
                     </span>
-                    <div className="text-stone-500">
+                    <div className="text-white/60">
                       Jawaban:{" "}
-                      <strong className="text-[#0640E5]">
+                      <strong className="text-[#93C5FD]">
                         {matchedOpt ? matchedOpt.label : ans?.value || "-"}
                       </strong>
                     </div>
@@ -431,7 +431,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
                   <button
                     type="button"
                     onClick={() => handleGoToPage(Math.floor(idx / QUESTIONS_PER_PAGE))}
-                    className="inline-flex items-center gap-1 self-start sm:self-center text-xs font-bold text-[#0B1220] hover:text-[#0640E5] cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 self-start sm:self-center text-xs font-bold text-[#93C5FD] hover:text-white cursor-pointer shrink-0"
                   >
                     <Pencil className="h-3 w-3" /> Edit
                   </button>
@@ -443,13 +443,13 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
       )}
 
       {/* Footer Navigation & Submit Controls */}
-      <div className="pt-6 border-t border-stone-200/90 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+      <div className="pt-6 border-t border-white/12 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           {!reviewMode && currentPage > 0 && (
             <button
               type="button"
               onClick={() => handleGoToPage(currentPage - 1)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 dark:border-stone-700 px-5 py-2.5 text-xs font-bold text-stone-700 dark:text-stone-200 hover:bg-stone-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-5 py-2.5 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> {t("Sebelumnya", "Previous")}
             </button>
@@ -458,7 +458,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
             <button
               type="button"
               onClick={() => setReviewMode(false)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 dark:border-stone-700 px-5 py-2.5 text-xs font-bold text-stone-700 dark:text-stone-200 hover:bg-stone-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-5 py-2.5 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> {t("Kembali ke Kuesioner", "Back to Questions")}
             </button>
@@ -468,9 +468,9 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
               type="button"
               onClick={() => persistDraft(false)}
               disabled={savingDraft}
-              className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 dark:border-stone-700 px-4 py-2.5 text-xs font-bold text-stone-700 dark:text-stone-200 hover:bg-stone-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer transition-colors"
             >
-              <Save className="h-3.5 w-3.5 text-[#0640E5]" />
+              <Save className="h-3.5 w-3.5 text-[#93C5FD]" />
               <span>{savingDraft ? t("Menyimpan...", "Saving...") : t("Simpan Progres", "Save Draft")}</span>
             </button>
           )}
@@ -481,7 +481,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
             <button
               type="button"
               onClick={() => handleGoToPage(currentPage + 1)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0B1220] hover:bg-[#1F2937] px-6 py-3 text-xs font-bold text-white cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-6 py-3 text-xs font-semibold text-[#09111F] cursor-pointer transition-colors"
             >
               <span>{t("Halaman Berikutnya", "Next Page")}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -490,7 +490,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
             <button
               type="button"
               onClick={handleEnterReview}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0640E5] hover:bg-[#1E40AF] px-7 py-3 text-xs font-bold text-white cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-7 py-3 text-xs font-semibold text-[#09111F] cursor-pointer transition-colors"
             >
               <Eye className="h-4 w-4" />
               <span>{t("Tinjau Jawaban", "Review Answers")}</span>
@@ -501,7 +501,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
               type="button"
               onClick={handleSubmit}
               disabled={submitting || answeredCount < questions.length}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0640E5] px-8 py-3 text-xs font-bold text-white hover:bg-[#1E40AF] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] px-8 py-3 text-xs font-semibold text-[#09111F] hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <span>
                 {submitting

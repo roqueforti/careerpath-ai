@@ -189,7 +189,7 @@ class _MentoringScreenState extends State<MentoringScreen> {
                                           style: const TextStyle(fontWeight: FontWeight.w700),
                                         ),
                                         const SizedBox(height: 4),
-                                        Text(req.topic, style: const TextStyle(fontSize: 13, color: AppColors.royalCobalt)),
+                                        Text(req.topic, style: const TextStyle(fontSize: 13, color: AppColors.skyAccent)),
                                         Text(req.message, style: const TextStyle(fontSize: 12.5)),
                                         if (req.status == 'PENDING') ...[
                                           const SizedBox(height: 10),
@@ -281,7 +281,7 @@ class _MentoringScreenState extends State<MentoringScreen> {
                                               ),
                                               Text(
                                                 m.stakeholderType,
-                                                style: const TextStyle(fontSize: 11, color: AppColors.royalCobalt, fontWeight: FontWeight.w600),
+                                                style: const TextStyle(fontSize: 11, color: AppColors.skyAccent, fontWeight: FontWeight.w600),
                                               ),
                                             ],
                                           ),
