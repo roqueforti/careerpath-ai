@@ -19,7 +19,7 @@ export default async function HomePage() {
   const isAuthenticated = Boolean(currentUser);
 
   return (
-    <div className="min-h-screen bg-white text-[#0B1220] font-sans selection:bg-[#0640E5] selection:text-white">
+    <div className="min-h-screen bg-[#09111F] text-white font-sans selection:bg-[#0640E5] selection:text-white">
       <OnePageScrollStage
         stats={landingData.stats}
         featuredOccupations={landingData.featuredOccupations}

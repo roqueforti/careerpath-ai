@@ -234,7 +234,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <div
         className={`min-h-screen w-full max-w-full overflow-x-clip flex flex-col font-sans antialiased ${
-          isDarkLanding ? "bg-[#081C54] text-white" : "bg-white text-[#0B1220]"
+          isDarkLanding ? "bg-[#09111F] text-white" : "bg-white text-[#0B1220]"
         }`}
       >
         <a

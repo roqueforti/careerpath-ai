@@ -77,7 +77,7 @@ export function RotatingDialReticle({
   const isCobalt = variant === "cobalt";
 
   return (
-    <div className="relative mx-auto flex h-56 w-56 sm:h-64 sm:w-64 items-center justify-center select-none">
+    <div className="relative mx-auto flex h-60 w-60 sm:h-64 sm:w-64 items-center justify-center select-none">
       <svg
         className="absolute inset-0 h-full w-full"
         viewBox="0 0 320 320"
@@ -137,9 +137,9 @@ export function RotatingDialReticle({
 
       <div
         key={activeIndex}
-        className={`animate-stageSwitch relative z-10 flex h-36 w-36 sm:h-44 sm:w-44 flex-col items-center justify-center rounded-full p-4 text-center ${
+        className={`animate-stageSwitch relative z-10 flex h-40 w-40 sm:h-44 sm:w-44 flex-col items-center justify-center rounded-full p-4 text-center ${
           isCobalt
-            ? "bg-[#081C54]/90 border border-white/25 text-white shadow-[0_14px_38px_rgba(8,28,84,0.45)]"
+            ? "bg-[#09111F]/90 border border-white/25 text-white shadow-[0_18px_44px_rgba(9,17,31,0.55)]"
             : "bg-white border border-[#E2E8F0] text-[#0B1220] shadow-[0_14px_38px_rgba(6,64,229,0.14)]"
         }`}
       >
