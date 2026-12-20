@@ -21,6 +21,7 @@ import {
   RotatingDialReticle,
   usePinnedScrollProgress,
 } from "@/components/landing/ScrollChoreography";
+import { HeroKineticVisual } from "@/components/landing/HeroKineticVisual";
 
 const CHAPTER_STOPS = [
   { id: "home", target: 0.0, code: "01", labelId: "Pengantar", labelEn: "Intro" },
@@ -352,19 +353,7 @@ export function OnePageScrollStage({
                   transform: `translateY(${Math.round(ch1Local * 18)}px) scale(${1 - ch1Local * 0.03})`,
                 }}
               >
-                <div className="rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] p-3 shadow-[0_18px_42px_rgba(6,64,229,0.12)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/careerpath-hero-loop.gif"
-                    alt={t(
-                      "Animasi alur kematangan karier CareerPath L1 sampai L4 dengan profil RIASEC dan Skill Passport",
-                      "Looping CareerPath L1 to L4 career maturity visualization with RIASEC profile and Skill Passport"
-                    )}
-                    width={1000}
-                    height={670}
-                    className="w-full h-auto block rounded-xl border border-[#CBD5E1] bg-white"
-                  />
-                </div>
+                <HeroKineticVisual />
               </div>
             </div>
 
@@ -952,16 +941,7 @@ export function OnePageScrollStage({
               <span>{t("Asesmen minat", "Assessments")}</span>
             </Link>
           </div>
-          <div className="rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] p-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/careerpath-hero-loop.gif"
-              alt="CareerPath L1 to L4 animation"
-              width={1000}
-              height={670}
-              className="w-full h-auto block rounded-lg bg-white"
-            />
-          </div>
+          <HeroKineticVisual />
         </section>
 
         <section className="bg-[#0640E5] text-white px-5 py-12 text-center space-y-4">
