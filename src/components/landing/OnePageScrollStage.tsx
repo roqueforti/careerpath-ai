@@ -341,7 +341,7 @@ export function OnePageScrollStage({
       {/* ===================================================================== */}
       {/* DESKTOP (lg+): CINEMA EDITORIAL 1-PAGE SCROLLYTELLING STAGE            */}
       {/* ===================================================================== */}
-      <div ref={stageRef} className="hidden lg:block relative h-[560vh]">
+      <div id="landing-stage" ref={stageRef} className="hidden lg:block relative h-[560vh]">
         <div id="ch-orbit" className="absolute top-[21%] h-px w-px pointer-events-none" aria-hidden="true" />
         <div id="ch-pipeline" className="absolute top-[40%] h-px w-px pointer-events-none" aria-hidden="true" />
         <div id="ch-dial" className="absolute top-[60%] h-px w-px pointer-events-none" aria-hidden="true" />

@@ -65,12 +65,65 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     }>
   >([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [activeChapter, setActiveChapter] = useState(0);
 
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setPublicMobileMenuOpen(false);
     setMobileSidebarOpen(false);
+  }
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    let rafId = 0;
+    const compute = () => {
+      rafId = 0;
+      const el = document.getElementById("landing-stage");
+      if (!el || el.offsetHeight <= 0) return;
+      const rect = el.getBoundingClientRect();
+      const totalScrollable = Math.max(1, el.offsetHeight - window.innerHeight);
+      const raw = Math.min(1, Math.max(0, -rect.top / totalScrollable));
+      const next =
+        raw < 0.165
+          ? 0
+          : raw < 0.35
+          ? 1
+          : raw < 0.54
+          ? 2
+          : raw < 0.735
+          ? 3
+          : raw < 0.89
+          ? 4
+          : 5;
+      setActiveChapter(next);
+    };
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(compute);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pathname]);
+
+  function handleSectionJump(e: React.MouseEvent, targetFraction: number) {
+    if (pathname !== "/") return;
+    const el = document.getElementById("landing-stage");
+    if (el && el.offsetHeight > 0) {
+      e.preventDefault();
+      const rect = el.getBoundingClientRect();
+      const topOnDoc = rect.top + window.scrollY;
+      const totalScrollable = Math.max(1, el.offsetHeight - window.innerHeight);
+      window.scrollTo({
+        top: topOnDoc + targetFraction * totalScrollable,
+        behavior: "smooth",
+      });
+    }
   }
 
   useEffect(() => {
@@ -258,6 +311,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           >
             <Link
               href="/#home"
+              onClick={(e) => handleSectionJump(e, 0)}
               className="flex items-center gap-2.5 shrink-0"
             >
               <div
@@ -279,33 +333,60 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
 
             <nav
-              className={`hidden lg:flex items-center gap-7 text-xs font-medium ${
-                isDarkLanding ? "text-white/90" : "text-[#334155]"
+              className={`hidden lg:flex items-center gap-5 text-xs font-medium ${
+                isDarkLanding ? "text-white/75" : "text-[#334155]"
               }`}
               aria-label={t("Navigasi Utama", "Primary Navigation")}
             >
-              <Link
-                href="/#ch-orbit"
-                className={`py-1 transition-colors ${isDarkLanding ? "hover:text-white" : "hover:text-[#0640E5]"}`}
-              >
-                {t("Misi", "Mission")}
-              </Link>
-              <Link
-                href="/#ch-pipeline"
-                className={`py-1 transition-colors ${isDarkLanding ? "hover:text-white" : "hover:text-[#0640E5]"}`}
-              >
-                {t("Modul", "Modules")}
-              </Link>
-              <Link
-                href="/#ch-dial"
-                className={`py-1 transition-colors ${isDarkLanding ? "hover:text-white" : "hover:text-[#0640E5]"}`}
-              >
-                {t("Tahap L1-L4", "Maturity")}
-              </Link>
+              {[
+                { chapter: 0, href: "/#home", target: 0.0, label: t("Beranda", "Intro") },
+                { chapter: 1, href: "/#ch-orbit", target: 0.21, label: t("Misi", "Mission") },
+                { chapter: 2, href: "/#ch-pipeline", target: 0.41, label: t("Modul", "Modules") },
+                { chapter: 3, href: "/#ch-dial", target: 0.62, label: t("Tahap L1-L4", "Maturity") },
+                { chapter: 4, href: "/#ch-ecosystem", target: 0.79, label: t("Ekosistem", "Ecosystem") },
+                { chapter: 5, href: "/#ch-closing", target: 0.94, label: t("Mulai", "Start") },
+              ].map((sec) => {
+                const isSecActive = isDarkLanding && activeChapter === sec.chapter;
+                return (
+                  <Link
+                    key={sec.href}
+                    href={sec.href}
+                    onClick={(e) => handleSectionJump(e, sec.target)}
+                    aria-current={isSecActive ? "location" : undefined}
+                    className={`relative py-1.5 inline-flex items-center gap-1.5 transition-colors ${
+                      isDarkLanding
+                        ? isSecActive
+                          ? "text-white font-semibold"
+                          : "text-white/65 hover:text-white"
+                        : "hover:text-[#0640E5]"
+                    }`}
+                  >
+                    {isSecActive && (
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-[#FDE68A]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>{sec.label}</span>
+                    {isSecActive && (
+                      <span
+                        className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#FDE68A]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </Link>
+                );
+              })}
+
+              <span
+                className={`h-3.5 w-px ${isDarkLanding ? "bg-white/20" : "bg-[#CBD5E1]"}`}
+                aria-hidden="true"
+              />
+
               <Link
                 href={guardProtectedHref("/career-map", Boolean(currentUser))}
-                className={`py-1 inline-flex items-center gap-1.5 transition-colors ${
-                  isDarkLanding ? "hover:text-white" : "hover:text-[#0640E5]"
+                className={`py-1.5 inline-flex items-center gap-1.5 transition-colors ${
+                  isDarkLanding ? "text-white/75 hover:text-white" : "hover:text-[#0640E5]"
                 }`}
               >
                 {!currentUser && (
@@ -316,12 +397,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   />
                 )}
                 <span>{t("Peta Okupasi", "Occupations")}</span>
-              </Link>
-              <Link
-                href="/#ch-ecosystem"
-                className={`py-1 transition-colors ${isDarkLanding ? "hover:text-white" : "hover:text-[#0640E5]"}`}
-              >
-                {t("Ekosistem", "Ecosystem")}
               </Link>
             </nav>
 
