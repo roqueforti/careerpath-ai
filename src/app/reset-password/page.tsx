@@ -101,25 +101,25 @@ function ResetPasswordContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-10 sm:py-16 px-4 text-[#0F172A]">
+    <div className="min-h-screen bg-[#F5F7FA] py-10 sm:py-16 px-4 text-[#111827]">
       <div className="mx-auto max-w-lg space-y-6">
         <Link
           href="/login"
-          className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:border-[#1D4ED8] transition-colors"
+          className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold text-[#111827] hover:border-[#115E3F] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{t("Kembali ke Login", "Back to Login")}</span>
         </Link>
 
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-7 sm:p-9 space-y-6">
+        <div className="rounded-2xl border border-[#E5E8EF] bg-white p-7 sm:p-9 space-y-6">
           <div className="space-y-2">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1E40AF]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ECF5F0] text-[#0E4D34]">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h1 className="text-2xl font-extrabold text-[#0F172A] tracking-tight">
+            <h1 className="text-2xl font-extrabold text-[#111827] tracking-tight">
               {t("Atur Ulang Kata Sandi", "Reset Password")}
             </h1>
-            <p className="text-xs sm:text-sm text-[#475569]">
+            <p className="text-xs sm:text-sm text-[#4B5565]">
               {t(
                 "Gunakan kombinasi minimal 8 karakter yang terdiri dari huruf dan angka.",
                 "Use at least 8 characters combining letters and numbers."
@@ -129,8 +129,8 @@ function ResetPasswordContent() {
 
           {checkingToken ? (
             <div className="py-8 text-center space-y-3">
-              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#1D4ED8]" />
-              <p className="text-xs font-medium text-[#475569]">
+              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#115E3F]" />
+              <p className="text-xs font-medium text-[#4B5565]">
                 {t("Memvalidasi tautan keamanan...", "Validating security token...")}
               </p>
             </div>
@@ -142,7 +142,7 @@ function ResetPasswordContent() {
               </div>
               <Link
                 href="/forgot-password"
-                className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-[#1D4ED8] hover:bg-[#1E40AF] py-3 text-xs font-bold text-white"
+                className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-[#115E3F] hover:bg-[#0E4D34] py-3 text-xs font-bold text-white"
               >
                 <span>{t("Minta Tautan Reset Baru", "Request New Reset Link")}</span>
               </Link>
@@ -160,7 +160,7 @@ function ResetPasswordContent() {
               </div>
               <Link
                 href="/login?reset=success"
-                className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-[#C2410C] hover:bg-[#9A3412] py-3 text-xs font-bold text-white"
+                className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-[#115E3F] hover:bg-[#0D4A31] py-3 text-xs font-bold text-white"
               >
                 <span>{t("Masuk Sekarang", "Sign In Now")}</span>
               </Link>
@@ -175,11 +175,11 @@ function ResetPasswordContent() {
               )}
 
               <div>
-                <label htmlFor="reset-password" className="block text-xs font-bold text-[#0F172A] mb-1.5">
+                <label htmlFor="reset-password" className="block text-xs font-bold text-[#111827] mb-1.5">
                   {t("Kata Sandi Baru", "New Password")}
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-3.5 h-4 w-4 text-[#475569]" aria-hidden="true" />
+                  <Lock className="absolute left-4 top-3.5 h-4 w-4 text-[#4B5565]" aria-hidden="true" />
                   <input
                     id="reset-password"
                     type={showPassword ? "text" : "password"}
@@ -188,13 +188,13 @@ function ResetPasswordContent() {
                     placeholder="Minimal 8 karakter (huruf & angka)"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F8FAFC] py-2.5 pl-11 pr-11 text-xs text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F7FA] py-2.5 pl-11 pr-11 text-xs text-[#111827] placeholder:text-[#4B5565] focus:border-[#115E3F] focus:bg-white transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-                    className="absolute right-3 top-2 p-1.5 rounded-lg text-[#475569] hover:text-[#0F172A] cursor-pointer"
+                    className="absolute right-3 top-2 p-1.5 rounded-lg text-[#4B5565] hover:text-[#111827] cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
                   </button>
@@ -202,11 +202,11 @@ function ResetPasswordContent() {
               </div>
 
               <div>
-                <label htmlFor="reset-confirm-password" className="block text-xs font-bold text-[#0F172A] mb-1.5">
+                <label htmlFor="reset-confirm-password" className="block text-xs font-bold text-[#111827] mb-1.5">
                   {t("Konfirmasi Kata Sandi Baru", "Confirm New Password")}
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-3.5 h-4 w-4 text-[#475569]" aria-hidden="true" />
+                  <Lock className="absolute left-4 top-3.5 h-4 w-4 text-[#4B5565]" aria-hidden="true" />
                   <input
                     id="reset-confirm-password"
                     type={showPassword ? "text" : "password"}
@@ -214,7 +214,7 @@ function ResetPasswordContent() {
                     placeholder="Ulangi kata sandi baru"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F8FAFC] py-2.5 pl-11 pr-4 text-xs text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F7FA] py-2.5 pl-11 pr-4 text-xs text-[#111827] placeholder:text-[#4B5565] focus:border-[#115E3F] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -222,7 +222,7 @@ function ResetPasswordContent() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C2410C] hover:bg-[#9A3412] py-3 text-xs font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#115E3F] hover:bg-[#0D4A31] py-3 text-xs font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <span>
                   {submitting

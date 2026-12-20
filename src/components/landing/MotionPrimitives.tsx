@@ -73,7 +73,7 @@ export function useInViewOnce(threshold = 0.08): [React.RefObject<HTMLDivElement
 export function AnimatedBarFill({
   widthClass,
   delayMs = 0,
-  barClass = "bg-[#1D4ED8]",
+  barClass = "bg-[#115E3F]",
 }: {
   widthClass: string;
   delayMs?: number;
@@ -82,7 +82,7 @@ export function AnimatedBarFill({
   const [ref, visible] = useInViewOnce(0.1);
 
   return (
-    <div ref={ref} className="h-2 rounded-full bg-[#EFF6FF] overflow-hidden">
+    <div ref={ref} className="h-2 rounded-full bg-[#ECF5F0] overflow-hidden">
       <div
         style={{
           transitionDelay: `${delayMs}ms`,

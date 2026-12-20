@@ -64,7 +64,7 @@ export function StatementQuoteMotif() {
       aria-hidden="true"
     >
       <svg
-        className="absolute right-6 sm:right-16 top-1/2 -translate-y-1/2 h-32 w-40 text-[#C2410C]"
+        className="absolute right-6 sm:right-16 top-1/2 -translate-y-1/2 h-32 w-40 text-[#B45309]"
         viewBox="0 0 160 120"
         fill="none"
       >
@@ -88,7 +88,7 @@ export function FiveStageCycleMotif() {
       aria-hidden="true"
     >
       <svg
-        className="absolute -right-8 top-4 h-72 w-72 text-[#1D4ED8]"
+        className="absolute -right-8 top-4 h-72 w-72 text-[#115E3F]"
         viewBox="0 0 280 280"
         fill="none"
       >
@@ -100,14 +100,14 @@ export function FiveStageCycleMotif() {
         />
         <polygon
           points="140,62 214,116 186,204 94,204 66,116"
-          stroke="#C2410C"
+          stroke="#B45309"
           strokeOpacity="0.1"
           strokeWidth="1.5"
           strokeDasharray="4 6"
         />
         <circle cx="140" cy="24" r="4" fill="currentColor" fillOpacity="0.16" />
         <circle cx="250" cy="104" r="4" fill="currentColor" fillOpacity="0.16" />
-        <circle cx="208" cy="234" r="4" fill="#C2410C" fillOpacity="0.2" />
+        <circle cx="208" cy="234" r="4" fill="#B45309" fillOpacity="0.2" />
         <circle cx="72" cy="234" r="4" fill="currentColor" fillOpacity="0.16" />
         <circle cx="30" cy="104" r="4" fill="currentColor" fillOpacity="0.16" />
       </svg>
@@ -125,7 +125,7 @@ export function MaturityStepsMotif() {
       aria-hidden="true"
     >
       <svg
-        className="absolute right-0 bottom-0 h-56 w-[480px] text-[#1D4ED8]"
+        className="absolute right-0 bottom-0 h-56 w-[480px] text-[#115E3F]"
         viewBox="0 0 480 220"
         fill="none"
       >
@@ -137,7 +137,7 @@ export function MaturityStepsMotif() {
         />
         <path
           d="M55 186 H145 V139 H255 V91 H370 V43 H465"
-          stroke="#C2410C"
+          stroke="#B45309"
           strokeOpacity="0.13"
           strokeWidth="1.5"
           strokeDasharray="5 5"
@@ -156,10 +156,10 @@ export function InstitutionArchitecturalMotif() {
       className="pointer-events-none absolute right-0 top-0 bottom-0 w-56 overflow-hidden select-none"
       aria-hidden="true"
     >
-      <svg className="h-full w-full text-[#1D4ED8]" viewBox="0 0 220 160" fill="none">
+      <svg className="h-full w-full text-[#115E3F]" viewBox="0 0 220 160" fill="none">
         <rect x="88" y="34" width="28" height="116" rx="4" stroke="currentColor" strokeOpacity="0.14" strokeWidth="1.5" />
         <rect x="126" y="18" width="32" height="132" rx="4" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1.5" />
-        <rect x="168" y="52" width="26" height="98" rx="4" stroke="#C2410C" strokeOpacity="0.2" strokeWidth="1.5" />
+        <rect x="168" y="52" width="26" height="98" rx="4" stroke="#B45309" strokeOpacity="0.2" strokeWidth="1.5" />
         <line x1="74" y1="150" x2="206" y2="150" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1.5" />
       </svg>
     </div>
@@ -205,11 +205,11 @@ export function DashboardStageBarsMotif() {
       className="pointer-events-none absolute right-5 bottom-0 overflow-hidden select-none hidden sm:block"
       aria-hidden="true"
     >
-      <svg className="h-24 w-40 text-[#1D4ED8]" viewBox="0 0 160 96" fill="none">
+      <svg className="h-24 w-40 text-[#115E3F]" viewBox="0 0 160 96" fill="none">
         <rect x="20" y="64" width="22" height="32" rx="4" fill="currentColor" fillOpacity="0.07" />
         <rect x="52" y="48" width="22" height="48" rx="4" fill="currentColor" fillOpacity="0.09" />
         <rect x="84" y="32" width="22" height="64" rx="4" fill="currentColor" fillOpacity="0.11" />
-        <rect x="116" y="14" width="22" height="82" rx="4" fill="#C2410C" fillOpacity="0.14" />
+        <rect x="116" y="14" width="22" height="82" rx="4" fill="#B45309" fillOpacity="0.14" />
       </svg>
     </div>
   );

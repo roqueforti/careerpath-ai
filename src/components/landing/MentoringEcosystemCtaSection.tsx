@@ -2,13 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { Bot, CheckCircle2, FileCheck, Lock, MessageSquare, UserCheck } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
-import {
-  ClosingElevationMotif,
-  InstitutionArchitecturalMotif,
-} from "@/components/landing/CareerMotifs";
 
 export function MentoringEcosystemCtaSection({
   isAuthenticated = false,
@@ -17,182 +13,160 @@ export function MentoringEcosystemCtaSection({
 }) {
   const { t } = useLanguage();
 
-  const mentoringItems = [
-    {
-      icon: Bot,
-      title: "AI Career Mentor",
-      desc: t(
-        "Membaca profil jenjang, skor RIASEC, serta rencana IDP Anda untuk memberi refleksi karier kontekstual.",
-        "Reads your education stage, RIASEC profile, and IDP actions to deliver profile-grounded advice."
-      ),
-    },
-    {
-      icon: UserCheck,
-      title: "Human Mentor",
-      desc: t(
-        "Guru BK, dosen pembimbing, dan praktisi alumni memegang validasi keputusan serta kelayakan portofolio.",
-        "School counselors, faculty advisors, and industry practitioners hold final review and validation."
-      ),
-    },
-    {
-      icon: MessageSquare,
-      title: t("Interaksi Asinkron", "Asynchronous Workflow"),
-      desc: t(
-        "Utas diskusi topik, tugas berbatas tenggat, dan umpan balik tertulis berjalan rapi tanpa jadwal sinkron wajib.",
-        "Topic threads, due-dated mentoring tasks, and written reviews without scheduling bottlenecks."
-      ),
-    },
-    {
-      icon: FileCheck,
-      title: t("Luaran Nyata", "Concrete Outputs"),
-      desc: t(
-        "Menghasilkan analisis gap, rencana IDP terukur, dan Digital Skill Passport yang siap digunakan di MATCH.",
-        "Produces concrete skill-gap maps, tracked IDPs, and Skill Passports consumed by MATCH."
-      ),
-    },
-  ];
-
   const stakeholders = [
     {
-      role: t("Siswa & Mahasiswa", "Students"),
+      role: t("Siswa dan Mahasiswa", "Students and Undergraduates"),
       desc: t(
-        "Pelajar SMP/MTs, SMA/SMK/MA, hingga mahasiswa akhir membangun arah studi dan bukti keterampilan terukur.",
-        "Secondary and university learners building evidence-based study choices and skill records."
+        "Menyelesaikan asesmen minat, membandingkan okupasi O*NET, menjalankan rencana IDP, dan menyusun Skill Passport.",
+        "Complete interest assessments, compare O*NET occupations, track IDP milestones, and build Skill Passports."
       ),
       href: "/register",
-      linkText: t("Daftar Peserta", "Register as Student"),
+      linkText: t("Buat akun belajar", "Create student account"),
     },
     {
-      role: t("Sekolah & Perguruan Tinggi", "Schools & Universities"),
+      role: t("Guru BK dan Dosen Pembimbing", "Counselors and Faculty Advisors"),
       desc: t(
-        "Memantau distribusi kematangan L1-L4 lintas angkatan serta peta kesenjangan kompetensi institusi.",
-        "Monitor cross-cohort L1-L4 readiness distributions and institution-wide competency gaps."
+        "Meninjau catatan bimbingan, memberi umpan balik asinkron pada dokumen dan video, serta memantau progres mahasiswa binaan.",
+        "Review advising records, leave asynchronous feedback on documents and videos, and monitor mentee readiness."
+      ),
+      href: "/mentoring",
+      linkText: t("Buka portal mentor", "Open mentor portal"),
+    },
+    {
+      role: t("Alumni dan Praktisi Industri", "Alumni and Industry Mentors"),
+      desc: t(
+        "Membagikan tinjauan standar lapangan dan memverifikasi bukti proyek nyata di dalam Skill Passport peserta.",
+        "Provide field reviews and verify submitted project artifacts inside learner Skill Passports."
+      ),
+      href: "/mentoring",
+      linkText: t("Dampingi talenta", "Review mentee artifacts"),
+    },
+    {
+      role: t("Pusat Karier Sekolah dan Kampus", "School and University Career Centers"),
+      desc: t(
+        "Memantau sebaran kematangan karier L1 sampai L4 lintas angkatan beserta kesenjangan keterampilan utama secara agregat.",
+        "Monitor cross-cohort L1 to L4 career maturity distribution and aggregated skill gaps across cohorts."
       ),
       href: "/institution",
-      linkText: t("Portal Institusi", "Institution Portal"),
-    },
-    {
-      role: t("Guru BK & Dosen", "Teachers & Lecturers"),
-      desc: t(
-        "Memberi umpan balik terstruktur, menetapkan penugasan bimbingan, dan mengevaluasi progres IDP.",
-        "Deliver structured feedback, assign mentoring tasks, and evaluate student IDP completion."
-      ),
-      href: "/mentoring",
-      linkText: t("Ruang Bimbingan", "Mentoring Desk"),
-    },
-    {
-      role: t("Alumni & Praktisi Industri", "Alumni & Industry Mentors"),
-      desc: t(
-        "Berbagi perspektif lapangan dan memeriksa kesiapan artefak karya di Skill Passport peserta.",
-        "Share industry insight and validate portfolio evidence inside student Skill Passports."
-      ),
-      href: "/mentoring",
-      linkText: t("Dampingi Talenta", "Mentor Talents"),
-    },
-    {
-      role: t("Mitra Industri & Rekrutmen", "Industry & HR Partners"),
-      desc: t(
-        "Menghubungkan peluang magang, beasiswa, dan kerja dengan kandidat membawa bukti terverifikasi.",
-        "Connect internships, scholarships, and roles to candidates carrying verified skill proof."
-      ),
-      href: "/opportunities",
-      linkText: t("Katalog Peluang", "Explore Opportunities"),
+      linkText: t("Portal analitik institusi", "Institution analytics"),
     },
   ];
 
   return (
     <>
-      <section id="ai-mentoring" className="bg-white border-b border-[#E2E8F0] py-14 sm:py-18 scroll-mt-16">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <section id="mentoring" className="bg-white py-14 sm:py-20 border-b border-[#E5E8EF] scroll-mt-16">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
-                <h2 className="text-2xl sm:text-4xl font-bold text-[#0F172A] tracking-tight leading-tight">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-[#111827] tracking-tight">
                   {t(
-                    "Refleksi AI setiap saat, validasi akhir di tangan mentor manusia.",
-                    "Context-aware AI guidance, validated by human mentors."
+                    "Refleksi AI yang terikat konteks profil, dilanjutkan verifikasi mentor manusia",
+                    "Profile-grounded AI guidance verified by human advisors"
                   )}
                 </h2>
-                <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+                <p className="text-sm text-[#4B5565] leading-relaxed">
                   {t(
-                    "Asisten AI membaca profil belajar Anda secara privat, lalu meneruskan tindak lanjutnya kepada pembimbing resmi untuk ulasan tugas dan portofolio.",
-                    "The AI mentor reads your profile privately and hands off substantive milestones to authorized human advisors."
+                    "AI Career Mentor hanya membaca rekaman yang Anda miliki dan tidak mengarang pencapaian palsu. Pengesahan akhir bukti kompetensi tetap berada di tangan guru BK, dosen, atau praktisi.",
+                    "AI Career Mentor reads strictly from your authorized profile records without fabricating achievements, while final artifact validation remains with authorized human advisors."
                   )}
                 </p>
               </div>
 
-              <div className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
-                {mentoringItems.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div key={item.title} className="py-3.5 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-1.5 sm:gap-4 items-start">
-                      <div className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#EFF6FF] text-[#1E40AF]">
-                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                        </span>
-                        <span>{item.title}</span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{item.desc}</p>
-                    </div>
-                  );
-                })}
+              <div className="divide-y divide-[#E5E8EF] border-y border-[#E5E8EF] text-sm">
+                <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4">
+                  <span className="font-semibold text-[#111827]">
+                    {t("Konteks privat", "Private profile context")}
+                  </span>
+                  <span className="text-[#4B5565]">
+                    {t(
+                      "Mengambil skor RIASEC, target karier, status IDP, dan isi portofolio sesuai hak akses pemilik akun.",
+                      "Retrieves your RIASEC scores, target career, IDP state, and portfolio under owner authorization."
+                    )}
+                  </span>
+                </div>
+                <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4">
+                  <span className="font-semibold text-[#111827]">
+                    {t("Latihan & ulasan CV", "Interview & CV feedback")}
+                  </span>
+                  <span className="text-[#4B5565]">
+                    {t(
+                      "Simulasi wawancara terstruktur dan evaluasi CV yang ditautkan ke celah keahlian di modul Develop.",
+                      "Structured interview practice and CV critique tied directly to skill gaps in Develop."
+                    )}
+                  </span>
+                </div>
+                <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4">
+                  <span className="font-semibold text-[#111827]">
+                    {t("Bimbingan asinkron", "Asynchronous advising")}
+                  </span>
+                  <span className="text-[#4B5565]">
+                    {t(
+                      "Tanya jawab pesan, utas diskusi, pemberian tugas bertenggat, dan persetujuan bukti karya.",
+                      "Direct discussion threads, milestone tasks with deadlines, and artifact verification."
+                    )}
+                  </span>
+                </div>
               </div>
 
               <div className="flex flex-wrap gap-3">
                 <Link
                   href={guardProtectedHref("/ai-mentor", isAuthenticated)}
-                  className="min-h-[44px] inline-flex items-center gap-2 rounded-[10px] bg-[#1D4ED8] hover:bg-[#1E40AF] px-6 py-2.5 text-xs font-bold text-white transition-colors"
+                  className="h-10 inline-flex items-center gap-2 rounded-[8px] bg-[#115E3F] hover:bg-[#0D4A31] px-4 text-xs font-semibold text-white"
                 >
-                  {!isAuthenticated && <Lock className="h-3.5 w-3.5" />}
+                  {!isAuthenticated && <Lock className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />}
                   <span>{t("Buka AI Career Mentor", "Open AI Career Mentor")}</span>
                 </Link>
                 <Link
                   href={guardProtectedHref("/mentoring", isAuthenticated)}
-                  className="min-h-[44px] inline-flex items-center gap-2 rounded-[10px] border border-[#BFDBFE] bg-white hover:bg-[#F8FAFC] px-6 py-2.5 text-xs font-bold text-[#0F172A] transition-colors"
+                  className="h-10 inline-flex items-center gap-2 rounded-[8px] border border-[#CBD5E1] bg-white hover:bg-[#F5F7FA] px-4 text-xs font-semibold text-[#111827]"
                 >
-                  {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#1D4ED8]" />}
+                  {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#5B6472]" strokeWidth={1.5} aria-hidden="true" />}
                   <span>{t("Portal Human Mentoring", "Human Mentoring Portal")}</span>
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#1E40AF]">
-                    {t("Alur Handoff AI ke Mentor", "AI-to-Mentor Review Loop")}
+              <div className="rounded-xl bg-[#F5F7FA] border border-[#E5E8EF] p-5 sm:p-6 space-y-4">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-[#111827]">
+                    {t("Jejak handoff AI ke pembimbing", "AI-to-advisor handoff record")}
                   </span>
-                  <span className="rounded-md bg-[#ECFDF5] border border-[#A7F3D0] px-2 py-0.5 text-[11px] font-bold text-[#047857]">
+                  <span className="rounded-[6px] bg-[#ECF5F0] border border-[#A7F3D0] px-2 py-0.5 font-mono text-[11px] text-[#0E4D34]">
                     RBAC Guarded
                   </span>
                 </div>
 
                 <div className="space-y-3">
-                  <div className="rounded-xl bg-white border border-[#E2E8F0] p-4 space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-[#1D4ED8]">
-                      <span>01 · AI Context Retrieval</span>
-                      <span className="text-[#475569]">RIASEC + O*NET + IDP</span>
+                  <div className="rounded-[10px] bg-white border border-[#E5E8EF] p-4 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[#111827]">
+                        {t("01 Ringkasan AI berbasis konteks", "01 Context-grounded AI reflection")}
+                      </span>
+                      <span className="font-mono text-[11px] text-[#5B6472]">RIASEC + O*NET</span>
                     </div>
-                    <p className="text-xs text-[#0F172A] leading-relaxed">
+                    <p className="text-xs text-[#4B5565] leading-relaxed">
                       {t(
-                        "\"Berdasarkan profil Investigative dan target Analis Data, prioritaskan artefak SQL query pada IDP minggu ini.\"",
-                        "\"Based on your Investigative profile and Data Analyst target, prioritize SQL query artifacts in this week's IDP.\""
+                        "\"Berdasarkan profil Investigative dan target Data Engineer, selesaikan modul dasar SQL Query dan unggah repositori proyek ke Skill Passport.\"",
+                        "\"Based on your Investigative profile and Data Engineer target, complete the SQL Query milestone and attach the project repository to your Skill Passport.\""
                       )}
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-white border border-[#E2E8F0] p-4 space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-[#047857]">
-                      <span className="inline-flex items-center gap-1.5">
-                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>02 · Mentor Verification (Human-in-the-Loop)</span>
+                  <div className="rounded-[10px] bg-white border border-[#E5E8EF] p-4 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[#0E4D34]">
+                        {t("02 Tinjauan & persetujuan pembimbing", "02 Authorized advisor sign-off")}
                       </span>
-                      <span>{t("Terotorisasi", "Authorized")}</span>
+                      <span className="font-mono text-[11px] text-[#0E4D34]">
+                        {t("Terverifikasi", "Approved")}
+                      </span>
                     </div>
-                    <p className="text-xs text-[#475569] leading-relaxed">
+                    <p className="text-xs text-[#4B5565] leading-relaxed">
                       {t(
-                        "Dosen & praktisi memeriksa bukti proyek di Skill Passport sebelum skor kesiapan diperbarui ke MATCH.",
-                        "Advisors and practitioners review Skill Passport artifacts before readiness scores flow to MATCH."
+                        "Pembimbing memeriksa dokumen bukti proyek dan mengesahkan poin kompetensi untuk pemeringkatan di modul Match.",
+                        "Advisors inspect uploaded evidence files and approve competency credits used for opportunity ranking in Match."
                       )}
                     </p>
                   </div>
@@ -203,39 +177,13 @@ export function MentoringEcosystemCtaSection({
         </div>
       </section>
 
-      <section id="ecosystem" className="bg-[#F8FAFC] py-14 sm:py-18 scroll-mt-16">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="relative overflow-hidden rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <InstitutionArchitecturalMotif />
-            <div className="relative z-10 max-w-2xl space-y-1.5">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
-                {t(
-                  "Portal Analitik untuk Sekolah, Madrasah & Perguruan Tinggi",
-                  "Analytics Portal for Schools & University Career Centers"
-                )}
-              </h2>
-              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                {t(
-                  "Pantau distribusi kematangan L1-L4 lintas angkatan, progres IDP, serta penugasan pembimbing BK dan dosen dalam satu tempat.",
-                  "Track cross-cohort L1-L4 readiness, IDP progress, and counselor or faculty assignments in one portal."
-                )}
-              </p>
-            </div>
-            <Link
-              href={guardProtectedHref("/institution", isAuthenticated)}
-              className="relative z-10 shrink-0 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#EFF6FF] border border-[#BFDBFE] px-6 py-2.5 text-xs font-bold text-[#1E40AF] transition-colors"
-            >
-              {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#C2410C]" />}
-              <span>{t("Buka Portal Institusi", "Open Institution Portal")}</span>
-            </Link>
-          </div>
-
-          {/* Open Architectural Directory (No Skinny Columns, No Orphan Gaps) */}
+      <section id="ecosystem" className="bg-[#F5F7FA] py-14 sm:py-20 scroll-mt-16">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
           <div className="space-y-4">
-            <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
-              {t("Peran dalam Ekosistem CareerPath", "Stakeholder Roles in CareerPath")}
-            </h3>
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white divide-y divide-[#E2E8F0]">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#111827] tracking-tight">
+              {t("Peran pengguna dalam ekosistem", "User roles across the ecosystem")}
+            </h2>
+            <div className="rounded-xl border border-[#E5E8EF] bg-white divide-y divide-[#E5E8EF]">
               {stakeholders.map((item) => {
                 const target =
                   item.href === "/register"
@@ -246,20 +194,20 @@ export function MentoringEcosystemCtaSection({
                 return (
                   <div
                     key={item.role}
-                    className="p-5 sm:px-6 grid grid-cols-1 md:grid-cols-[240px_1fr_auto] gap-2 md:gap-6 items-start md:items-center"
+                    className="p-4 sm:px-6 grid grid-cols-1 md:grid-cols-[240px_1fr_auto] gap-2 md:gap-6 items-start md:items-center"
                   >
-                    <div className="text-sm sm:text-base font-bold text-[#0F172A]">{item.role}</div>
-                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{item.desc}</p>
+                    <div className="text-sm font-semibold text-[#111827]">{item.role}</div>
+                    <p className="text-xs sm:text-sm text-[#4B5565] leading-relaxed">{item.desc}</p>
                     <Link
                       href={target}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E40AF] hover:underline whitespace-nowrap pt-1 md:pt-0"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#115E3F] hover:underline whitespace-nowrap pt-1 md:pt-0"
                     >
                       {!isAuthenticated && item.href !== "/register" && (
-                        <Lock className="h-3 w-3 shrink-0 text-[#C2410C]" />
+                        <Lock className="h-3 w-3 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                       )}
                       <span>
                         {item.href === "/register" && isAuthenticated
-                          ? t("Buka Dashboard", "Open Dashboard")
+                          ? t("Buka dashboard", "Open dashboard")
                           : item.linkText}
                       </span>
                     </Link>
@@ -269,41 +217,40 @@ export function MentoringEcosystemCtaSection({
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl ruangguru-hero-bg p-8 sm:p-12 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <ClosingElevationMotif />
-            <div className="relative z-10 max-w-2xl space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                {t("Mulai petakan arah kariermu hari ini", "Start mapping your career pathway today")}
+          <div className="rounded-2xl bg-[#111827] p-8 sm:p-10 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-2xl space-y-2">
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
+                {t("Mulai susun portofolio karier terukur hari ini", "Start building a verifiable career dossier today")}
               </h2>
-              <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#D1D5DB] leading-relaxed">
                 {t(
-                  "Buat akun untuk menyelesaikan asesmen RIASEC, menelusuri standar O*NET & KBJI, menyusun IDP, dan membangun Skill Passport.",
-                  "Create an account to finish RIASEC testing, explore O*NET & KBJI pathways, manage your IDP, and build your Skill Passport."
+                  "Buat akun untuk menyelesaikan asesmen RIASEC, menelusuri katalog O*NET dan KBJI, menyusun IDP, dan mengunggah bukti karya.",
+                  "Create an account to complete RIASEC assessments, explore O*NET and KBJI pathways, plan an IDP, and verify portfolio evidence."
                 )}
               </p>
             </div>
 
-            <div className="relative z-10 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
               {isAuthenticated ? (
                 <Link
                   href="/dashboard"
-                  className="min-h-[46px] px-7 py-3 rounded-[10px] bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold text-sm transition-colors inline-flex items-center justify-center"
+                  className="h-10 px-5 rounded-[8px] bg-[#115E3F] hover:bg-[#0D4A31] text-white text-xs font-semibold inline-flex items-center"
                 >
-                  {t("Lanjut ke Dashboard", "Go to Dashboard")}
+                  {t("Lanjut ke dashboard", "Go to dashboard")}
                 </Link>
               ) : (
                 <>
                   <Link
                     href="/register"
-                    className="min-h-[46px] px-7 py-3 rounded-[10px] bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold text-sm transition-colors inline-flex items-center justify-center"
+                    className="h-10 px-5 rounded-[8px] bg-[#115E3F] hover:bg-[#0D4A31] text-white text-xs font-semibold inline-flex items-center"
                   >
-                    {t("Daftar Gratis", "Register Free")}
+                    {t("Daftar gratis", "Register free")}
                   </Link>
                   <Link
                     href="/login"
-                    className="min-h-[46px] px-6 py-3 rounded-[10px] bg-white text-[#1E40AF] hover:bg-[#F8FAFC] font-bold text-sm transition-colors inline-flex items-center justify-center"
+                    className="text-xs font-medium text-[#E5E8EF] hover:text-white py-2"
                   >
-                    {t("Masuk Akun", "Sign In")}
+                    {t("Masuk akun", "Sign in")}
                   </Link>
                 </>
               )}

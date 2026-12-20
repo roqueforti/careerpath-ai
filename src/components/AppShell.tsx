@@ -22,7 +22,6 @@ import {
   Award,
   CheckCircle2,
   ArrowRight,
-  LogIn,
   Lock,
 } from "lucide-react";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
@@ -169,21 +168,21 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   const logoutConfirmModal = logoutConfirmOpen ? (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/45"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/45"
       role="dialog"
       aria-modal="true"
       aria-labelledby="logout-confirm-title"
     >
-      <div className="w-full max-w-sm rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-xl space-y-4">
+      <div className="w-full max-w-sm rounded-2xl bg-white border border-[#E5E8EF] p-6 shadow-xl space-y-4">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1E40AF] shrink-0">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ECF5F0] text-[#0E4D34] shrink-0">
             <LogOut className="h-5 w-5" />
           </div>
           <div className="space-y-1">
-            <h3 id="logout-confirm-title" className="text-base font-bold text-[#0F172A]">
+            <h3 id="logout-confirm-title" className="text-base font-bold text-[#111827]">
               {t("Konfirmasi Keluar Akun", "Confirm Sign Out")}
             </h3>
-            <p className="text-xs text-[#475569] leading-relaxed">
+            <p className="text-xs text-[#4B5565] leading-relaxed">
               {t(
                 "Sesi login Anda saat ini akan diakhiri dan Anda akan diarahkan kembali ke beranda publik.",
                 "Your active session will be revoked and you will be redirected to the public landing page."
@@ -196,7 +195,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             disabled={loggingOut}
             onClick={() => setLogoutConfirmOpen(false)}
-            className="min-h-[40px] px-4 py-2 rounded-[10px] border border-[#CBD5E1] text-xs font-semibold text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
+            className="min-h-[40px] px-4 py-2 rounded-[10px] border border-[#CBD5E1] text-xs font-semibold text-[#111827] hover:bg-[#F5F7FA] cursor-pointer"
           >
             {t("Batal", "Cancel")}
           </button>
@@ -204,7 +203,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             disabled={loggingOut}
             onClick={confirmLogout}
-            className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[#C2410C] hover:bg-[#9A3412] text-xs font-bold text-white shadow-xs disabled:opacity-50 cursor-pointer"
+            className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[#115E3F] hover:bg-[#0D4A31] text-xs font-bold text-white shadow-xs disabled:opacity-50 cursor-pointer"
           >
             {loggingOut ? t("Memproses...", "Signing out...") : t("Ya, Keluar", "Yes, Sign Out")}
           </button>
@@ -259,77 +258,58 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isPublicPage) {
     return (
-      <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans antialiased">
+      <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#FFFFFF] text-[#111827] font-sans antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[10px] focus:bg-[#0F172A] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[8px] focus:bg-[#111827] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
         >
           {t("Lewati ke konten utama", "Skip to main content")}
         </a>
-        <header className="sticky top-0 z-40 w-full max-w-full ruangguru-topbar-bg border-b border-white/20 px-4 sm:px-6 lg:px-8 flutter-top-bar">
-          <div className="max-w-[1280px] mx-auto h-16 flex items-center justify-between gap-4">
-            <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-              <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-white text-[#1E40AF] shrink-0">
-                <Compass className="h-4 w-4 sm:h-5 sm:w-5" />
+        <header className="sticky top-0 z-40 w-full max-w-full bg-white/95 border-b border-[#E5E8EF] px-5 sm:px-8 flutter-top-bar">
+          <div className="max-w-[1320px] mx-auto h-16 flex items-center justify-between gap-4">
+            <Link href="/" className="flex items-center gap-2.5 shrink-0">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#115E3F] text-white shrink-0">
+                <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </div>
-              <div className="flex flex-col">
-                <span className="text-lg sm:text-xl font-extrabold tracking-tight text-white">
-                  Career<span className="text-[#FEF3C7]">Path.</span>
-                </span>
-                <span className="hidden sm:block text-[9px] sm:text-[10px] font-semibold text-white/95 -mt-1 tracking-wider uppercase">
-                  AI-Assisted Mentoring
-                </span>
-              </div>
+              <span className="text-base font-semibold tracking-tight text-[#111827]">
+                CareerPath
+              </span>
             </Link>
 
             <nav
-              className="hidden lg:flex items-center gap-6 text-sm font-semibold text-white"
+              className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#4B5565]"
               aria-label={t("Navigasi Utama", "Primary Navigation")}
             >
-              <Link
-                href="/#home"
-                className={`py-2 hover:text-[#FEF3C7] transition-colors ${
-                  pathname === "/" ? "text-white font-bold underline decoration-[#FEF3C7] decoration-2 underline-offset-4" : ""
-                }`}
-              >
-                {t("Beranda", "Home")}
+              <Link href="/#pipeline" className="py-2 hover:text-[#111827]">
+                {t("Alur modul", "Workflow")}
               </Link>
-              <Link href="/#about" className="py-2 hover:text-[#FEF3C7] transition-colors">
-                {t("Tentang", "About")}
-              </Link>
-              <Link href="/#career-journey" className="py-2 hover:text-[#FEF3C7] transition-colors">
-                {t("Kematangan Karier", "Career Journey")}
-              </Link>
-              <Link href="/#features" className="py-2 hover:text-[#FEF3C7] transition-colors">
-                {t("Fitur", "Features")}
-              </Link>
-              <Link href="/#ai-mentoring" className="py-2 hover:text-[#FEF3C7] transition-colors">
-                {t("Mentoring", "Mentoring")}
+              <Link href="/#maturity" className="py-2 hover:text-[#111827]">
+                {t("Tahapan L1-L4", "L1-L4 Maturity")}
               </Link>
               <Link
                 href={guardProtectedHref("/career-map", Boolean(currentUser))}
-                className="py-2 hover:text-[#FEF3C7] transition-colors inline-flex items-center gap-1"
+                className="py-2 hover:text-[#111827] inline-flex items-center gap-1.5"
               >
-                {!currentUser && <Lock className="h-3.5 w-3.5 text-[#FEF3C7]" aria-hidden="true" />}
-                <span>{t("Peta Karier", "Career Map")}</span>
+                {!currentUser && <Lock className="h-3.5 w-3.5 text-[#5B6472]" strokeWidth={1.5} aria-hidden="true" />}
+                <span>{t("Peta okupasi", "Career map")}</span>
               </Link>
-              <Link
-                href="/#ecosystem"
-                className="py-2 font-bold text-white underline decoration-[#FEF3C7] decoration-2 underline-offset-4 hover:text-[#FEF3C7] transition-colors"
-              >
-                {t("Untuk Institusi", "Higher Ed")}
+              <Link href="/#mentoring" className="py-2 hover:text-[#111827]">
+                {t("Mentoring", "Mentoring")}
+              </Link>
+              <Link href="/#ecosystem" className="py-2 hover:text-[#111827]">
+                {t("Institusi", "Institutions")}
               </Link>
             </nav>
 
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-              <div className="flex items-center p-0.5 rounded-[8px] bg-white/15 border border-white/30 shrink-0">
+            <div className="flex items-center gap-3 shrink-0">
+              <div className="flex items-center p-0.5 rounded-[8px] bg-[#ECEFF4] border border-[#E5E8EF] shrink-0">
                 <button
                   type="button"
                   onClick={() => setLanguage("id")}
-                  className={`px-2 py-1 rounded-[6px] transition-colors text-[11px] font-bold cursor-pointer ${
+                  className={`px-2 py-1 rounded-[6px] text-[11px] font-semibold cursor-pointer ${
                     language === "id"
-                      ? "bg-white text-[#1E40AF]"
-                      : "text-white hover:bg-white/15"
+                      ? "bg-white text-[#111827] shadow-2xs"
+                      : "text-[#4B5565] hover:text-[#111827]"
                   }`}
                   title="Bahasa Indonesia"
                   aria-label="Ubah ke Bahasa Indonesia"
@@ -339,10 +319,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setLanguage("en")}
-                  className={`px-2 py-1 rounded-[6px] transition-colors text-[11px] font-bold cursor-pointer ${
+                  className={`px-2 py-1 rounded-[6px] text-[11px] font-semibold cursor-pointer ${
                     language === "en"
-                      ? "bg-white text-[#1E40AF]"
-                      : "text-white hover:bg-white/15"
+                      ? "bg-white text-[#111827] shadow-2xs"
+                      : "text-[#4B5565] hover:text-[#111827]"
                   }`}
                   title="English"
                   aria-label="Switch to English"
@@ -363,37 +343,35 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                         ? "/mentoring"
                         : "/dashboard"
                     }
-                    className="min-h-[38px] flex items-center gap-1.5 px-4 py-1.5 rounded-[10px] bg-white hover:bg-[#EFF6FF] text-[#1E40AF] text-xs font-extrabold transition-colors cursor-pointer"
+                    className="h-9 flex items-center gap-1.5 px-3.5 rounded-[8px] bg-[#115E3F] hover:bg-[#0D4A31] text-white text-xs font-semibold cursor-pointer"
                   >
-                    <CuteStudentAvatar className="w-4 h-4" showBadge={false} />
                     <span>{t("Dashboard", "Dashboard")}</span>
-                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
 
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="p-2 text-white hover:bg-white/15 rounded-[8px] transition-colors cursor-pointer"
+                    className="p-2 text-[#4B5565] hover:text-[#111827] hover:bg-[#ECEFF4] rounded-[8px] cursor-pointer"
                     title={t("Keluar Akun", "Sign Out")}
                     aria-label={t("Keluar Akun", "Sign Out")}
                   >
-                    <LogOut className="w-4 h-4" aria-hidden="true" />
+                    <LogOut className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                   </button>
                 </div>
               ) : (
-                <div className="hidden sm:flex items-center gap-2.5">
+                <div className="hidden sm:flex items-center gap-4">
                   <Link
                     href="/login"
-                    className="min-h-[38px] px-3.5 py-1.5 rounded-[10px] text-xs font-bold text-white hover:bg-white/15 transition-colors flex items-center gap-1.5"
+                    className="text-xs font-medium text-[#4B5565] hover:text-[#111827]"
                   >
-                    <LogIn className="w-3.5 h-3.5 text-[#FEF3C7]" aria-hidden="true" />
-                    <span>{t("Masuk", "Sign In")}</span>
+                    {t("Masuk", "Sign in")}
                   </Link>
                   <Link
                     href="/register"
-                    className="min-h-[38px] px-4 py-1.5 rounded-[10px] bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-extrabold transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="h-9 px-4 rounded-[8px] bg-[#115E3F] hover:bg-[#0D4A31] text-white text-xs font-semibold flex items-center cursor-pointer"
                   >
-                    <span>{t("Daftar Gratis", "Get Started Free")}</span>
+                    {t("Daftar gratis", "Create account")}
                   </Link>
                 </div>
               )}
@@ -401,10 +379,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setPublicMobileMenuOpen(true)}
-                className="lg:hidden w-10 h-10 rounded-[10px] bg-white/15 border border-white/30 flex items-center justify-center text-white hover:bg-white/25 transition-colors cursor-pointer shrink-0"
+                className="lg:hidden w-9 h-9 rounded-[8px] bg-[#F5F7FA] border border-[#E5E8EF] flex items-center justify-center text-[#111827] hover:bg-[#ECEFF4] cursor-pointer shrink-0"
                 aria-label="Open navigation menu"
               >
-                <Menu className="h-5 w-5 text-white" aria-hidden="true" />
+                <Menu className="h-5 w-5 text-[#111827]" strokeWidth={1.5} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -425,26 +403,26 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen flex bg-[#F8FAFC] text-[#0F172A] font-sans antialiased">
+    <div className="min-h-screen flex bg-[#F5F7FA] text-[#111827] font-sans antialiased">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[10px] focus:bg-[#0F172A] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[10px] focus:bg-[#111827] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
       >
         {t("Lewati ke konten utama", "Skip to main content")}
       </a>
       {/* Persistent Desktop App Sidebar */}
-      <aside className="hidden lg:flex fixed top-0 bottom-0 left-0 z-40 w-64 border-r border-[#E2E8F0] bg-white flex-col justify-between">
+      <aside className="hidden lg:flex fixed top-0 bottom-0 left-0 z-40 w-64 border-r border-[#E5E8EF] bg-white flex-col justify-between">
         <div className="flex flex-col flex-1 overflow-y-auto px-4 py-5 space-y-6">
           <div className="flex items-center justify-between px-2">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1D4ED8] text-white transition-colors group-hover:bg-[#1E40AF]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#115E3F] text-white transition-colors group-hover:bg-[#0E4D34]">
                 <Compass className="h-5 w-5" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xl font-bold tracking-tight text-[#0F172A]">
-                  Career<span className="text-[#1D4ED8]">Path.</span>
+                <span className="text-xl font-bold tracking-tight text-[#111827]">
+                  Career<span className="text-[#115E3F]">Path.</span>
                 </span>
-                <span className="text-[10px] font-semibold text-[#475569] -mt-1 tracking-wider uppercase">
+                <span className="text-[10px] font-semibold text-[#4B5565] -mt-1 tracking-wider uppercase">
                   Career Platform
                 </span>
               </div>
@@ -457,8 +435,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 href="/dashboard"
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-colors ${
                   isActive("/dashboard")
-                    ? "bg-[#EFF6FF] text-[#1E40AF] font-bold border border-[#BFDBFE]"
-                    : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+                    ? "bg-[#ECF5F0] text-[#0E4D34] font-bold border border-[#A7F3D0]"
+                    : "text-[#4B5565] hover:text-[#111827] hover:bg-[#F5F7FA]"
                 }`}
               >
                 <LayoutDashboard className="h-4 w-4" />
@@ -467,7 +445,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="space-y-1">
-              <div className="px-3 text-[10px] font-bold uppercase tracking-widest text-[#475569]">
+              <div className="px-3 text-[10px] font-bold uppercase tracking-widest text-[#4B5565]">
                 TOOLS
               </div>
               {navTools.map((item) => {
@@ -479,8 +457,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     className={`flex items-center justify-between px-3 py-2 rounded-[10px] transition-colors ${
                       active
-                        ? "bg-[#EFF6FF] text-[#1E40AF] font-bold border border-[#BFDBFE]"
-                        : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+                        ? "bg-[#ECF5F0] text-[#0E4D34] font-bold border border-[#A7F3D0]"
+                        : "text-[#4B5565] hover:text-[#111827] hover:bg-[#F5F7FA]"
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -488,7 +466,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                       <span>{item.name}</span>
                     </div>
                     {item.badge && (
-                      <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-[#EFF6FF] text-[#1E40AF] border border-[#BFDBFE]">
+                      <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-[#ECF5F0] text-[#0E4D34] border border-[#A7F3D0]">
                         {item.badge}
                       </span>
                     )}
@@ -498,7 +476,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="space-y-1">
-              <div className="px-3 text-[10px] font-bold uppercase tracking-widest text-[#475569]">
+              <div className="px-3 text-[10px] font-bold uppercase tracking-widest text-[#4B5565]">
                 TASKS &amp; DEVELOPMENT
               </div>
               {navTasks.map((item) => {
@@ -510,8 +488,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     className={`flex items-center gap-3 px-3 py-2 rounded-[10px] transition-colors ${
                       active
-                        ? "bg-[#EFF6FF] text-[#1E40AF] font-bold border border-[#BFDBFE]"
-                        : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+                        ? "bg-[#ECF5F0] text-[#0E4D34] font-bold border border-[#A7F3D0]"
+                        : "text-[#4B5565] hover:text-[#111827] hover:bg-[#F5F7FA]"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -522,7 +500,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="space-y-1">
-              <div className="px-3 text-[10px] font-bold uppercase tracking-widest text-[#475569]">
+              <div className="px-3 text-[10px] font-bold uppercase tracking-widest text-[#4B5565]">
                 GOVERNANCE
               </div>
               {navAdmin.map((item) => {
@@ -534,8 +512,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     className={`flex items-center gap-3 px-3 py-2 rounded-[10px] transition-colors ${
                       active
-                        ? "bg-[#EFF6FF] text-[#1E40AF] font-bold border border-[#BFDBFE]"
-                        : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+                        ? "bg-[#ECF5F0] text-[#0E4D34] font-bold border border-[#A7F3D0]"
+                        : "text-[#4B5565] hover:text-[#111827] hover:bg-[#F5F7FA]"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -547,15 +525,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-[#E2E8F0]">
-          <div className="rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] p-4 space-y-3">
+        <div className="p-4 border-t border-[#E5E8EF]">
+          <div className="rounded-2xl bg-[#ECF5F0] border border-[#A7F3D0] p-4 space-y-3">
             <div className="flex items-center gap-3">
               <CuteBotMascot className="w-10 h-10" />
               <div>
-                <div className="font-bold text-[#0F172A] text-xs">
+                <div className="font-bold text-[#111827] text-xs">
                   {t("Butuh Bimbingan Karier?", "Need Career Guidance?")}
                 </div>
-                <div className="text-[11px] text-[#475569] leading-snug mt-0.5">
+                <div className="text-[11px] text-[#4B5565] leading-snug mt-0.5">
                   {t("Konsultasikan target karier Anda dengan mentor ahli.", "Consult your career target with an expert mentor.")}
                 </div>
               </div>
@@ -563,7 +541,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setMentorModalOpen(true)}
-              className="w-full py-2 px-3 rounded-[10px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+              className="w-full py-2 px-3 rounded-[10px] bg-[#115E3F] hover:bg-[#0E4D34] text-white text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
             >
               <IconCoolAI className="w-3.5 h-3.5" />
               <span>{t("Hubungi Mentor", "Contact Mentor")}</span>
@@ -573,30 +551,30 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0 w-full max-w-full overflow-x-hidden lg:pl-64">
-        <header className="sticky top-0 z-30 h-16 border-b border-[#E2E8F0] bg-white px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 w-full max-w-full flutter-top-bar">
+        <header className="sticky top-0 z-30 h-16 border-b border-[#E5E8EF] bg-white px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 w-full max-w-full flutter-top-bar">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(true)}
-              className="lg:hidden w-10 h-10 rounded-[10px] bg-[#F8FAFC] border border-[#CBD5E1] flex items-center justify-center text-[#0F172A] hover:bg-[#EFF6FF] transition-colors shrink-0"
+              className="lg:hidden w-10 h-10 rounded-[10px] bg-[#F5F7FA] border border-[#CBD5E1] flex items-center justify-center text-[#111827] hover:bg-[#ECF5F0] transition-colors shrink-0"
               aria-label="Open navigation menu"
             >
-              <Menu className="h-5 w-5 text-[#1E40AF]" aria-hidden="true" />
+              <Menu className="h-5 w-5 text-[#0E4D34]" aria-hidden="true" />
             </button>
 
             <Link href="/" className="lg:hidden flex items-center gap-1.5 shrink-0">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1D4ED8] text-white">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#115E3F] text-white">
                 <Compass className="h-4 w-4" />
               </div>
-              <span className="text-sm font-bold tracking-tight text-[#0F172A]">
-                Career<span className="text-[#1D4ED8]">Path</span>
+              <span className="text-sm font-bold tracking-tight text-[#111827]">
+                Career<span className="text-[#115E3F]">Path</span>
               </span>
             </Link>
 
             <div className="hidden sm:flex items-center gap-2 text-xs truncate">
-              <span className="font-medium text-[#475569]">CareerPath</span>
+              <span className="font-medium text-[#4B5565]">CareerPath</span>
               <span className="text-[#94A3B8]">/</span>
-              <span className="font-bold text-[#0F172A] truncate">
+              <span className="font-bold text-[#111827] truncate">
                 {pathname === "/dashboard" && t("Dashboard Karier Mahasiswa", "Student Career Dashboard")}
                 {pathname.startsWith("/assessments") && t("Asesmen Minat (Holland RIASEC)", "Holland RIASEC Assessment")}
                 {pathname.startsWith("/assessment-results") && t("Hasil Asesmen Psikometrik", "Psychometric Assessment Results")}
@@ -616,14 +594,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            <div className="flex items-center p-0.5 rounded-[8px] bg-[#F8FAFC] border border-[#CBD5E1] shrink-0">
+            <div className="flex items-center p-0.5 rounded-[8px] bg-[#F5F7FA] border border-[#CBD5E1] shrink-0">
               <button
                 type="button"
                 onClick={() => setLanguage("id")}
                 className={`px-2 py-1 rounded-[6px] transition-colors text-[11px] font-bold cursor-pointer ${
                   language === "id"
-                    ? "bg-white text-[#1E40AF]"
-                    : "text-[#475569] hover:text-[#0F172A]"
+                    ? "bg-white text-[#0E4D34]"
+                    : "text-[#4B5565] hover:text-[#111827]"
                 }`}
                 title="Bahasa Indonesia"
                 aria-label="Ubah ke Bahasa Indonesia"
@@ -635,8 +613,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={() => setLanguage("en")}
                 className={`px-2 py-1 rounded-[6px] transition-colors text-[11px] font-bold cursor-pointer ${
                   language === "en"
-                    ? "bg-white text-[#1E40AF]"
-                    : "text-[#475569] hover:text-[#0F172A]"
+                    ? "bg-white text-[#0E4D34]"
+                    : "text-[#4B5565] hover:text-[#111827]"
                 }`}
                 title="English"
                 aria-label="Switch to English"
@@ -652,35 +630,35 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   setNotificationsOpen(!notificationsOpen);
                   setUserMenuOpen(false);
                 }}
-                className="relative p-2 rounded-xl text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+                className="relative p-2 rounded-xl text-[#4B5565] hover:text-[#111827] hover:bg-[#F5F7FA] transition-colors cursor-pointer"
                 aria-label="Notifications"
               >
                 <Bell className="h-5 w-5" aria-hidden="true" />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#C2410C] ring-2 ring-white" />
+                  <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#115E3F] ring-2 ring-white" />
                 )}
               </button>
 
               {notificationsOpen && (
-                <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-80 rounded-2xl bg-white border border-[#E2E8F0] shadow-xl py-3 z-50 text-xs divide-y divide-[#E2E8F0]">
+                <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-80 rounded-2xl bg-white border border-[#E5E8EF] shadow-xl py-3 z-50 text-xs divide-y divide-[#E5E8EF]">
                   <div className="px-4 pb-2 flex items-center justify-between gap-2">
-                    <span className="font-bold text-[#0F172A] text-sm">{t("Notifikasi Karier", "Notifications")}</span>
+                    <span className="font-bold text-[#111827] text-sm">{t("Notifikasi Karier", "Notifications")}</span>
                     <div className="flex items-center gap-2">
                       {unreadCount > 0 && (
                         <button
                           type="button"
                           onClick={() => markNotificationRead(undefined, true)}
-                          className="text-[10px] font-bold text-[#475569] hover:text-[#1E40AF] cursor-pointer"
+                          className="text-[10px] font-bold text-[#4B5565] hover:text-[#0E4D34] cursor-pointer"
                         >
                           {t("Tandai Dibaca", "Mark Read")}
                         </button>
                       )}
-                      <span className="text-[10px] font-bold text-[#1E40AF] bg-[#EFF6FF] px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold text-[#0E4D34] bg-[#ECF5F0] px-2 py-0.5 rounded-full">
                         {unreadCount} {t("Baru", "New")}
                       </span>
                     </div>
                   </div>
-                  <div className="max-h-72 overflow-y-auto divide-y divide-[#F8FAFC]">
+                  <div className="max-h-72 overflow-y-auto divide-y divide-[#F5F7FA]">
                     {notifications.length > 0 ? (
                       notifications.slice(0, 6).map((n) => (
                         <button
@@ -691,18 +669,18 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             setNotificationsOpen(false);
                             if (n.linkUrl) router.push(n.linkUrl);
                           }}
-                          className={`w-full text-left px-4 py-2.5 hover:bg-[#F8FAFC] transition-colors cursor-pointer ${
-                            !n.isRead ? "bg-[#EFF6FF]/60" : ""
+                          className={`w-full text-left px-4 py-2.5 hover:bg-[#F5F7FA] transition-colors cursor-pointer ${
+                            !n.isRead ? "bg-[#ECF5F0]/60" : ""
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-bold text-[#0F172A]">{n.title}</span>
-                            {!n.isRead && <span className="h-1.5 w-1.5 rounded-full bg-[#C2410C] shrink-0" />}
+                            <span className="font-bold text-[#111827]">{n.title}</span>
+                            {!n.isRead && <span className="h-1.5 w-1.5 rounded-full bg-[#115E3F] shrink-0" />}
                           </div>
-                          <div className="text-[11px] text-[#475569] mt-0.5 line-clamp-2">
+                          <div className="text-[11px] text-[#4B5565] mt-0.5 line-clamp-2">
                             {n.message}
                           </div>
-                          <div className="text-[10px] text-[#475569] mt-1">
+                          <div className="text-[10px] text-[#4B5565] mt-1">
                             {new Date(n.createdAt).toLocaleDateString("id-ID", {
                               day: "numeric",
                               month: "short",
@@ -711,7 +689,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                         </button>
                       ))
                     ) : (
-                      <div className="px-4 py-6 text-center text-[11px] text-[#475569]">
+                      <div className="px-4 py-6 text-center text-[11px] text-[#4B5565]">
                         {t("Belum ada notifikasi akun atau progres baru.", "No new account or progress notifications.")}
                       </div>
                     )}
@@ -720,14 +698,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     <Link
                       href="/profile?tab=settings#notifications"
                       onClick={() => setNotificationsOpen(false)}
-                      className="font-bold text-[#1E40AF] hover:underline"
+                      className="font-bold text-[#0E4D34] hover:underline"
                     >
                       {t("Preferensi Notifikasi", "Notification Preferences")}
                     </Link>
                     <Link
                       href="/profile?tab=history"
                       onClick={() => setNotificationsOpen(false)}
-                      className="font-semibold text-[#475569] hover:text-[#0F172A]"
+                      className="font-semibold text-[#4B5565] hover:text-[#111827]"
                     >
                       {t("Riwayat Akun", "Account History")}
                     </Link>
@@ -744,27 +722,27 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     setUserMenuOpen(!userMenuOpen);
                     setNotificationsOpen(false);
                   }}
-                  className="flex items-center gap-2.5 p-1 sm:pr-3 rounded-full sm:rounded-2xl border border-[#E2E8F0] hover:border-[#1D4ED8] bg-white hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+                  className="flex items-center gap-2.5 p-1 sm:pr-3 rounded-full sm:rounded-2xl border border-[#E5E8EF] hover:border-[#115E3F] bg-white hover:bg-[#F5F7FA] transition-colors cursor-pointer"
                 >
                   <CuteStudentAvatar className="w-8 h-8" showBadge={true} />
                   <div className="flex flex-col text-left leading-tight hidden sm:block">
-                    <span className="font-bold text-[#0F172A] text-xs">{currentUser.fullName}</span>
-                    <span className="text-[10px] text-[#475569]">{currentUser.role}</span>
+                    <span className="font-bold text-[#111827] text-xs">{currentUser.fullName}</span>
+                    <span className="text-[10px] text-[#4B5565]">{currentUser.role}</span>
                   </div>
-                  <ChevronDown className="h-3.5 w-3.5 text-[#475569] hidden sm:block ml-0.5" aria-hidden="true" />
+                  <ChevronDown className="h-3.5 w-3.5 text-[#4B5565] hidden sm:block ml-0.5" aria-hidden="true" />
                 </button>
 
                 {userMenuOpen && (
                   <div
-                    className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-72 rounded-2xl bg-white border border-[#E2E8F0] shadow-xl py-2 z-50 text-xs divide-y divide-[#E2E8F0] animate-fadeIn"
+                    className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-72 rounded-2xl bg-white border border-[#E5E8EF] shadow-xl py-2 z-50 text-xs divide-y divide-[#E5E8EF] animate-fadeIn"
                     onClick={() => setUserMenuOpen(false)}
                   >
                     <div className="p-3.5 flex items-center gap-3 min-w-0">
                       <CuteStudentAvatar className="w-12 h-12 shrink-0" showBadge={false} />
                       <div className="leading-tight min-w-0 flex-1">
-                        <div className="font-bold text-sm text-[#0F172A] truncate">{currentUser.fullName}</div>
-                        <div className="text-[11px] text-[#475569] truncate">{currentUser.email}</div>
-                        <div className="inline-flex items-center gap-1 text-[10px] font-bold text-[#1E40AF] mt-0.5">
+                        <div className="font-bold text-sm text-[#111827] truncate">{currentUser.fullName}</div>
+                        <div className="text-[11px] text-[#4B5565] truncate">{currentUser.email}</div>
+                        <div className="inline-flex items-center gap-1 text-[10px] font-bold text-[#0E4D34] mt-0.5">
                           <Award className="h-3 w-3 shrink-0" />
                           <span>{currentUser.role}</span>
                         </div>
@@ -774,30 +752,30 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     <div className="p-2 space-y-0.5">
                       <Link
                         href="/profile"
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#0F172A] hover:bg-[#F8FAFC] font-semibold"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#111827] hover:bg-[#F5F7FA] font-semibold"
                       >
-                        <User className="h-4 w-4 text-[#475569]" />
+                        <User className="h-4 w-4 text-[#4B5565]" />
                         <span>Profil Akun Saya</span>
                       </Link>
                       <Link
                         href="/portfolio"
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#0F172A] hover:bg-[#F8FAFC] font-semibold"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#111827] hover:bg-[#F5F7FA] font-semibold"
                       >
-                        <FileCheck className="h-4 w-4 text-[#475569]" />
+                        <FileCheck className="h-4 w-4 text-[#4B5565]" />
                         <span>{t("Portofolio Terverifikasi", "Verified Portfolio")}</span>
                       </Link>
                       <Link
                         href="/development-plans"
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#0F172A] hover:bg-[#F8FAFC] font-semibold"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#111827] hover:bg-[#F5F7FA] font-semibold"
                       >
-                        <GraduationCap className="h-4 w-4 text-[#475569]" />
+                        <GraduationCap className="h-4 w-4 text-[#4B5565]" />
                         <span>Rencana Aksi IDP (3 Fase)</span>
                       </Link>
                       <Link
                         href="/admin"
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#0F172A] hover:bg-[#F8FAFC] font-semibold"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#111827] hover:bg-[#F5F7FA] font-semibold"
                       >
-                        <ShieldCheck className="h-4 w-4 text-[#475569]" />
+                        <ShieldCheck className="h-4 w-4 text-[#4B5565]" />
                         <span>Pusat Tata Kelola Platform</span>
                       </Link>
                     </div>
@@ -806,7 +784,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#1E40AF] hover:bg-[#EFF6FF] font-bold transition-colors cursor-pointer text-left"
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#0E4D34] hover:bg-[#ECF5F0] font-bold transition-colors cursor-pointer text-left"
                       >
                         <LogOut className="h-4 w-4" />
                         <span>{t("Keluar / Ganti Akun", "Sign Out / Switch Account")}</span>
@@ -819,7 +797,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <div className="flex items-center gap-2">
                 <Link
                   href="/login"
-                  className="px-3.5 py-2 rounded-[10px] text-xs font-bold bg-[#1D4ED8] text-white hover:bg-[#1E40AF] transition-colors"
+                  className="px-3.5 py-2 rounded-[10px] text-xs font-bold bg-[#115E3F] text-white hover:bg-[#0E4D34] transition-colors"
                 >
                   {t("Masuk Akun", "Sign In")}
                 </Link>
@@ -833,7 +811,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       {mentorModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/45 animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/45 animate-fadeIn"
           role="dialog"
           aria-modal="true"
           aria-labelledby="app-mentor-modal-title"
@@ -841,15 +819,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             if (e.key === "Escape") setMentorModalOpen(false);
           }}
         >
-          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-7 shadow-xl space-y-5 overscroll-contain animate-scaleUp">
+          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#E5E8EF] p-6 sm:p-7 shadow-xl space-y-5 overscroll-contain animate-scaleUp">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <CuteMentorAvatar className="w-12 h-12" />
                 <div>
-                  <h3 id="app-mentor-modal-title" className="text-lg font-extrabold text-[#0F172A]">
+                  <h3 id="app-mentor-modal-title" className="text-lg font-extrabold text-[#111827]">
                     Bimbingan Mentor & Konselor Vokasi
                   </h3>
-                  <p className="text-xs text-[#475569]">
+                  <p className="text-xs text-[#4B5565]">
                     {t(
                       "Konsultasi penyelarasan profil dengan standar kompetensi industri nasional.",
                       "Consultation aligning student profile with national industry standards."
@@ -861,19 +839,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setMentorModalOpen(false)}
                 aria-label={t("Tutup modal mentor", "Close mentor dialog")}
-                className="p-1.5 rounded-xl text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
+                className="p-1.5 rounded-xl text-[#4B5565] hover:text-[#111827] hover:bg-[#F5F7FA] cursor-pointer"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2">
-                <div className="font-bold text-[#0F172A] flex items-center gap-2">
-                  <Award className="h-4 w-4 text-[#1D4ED8]" />
+              <div className="rounded-xl border border-[#E5E8EF] bg-[#F5F7FA] p-4 space-y-2">
+                <div className="font-bold text-[#111827] flex items-center gap-2">
+                  <Award className="h-4 w-4 text-[#115E3F]" />
                   <span>Saran AI Mentor:</span>
                 </div>
-                <p className="text-[#475569] leading-relaxed">
+                <p className="text-[#4B5565] leading-relaxed">
                   {t(
                     "\"Profil talenta dengan dasar akademik kuat dan portofolio terverifikasi memberikan kesiapan tinggi pada posisi teknis. Fokuskan 6 bulan ke depan pada sertifikasi kompetensi dan bukti proyek yang terukur.\"",
                     "\"A strong academic profile combined with verified project portfolios yields high readiness for technical roles. Focus the next 6 months on competency certification and measurable project artifacts.\""
@@ -881,12 +859,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-4 space-y-1.5">
-                <div className="font-bold text-[#0F172A] flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#1E40AF]" />
+              <div className="rounded-xl border border-[#A7F3D0] bg-[#ECF5F0] p-4 space-y-1.5">
+                <div className="font-bold text-[#111827] flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#0E4D34]" />
                   <span>Konselor Human-in-the-Loop:</span>
                 </div>
-                <p className="text-[#0F172A] leading-relaxed text-[11px]">
+                <p className="text-[#111827] leading-relaxed text-[11px]">
                   Diskusi asinkron dan tinjauan bukti kompetensi tersedia melalui Portal Bimbingan bersama Guru BK, Dosen, atau Mentor Industri terotorisasi.
                 </p>
               </div>
@@ -896,14 +874,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setMentorModalOpen(false)}
-                className="px-4 py-2 rounded-[10px] border border-[#CBD5E1] text-[#0F172A] hover:bg-[#F8FAFC] text-xs font-bold cursor-pointer"
+                className="px-4 py-2 rounded-[10px] border border-[#CBD5E1] text-[#111827] hover:bg-[#F5F7FA] text-xs font-bold cursor-pointer"
               >
                 Tutup
               </button>
               <Link
                 href="/mentoring"
                 onClick={() => setMentorModalOpen(false)}
-                className="px-4 py-2 rounded-[10px] bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold"
+                className="px-4 py-2 rounded-[10px] bg-[#115E3F] hover:bg-[#0D4A31] text-white text-xs font-bold"
               >
                 Buka Portal Bimbingan
               </Link>

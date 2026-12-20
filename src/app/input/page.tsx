@@ -5,7 +5,7 @@ import CareerSimulator from "@/components/CareerSimulator";
 
 export default function InputPage() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-zinc-100 font-sans pb-12 selection:bg-[#1D4ED8] selection:text-white">
+    <div className="min-h-screen bg-[#F5F7FA] dark:bg-[#111827] text-[#111827] dark:text-zinc-100 font-sans pb-12 selection:bg-[#115E3F] selection:text-white">
       <CareerSimulator initialTab="assess" />
     </div>
   );

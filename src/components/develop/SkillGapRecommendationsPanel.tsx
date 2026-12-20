@@ -76,11 +76,11 @@ export default function SkillGapRecommendationsPanel({
       <section className="rounded-[28px] border border-stone-200/90 bg-white p-6 sm:p-8 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-stone-100 pb-4 dark:border-stone-800">
           <div className="space-y-1">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1D4ED8]">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#115E3F]">
               {isEn ? "REAL-TIME COMPETENCY GAP REPORT" : "ANALISIS KESENJANGAN KOMPETENSI NYATA"}
             </span>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight text-stone-950 dark:text-white flex items-center gap-2">
-              <Target className="h-5 w-5 text-[#1D4ED8]" />
+              <Target className="h-5 w-5 text-[#115E3F]" />
               {gapAnalysis?.targetCareerTitle ||
                 (isEn ? "No Target Career Selected in MAP" : "Belum Ada Target Karier dari MAP")}
             </h2>
@@ -89,7 +89,7 @@ export default function SkillGapRecommendationsPanel({
           {gapAnalysis?.targetCareerId ? (
             <div className="flex items-center gap-4">
               <div className="text-right">
-                <span className="font-mono text-[10px] uppercase text-[#475569] block">
+                <span className="font-mono text-[10px] uppercase text-[#4B5565] block">
                   {isEn ? "PROVEN READINESS" : "KESIAPAN TERBUKTI"}
                 </span>
                 <span className="text-2xl font-black text-emerald-600">
@@ -106,7 +106,7 @@ export default function SkillGapRecommendationsPanel({
           ) : (
             <Link
               href="/career-map"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1E40AF]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#115E3F] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#0E4D34]"
             >
               {isEn ? "Select Career Goal in MAP" : "Pilih Target Karier di MAP"}{" "}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -149,7 +149,7 @@ export default function SkillGapRecommendationsPanel({
 
               <div className="rounded-2xl border border-[#FDE68A] bg-[#FEF3C7]/60 p-4 dark:border-amber-900/60 dark:bg-amber-950/20 space-y-2.5">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#92400E] dark:text-amber-300">
-                  <AlertCircle className="h-4 w-4 text-[#C2410C]" />
+                  <AlertCircle className="h-4 w-4 text-[#115E3F]" />
                   <span>
                     {isEn ? "Development Priorities (Gaps)" : "Prioritas Pengembangan (Gap)"} (
                     {gapAnalysis.gapRecommendations.length})
@@ -180,7 +180,7 @@ export default function SkillGapRecommendationsPanel({
             {gapAnalysis.gapRecommendations.length > 0 && (
               <div className="space-y-4 pt-2">
                 <h3 className="text-xs font-mono font-black uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-2">
-                  <Target className="h-4 w-4 text-[#1D4ED8]" />
+                  <Target className="h-4 w-4 text-[#115E3F]" />
                   {isEn
                     ? "Actionable Development Recommendations & Training"
                     : "Rekomendasi Aktivitas & Materi Pelatihan Tertarget"}
@@ -195,7 +195,7 @@ export default function SkillGapRecommendationsPanel({
                       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="rounded-full bg-[#1D4ED8] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                            <span className="rounded-full bg-[#115E3F] px-2.5 py-0.5 text-[10px] font-bold text-white">
                               {rec.importance}
                             </span>
                             <span className="font-mono text-[11px] font-bold text-stone-500">
@@ -205,7 +205,7 @@ export default function SkillGapRecommendationsPanel({
                           <h4 className="text-base font-black text-stone-950 dark:text-white">
                             {rec.competencyName}
                           </h4>
-                          <p className="text-xs text-stone-600 dark:text-[#475569]">
+                          <p className="text-xs text-stone-600 dark:text-[#4B5565]">
                             {rec.gapReason}
                           </p>
                         </div>
@@ -215,7 +215,7 @@ export default function SkillGapRecommendationsPanel({
                             type="button"
                             onClick={() => onQuickAddRecommendation(rec)}
                             disabled={addingCompetencyId === rec.competencyId}
-                            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-[#1D4ED8] disabled:opacity-50 transition-colors cursor-pointer dark:bg-white dark:text-[#0F172A]"
+                            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#111827] px-4 py-2 text-xs font-bold text-white hover:bg-[#115E3F] disabled:opacity-50 transition-colors cursor-pointer dark:bg-white dark:text-[#111827]"
                           >
                             <Plus className="h-3.5 w-3.5" />
                             {addingCompetencyId === rec.competencyId
@@ -234,23 +234,23 @@ export default function SkillGapRecommendationsPanel({
                               href={lr.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 hover:border-[#1D4ED8] transition-colors dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between gap-2 group"
+                              className="rounded-xl border border-[#E5E8EF] bg-white p-3.5 hover:border-[#115E3F] transition-colors dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between gap-2 group"
                             >
                               <div className="space-y-1">
                                 <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
-                                  <span className="font-bold text-[#1D4ED8]">{lr.resourceType}</span>
-                                  <span className="text-[#475569] flex items-center gap-1">
+                                  <span className="font-bold text-[#115E3F]">{lr.resourceType}</span>
+                                  <span className="text-[#4B5565] flex items-center gap-1">
                                     <Clock className="h-3 w-3" /> {lr.estimatedHours}h · {lr.difficultyLevel}
                                   </span>
                                 </div>
-                                <p className="text-xs font-bold text-stone-950 dark:text-white group-hover:text-[#1D4ED8]">
+                                <p className="text-xs font-bold text-stone-950 dark:text-white group-hover:text-[#115E3F]">
                                   {lr.title}
                                 </p>
                                 <p className="text-[11px] text-stone-500 line-clamp-2">{lr.description}</p>
                               </div>
                               <div className="flex items-center justify-between text-[11px] font-semibold text-stone-700 dark:text-stone-300 pt-1">
                                 <span>{lr.provider}</span>
-                                <ExternalLink className="h-3 w-3 text-[#475569] group-hover:text-[#1D4ED8]" />
+                                <ExternalLink className="h-3 w-3 text-[#4B5565] group-hover:text-[#115E3F]" />
                               </div>
                             </a>
                           ))}
@@ -269,7 +269,7 @@ export default function SkillGapRecommendationsPanel({
       <section className="rounded-[28px] border border-stone-200/90 bg-white p-6 sm:p-8 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-stone-100 pb-4 dark:border-stone-800">
           <div className="flex items-center gap-2">
-            <GraduationCap className="h-5 w-5 text-[#1D4ED8]" />
+            <GraduationCap className="h-5 w-5 text-[#115E3F]" />
             <div>
               <h3 className="text-base font-black text-stone-950 dark:text-white">
                 {isEn ? "Curated Learning Resources Library" : "Katalog Materi Pembelajaran & Pelatihan"}
@@ -290,7 +290,7 @@ export default function SkillGapRecommendationsPanel({
                 onClick={() => setResourceFilter(type)}
                 className={`rounded-full px-3 py-1 text-[11px] font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                   resourceFilter === type
-                    ? "border-[#0F172A] bg-[#0F172A] text-white dark:border-white dark:bg-white dark:text-[#0F172A]"
+                    ? "border-[#111827] bg-[#111827] text-white dark:border-white dark:bg-white dark:text-[#111827]"
                     : "border-stone-200 bg-white text-stone-600 hover:border-stone-950 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"
                 }`}
               >
@@ -307,11 +307,11 @@ export default function SkillGapRecommendationsPanel({
               href={lr.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-2xl border border-[#E2E8F0] bg-stone-50/50 p-4 hover:border-[#1D4ED8] transition-colors dark:border-stone-800 dark:bg-stone-950/50 flex flex-col justify-between gap-3 group"
+              className="rounded-2xl border border-[#E5E8EF] bg-stone-50/50 p-4 hover:border-[#115E3F] transition-colors dark:border-stone-800 dark:bg-stone-950/50 flex flex-col justify-between gap-3 group"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-[10px] font-mono">
-                  <span className="rounded-full bg-[#EFF6FF] dark:bg-[#1D4ED8]/20 px-2 py-0.5 font-bold text-[#1D4ED8]">
+                  <span className="rounded-full bg-[#ECF5F0] dark:bg-[#115E3F]/20 px-2 py-0.5 font-bold text-[#115E3F]">
                     {lr.resourceType}
                   </span>
                   <span className="text-stone-500">
@@ -319,18 +319,18 @@ export default function SkillGapRecommendationsPanel({
                   </span>
                 </div>
                 <p className="text-[11px] font-bold text-stone-500 flex items-center gap-1">
-                  <BookOpen className="h-3 w-3 text-[#1D4ED8]" /> {lr.competencyName}
+                  <BookOpen className="h-3 w-3 text-[#115E3F]" /> {lr.competencyName}
                 </p>
-                <h4 className="text-sm font-black text-stone-950 dark:text-white group-hover:text-[#1D4ED8]">
+                <h4 className="text-sm font-black text-stone-950 dark:text-white group-hover:text-[#115E3F]">
                   {lr.title}
                 </h4>
-                <p className="text-xs text-stone-600 dark:text-[#475569] line-clamp-2">
+                <p className="text-xs text-stone-600 dark:text-[#4B5565] line-clamp-2">
                   {lr.description}
                 </p>
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-stone-200/60 dark:border-stone-800 text-[11px] font-bold text-stone-700 dark:text-stone-300">
                 <span>{lr.provider}</span>
-                <span className="inline-flex items-center gap-1 text-[#1D4ED8]">
+                <span className="inline-flex items-center gap-1 text-[#115E3F]">
                   {isEn ? "Open" : "Buka"} <ExternalLink className="h-3 w-3" />
                 </span>
               </div>

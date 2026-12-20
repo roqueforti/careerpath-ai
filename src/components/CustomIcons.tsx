@@ -17,17 +17,17 @@ export function CuteStudentAvatar({
       >
         <defs>
           <linearGradient id="avatarBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#EFF6FF" />
-            <stop offset="50%" stopColor="#EFF6FF" />
-            <stop offset="100%" stopColor="#0284C7" />
+            <stop offset="0%" stopColor="#ECF5F0" />
+            <stop offset="50%" stopColor="#ECF5F0" />
+            <stop offset="100%" stopColor="#115E3F" />
           </linearGradient>
           <linearGradient id="hoodieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1D4ED8" />
-            <stop offset="100%" stopColor="#0F172A" />
+            <stop offset="0%" stopColor="#115E3F" />
+            <stop offset="100%" stopColor="#111827" />
           </linearGradient>
           <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#1e293b" />
-            <stop offset="100%" stopColor="#0f172a" />
+            <stop offset="100%" stopColor="#111827" />
           </linearGradient>
           <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="#fed7aa" />
@@ -66,7 +66,7 @@ export function CuteStudentAvatar({
           rx="3"
           fill="#ffffff"
           fillOpacity="0.4"
-          stroke="#0f172a"
+          stroke="#111827"
           strokeWidth="2"
         />
         <rect
@@ -77,16 +77,16 @@ export function CuteStudentAvatar({
           rx="3"
           fill="#ffffff"
           fillOpacity="0.4"
-          stroke="#0f172a"
+          stroke="#111827"
           strokeWidth="2"
         />
         {/* Glasses Bridge */}
-        <path d="M30 28 L34 28" stroke="#0f172a" strokeWidth="2" strokeLinecap="round" />
+        <path d="M30 28 L34 28" stroke="#111827" strokeWidth="2" strokeLinecap="round" />
 
         {/* Friendly Sparkly Eyes inside glasses */}
-        <circle cx="25" cy="29" r="1.5" fill="#0f172a" />
+        <circle cx="25" cy="29" r="1.5" fill="#111827" />
         <circle cx="25.5" cy="28.5" r="0.6" fill="#ffffff" />
-        <circle cx="39" cy="29" r="1.5" fill="#0f172a" />
+        <circle cx="39" cy="29" r="1.5" fill="#111827" />
         <circle cx="39.5" cy="28.5" r="0.6" fill="#ffffff" />
 
         {/* Cute Smile */}
@@ -112,7 +112,7 @@ export function CuteStudentAvatar({
 
       {showBadge && (
         <span className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center">
-          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#1D4ED8] ring-2 ring-white" />
+          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#115E3F] ring-2 ring-white" />
         </span>
       )}
     </div>
@@ -187,24 +187,24 @@ export function CuteBotMascot({ className = "w-9 h-9" }: { className?: string })
       >
         <defs>
           <linearGradient id="botGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#0284C7" />
-            <stop offset="100%" stopColor="#1D4ED8" />
+            <stop offset="0%" stopColor="#115E3F" />
+            <stop offset="100%" stopColor="#115E3F" />
           </linearGradient>
         </defs>
 
         {/* Antenna */}
-        <line x1="24" y1="5" x2="24" y2="12" stroke="#1D4ED8" strokeWidth="3" strokeLinecap="round" />
+        <line x1="24" y1="5" x2="24" y2="12" stroke="#115E3F" strokeWidth="3" strokeLinecap="round" />
         <circle cx="24" cy="4" r="3" fill="#fbbf24" />
 
         {/* Head body */}
         <rect x="8" y="12" width="32" height="26" rx="10" fill="url(#botGrad)" />
 
         {/* Screen / Visor */}
-        <rect x="13" y="17" width="22" height="13" rx="6" fill="#0f172a" />
+        <rect x="13" y="17" width="22" height="13" rx="6" fill="#111827" />
 
         {/* Glowing Cheerful Eyes */}
-        <ellipse cx="19" cy="23.5" rx="2.5" ry="3.5" fill="#38bdf8" />
-        <ellipse cx="29" cy="23.5" rx="2.5" ry="3.5" fill="#38bdf8" />
+        <ellipse cx="19" cy="23.5" rx="2.5" ry="3.5" fill="#34D399" />
+        <ellipse cx="29" cy="23.5" rx="2.5" ry="3.5" fill="#34D399" />
 
         {/* Friendly Blush */}
         <circle cx="11" cy="28" r="2" fill="#fca5a5" opacity="0.6" />
@@ -222,8 +222,8 @@ export function IconCoolRocket({ className = "w-4 h-4" }: { className?: string }
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
       <defs>
         <linearGradient id="rocketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#0284C7" />
-          <stop offset="100%" stopColor="#1D4ED8" />
+          <stop offset="0%" stopColor="#115E3F" />
+          <stop offset="100%" stopColor="#115E3F" />
         </linearGradient>
         <linearGradient id="flameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#fbbf24" />
@@ -246,10 +246,10 @@ export function IconCoolRocket({ className = "w-4 h-4" }: { className?: string }
       />
       {/* Porthole Window */}
       <circle cx="14.5" cy="9.5" r="2.2" fill="#ffffff" />
-      <circle cx="14.5" cy="9.5" r="1.4" fill="#0284c7" />
+      <circle cx="14.5" cy="9.5" r="1.4" fill="#115E3F" />
       {/* Fin */}
-      <path d="M4 14 L1.5 16 C3 16.5 4 16 5 15.5 Z" fill="#0F172A" />
-      <path d="M10 20 L8.5 22.5 C9 21 9.5 20 10 20 Z" fill="#0F172A" />
+      <path d="M4 14 L1.5 16 C3 16.5 4 16 5 15.5 Z" fill="#111827" />
+      <path d="M10 20 L8.5 22.5 C9 21 9.5 20 10 20 Z" fill="#111827" />
     </svg>
   );
 }
@@ -262,19 +262,19 @@ export function IconCoolCompass({ className = "w-4 h-4" }: { className?: string 
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
       <defs>
         <linearGradient id="compRing" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#0284C7" />
-          <stop offset="100%" stopColor="#1D4ED8" />
+          <stop offset="0%" stopColor="#115E3F" />
+          <stop offset="100%" stopColor="#115E3F" />
         </linearGradient>
       </defs>
       {/* Outer Ring */}
       <circle cx="12" cy="12" r="9" stroke="url(#compRing)" strokeWidth="2.2" />
-      <circle cx="12" cy="12" r="7" stroke="#EFF6FF" strokeWidth="0.8" strokeDasharray="1.5 1.5" />
+      <circle cx="12" cy="12" r="7" stroke="#ECF5F0" strokeWidth="0.8" strokeDasharray="1.5 1.5" />
       {/* North Arrow (Teal) */}
-      <path d="M12 4 L14.5 12 L12 10.5 L9.5 12 Z" fill="#1D4ED8" />
+      <path d="M12 4 L14.5 12 L12 10.5 L9.5 12 Z" fill="#115E3F" />
       {/* South Arrow (Slate) */}
       <path d="M12 20 L14.5 12 L12 13.5 L9.5 12 Z" fill="#64748b" />
       {/* Center Pivot Pin */}
-      <circle cx="12" cy="12" r="1.5" fill="#ffffff" stroke="#0F172A" strokeWidth="1" />
+      <circle cx="12" cy="12" r="1.5" fill="#ffffff" stroke="#111827" strokeWidth="1" />
     </svg>
   );
 }
@@ -287,7 +287,7 @@ export function IconCoolShip({ className = "w-4 h-4" }: { className?: string }) 
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
       <defs>
         <linearGradient id="shipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#0284c7" />
+          <stop offset="0%" stopColor="#115E3F" />
           <stop offset="100%" stopColor="#0369a1" />
         </linearGradient>
       </defs>
@@ -303,7 +303,7 @@ export function IconCoolShip({ className = "w-4 h-4" }: { className?: string }) 
       {/* Water Wave Lines */}
       <path
         d="M1 21 Q4 19 7 21 T13 21 T19 21 T24 21"
-        stroke="#38bdf8"
+        stroke="#34D399"
         strokeWidth="1.8"
         strokeLinecap="round"
         fill="none"
@@ -348,12 +348,12 @@ export function IconCoolPassport({ className = "w-4 h-4" }: { className?: string
 export function IconCoolTarget({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <circle cx="12" cy="12" r="9" stroke="#1D4ED8" strokeWidth="2" fill="#EFF6FF" />
-      <circle cx="12" cy="12" r="6" stroke="#0284C7" strokeWidth="1.5" fill="#ffffff" />
-      <circle cx="12" cy="12" r="3" fill="#1D4ED8" />
+      <circle cx="12" cy="12" r="9" stroke="#115E3F" strokeWidth="2" fill="#ECF5F0" />
+      <circle cx="12" cy="12" r="6" stroke="#115E3F" strokeWidth="1.5" fill="#ffffff" />
+      <circle cx="12" cy="12" r="3" fill="#115E3F" />
       {/* Arrow shaft and head */}
-      <line x1="12" y1="12" x2="20" y2="4" stroke="#0F172A" strokeWidth="2" strokeLinecap="round" />
-      <path d="M19 4 L21 4 L21 6" stroke="#0F172A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="12" y1="12" x2="20" y2="4" stroke="#111827" strokeWidth="2" strokeLinecap="round" />
+      <path d="M19 4 L21 4 L21 6" stroke="#111827" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -366,8 +366,8 @@ export function IconCoolAI({ className = "w-4 h-4" }: { className?: string }) {
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
       <defs>
         <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#0284C7" />
-          <stop offset="100%" stopColor="#1D4ED8" />
+          <stop offset="0%" stopColor="#115E3F" />
+          <stop offset="100%" stopColor="#115E3F" />
         </linearGradient>
       </defs>
       {/* 4-point star */}
@@ -376,7 +376,7 @@ export function IconCoolAI({ className = "w-4 h-4" }: { className?: string }) {
         fill="url(#aiGrad)"
       />
       <circle cx="18" cy="5" r="1.5" fill="#fbbf24" />
-      <circle cx="6" cy="19" r="1.5" fill="#38bdf8" />
+      <circle cx="6" cy="19" r="1.5" fill="#34D399" />
     </svg>
   );
 }

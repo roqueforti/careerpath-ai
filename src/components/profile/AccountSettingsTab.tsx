@@ -139,7 +139,7 @@ export default function AccountSettingsTab({
   if (loading || !settings) {
     return (
       <div className="rounded-2xl border border-stone-200 bg-white p-10 text-center dark:border-stone-800 dark:bg-stone-900">
-        <div className="inline-flex h-8 w-8 animate-spin rounded-full border-2 border-[#1D4ED8] border-t-transparent" />
+        <div className="inline-flex h-8 w-8 animate-spin rounded-full border-2 border-[#115E3F] border-t-transparent" />
         <p className="mt-3 text-xs font-semibold text-stone-600 dark:text-stone-300">
           Memuat pengaturan privasi dan notifikasi...
         </p>
@@ -172,7 +172,7 @@ export default function AccountSettingsTab({
         {/* Account Preferences */}
         <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
           <div className="flex items-center gap-2 border-b border-stone-100 pb-3 dark:border-stone-800">
-            <Sliders className="h-4 w-4 text-[#1D4ED8] shrink-0" />
+            <Sliders className="h-4 w-4 text-[#115E3F] shrink-0" />
             <h3 className="text-sm font-bold text-stone-950 dark:text-white">
               Preferensi Akun &amp; Antarmuka
             </h3>
@@ -192,7 +192,7 @@ export default function AccountSettingsTab({
                     preferredLanguage: e.target.value === "en" ? "en" : "id",
                   })
                 }
-                className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50 px-3.5 text-xs text-stone-900 focus:border-[#1D4ED8] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#1D4ED8] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50 px-3.5 text-xs text-stone-900 focus:border-[#115E3F] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#115E3F] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               >
                 <option value="id">Bahasa Indonesia</option>
                 <option value="en">English</option>
@@ -207,7 +207,7 @@ export default function AccountSettingsTab({
                 onChange={(e) =>
                   setSettings({ ...settings, dashboardCompact: e.target.checked })
                 }
-                className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
+                className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#115E3F] focus-visible:outline-2 focus-visible:outline-[#115E3F]"
               />
               <label htmlFor="pref-compact" className="text-xs text-stone-700 dark:text-stone-300 cursor-pointer leading-snug">
                 Gunakan tampilan metrik ringkas pada dashboard pribadi.
@@ -219,7 +219,7 @@ export default function AccountSettingsTab({
         {/* Privacy Settings */}
         <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
           <div className="flex items-center gap-2 border-b border-stone-100 pb-3 dark:border-stone-800">
-            <Shield className="h-4 w-4 text-[#1D4ED8] shrink-0" />
+            <Shield className="h-4 w-4 text-[#115E3F] shrink-0" />
             <h3 className="text-sm font-bold text-stone-950 dark:text-white">
               Pengaturan Privasi &amp; Otorisasi Konteks
             </h3>
@@ -233,7 +233,7 @@ export default function AccountSettingsTab({
                 onChange={(e) =>
                   setSettings({ ...settings, isPublicProfile: e.target.checked })
                 }
-                className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#1D4ED8]"
+                className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#115E3F]"
               />
               <span className="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
                 <strong className="text-stone-950 dark:text-white block">Visibilitas Portofolio &amp; Skill Passport</strong>
@@ -248,7 +248,7 @@ export default function AccountSettingsTab({
                 onChange={(e) =>
                   setSettings({ ...settings, aiContextEnabled: e.target.checked })
                 }
-                className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#1D4ED8]"
+                className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#115E3F]"
               />
               <span className="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
                 <strong className="text-stone-950 dark:text-white block">Otorisasi Konteks AI Career Mentor</strong>
@@ -263,7 +263,7 @@ export default function AccountSettingsTab({
                 onChange={(e) =>
                   setSettings({ ...settings, mentorAccessEnabled: e.target.checked })
                 }
-                className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#1D4ED8]"
+                className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#115E3F]"
               />
               <span className="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
                 <strong className="text-stone-950 dark:text-white block">Akses Mentor Manusia Terotorisasi</strong>
@@ -276,7 +276,7 @@ export default function AccountSettingsTab({
         {/* Notification Preferences */}
         <section id="notifications" className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900 scroll-mt-20">
           <div className="flex items-center gap-2 border-b border-stone-100 pb-3 dark:border-stone-800">
-            <Bell className="h-4 w-4 text-[#1D4ED8] shrink-0" />
+            <Bell className="h-4 w-4 text-[#115E3F] shrink-0" />
             <h3 className="text-sm font-bold text-stone-950 dark:text-white">
               Preferensi Notifikasi Alur Kerja
             </h3>
@@ -317,7 +317,7 @@ export default function AccountSettingsTab({
                   onChange={(e) =>
                     setSettings({ ...settings, [item.key]: e.target.checked })
                   }
-                  className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#1D4ED8]"
+                  className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#115E3F]"
                 />
                 <span className="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
                   <strong className="text-stone-950 dark:text-white block">{item.title}</strong>
@@ -331,7 +331,7 @@ export default function AccountSettingsTab({
             <button
               type="submit"
               disabled={saving}
-              className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[#115E3F] hover:bg-[#0E4D34] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#115E3F] cursor-pointer"
             >
               <Save className="h-4 w-4" />
               <span>{saving ? "Menyimpan..." : "Simpan Pengaturan Akun"}</span>
@@ -344,7 +344,7 @@ export default function AccountSettingsTab({
       <div className="lg:col-span-5 space-y-6">
         <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
           <div className="flex items-center gap-2 border-b border-stone-100 pb-3 dark:border-stone-800">
-            <KeyRound className="h-4 w-4 text-[#1D4ED8] shrink-0" />
+            <KeyRound className="h-4 w-4 text-[#115E3F] shrink-0" />
             <h3 className="text-sm font-bold text-stone-950 dark:text-white">
               Manajemen Kata Sandi
             </h3>
@@ -379,7 +379,7 @@ export default function AccountSettingsTab({
                 required
                 value={oldPassword}
                 onChange={(e) => setOldPassword(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50 px-3.5 text-xs text-stone-900 focus:border-[#1D4ED8] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#1D4ED8] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50 px-3.5 text-xs text-stone-900 focus:border-[#115E3F] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#115E3F] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               />
             </div>
 
@@ -394,7 +394,7 @@ export default function AccountSettingsTab({
                 placeholder="Min. 8 karakter (huruf & angka)"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50 px-3.5 text-xs text-stone-900 focus:border-[#1D4ED8] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#1D4ED8] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50 px-3.5 text-xs text-stone-900 focus:border-[#115E3F] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#115E3F] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               />
             </div>
 
@@ -408,14 +408,14 @@ export default function AccountSettingsTab({
                 required
                 value={confirmNewPassword}
                 onChange={(e) => setConfirmNewPassword(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50 px-3.5 text-xs text-stone-900 focus:border-[#1D4ED8] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#1D4ED8] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50 px-3.5 text-xs text-stone-900 focus:border-[#115E3F] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#115E3F] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               />
             </div>
 
             <button
               type="submit"
               disabled={passwordSaving}
-              className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-4 py-2.5 text-xs font-bold text-white transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-[#1D4ED8] cursor-pointer"
+              className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#111827] hover:bg-[#1F2937] px-4 py-2.5 text-xs font-bold text-white transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-[#115E3F] cursor-pointer"
             >
               <Lock className="h-3.5 w-3.5" />
               <span>{passwordSaving ? "Memperbarui..." : "Perbarui Kata Sandi"}</span>

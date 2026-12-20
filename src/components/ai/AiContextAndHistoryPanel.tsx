@@ -122,7 +122,7 @@ export default function AiContextAndHistoryPanel({
           <button
             type="button"
             onClick={onNewConversation}
-            className="inline-flex items-center gap-1 rounded-full bg-[#1D4ED8] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#1E40AF] cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full bg-[#115E3F] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#0E4D34] cursor-pointer"
           >
             <Plus className="h-3 w-3" /> {isEn ? "New Chat" : "Sesi Baru"}
           </button>
@@ -139,11 +139,11 @@ export default function AiContextAndHistoryPanel({
                 onClick={() => onSelectMode(m.id)}
                 className={`w-full text-left p-2.5 rounded-2xl border transition-colors flex items-start gap-2.5 cursor-pointer ${
                   active
-                    ? "border-[#0F172A] bg-[#0F172A] text-white dark:border-white dark:bg-white dark:text-[#0F172A]"
-                    : "border-[#E2E8F0] bg-stone-50/70 hover:border-[#1D4ED8] dark:border-stone-800 dark:bg-stone-950/60"
+                    ? "border-[#111827] bg-[#111827] text-white dark:border-white dark:bg-white dark:text-[#111827]"
+                    : "border-[#E5E8EF] bg-stone-50/70 hover:border-[#115E3F] dark:border-stone-800 dark:bg-stone-950/60"
                 }`}
               >
-                <Icon className={`h-4 w-4 shrink-0 mt-0.5 ${active ? "text-[#93C5FD]" : "text-[#475569]"}`} />
+                <Icon className={`h-4 w-4 shrink-0 mt-0.5 ${active ? "text-[#6EE7B7]" : "text-[#4B5565]"}`} />
                 <div>
                   <p className="text-xs font-bold leading-tight">{m.label}</p>
                   <p className={`text-[10px] mt-0.5 ${active ? "text-stone-300 dark:text-stone-600" : "text-stone-500"}`}>
@@ -160,7 +160,7 @@ export default function AiContextAndHistoryPanel({
       <div className="rounded-3xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 shadow-2xs space-y-3">
         <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-2">
           <span className="font-mono text-[10px] font-black uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
-            <Lock className="h-3 w-3 text-[#1D4ED8]" />
+            <Lock className="h-3 w-3 text-[#115E3F]" />
             {isEn ? "CONTEXT & PRIVACY SCOPE" : "KONTROL KONTEKS & PRIVASI"}
           </span>
         </div>
@@ -180,7 +180,7 @@ export default function AiContextAndHistoryPanel({
                 type="checkbox"
                 checked={contextPrefs[item.key]}
                 onChange={() => onTogglePref(item.key)}
-                className="rounded border-[#CBD5E1] text-[#1D4ED8]"
+                className="rounded border-[#CBD5E1] text-[#115E3F]"
               />
               <span className="truncate">{item.label}</span>
             </label>
@@ -206,11 +206,11 @@ export default function AiContextAndHistoryPanel({
           <span className="font-mono text-[10px] font-black uppercase tracking-wider text-stone-500">
             {isEn ? `SAVED SESSIONS (${conversations.length})` : `RIWAYAT DISKUSI (${conversations.length})`}
           </span>
-          <MessageSquare className="h-3.5 w-3.5 text-[#1D4ED8]" />
+          <MessageSquare className="h-3.5 w-3.5 text-[#115E3F]" />
         </div>
 
         {conversations.length === 0 ? (
-          <p className="text-[11px] text-[#475569] italic">
+          <p className="text-[11px] text-[#4B5565] italic">
             {isEn ? "No saved conversations yet." : "Belum ada sesi percakapan tersimpan."}
           </p>
         ) : (
@@ -222,8 +222,8 @@ export default function AiContextAndHistoryPanel({
                   key={c.id}
                   className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs transition-colors ${
                     isSelected
-                      ? "border-[#BFDBFE] bg-[#EFF6FF] dark:border-[#1D4ED8]/40 dark:bg-[#1D4ED8]/20"
-                      : "border-[#E2E8F0] bg-stone-50/50 hover:border-[#1D4ED8] dark:border-stone-800 dark:bg-stone-950/40"
+                      ? "border-[#A7F3D0] bg-[#ECF5F0] dark:border-[#115E3F]/40 dark:bg-[#115E3F]/20"
+                      : "border-[#E5E8EF] bg-stone-50/50 hover:border-[#115E3F] dark:border-stone-800 dark:bg-stone-950/40"
                   }`}
                 >
                   <button
@@ -232,14 +232,14 @@ export default function AiContextAndHistoryPanel({
                     className="flex-1 text-left min-w-0 cursor-pointer"
                   >
                     <p className="font-bold text-stone-950 dark:text-white truncate">{c.title}</p>
-                    <p className="text-[10px] font-mono text-[#475569] truncate">
+                    <p className="text-[10px] font-mono text-[#4B5565] truncate">
                       {c.contextTopic || "CAREER_GUIDANCE"} · {c.messageCount} msg
                     </p>
                   </button>
                   <button
                     type="button"
                     onClick={() => onDeleteConversation(c.id)}
-                    className="text-[#475569] hover:text-red-600 p-1 cursor-pointer shrink-0"
+                    className="text-[#4B5565] hover:text-red-600 p-1 cursor-pointer shrink-0"
                     title={isEn ? "Delete conversation" : "Hapus percakapan"}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -252,7 +252,7 @@ export default function AiContextAndHistoryPanel({
       </div>
 
       {/* 4. AI Quality & Integrity Promise */}
-      <div className="rounded-2xl bg-stone-100/80 dark:bg-stone-900 p-4 border border-stone-200 dark:border-stone-800 text-xs text-stone-600 dark:text-[#475569] space-y-1">
+      <div className="rounded-2xl bg-stone-100/80 dark:bg-stone-900 p-4 border border-stone-200 dark:border-stone-800 text-xs text-stone-600 dark:text-[#4B5565] space-y-1">
         <div className="flex items-center gap-1.5 font-mono text-[10px] font-black uppercase text-stone-900 dark:text-white">
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
           VERIFIED GROUNDING POLICY

@@ -84,7 +84,7 @@ export default function CreateOpportunityModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/60" role="dialog" aria-modal="true" aria-label="Publikasikan Peluang Baru">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/60" role="dialog" aria-modal="true" aria-label="Publikasikan Peluang Baru">
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-2xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-[28px] border border-stone-200 bg-white p-7 shadow-2xl dark:border-stone-800 dark:bg-stone-900 space-y-4 text-xs"
@@ -93,7 +93,7 @@ export default function CreateOpportunityModal({
           <h3 className="text-base font-black text-stone-950 dark:text-white">
             {isEn ? "Publish Curated Opportunity" : "Publikasikan Peluang Baru (MATCH)"}
           </h3>
-          <button type="button" onClick={onClose} className="text-[#475569] hover:text-stone-900 cursor-pointer">
+          <button type="button" onClick={onClose} className="text-[#4B5565] hover:text-stone-900 cursor-pointer">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -236,7 +236,7 @@ export default function CreateOpportunityModal({
                   onClick={() => toggleComp(c.id)}
                   className={`rounded-full px-3 py-1 text-[11px] font-bold border cursor-pointer ${
                     active
-                      ? "border-[#1D4ED8] bg-[#1D4ED8] text-white"
+                      ? "border-[#115E3F] bg-[#115E3F] text-white"
                       : "border-stone-200 bg-stone-50 text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"
                   }`}
                 >
@@ -259,7 +259,7 @@ export default function CreateOpportunityModal({
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-1 rounded-full bg-[#1D4ED8] px-5 py-2 font-bold text-white hover:bg-[#1E40AF] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full bg-[#115E3F] px-5 py-2 font-bold text-white hover:bg-[#0E4D34] disabled:opacity-50 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             {submitting ? "Menyimpan..." : isEn ? "Publish" : "Publikasikan"}

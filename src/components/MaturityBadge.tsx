@@ -15,8 +15,8 @@ export function MaturityBadge({ stage }: { stage: string }) {
 
   if (s === "DEVELOP" || s === "L3" || s === "L3: DEVELOP") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8] border border-[#BFDBFE]">
-        <TrendingUp className="h-3.5 w-3.5 text-[#1D4ED8]" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECF5F0] px-2.5 py-0.5 text-xs font-bold text-[#115E3F] border border-[#A7F3D0]">
+        <TrendingUp className="h-3.5 w-3.5 text-[#115E3F]" />
         L3: DEVELOP
       </span>
     );
@@ -24,8 +24,8 @@ export function MaturityBadge({ stage }: { stage: string }) {
 
   if (s === "PLAN" || s === "L2" || s === "L2: PLAN") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#0F172A] border border-[#93C5FD]">
-        <Target className="h-3.5 w-3.5 text-[#1D4ED8]" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECF5F0] px-2.5 py-0.5 text-xs font-bold text-[#111827] border border-[#6EE7B7]">
+        <Target className="h-3.5 w-3.5 text-[#115E3F]" />
         L2: PLAN
       </span>
     );
@@ -33,7 +33,7 @@ export function MaturityBadge({ stage }: { stage: string }) {
 
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-xs font-bold text-[#92400E] border border-[#FDE68A]">
-      <Compass className="h-3.5 w-3.5 text-[#C2410C]" />
+      <Compass className="h-3.5 w-3.5 text-[#115E3F]" />
       L1: EXPLORE
     </span>
   );

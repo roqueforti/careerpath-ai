@@ -117,7 +117,7 @@ export default function MentorDirectorySection({
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
           <div>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1D4ED8]">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#115E3F]">
               {isEn ? "VERIFIED MENTOR ECOSYSTEM" : "DIREKTORI MENTOR TERVERIFIKASI"}
             </span>
             <h2 className="text-lg font-black text-stone-950 dark:text-white">
@@ -133,7 +133,7 @@ export default function MentorDirectorySection({
                 onClick={() => onChangeCategory(cat)}
                 className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold border transition-colors cursor-pointer ${
                   categoryFilter === cat
-                    ? "border-[#0F172A] bg-[#0F172A] text-white dark:border-white dark:bg-white dark:text-[#0F172A]"
+                    ? "border-[#111827] bg-[#111827] text-white dark:border-white dark:bg-white dark:text-[#111827]"
                     : "border-stone-200 bg-white text-stone-600 hover:border-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300"
                 }`}
               >
@@ -151,7 +151,7 @@ export default function MentorDirectorySection({
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#EFF6FF] dark:bg-[#1D4ED8]/20 border border-[#BFDBFE] dark:border-[#1D4ED8]/40 px-2.5 py-0.5 text-[10px] font-mono font-bold text-[#1D4ED8] dark:text-[#93C5FD]">
+                  <span className="rounded-full bg-[#ECF5F0] dark:bg-[#115E3F]/20 border border-[#A7F3D0] dark:border-[#115E3F]/40 px-2.5 py-0.5 text-[10px] font-mono font-bold text-[#115E3F] dark:text-[#6EE7B7]">
                     {CATEGORY_LABELS[m.mentorCategory] || m.mentorCategory}
                   </span>
                   <span
@@ -169,13 +169,13 @@ export default function MentorDirectorySection({
 
                 <div>
                   <h3 className="text-base font-black text-stone-950 dark:text-white">{m.name}</h3>
-                  <p className="text-xs font-semibold text-[#1D4ED8]">{m.headline}</p>
+                  <p className="text-xs font-semibold text-[#115E3F]">{m.headline}</p>
                   <p className="text-[11px] text-stone-500 flex items-center gap-1 mt-0.5">
                     <Briefcase className="h-3 w-3" /> {m.organization} · {m.yearsExperience} thn
                   </p>
                 </div>
 
-                <p className="text-xs text-stone-600 dark:text-[#475569] leading-relaxed">
+                <p className="text-xs text-stone-600 dark:text-[#4B5565] leading-relaxed">
                   <strong>{isEn ? "Expertise:" : "Keahlian:"}</strong> {m.expertise}
                 </p>
               </div>
@@ -196,7 +196,7 @@ export default function MentorDirectorySection({
                     type="button"
                     disabled={m.availabilityStatus === "CLOSED"}
                     onClick={() => setRequestTargetMentor(m)}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0F172A] dark:bg-white py-2 text-xs font-bold text-white dark:text-[#0F172A] hover:bg-[#1D4ED8] disabled:opacity-40 transition-colors cursor-pointer"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#111827] dark:bg-white py-2 text-xs font-bold text-white dark:text-[#111827] hover:bg-[#115E3F] disabled:opacity-40 transition-colors cursor-pointer"
                   >
                     <UserCheck className="h-3.5 w-3.5" />
                     {isEn ? "Request Mentoring" : "Ajukan Bimbingan"}
@@ -233,10 +233,10 @@ export default function MentorDirectorySection({
                     >
                       {r.status}
                     </span>
-                    <span className="font-mono text-[10px] text-[#475569]">{r.preferredMode}</span>
+                    <span className="font-mono text-[10px] text-[#4B5565]">{r.preferredMode}</span>
                   </div>
                   <p className="font-bold text-stone-950 dark:text-white">
-                    {r.topic} · <span className="text-[#1D4ED8]">{r.mentorName}</span>
+                    {r.topic} · <span className="text-[#115E3F]">{r.mentorName}</span>
                   </p>
                   {r.mentorResponse && (
                     <p className="text-[11px] text-stone-500 italic">
@@ -262,7 +262,7 @@ export default function MentorDirectorySection({
 
       {/* Request Modal */}
       {requestTargetMentor && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 p-4" role="dialog" aria-modal="true" aria-label="Ajukan Bimbingan Mentor">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/60 p-4" role="dialog" aria-modal="true" aria-label="Ajukan Bimbingan Mentor">
           <form
             onSubmit={handleSubmitRequest}
             className="w-full max-w-lg rounded-3xl bg-white dark:bg-stone-900 p-7 shadow-2xl border border-stone-200 dark:border-stone-800 space-y-4 text-xs"
@@ -274,7 +274,7 @@ export default function MentorDirectorySection({
               <button
                 type="button"
                 onClick={() => setRequestTargetMentor(null)}
-                className="text-[#475569] hover:text-stone-900 cursor-pointer"
+                className="text-[#4B5565] hover:text-stone-900 cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -341,7 +341,7 @@ export default function MentorDirectorySection({
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4ED8] px-5 py-2 font-bold text-white hover:bg-[#1E40AF] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#115E3F] px-5 py-2 font-bold text-white hover:bg-[#0E4D34] disabled:opacity-50 cursor-pointer"
               >
                 <Send className="h-3.5 w-3.5" />
                 {submitting ? "Mengirim..." : isEn ? "Send Request" : "Kirim Pengajuan"}

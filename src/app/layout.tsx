@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 import Footer from "@/components/Footer";
@@ -10,7 +10,14 @@ import { Suspense } from "react";
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -53,8 +60,8 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="id" className={`${plusJakartaSans.variable} h-full antialiased font-sans overflow-x-hidden`}>
-      <body className="min-h-full w-full max-w-full overflow-x-hidden flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans">
+    <html lang="id" className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} h-full antialiased font-sans overflow-x-hidden`}>
+      <body className="min-h-full w-full max-w-full overflow-x-hidden flex flex-col bg-[#F5F7FA] text-[#111827] font-sans">
         <Suspense fallback={null}>
           <LanguageProvider>
             <AppShell>
