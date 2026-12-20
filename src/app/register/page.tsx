@@ -22,6 +22,7 @@ import {
   FileCheck,
 } from "lucide-react";
 import GoogleAuthModal, { GoogleIcon } from "@/components/GoogleAuthModal";
+import { OpenCanvasContourMotif } from "@/components/landing/CareerMotifs";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -97,8 +98,9 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-65px)] bg-[#F5F9FC] text-[#182230] font-sans selection:bg-[#0C7790] selection:text-white py-6 sm:py-10 lg:py-14">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <div className="relative overflow-hidden min-h-[calc(100vh-65px)] bg-[#F5F9FC] motif-editorial-stripes text-[#182230] font-sans selection:bg-[#0C7790] selection:text-white py-6 sm:py-10 lg:py-14">
+      <OpenCanvasContourMotif variant="journey" />
+      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between">
           <Link
             href="/"
@@ -380,8 +382,8 @@ export default function RegisterPage() {
           </div>
 
           <div className="lg:col-span-5 hidden lg:block">
-            <div className="rounded-2xl border border-[#D8E4EE] bg-white p-3.5 h-full flex flex-col">
-              <div className="relative flex-1 min-h-[640px] rounded-xl overflow-hidden border border-[#D8E4EE]">
+            <div className="rounded-2xl border border-[#B8E1ED] bg-[#E8F6FA] p-3.5 h-full flex flex-col">
+              <div className="relative flex-1 min-h-[640px] rounded-xl overflow-hidden border border-white shadow-xs">
                 <Image
                   src="/collaborative_mentoring_sofa.jpg"
                   alt="Kolaborasi perencanaan karier CareerPath"

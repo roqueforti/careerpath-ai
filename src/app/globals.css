@@ -97,6 +97,17 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 16px;
 }
 
+/* Crisp blueprint diagonal motif lines (non-dot-matrix architectural background) */
+.motif-editorial-stripes {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(12, 119, 144, 0.035) 0px,
+    rgba(12, 119, 144, 0.035) 1px,
+    transparent 1px,
+    transparent 28px
+  );
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

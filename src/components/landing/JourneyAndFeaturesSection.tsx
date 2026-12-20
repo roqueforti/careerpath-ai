@@ -2,12 +2,13 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Lock } from "lucide-react";
+import { Award, Briefcase, Compass, FileCheck, GraduationCap, Layers, Lock, Map, Target } from "lucide-react";
 import CareerExplorerGraph from "@/components/CareerExplorerGraph";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
 import type { PublicOccupationPreview } from "@/lib/services/public-content.service";
 import { AnimatedBarFill } from "@/components/landing/MotionPrimitives";
+import { OpenCanvasContourMotif } from "@/components/landing/CareerMotifs";
 
 export function JourneyAndFeaturesSection({
   featuredOccupations,
@@ -108,6 +109,21 @@ export function JourneyAndFeaturesSection({
     },
   ];
 
+  const moduleIcons = {
+    assess: Compass,
+    map: Map,
+    develop: Target,
+    prove: FileCheck,
+    match: Briefcase,
+  } as const;
+
+  const stageIcons = {
+    L1: Compass,
+    L2: GraduationCap,
+    L3: Layers,
+    L4: Award,
+  } as const;
+
   const currentModule = modules.find((m) => m.id === activeTab) ?? modules[0];
 
   const journeyStages = [
@@ -159,9 +175,9 @@ export function JourneyAndFeaturesSection({
       <div id="prove" className="sr-only" />
       <div id="match" className="sr-only" />
 
-      {/* 4. 5-MODULE EDITORIAL WORKBENCH (#features) */}
-      <section id="features" className="bg-[#F5F9FC] border-b border-[#D8E4EE] py-14 sm:py-18 scroll-mt-16">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section id="features" className="relative overflow-hidden bg-[#F5F9FC] motif-editorial-stripes border-b border-[#D8E4EE] py-14 sm:py-18 scroll-mt-16">
+        <OpenCanvasContourMotif variant="teal" />
+        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <h2 className="text-2xl sm:text-4xl font-bold text-[#182230] tracking-tight">
@@ -176,33 +192,33 @@ export function JourneyAndFeaturesSection({
             </div>
           </div>
 
-          {/* Horizontal Tab Selector */}
           <div className="border-b border-[#D8E4EE]">
             <div className="flex overflow-x-auto no-scrollbar gap-2 sm:grid sm:grid-cols-5 sm:gap-0">
               {modules.map((mod) => {
                 const selected = activeTab === mod.id;
+                const Icon = moduleIcons[mod.id];
                 return (
                   <button
                     key={mod.id}
                     type="button"
                     onClick={() => setActiveTab(mod.id)}
-                    className={`whitespace-nowrap shrink-0 px-4 py-3 text-left sm:text-center text-xs sm:text-sm font-bold border-b-2 transition-colors cursor-pointer ${
+                    className={`whitespace-nowrap shrink-0 px-4 py-3 text-left sm:text-center text-xs sm:text-sm font-bold border-b-2 transition-colors cursor-pointer inline-flex items-center sm:justify-center gap-2 ${
                       selected
                         ? "border-[#C94D00] text-[#085A6E] bg-white"
                         : "border-transparent text-[#4A5568] hover:text-[#182230] hover:bg-white/60"
                     }`}
                   >
-                    {mod.tabLabel}
+                    <Icon className={`h-3.5 w-3.5 ${selected ? "text-[#C94D00]" : "text-[#0C7790]"}`} aria-hidden="true" />
+                    <span>{mod.tabLabel}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Active Module Split View */}
           <div
             key={currentModule.id}
-            className="animate-stageSwitch rounded-2xl border border-[#D8E4EE] bg-white p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+            className="animate-stageSwitch relative overflow-hidden rounded-2xl border border-[#D8E4EE] bg-white p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
           >
             <div className="lg:col-span-6 space-y-5">
               <div className="space-y-2">
@@ -365,9 +381,9 @@ export function JourneyAndFeaturesSection({
         </div>
       </section>
 
-      {/* 5. INTERACTIVE OCCUPATION EXPLORER (#map) — DIRECT ON OPEN CANVAS */}
-      <section id="map" className="bg-white py-14 sm:py-18 border-b border-[#D8E4EE] scroll-mt-16">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section id="map" className="relative overflow-hidden bg-white py-14 sm:py-18 border-b border-[#D8E4EE] scroll-mt-16">
+        <OpenCanvasContourMotif variant="teal" />
+        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-2 max-w-2xl">
             <h2 className="text-2xl sm:text-4xl font-bold text-[#182230] tracking-tight">
               {t("Peta Okupasi & Jalur Studi Interaktif", "Interactive Occupation & Study Pathway Map")}
@@ -422,9 +438,9 @@ export function JourneyAndFeaturesSection({
         </div>
       </section>
 
-      {/* 6. CAREER MATURITY L1-L4 UNIFIED INDEX BAR (#career-journey) */}
-      <section id="career-journey" className="bg-[#F5F9FC] py-14 sm:py-18 border-b border-[#D8E4EE] scroll-mt-16">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section id="career-journey" className="relative overflow-hidden bg-[#F5F9FC] motif-editorial-stripes py-14 sm:py-18 border-b border-[#D8E4EE] scroll-mt-16">
+        <OpenCanvasContourMotif variant="journey" />
+        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-2 max-w-2xl">
             <h2 className="text-2xl sm:text-4xl font-bold text-[#182230] tracking-tight">
               {t("Tahapan Kematangan Karier L1-L4", "Career Maturity Stages L1-L4")}
@@ -440,6 +456,7 @@ export function JourneyAndFeaturesSection({
           <div className="rounded-2xl border border-[#D8E4EE] bg-white overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#D8E4EE]">
             {journeyStages.map((item) => {
               const selected = selectedLevel === item.code;
+              const StageIcon = stageIcons[item.code];
               return (
                 <button
                   key={item.code}
@@ -451,9 +468,12 @@ export function JourneyAndFeaturesSection({
                       : "bg-white border-t-transparent hover:bg-[#F5F9FC]"
                   }`}
                 >
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 text-xs font-bold">
-                      <span className="text-[#085A6E]">{item.code} · {item.stage}</span>
+                      <span className="inline-flex items-center gap-1.5 text-[#085A6E]">
+                        <StageIcon className="h-3.5 w-3.5 text-[#0C7790]" aria-hidden="true" />
+                        <span>{item.code} · {item.stage}</span>
+                      </span>
                       <span className="text-[#4A5568]">{item.audience}</span>
                     </div>
                     <p className="text-xs sm:text-sm text-[#182230] font-medium leading-relaxed">

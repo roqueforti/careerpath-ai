@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { MaturityBadge } from "@/components/MaturityBadge";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { OpenCanvasContourMotif } from "@/components/landing/CareerMotifs";
 import type { StudentDashboardData } from "@/lib/services/analytics.service";
 
 function getPersonalizedGreeting(t: (id: string, en: string) => string): string {
@@ -281,10 +282,11 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F9FC] text-[#182230] font-sans pb-24 lg:pb-12 selection:bg-[#0C7790] selection:text-white">
+    <div className="min-h-screen bg-[#F5F9FC] motif-editorial-stripes text-[#182230] font-sans pb-24 lg:pb-12 selection:bg-[#0C7790] selection:text-white">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-8">
-        <section className="rounded-2xl border border-[#D8E4EE] bg-white p-6 sm:p-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <section className="relative overflow-hidden rounded-2xl border border-[#D8E4EE] bg-white p-6 sm:p-8">
+          <OpenCanvasContourMotif variant="journey" />
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
               <div className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden bg-[#082442] text-white flex items-center justify-center font-extrabold text-xl shrink-0 border border-[#D8E4EE]">
                 {d.avatarUrl ? (
@@ -344,7 +346,7 @@ export default function DashboardPage() {
 
               <Link
                 href={!d.onboardingCompleted ? "/onboarding" : "/profile"}
-                className="inline-flex items-center gap-2 rounded-full bg-zinc-950 hover:bg-black dark:bg-white dark:text-zinc-950 px-5 py-2.5 text-xs font-bold text-white transition-colors"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#082442] hover:bg-[#0C7790] px-5 py-2.5 text-xs font-bold text-white transition-colors"
               >
                 <UserCheck className="h-3.5 w-3.5" />
                 <span>
