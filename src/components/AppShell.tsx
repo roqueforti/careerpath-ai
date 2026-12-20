@@ -247,7 +247,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <header
           className={`${
             isDarkLanding
-              ? "fixed top-0 inset-x-0 bg-transparent text-white"
+              ? "absolute lg:fixed top-0 inset-x-0 bg-transparent text-white"
               : "sticky top-0 bg-white/92 backdrop-blur-md border-b border-[#E2E8F0] text-[#0B1220] shadow-[0_2px_16px_rgba(8,28,84,0.06)]"
           } z-40 w-full max-w-full flutter-top-bar`}
         >

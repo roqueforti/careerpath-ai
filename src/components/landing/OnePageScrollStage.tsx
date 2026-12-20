@@ -480,11 +480,11 @@ export function OnePageScrollStage({
               }}
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09111F]/84 via-[#09111F]/32 to-[#09111F]/40"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09111F]/84 via-[#09111F]/34 to-[#09111F]/54"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09111F]/65 via-transparent to-[#09111F]/35"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09111F]/80 via-transparent to-[#09111F]/35"
               aria-hidden="true"
             />
 
@@ -598,7 +598,7 @@ export function OnePageScrollStage({
                       {t("Minat → Peta → Aksi → Bukti", "Interest → Map → Sprint → Proof")}
                     </p>
                   </div>
-                  <p className="mt-3.5 text-xs font-medium text-white/90 text-center">
+                  <p className="mt-3.5 text-xs font-medium text-white/95 text-center drop-shadow-[0_1px_6px_rgba(9,17,31,0.9)]">
                     {t("Sinkronisasi penuh antar modul", "Live cross-module records")}
                   </p>
                 </div>
@@ -1228,7 +1228,7 @@ export function OnePageScrollStage({
           </div>
         </section>
 
-        <section className="bg-[#09111F] border-t border-white/10 text-white px-5 py-10 pb-12 space-y-4">
+        <section className="bg-[#09111F] border-t border-white/10 text-white px-5 py-10 pb-28 space-y-4">
           <h2 className="text-2xl font-medium">{t("Susun portofolio Anda hari ini.", "Build your career today.")}</h2>
           <div className="flex gap-3">
             <Link href={isAuthenticated ? "/dashboard" : "/register"} className="h-10 px-6 rounded-full bg-[#EFF6FF] text-[#09111F] text-xs font-semibold inline-flex items-center">
