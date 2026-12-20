@@ -8,7 +8,7 @@ import {
   Award,
   BarChart3,
   ArrowLeft,
-  Sparkles,
+  Compass as TargetIcon,
   AlertCircle,
 } from "lucide-react";
 
@@ -146,7 +146,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
               Distribusi Skor Dimensi Asesmen
             </h2>
           </div>
-          <span className="text-xs text-stone-400">Skoring Deterministik Server</span>
+          <span className="text-xs text-[#4A5568]">Skoring Deterministik Server</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -221,8 +221,8 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-7 shadow-xs dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <Sparkles className="h-4 w-4 text-[#0F7680]" />
-              <h3 className="text-base font-black tracking-tight text-stone-950 dark:text-white">
+              <TargetIcon className="h-4 w-4 text-[#0C7790]" />
+              <h3 className="text-base font-black tracking-tight text-[#182230]">
                 Rekomendasi Langkah Aksi
               </h3>
             </div>

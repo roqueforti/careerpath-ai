@@ -275,7 +275,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
       </div>
 
       {/* Sticky Progress Bar + Question Navigator Pills */}
-      <div className="sticky top-16 z-20 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-stone-200/90 shadow-2xs dark:bg-stone-900/95 dark:border-stone-800 space-y-2.5">
+      <div className="sticky top-16 z-20 bg-white p-3.5 rounded-2xl border border-[#E2E8F0] shadow-xs space-y-2.5">
         <div className="h-2 w-full rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
           <div
             className="h-full rounded-full bg-[#0F7680] transition-all duration-300"

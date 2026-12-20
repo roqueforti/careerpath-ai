@@ -157,7 +157,7 @@ export function HeroAndAboutSection({
                     </p>
                     <Link
                       href="/architecture"
-                      className="shrink-0 text-xs font-bold text-[#FFE07D] hover:underline whitespace-nowrap"
+                      className="shrink-0 text-xs font-bold text-[#FFF3C4] hover:text-white hover:underline whitespace-nowrap"
                     >
                       {t("Arsitektur", "Architecture")}
                     </Link>

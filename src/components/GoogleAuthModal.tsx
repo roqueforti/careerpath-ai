@@ -102,62 +102,68 @@ export default function GoogleAuthModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs font-sans animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-[28px] border border-stone-200 bg-white p-6 sm:p-7 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-        {/* Close Button */}
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082442]/60 font-sans"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Masuk dengan Google"
+    >
+      <div className="relative w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 shadow-2xl">
         <button
+          type="button"
+          aria-label="Tutup dialog login Google"
           onClick={onClose}
-          className="absolute top-5 right-5 flex h-8 w-8 items-center justify-center rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800 dark:hover:text-stone-200 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 flex h-8 w-8 items-center justify-center rounded-lg text-[#4A5568] hover:bg-[#F5F9FC] hover:text-[#182230] transition-colors cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
 
-        {/* Header */}
         <div className="flex flex-col items-center text-center space-y-2 mb-6">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-stone-50 border border-stone-200 dark:bg-stone-800 dark:border-stone-700 shadow-2xs">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5F9FC] border border-[#E2E8F0] shadow-2xs">
             <GoogleIcon className="h-6 w-6" />
           </div>
-          <h2 className="text-xl font-bold tracking-tight text-stone-950 dark:text-white">
+          <h2 className="text-xl font-bold tracking-tight text-[#182230]">
             Masuk dengan Google
           </h2>
-          <p className="text-xs text-stone-500 dark:text-stone-400 max-w-xs leading-relaxed">
+          <p className="text-xs text-[#4A5568] max-w-xs leading-relaxed">
             Gunakan akun Google Anda untuk autentikasi SSO terverifikasi ke platform CareerPath AI.
           </p>
         </div>
 
         {error && (
-          <div className="mb-4 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 p-3 text-xs text-red-800 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300">
+          <div className="mb-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800">
             <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
-        {/* Real Google Account Form */}
         <form onSubmit={handleGoogleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+            <label htmlFor="google-modal-email" className="block text-xs font-bold text-[#182230] mb-1.5">
               Alamat Email Google / Gmail
             </label>
             <input
+              id="google-modal-email"
               type="email"
               required
               placeholder="nama.anda@gmail.com"
               value={googleEmail}
               onChange={(e) => setGoogleEmail(e.target.value)}
-              className="w-full rounded-full border border-stone-200 bg-stone-50/80 px-4 py-3 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all shadow-2xs"
+              className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] px-4 py-3 text-xs text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790] focus:bg-white transition-all shadow-2xs"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-900 dark:text-stone-200 mb-1.5">
+            <label htmlFor="google-modal-name" className="block text-xs font-bold text-[#182230] mb-1.5">
               Nama Lengkap Profil
             </label>
             <input
+              id="google-modal-name"
               type="text"
               placeholder="Contoh: Budi Santoso"
               value={googleName}
               onChange={(e) => setGoogleName(e.target.value)}
-              className="w-full rounded-full border border-stone-200 bg-stone-50/80 px-4 py-3 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all shadow-2xs"
+              className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] px-4 py-3 text-xs text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790] focus:bg-white transition-all shadow-2xs"
             />
           </div>
 
@@ -165,14 +171,14 @@ export default function GoogleAuthModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-full border border-stone-200 py-3 text-xs font-semibold text-stone-600 hover:text-stone-900 dark:border-stone-700 dark:text-stone-300 transition-colors"
+              className="flex-1 rounded-[10px] border border-[#CBD5E1] py-3 text-xs font-semibold text-[#4A5568] hover:text-[#182230] transition-colors cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={loading || !googleEmail}
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#0F7680] py-3 text-xs font-bold text-white shadow-xs hover:bg-[#0A5A62] disabled:opacity-50 cursor-pointer transition-colors dark:bg-[#20A4B0] dark:text-[#0A2540] dark:hover:bg-[#13939E]"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] py-3 text-xs font-bold text-white shadow-xs disabled:opacity-50 cursor-pointer transition-colors"
             >
               {loading ? "Menghubungkan..." : "Lanjutkan"}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -180,9 +186,8 @@ export default function GoogleAuthModal({
           </div>
         </form>
 
-        {/* Security Footer Note */}
-        <div className="mt-5 pt-4 border-t border-stone-100 dark:border-stone-800 flex items-center justify-center gap-1.5 text-[11px] text-stone-400">
-          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+        <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex items-center justify-center gap-1.5 text-[11px] text-[#4A5568]">
+          <CheckCircle2 className="h-3.5 w-3.5 text-[#0C7790] shrink-0" />
           <span>Sesi terenkripsi dan disimpan aman dalam session cookie HTTP-only</span>
         </div>
       </div>

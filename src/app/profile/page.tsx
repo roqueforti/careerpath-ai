@@ -11,7 +11,7 @@ import {
   LogOut,
   AlertCircle,
   CheckCircle2,
-  Sparkles,
+  Bot,
   ArrowRight,
   Target,
   KeyRound,
@@ -445,7 +445,7 @@ export default function ProfilePage() {
           {profile.role === "STUDENT" && (
             <div className="flex flex-wrap items-center gap-3 sm:border-l sm:border-stone-200 sm:pl-6 dark:border-stone-800">
               <div className="text-center rounded-2xl bg-stone-50 border border-stone-200/70 p-3 dark:bg-stone-800 dark:border-stone-700">
-                <span className="text-[10px] uppercase font-bold text-stone-400 block tracking-wider">
+                <span className="text-[10px] uppercase font-bold text-[#4A5568] block tracking-wider">
                   Career Stage
                 </span>
                 <span className="text-base font-black text-stone-950 dark:text-white block">
@@ -562,7 +562,7 @@ export default function ProfilePage() {
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -574,7 +574,7 @@ export default function ProfilePage() {
                     type="email"
                     disabled
                     value={profile.email}
-                    className="w-full rounded-full border border-stone-200 bg-stone-100 py-2.5 px-4 text-xs text-stone-500 cursor-not-allowed dark:border-stone-800 dark:bg-stone-850 dark:text-stone-400"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-slate-100 py-2.5 px-4 text-xs text-[#4A5568] cursor-not-allowed"
                   />
                 </div>
               </div>
@@ -589,7 +589,7 @@ export default function ProfilePage() {
                     placeholder="Contoh: 08123456789"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -600,7 +600,7 @@ export default function ProfilePage() {
                   <select
                     value={educationLevel}
                     onChange={(e) => setEducationLevel(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all cursor-pointer"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors cursor-pointer"
                   >
                     <option value="SMP">SMP / MTs (Eksplorasi Awal)</option>
                     <option value="SMA">SMA / MA (Peminatan Akademik)</option>
@@ -622,7 +622,7 @@ export default function ProfilePage() {
                     placeholder="Contoh: Malang, Jawa Timur"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -635,7 +635,7 @@ export default function ProfilePage() {
                     placeholder="https://..."
                     value={avatarUrl}
                     onChange={(e) => setAvatarUrl(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -650,7 +650,7 @@ export default function ProfilePage() {
                     placeholder="Nama sekolah / kampus"
                     value={schoolName}
                     onChange={(e) => setSchoolName(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -663,7 +663,7 @@ export default function ProfilePage() {
                     placeholder="Contoh: Informatika / IPA"
                     value={studyProgram}
                     onChange={(e) => setStudyProgram(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -678,7 +678,7 @@ export default function ProfilePage() {
                     placeholder="2027"
                     value={graduationYear}
                     onChange={(e) => setGraduationYear(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -692,7 +692,7 @@ export default function ProfilePage() {
                   onChange={(e) =>
                     setCareerStage(e.target.value as "EXPLORE" | "PLAN" | "DEVELOP" | "TRANSITION")
                   }
-                  className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all cursor-pointer"
+                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors cursor-pointer"
                 >
                   <option value="EXPLORE">EXPLORE: Eksplorasi Minat &amp; Profesi</option>
                   <option value="PLAN">PLAN: Pilihan Studi &amp; Target Karier</option>
@@ -710,7 +710,7 @@ export default function ProfilePage() {
                   placeholder="Ceritakan latar belakang minat, keahlian, atau tujuan karier Anda..."
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
-                  className="w-full rounded-2xl border border-stone-200 bg-stone-50/70 p-3.5 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] p-3.5 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                 />
               </div>
 
@@ -723,7 +723,7 @@ export default function ProfilePage() {
                   placeholder="Contoh: Machine Learning, Cloud Architecture, Data Analytics, Fintech"
                   value={interests}
                   onChange={(e) => setInterests(e.target.value)}
-                  className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                 />
               </div>
 
@@ -737,7 +737,7 @@ export default function ProfilePage() {
                     placeholder="Contoh: Software Engineering, Data Science"
                     value={preferredFields}
                     onChange={(e) => setPreferredFields(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -750,7 +750,7 @@ export default function ProfilePage() {
                     placeholder="Catatan eksplorasi awal"
                     value={initialCareerInterests}
                     onChange={(e) => setInitialCareerInterests(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -765,7 +765,7 @@ export default function ProfilePage() {
                     placeholder="Target studi lanjut / kelulusan"
                     value={studyGoal}
                     onChange={(e) => setStudyGoal(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -778,7 +778,7 @@ export default function ProfilePage() {
                     placeholder="Profesi / dampak karier yang dituju"
                     value={careerAspiration}
                     onChange={(e) => setCareerAspiration(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -791,7 +791,7 @@ export default function ProfilePage() {
                     placeholder="Target 3–6 bulan ke depan"
                     value={shortTermGoal}
                     onChange={(e) => setShortTermGoal(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -804,7 +804,7 @@ export default function ProfilePage() {
                     placeholder="Target 1–3 tahun ke depan"
                     value={longTermGoal}
                     onChange={(e) => setLongTermGoal(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -819,7 +819,7 @@ export default function ProfilePage() {
                     placeholder="Contoh: Python, SQL, Figma"
                     value={existingSkills}
                     onChange={(e) => setExistingSkills(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -832,7 +832,7 @@ export default function ProfilePage() {
                     placeholder="Contoh: BNSP Web Developer"
                     value={certificationsSummary}
                     onChange={(e) => setCertificationsSummary(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -845,7 +845,7 @@ export default function ProfilePage() {
                     placeholder="Proyek yang pernah dikerjakan"
                     value={projectsSummary}
                     onChange={(e) => setProjectsSummary(e.target.value)}
-                    className="w-full rounded-2xl border border-stone-200 bg-stone-50/70 p-3 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] p-3 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -858,7 +858,7 @@ export default function ProfilePage() {
                     placeholder="Organisasi, magang, atau perlombaan"
                     value={experienceSummary}
                     onChange={(e) => setExperienceSummary(e.target.value)}
-                    className="w-full rounded-2xl border border-stone-200 bg-stone-50/70 p-3 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] p-3 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -870,7 +870,7 @@ export default function ProfilePage() {
                 <select
                   value={targetCareerId}
                   onChange={(e) => setTargetCareerId(e.target.value)}
-                  className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all cursor-pointer"
+                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors cursor-pointer"
                 >
                   <option value="">-- Belum Memilih Target Karier --</option>
                   {careers.map((c) => (
@@ -892,9 +892,9 @@ export default function ProfilePage() {
                     placeholder="Contoh: ITB-CDC atau SMAN1-JKT"
                     value={institutionCode}
                     onChange={(e) => setInstitutionCode(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
-                  <p className="mt-1 text-[11px] text-stone-400">
+                  <p className="mt-1 text-[11px] text-[#4A5568]">
                     Masukkan kode resmi dari sekolah/universitas Anda untuk mengaktifkan pemantauan karier oleh pembimbing.
                   </p>
                 </div>
@@ -917,7 +917,7 @@ export default function ProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0F7680] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#0A5A62] transition-colors disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-[10px] bg-[#C94D00] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#AE4200] transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   <Save className="h-4 w-4" />
                   <span>{saving ? "Menyimpan Perubahan..." : "Simpan Pembaruan Profil"}</span>
@@ -968,7 +968,7 @@ export default function ProfilePage() {
                   placeholder="••••••••"
                   value={oldPassword}
                   onChange={(e) => setOldPassword(e.target.value)}
-                  className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                 />
               </div>
 
@@ -983,7 +983,7 @@ export default function ProfilePage() {
                     placeholder="Minimal 8 karakter (huruf & angka)"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -997,7 +997,7 @@ export default function ProfilePage() {
                     placeholder="Ulangi kata sandi baru"
                     value={confirmNewPassword}
                     onChange={(e) => setConfirmNewPassword(e.target.value)}
-                    className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 px-4 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white transition-all"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -1049,7 +1049,7 @@ export default function ProfilePage() {
                   href="/assessments"
                   className="inline-flex items-center gap-1 rounded-full bg-[#F2F5FA] px-3 py-1.5 text-[11px] font-bold text-[#2C313A] hover:bg-[#E0EEFA] hover:text-[#0F7680] transition-colors"
                 >
-                  <Sparkles className="h-3 w-3 text-[#0F7680]" />
+                  <Bot className="h-3 w-3 text-[#0C7790]" />
                   <span>Ikuti Asesmen RIASEC</span>
                 </Link>
               </div>
@@ -1107,9 +1107,9 @@ export default function ProfilePage() {
                       <p className="font-semibold text-stone-900 dark:text-white font-mono">
                         {act.action}
                       </p>
-                      <p className="text-[10px] text-stone-400">Target: {act.resource}</p>
+                      <p className="text-[10px] text-[#4A5568]">Target: {act.resource}</p>
                     </div>
-                    <span className="text-[10px] text-stone-400 shrink-0 font-mono">
+                    <span className="text-[10px] text-[#4A5568] shrink-0 font-mono">
                       {new Date(act.created_at).toLocaleDateString("id-ID", {
                         day: "numeric",
                         month: "short",
@@ -1119,7 +1119,7 @@ export default function ProfilePage() {
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-stone-400">Belum ada catatan aktivitas keamanan.</p>
+              <p className="text-xs text-[#4A5568]">Belum ada catatan aktivitas keamanan.</p>
             )}
           </div>
         </div>
@@ -1129,7 +1129,7 @@ export default function ProfilePage() {
 
       {logoutConfirmOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082442]/55"
           role="dialog"
           aria-modal="true"
           aria-labelledby="profile-logout-title"

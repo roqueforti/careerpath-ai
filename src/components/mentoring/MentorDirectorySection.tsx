@@ -175,7 +175,7 @@ export default function MentorDirectorySection({
                   </p>
                 </div>
 
-                <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+                <p className="text-xs text-stone-600 dark:text-[#4A5568] leading-relaxed">
                   <strong>{isEn ? "Expertise:" : "Keahlian:"}</strong> {m.expertise}
                 </p>
               </div>
@@ -233,7 +233,7 @@ export default function MentorDirectorySection({
                     >
                       {r.status}
                     </span>
-                    <span className="font-mono text-[10px] text-stone-400">{r.preferredMode}</span>
+                    <span className="font-mono text-[10px] text-[#4A5568]">{r.preferredMode}</span>
                   </div>
                   <p className="font-bold text-stone-950 dark:text-white">
                     {r.topic} · <span className="text-[#0F7680]">{r.mentorName}</span>
@@ -262,7 +262,7 @@ export default function MentorDirectorySection({
 
       {/* Request Modal */}
       {requestTargetMentor && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#082442]/60 p-4" role="dialog" aria-modal="true" aria-label="Ajukan Bimbingan Mentor">
           <form
             onSubmit={handleSubmitRequest}
             className="w-full max-w-lg rounded-3xl bg-white dark:bg-stone-900 p-7 shadow-2xl border border-stone-200 dark:border-stone-800 space-y-4 text-xs"
@@ -274,7 +274,7 @@ export default function MentorDirectorySection({
               <button
                 type="button"
                 onClick={() => setRequestTargetMentor(null)}
-                className="text-stone-400 hover:text-stone-900 cursor-pointer"
+                className="text-[#4A5568] hover:text-stone-900 cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>

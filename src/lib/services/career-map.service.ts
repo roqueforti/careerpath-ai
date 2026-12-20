@@ -682,7 +682,7 @@ export async function generateCareerRecommendations(userId: string): Promise<voi
       const cos = computeRiasecCosineSimilarity(assessProfile.riasec.dimensions, occ.hollandCode);
       riasecSimilarity = cos.score;
       interestFitReason = cos.primaryMatched
-        ? `Keselarasan vektor RIASEC ${cos.score}% — tipe utamamu (${assessProfile.riasec.primaryDimension}) cocok langsung dengan kode Holland ${occ.hollandCode}.`
+        ? `Keselarasan vektor RIASEC ${cos.score}%: tipe utamamu (${assessProfile.riasec.primaryDimension}) cocok langsung dengan kode Holland ${occ.hollandCode}.`
         : `Keselarasan vektor RIASEC ${cos.score}% terhadap kode profesi ${occ.hollandCode} (profil dominanmu: ${assessProfile.riasec.primaryDimension}).`;
     }
 

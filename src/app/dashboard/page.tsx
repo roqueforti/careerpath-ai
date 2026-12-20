@@ -9,7 +9,7 @@ import {
   GraduationCap,
   FileCheck,
   Briefcase,
-  Sparkles,
+  Bot,
   ArrowRight,
   CheckCircle2,
   Award,
@@ -276,18 +276,17 @@ export default function DashboardPage() {
       name: "AI Career Mentor",
       desc: t("Konsultasi Kontekstual 24/7", "24/7 Guided Mentoring"),
       href: "/ai-mentor",
-      icon: Sparkles,
+      icon: Bot,
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] text-[#24262D] font-sans pb-24 lg:pb-12 selection:bg-[#0F7680] selection:text-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-8">
-        <section className="rounded-[24px] border border-[#E4E7EC] bg-white p-6 sm:p-8">
+    <div className="min-h-screen bg-[#F5F9FC] text-[#182230] font-sans pb-24 lg:pb-12 selection:bg-[#0C7790] selection:text-white">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-8">
+        <section className="rounded-2xl border border-[#D8E4EE] bg-white p-6 sm:p-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
-              {/* Profile Picture or Monogram Avatar */}
-              <div className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden bg-zinc-950 text-white flex items-center justify-center font-black text-xl shrink-0 border border-zinc-200 dark:border-zinc-700 shadow-sm">
+              <div className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden bg-[#082442] text-white flex items-center justify-center font-extrabold text-xl shrink-0 border border-[#D8E4EE]">
                 {d.avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -302,21 +301,21 @@ export default function DashboardPage() {
 
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0EEFA] border border-[#B0D8F9] px-3 py-0.5 text-[11px] font-bold text-[#0F7680]">
-                    <Compass className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F6FA] border border-[#B8E1ED] px-3 py-0.5 text-[11px] font-bold text-[#085A6E]">
+                    <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Career Stage: {d.careerStage}</span>
                   </span>
-                  <span className="rounded-full bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 text-[11px] font-bold text-zinc-700 dark:text-zinc-300">
+                  <span className="rounded-full bg-[#F5F9FC] border border-[#D8E4EE] px-2.5 py-0.5 text-[11px] font-bold text-[#182230]">
                     {d.educationLevel}
                   </span>
                   <MaturityBadge stage={d.careerMaturity} />
                 </div>
 
-                <h1 className="text-2xl sm:text-3xl font-black text-zinc-950 dark:text-white tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#182230] tracking-tight">
                   {getPersonalizedGreeting(t)}, {d.studentName}
                 </h1>
 
-                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#4A5568] max-w-2xl leading-relaxed">
                   {d.schoolName
                     ? `${d.schoolName}${d.studyProgram ? ` · ${d.studyProgram}` : ""}${
                         d.graduationYear ? ` (${d.graduationYear})` : ""
@@ -337,9 +336,9 @@ export default function DashboardPage() {
                 type="button"
                 onClick={() => loadDashboard(true)}
                 disabled={refreshing}
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-4 py-2.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#182230] hover:bg-[#F5F9FC] transition-colors cursor-pointer disabled:opacity-50"
               >
-                <RefreshCw className={`h-3.5 w-3.5 text-[#0F7680] ${refreshing ? "animate-spin" : ""}`} />
+                <RefreshCw className={`h-3.5 w-3.5 text-[#0C7790] ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
                 <span>{refreshing ? t("Menyinkronkan...", "Syncing...") : t("Muat Ulang Data", "Refresh")}</span>
               </button>
 
@@ -709,17 +708,17 @@ export default function DashboardPage() {
                       <p className="text-[11px] text-zinc-600 dark:text-zinc-300 leading-relaxed">
                         {notif.message}
                       </p>
-                      <div className="flex items-center justify-between text-[10px] text-zinc-400 pt-0.5">
+                      <div className="flex items-center justify-between text-[10px] text-[#4A5568] pt-0.5">
                         <span className="inline-flex items-center gap-1">
-                          <Clock className="h-3 w-3" />
+                          <Clock className="h-3 w-3" aria-hidden="true" />
                           {new Date(notif.createdAt).toLocaleDateString("id-ID", {
                             day: "numeric",
                             month: "short",
                           })}
                         </span>
                         {notif.linkUrl && (
-                          <Link href={notif.linkUrl} className="font-bold text-[#0F7680] hover:underline">
-                            {t("Buka", "Open")} →
+                          <Link href={notif.linkUrl} className="font-bold text-[#085A6E] hover:underline">
+                            {t("Buka", "Open")}
                           </Link>
                         )}
                       </div>

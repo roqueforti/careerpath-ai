@@ -235,7 +235,7 @@ function evaluateMatchDeterministic(
       } else if (entry?.tier === "CLAIMED") {
         earnedWeight += w * MATCH_METHODOLOGY.tierCredits.CLAIMED;
         unfulfilled.push(
-          `Kompetensi '${rc.name}' masih berstatus klaim (CLAIMED) — unggah bukti karya di PROVE untuk kredit penuh.`
+          `Kompetensi '${rc.name}' masih berstatus klaim (CLAIMED); unggah bukti karya di PROVE untuk kredit penuh.`
         );
         missingCompetencies.push(`${rc.name} (Need Evidence)`);
         recommendedActions.push({

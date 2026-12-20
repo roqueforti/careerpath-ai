@@ -192,7 +192,7 @@ export function MilestonesSection({
               <button
                 type="button"
                 onClick={() => handleDelete(m.id)}
-                className="text-stone-400 hover:text-red-600 p-1 cursor-pointer"
+                className="text-[#4A5568] hover:text-red-600 p-1 cursor-pointer"
                 title={isEn ? "Delete milestone" : "Hapus milestone"}
               >
                 <Trash2 className="h-3.5 w-3.5" />
@@ -333,7 +333,7 @@ export function IdpMonitoringAndFeedback({
                   <p className="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
                     {fb.feedbackText}
                   </p>
-                  <span className="text-[10px] font-mono text-stone-400 block">
+                  <span className="text-[10px] font-mono text-[#4A5568] block">
                     {new Date(fb.createdAt).toLocaleDateString()}
                   </span>
                 </div>
@@ -357,7 +357,7 @@ export function IdpMonitoringAndFeedback({
                             {c.userName}{" "}
                             <span className="font-mono text-[10px] text-[#0F7680]">({c.userRole})</span>
                           </span>
-                          <span className="text-[10px] font-mono text-stone-400">
+                          <span className="text-[10px] font-mono text-[#4A5568]">
                             {new Date(c.createdAt).toLocaleDateString()}
                           </span>
                         </div>
@@ -416,7 +416,7 @@ export function IdpMonitoringAndFeedback({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold text-stone-950 dark:text-white">{log.activityTitle}</span>
-                    <span className="font-mono text-[10px] text-stone-400">
+                    <span className="font-mono text-[10px] text-[#4A5568]">
                       {new Date(log.loggedAt).toLocaleString()}
                     </span>
                   </div>
@@ -427,7 +427,7 @@ export function IdpMonitoringAndFeedback({
                       {log.statusAfter}
                     </span>
                   </div>
-                  {log.notes && <p className="text-[11px] text-stone-600 dark:text-stone-400">{log.notes}</p>}
+                  {log.notes && <p className="text-[11px] text-stone-600 dark:text-[#4A5568]">{log.notes}</p>}
                 </div>
               ))}
             </div>

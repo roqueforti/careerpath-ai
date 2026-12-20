@@ -143,7 +143,7 @@ export default function AiContextAndHistoryPanel({
                     : "border-[#E4E7EC] bg-stone-50/70 hover:border-[#0F7680] dark:border-stone-800 dark:bg-stone-950/60"
                 }`}
               >
-                <Icon className={`h-4 w-4 shrink-0 mt-0.5 ${active ? "text-[#5EEAD4]" : "text-stone-400"}`} />
+                <Icon className={`h-4 w-4 shrink-0 mt-0.5 ${active ? "text-[#5EEAD4]" : "text-[#4A5568]"}`} />
                 <div>
                   <p className="text-xs font-bold leading-tight">{m.label}</p>
                   <p className={`text-[10px] mt-0.5 ${active ? "text-stone-300 dark:text-stone-600" : "text-stone-500"}`}>
@@ -210,7 +210,7 @@ export default function AiContextAndHistoryPanel({
         </div>
 
         {conversations.length === 0 ? (
-          <p className="text-[11px] text-stone-400 italic">
+          <p className="text-[11px] text-[#4A5568] italic">
             {isEn ? "No saved conversations yet." : "Belum ada sesi percakapan tersimpan."}
           </p>
         ) : (
@@ -232,14 +232,14 @@ export default function AiContextAndHistoryPanel({
                     className="flex-1 text-left min-w-0 cursor-pointer"
                   >
                     <p className="font-bold text-stone-950 dark:text-white truncate">{c.title}</p>
-                    <p className="text-[10px] font-mono text-stone-400 truncate">
+                    <p className="text-[10px] font-mono text-[#4A5568] truncate">
                       {c.contextTopic || "CAREER_GUIDANCE"} · {c.messageCount} msg
                     </p>
                   </button>
                   <button
                     type="button"
                     onClick={() => onDeleteConversation(c.id)}
-                    className="text-stone-400 hover:text-red-600 p-1 cursor-pointer shrink-0"
+                    className="text-[#4A5568] hover:text-red-600 p-1 cursor-pointer shrink-0"
                     title={isEn ? "Delete conversation" : "Hapus percakapan"}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -252,7 +252,7 @@ export default function AiContextAndHistoryPanel({
       </div>
 
       {/* 4. AI Quality & Integrity Promise */}
-      <div className="rounded-2xl bg-stone-100/80 dark:bg-stone-900 p-4 border border-stone-200 dark:border-stone-800 text-xs text-stone-600 dark:text-stone-400 space-y-1">
+      <div className="rounded-2xl bg-stone-100/80 dark:bg-stone-900 p-4 border border-stone-200 dark:border-stone-800 text-xs text-stone-600 dark:text-[#4A5568] space-y-1">
         <div className="flex items-center gap-1.5 font-mono text-[10px] font-black uppercase text-stone-900 dark:text-white">
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
           VERIFIED GROUNDING POLICY

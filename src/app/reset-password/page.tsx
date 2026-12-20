@@ -101,25 +101,25 @@ function ResetPasswordContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] py-10 sm:py-16 px-4">
+    <div className="min-h-screen bg-[#F5F9FC] py-10 sm:py-16 px-4 text-[#182230]">
       <div className="mx-auto max-w-lg space-y-6">
         <Link
           href="/login"
-          className="inline-flex items-center gap-2 rounded-[8px] border border-[#CFD3DB] bg-white px-4 py-1.5 text-xs font-bold text-[#2C313A] hover:border-[#0F7680] transition-colors"
+          className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold text-[#182230] hover:border-[#0C7790] transition-colors"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{t("Kembali ke Login", "Back to Login")}</span>
         </Link>
 
-        <div className="rounded-[24px] border border-[#E4E7EC] bg-white p-7 sm:p-9 space-y-6">
+        <div className="rounded-2xl border border-[#D8E4EE] bg-white p-7 sm:p-9 space-y-6">
           <div className="space-y-2">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E0EEFA] text-[#0F7680]">
-              <ShieldCheck className="h-5 w-5" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F6FA] text-[#085A6E]">
+              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h1 className="text-2xl font-black text-zinc-950 dark:text-white tracking-tight">
+            <h1 className="text-2xl font-extrabold text-[#182230] tracking-tight">
               {t("Atur Ulang Kata Sandi", "Reset Password")}
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="text-xs sm:text-sm text-[#4A5568]">
               {t(
                 "Gunakan kombinasi minimal 8 karakter yang terdiri dari huruf dan angka.",
                 "Use at least 8 characters combining letters and numbers."
@@ -129,28 +129,28 @@ function ResetPasswordContent() {
 
           {checkingToken ? (
             <div className="py-8 text-center space-y-3">
-              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#E4E7EC] border-t-[#0F7680]" />
-              <p className="text-xs font-medium text-zinc-500">
+              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#D8E4EE] border-t-[#0C7790]" />
+              <p className="text-xs font-medium text-[#4A5568]">
                 {t("Memvalidasi tautan keamanan...", "Validating security token...")}
               </p>
             </div>
           ) : !tokenValid ? (
             <div className="space-y-4">
-              <div className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
-                <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+              <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
+                <AlertCircle className="h-4 w-4 shrink-0 text-red-700 mt-0.5" aria-hidden="true" />
                 <span>{tokenError}</span>
               </div>
               <Link
                 href="/forgot-password"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#0F7680] hover:bg-[#0C6068] py-3 text-xs font-bold text-white"
+                className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-[#0C7790] hover:bg-[#096176] py-3 text-xs font-bold text-white"
               >
                 <span>{t("Minta Tautan Reset Baru", "Request New Reset Link")}</span>
               </Link>
             </div>
           ) : success ? (
             <div className="space-y-4">
-              <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-medium text-emerald-900">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+              <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-medium text-emerald-900">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700 mt-0.5" aria-hidden="true" />
                 <span>
                   {t(
                     "Kata sandi berhasil diperbarui. Mengalihkan ke halaman login...",
@@ -160,7 +160,7 @@ function ResetPasswordContent() {
               </div>
               <Link
                 href="/login?reset=success"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#0F7680] hover:bg-[#0C6068] py-3 text-xs font-bold text-white"
+                className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#AE4200] py-3 text-xs font-bold text-white"
               >
                 <span>{t("Masuk Sekarang", "Sign In Now")}</span>
               </Link>
@@ -168,51 +168,53 @@ function ResetPasswordContent() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
-                  <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+                <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-red-700 mt-0.5" aria-hidden="true" />
                   <span>{error}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                <label htmlFor="reset-password" className="block text-xs font-bold text-[#182230] mb-1.5">
                   {t("Kata Sandi Baru", "New Password")}
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-3.5 h-4 w-4 text-zinc-400" />
+                  <Lock className="absolute left-4 top-3.5 h-4 w-4 text-[#4A5568]" aria-hidden="true" />
                   <input
+                    id="reset-password"
                     type={showPassword ? "text" : "password"}
                     required
                     minLength={8}
                     placeholder="Minimal 8 karakter (huruf & angka)"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CFD3DB] bg-[#F6F7F9] py-2.5 pl-11 pr-11 text-xs text-[#24262D] focus:border-[#0F7680] focus:bg-white focus:outline-none"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 pl-11 pr-11 text-xs text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-3.5 text-zinc-400 hover:text-zinc-700 cursor-pointer"
-                    tabIndex={-1}
+                    aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+                    className="absolute right-3 top-2 p-1.5 rounded-lg text-[#4A5568] hover:text-[#182230] cursor-pointer"
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
                   </button>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                <label htmlFor="reset-confirm-password" className="block text-xs font-bold text-[#182230] mb-1.5">
                   {t("Konfirmasi Kata Sandi Baru", "Confirm New Password")}
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-3.5 h-4 w-4 text-zinc-400" />
+                  <Lock className="absolute left-4 top-3.5 h-4 w-4 text-[#4A5568]" aria-hidden="true" />
                   <input
+                    id="reset-confirm-password"
                     type={showPassword ? "text" : "password"}
                     required
                     placeholder="Ulangi kata sandi baru"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CFD3DB] bg-[#F6F7F9] py-2.5 pl-11 pr-4 text-xs text-[#24262D] focus:border-[#0F7680] focus:bg-white focus:outline-none"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 pl-11 pr-4 text-xs text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -220,7 +222,7 @@ function ResetPasswordContent() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#0F7680] hover:bg-[#0C6068] py-3 text-xs font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#AE4200] py-3 text-xs font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <span>
                   {submitting

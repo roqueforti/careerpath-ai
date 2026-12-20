@@ -19,12 +19,12 @@ export default function Footer() {
           {/* Brand & About */}
           <div className="lg:col-span-4 space-y-3.5">
             <Link href="/#home" className="inline-flex items-center gap-2.5 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0C788E] text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0C7790] text-white">
                 <Compass className="h-5 w-5" />
               </div>
               <div>
                 <div className="text-lg font-extrabold tracking-tight text-white">
-                  Career<span className="text-[#FFE07D]">Path.</span>
+                  Career<span className="text-[#5EEAD4]">Path.</span>
                 </div>
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-300">
                   AI-Assisted Mentoring
@@ -161,7 +161,7 @@ export default function Footer() {
                 </Link>
                 <Link
                   href="/register"
-                  className="min-h-[38px] inline-flex items-center px-4 py-1.5 rounded-full bg-[#C84D00] hover:bg-[#AE4200] text-white font-bold transition-colors"
+                  className="min-h-[38px] inline-flex items-center px-4 py-1.5 rounded-[10px] bg-[#C94D00] hover:bg-[#AE4200] text-white font-bold transition-colors"
                 >
                   {t("Daftar Gratis", "Get Started Free")}
                 </Link>

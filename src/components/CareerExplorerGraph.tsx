@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   Compass,
   ArrowRight,
-  Sparkles,
+  Bot,
   Award,
   CheckCircle2,
   TrendingUp,
@@ -352,7 +352,7 @@ export default function CareerExplorerGraph({
             </div>
           </div>
           <div className="border-t border-zinc-100 pt-2.5 space-y-0.5">
-            <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
+            <span className="text-[10px] font-bold text-[#4A5568] uppercase tracking-wider">
               Target Jangka Panjang:
             </span>
             <p className="font-black text-zinc-900 text-sm">{targetCareer}</p>
@@ -423,19 +423,8 @@ export default function CareerExplorerGraph({
         </div>
       </div>
 
-      {/* ========================================================= */}
-      {/* 2B. INTERACTIVE DESKTOP VISUAL CANVAS (hidden lg:block)   */}
-      {/* ========================================================= */}
       <div ref={canvasRef} className="hidden lg:block w-full max-w-full overflow-hidden">
-        <div className="relative w-full rounded-3xl border border-zinc-200/90 bg-gradient-to-br from-[#f8fafc] via-white to-[#f1f5f9] p-6 sm:p-8 shadow-xs overflow-x-auto min-h-[660px]">
-        {/* Subtle grid pattern background */}
-        <div
-          className="absolute inset-0 opacity-[0.35] pointer-events-none rounded-3xl"
-          style={{
-            backgroundImage: "radial-gradient(#cbd5e1 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
+        <div className="relative w-full rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 sm:p-8 shadow-xs overflow-x-auto min-h-[660px]">
 
         {/* SVG Ribbon Curves Connection Layer */}
         <svg
@@ -815,7 +804,7 @@ export default function CareerExplorerGraph({
       {/* ========================================================= */}
       {selectedNode && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/40 backdrop-blur-xs animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082442]/50"
           role="dialog"
           aria-modal="true"
           aria-labelledby="career-node-modal-title"
@@ -825,57 +814,57 @@ export default function CareerExplorerGraph({
             <div className="flex items-start justify-between border-b border-zinc-100 pb-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#0F7680] text-white">
+                  <span className="px-2.5 py-0.5 rounded-[8px] text-xs font-black bg-[#0C7790] text-white">
                     {selectedNode.fitPercentage}% Match
                   </span>
-                  <span className="text-xs text-zinc-400 font-mono">
+                  <span className="text-xs text-[#4A5568] font-mono">
                     {selectedNode.onetCode}
                   </span>
                 </div>
-                <h2 id="career-node-modal-title" className="text-xl sm:text-2xl font-black text-zinc-950 mt-1">
+                <h2 id="career-node-modal-title" className="text-xl sm:text-2xl font-black text-[#182230] mt-1">
                   {selectedNode.title}
                 </h2>
-                <p className="text-xs text-zinc-500 font-medium">
+                <p className="text-xs text-[#4A5568] font-medium">
                   {selectedNode.organization}
                 </p>
               </div>
 
               <button
+                type="button"
+                aria-label="Tutup detail karier"
                 onClick={() => setSelectedNode(null)}
-                className="p-1.5 rounded-xl text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors"
+                className="p-1.5 rounded-xl text-[#4A5568] hover:text-[#182230] hover:bg-[#F5F9FC] transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            {/* Quick Metrics */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div className="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
-                <div className="text-[10px] font-bold text-zinc-400 uppercase">Rentang Gaji</div>
-                <div className="text-xs font-black text-zinc-900 mt-0.5">{selectedNode.salaryRange}</div>
+              <div className="p-3 rounded-xl bg-[#F5F9FC] border border-[#E2E8F0]">
+                <div className="text-[10px] font-bold text-[#4A5568] uppercase">Rentang Gaji</div>
+                <div className="text-xs font-black text-[#182230] mt-0.5">{selectedNode.salaryRange}</div>
               </div>
-              <div className="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
-                <div className="text-[10px] font-bold text-zinc-400 uppercase">Waktu Capai</div>
-                <div className="text-xs font-black text-zinc-900 mt-0.5">{selectedNode.timeToAchieve}</div>
+              <div className="p-3 rounded-xl bg-[#F5F9FC] border border-[#E2E8F0]">
+                <div className="text-[10px] font-bold text-[#4A5568] uppercase">Waktu Capai</div>
+                <div className="text-xs font-black text-[#182230] mt-0.5">{selectedNode.timeToAchieve}</div>
               </div>
-              <div className="p-3 rounded-xl bg-zinc-50 border border-zinc-200 col-span-2 sm:col-span-1">
-                <div className="text-[10px] font-bold text-zinc-400 uppercase">Standar Baku</div>
-                <div className="text-xs font-black text-zinc-900 mt-0.5">{selectedNode.kbjiCode}</div>
+              <div className="p-3 rounded-xl bg-[#F5F9FC] border border-[#E2E8F0] col-span-2 sm:col-span-1">
+                <div className="text-[10px] font-bold text-[#4A5568] uppercase">Standar Baku</div>
+                <div className="text-xs font-black text-[#182230] mt-0.5">{selectedNode.kbjiCode}</div>
               </div>
             </div>
 
-            {/* Description & Alignment */}
             <div className="space-y-3 text-xs leading-relaxed">
               <div>
-                <div className="font-bold text-zinc-900 mb-1">Deskripsi Peran Industri:</div>
-                <p className="text-zinc-600">{selectedNode.description}</p>
+                <div className="font-bold text-[#182230] mb-1">Deskripsi Peran Industri:</div>
+                <p className="text-[#4A5568]">{selectedNode.description}</p>
               </div>
-              <div className="rounded-2xl bg-[#E0EEFA]/70 border border-[#B0D8F9] p-3.5 space-y-1">
-                <div className="font-bold text-[#0A2540] flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-[#0F7680]" />
+              <div className="rounded-xl bg-[#E8F6FA] border border-[#B8E3EE] p-3.5 space-y-1">
+                <div className="font-bold text-[#085A6E] flex items-center gap-1.5">
+                  <Bot className="h-3.5 w-3.5 text-[#0C7790]" />
                   <span>Mengapa Anda Sangat Cocok (Analisis Kecocokan):</span>
                 </div>
-                <p className="text-[#2C313A]">{selectedNode.whyFit}</p>
+                <p className="text-[#182230]">{selectedNode.whyFit}</p>
               </div>
             </div>
 
@@ -956,7 +945,7 @@ export default function CareerExplorerGraph({
       {/* ========================================================= */}
       {authModalNext && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A2540]/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082442]/50"
           role="dialog"
           aria-modal="true"
           aria-labelledby="career-auth-modal-title"
@@ -993,16 +982,16 @@ export default function CareerExplorerGraph({
             <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
               <Link
                 href={buildLoginGateHref(authModalNext)}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#0F7680] hover:bg-[#0C6068] px-4 py-2.5 text-xs font-bold text-white transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#0C7790] hover:bg-[#085A6E] px-4 py-2.5 text-xs font-bold text-white transition-colors"
               >
                 <LogIn className="h-4 w-4" />
                 <span>Masuk ke Akun</span>
               </Link>
               <Link
                 href="/register"
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-[10px] border border-[#CFD3DB] bg-[#F6F7F9] hover:bg-[#E0EEFA] px-4 py-2.5 text-xs font-bold text-[#24262D] transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-4 py-2.5 text-xs font-bold text-white transition-colors"
               >
-                <Sparkles className="h-4 w-4 text-[#0F7680]" />
+                <Bot className="h-4 w-4" />
                 <span>Daftar Akun Baru</span>
               </Link>
             </div>

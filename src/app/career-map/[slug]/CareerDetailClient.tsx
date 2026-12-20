@@ -6,7 +6,7 @@ import {
   ArrowLeft,
   Target,
   GraduationCap,
-  Sparkles,
+  Compass,
   CheckCircle2,
   AlertCircle,
   Check,
@@ -362,8 +362,8 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
         {recMatch?.factors?.breakdown && (
           <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-5 dark:border-stone-800 dark:bg-stone-950/50 space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <span className="text-xs font-black text-stone-950 dark:text-white inline-flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#0F7680]" />
+              <span className="text-xs font-black text-[#182230] inline-flex items-center gap-2">
+                <Compass className="h-4 w-4 text-[#0C7790]" />
                 {isEn
                   ? `Your Personalized Fit Score: ${recMatch.matchScore}%`
                   : `Skor Kecocokan Personal Anda: ${recMatch.matchScore}%`}
@@ -403,8 +403,8 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-7 sm:p-8 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-6">
           <div className="flex items-center justify-between border-b border-stone-100 pb-4 dark:border-stone-800">
             <div className="flex items-center gap-2.5">
-              <Sparkles className="h-4 w-4 text-[#0F7680]" />
-              <h2 className="text-base font-black tracking-tight text-stone-950 dark:text-white">
+              <Compass className="h-4 w-4 text-[#0C7790]" />
+              <h2 className="text-base font-black tracking-tight text-[#182230]">
                 {isEn
                   ? "Competency Readiness & Skill Gap Analysis"
                   : "Analisis Kesiapan & Kesenjangan Keterampilan (Skill Gap)"}
@@ -422,7 +422,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
                 style={{ width: `${skillGap.completionPercentage}%` }}
               />
             </div>
-            <div className="flex justify-between text-[11px] text-stone-400 font-semibold">
+            <div className="flex justify-between text-[11px] text-[#4A5568] font-semibold">
               <span>
                 {skillGap.acquiredSkills.length}{" "}
                 {isEn ? "Competencies Verified" : "Kompetensi Dikuasai"}
@@ -456,7 +456,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
                     </div>
                   ))
                 ) : (
-                  <p className="text-xs text-stone-400 italic">
+                  <p className="text-xs text-[#4A5568] italic">
                     {isEn
                       ? "No verified competencies for this profession yet."
                       : "Belum ada verifikasi kompetensi untuk profesi ini."}
@@ -531,7 +531,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
               ? `Prerequisite Competency Standards (${occ.competencies.length})`
               : `Matriks Standar Kompetensi Prasyarat (${occ.competencies.length})`}
           </h3>
-          <span className="text-xs text-stone-400">O*NET / SKKNI Standards</span>
+          <span className="text-xs text-[#4A5568]">O*NET / SKKNI Standards</span>
         </div>
 
         <div className="overflow-x-auto">

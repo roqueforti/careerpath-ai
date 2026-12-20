@@ -409,7 +409,7 @@ export function MenteeReviewModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#082442]/70 p-4" role="dialog" aria-modal="true" aria-label="Detail Profil Mentee">
       <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[28px] bg-white dark:bg-stone-950 p-6 sm:p-8 shadow-2xl border border-stone-200 dark:border-stone-800 space-y-6 text-xs">
         <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-4">
           <div>
@@ -438,11 +438,11 @@ export function MenteeReviewModal({
             {/* Profile & Assessment Privacy Summary */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="rounded-2xl bg-stone-50 dark:bg-stone-900 p-4 border border-stone-200/80 dark:border-stone-800 space-y-1.5">
-                <p className="font-mono text-[10px] font-bold uppercase text-stone-400">ACADEMIC & CAREER STAGE</p>
+                <p className="font-mono text-[10px] font-bold uppercase text-[#4A5568]">ACADEMIC & CAREER STAGE</p>
                 <p className="font-bold text-stone-950 dark:text-white">
                   {detail.educationLevel} · Stage {detail.careerStage} · {detail.careerMaturity} ({detail.careerMaturityScore}%)
                 </p>
-                <p className="text-stone-600 dark:text-stone-400">
+                <p className="text-stone-600 dark:text-[#4A5568]">
                   {detail.schoolName || "Institusi tidak dicantumkan"}{detail.studyProgram ? ` · ${detail.studyProgram}` : ""}
                 </p>
                 <p className="text-[#0F7680] font-bold">
@@ -451,7 +451,7 @@ export function MenteeReviewModal({
               </div>
 
               <div className="rounded-2xl bg-stone-50 dark:bg-stone-900 p-4 border border-stone-200/80 dark:border-stone-800 space-y-1.5">
-                <p className="font-mono text-[10px] font-bold uppercase text-stone-400">
+                <p className="font-mono text-[10px] font-bold uppercase text-[#4A5568]">
                   ASSESSMENT SUMMARIES (NON-SENSITIVE)
                 </p>
                 {detail.assessmentSummaries.length > 0 ? (
@@ -462,7 +462,7 @@ export function MenteeReviewModal({
                     </p>
                   ))
                 ) : (
-                  <p className="text-stone-400 italic">Belum ada ringkasan asesmen.</p>
+                  <p className="text-[#4A5568] italic">Belum ada ringkasan asesmen.</p>
                 )}
               </div>
             </div>
@@ -472,7 +472,7 @@ export function MenteeReviewModal({
               <div className="rounded-2xl border border-stone-200 dark:border-stone-800 p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-mono text-[10px] font-bold uppercase text-stone-400">ACTIVE IDP</p>
+                    <p className="font-mono text-[10px] font-bold uppercase text-[#4A5568]">ACTIVE IDP</p>
                     <h3 className="text-sm font-black text-stone-950 dark:text-white">{detail.activeIdp.title}</h3>
                   </div>
                   <span className="font-black text-[#0F7680] text-sm">{detail.activeIdp.progressPercentage}%</span>
@@ -526,7 +526,7 @@ export function MenteeReviewModal({
                 {isEn ? "PROVE PORTFOLIO EVIDENCE REVIEW" : "VALIDASI BUKTI KARYA PROVE"} ({detail.evidenceList.length})
               </h3>
               {detail.evidenceList.length === 0 ? (
-                <p className="text-stone-400 italic">Belum ada bukti portofolio yang diajukan.</p>
+                <p className="text-[#4A5568] italic">Belum ada bukti portofolio yang diajukan.</p>
               ) : (
                 <div className="space-y-3">
                   {detail.evidenceList.map((ev) => (

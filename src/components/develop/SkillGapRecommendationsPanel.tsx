@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
-  Sparkles,
   CheckCircle2,
   AlertCircle,
   BookOpen,
@@ -90,7 +89,7 @@ export default function SkillGapRecommendationsPanel({
           {gapAnalysis?.targetCareerId ? (
             <div className="flex items-center gap-4">
               <div className="text-right">
-                <span className="font-mono text-[10px] uppercase text-stone-400 block">
+                <span className="font-mono text-[10px] uppercase text-[#4A5568] block">
                   {isEn ? "PROVEN READINESS" : "KESIAPAN TERBUKTI"}
                 </span>
                 <span className="text-2xl font-black text-emerald-600">
@@ -181,7 +180,7 @@ export default function SkillGapRecommendationsPanel({
             {gapAnalysis.gapRecommendations.length > 0 && (
               <div className="space-y-4 pt-2">
                 <h3 className="text-xs font-mono font-black uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-[#0F7680]" />
+                  <Target className="h-4 w-4 text-[#0C7790]" />
                   {isEn
                     ? "Actionable Development Recommendations & Training"
                     : "Rekomendasi Aktivitas & Materi Pelatihan Tertarget"}
@@ -206,7 +205,7 @@ export default function SkillGapRecommendationsPanel({
                           <h4 className="text-base font-black text-stone-950 dark:text-white">
                             {rec.competencyName}
                           </h4>
-                          <p className="text-xs text-stone-600 dark:text-stone-400">
+                          <p className="text-xs text-stone-600 dark:text-[#4A5568]">
                             {rec.gapReason}
                           </p>
                         </div>
@@ -240,7 +239,7 @@ export default function SkillGapRecommendationsPanel({
                               <div className="space-y-1">
                                 <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
                                   <span className="font-bold text-[#0F7680]">{lr.resourceType}</span>
-                                  <span className="text-stone-400 flex items-center gap-1">
+                                  <span className="text-[#4A5568] flex items-center gap-1">
                                     <Clock className="h-3 w-3" /> {lr.estimatedHours}h · {lr.difficultyLevel}
                                   </span>
                                 </div>
@@ -251,7 +250,7 @@ export default function SkillGapRecommendationsPanel({
                               </div>
                               <div className="flex items-center justify-between text-[11px] font-semibold text-stone-700 dark:text-stone-300 pt-1">
                                 <span>{lr.provider}</span>
-                                <ExternalLink className="h-3 w-3 text-stone-400 group-hover:text-[#0F7680]" />
+                                <ExternalLink className="h-3 w-3 text-[#4A5568] group-hover:text-[#0F7680]" />
                               </div>
                             </a>
                           ))}
@@ -325,7 +324,7 @@ export default function SkillGapRecommendationsPanel({
                 <h4 className="text-sm font-black text-stone-950 dark:text-white group-hover:text-[#0F7680]">
                   {lr.title}
                 </h4>
-                <p className="text-xs text-stone-600 dark:text-stone-400 line-clamp-2">
+                <p className="text-xs text-stone-600 dark:text-[#4A5568] line-clamp-2">
                   {lr.description}
                 </p>
               </div>

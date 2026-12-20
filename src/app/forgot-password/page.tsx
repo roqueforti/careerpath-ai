@@ -55,25 +55,25 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] py-10 sm:py-16 px-4">
+    <div className="min-h-screen bg-[#F5F9FC] py-10 sm:py-16 px-4 text-[#182230]">
       <div className="mx-auto max-w-lg space-y-6">
         <Link
           href="/login"
-          className="inline-flex items-center gap-2 rounded-[8px] border border-[#CFD3DB] bg-white px-4 py-1.5 text-xs font-bold text-[#2C313A] hover:border-[#0F7680] transition-colors"
+          className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold text-[#182230] hover:border-[#0C7790] transition-colors"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{t("Kembali ke Login", "Back to Login")}</span>
         </Link>
 
-        <div className="rounded-[24px] border border-[#E4E7EC] bg-white p-7 sm:p-9 space-y-6">
+        <div className="rounded-2xl border border-[#D8E4EE] bg-white p-7 sm:p-9 space-y-6">
           <div className="space-y-2">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E0EEFA] text-[#0F7680]">
-              <KeyRound className="h-5 w-5" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F6FA] text-[#085A6E]">
+              <KeyRound className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h1 className="text-2xl font-black text-zinc-950 dark:text-white tracking-tight">
+            <h1 className="text-2xl font-extrabold text-[#182230] tracking-tight">
               {t("Lupa Kata Sandi?", "Forgot Password?")}
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
               {t(
                 "Masukkan alamat email akun CareerPath Anda. Kami akan menyiapkan tautan aman satu kali pakai untuk mengatur ulang kata sandi.",
                 "Enter your CareerPath account email address. We will prepare a secure one-time link to reset your password."
@@ -82,29 +82,29 @@ export default function ForgotPasswordPage() {
           </div>
 
           {error && (
-            <div className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300">
-              <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+            <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
+              <AlertCircle className="h-4 w-4 shrink-0 text-red-700 mt-0.5" aria-hidden="true" />
               <span>{error}</span>
             </div>
           )}
 
           {successMsg && (
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-medium text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-200 space-y-2">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-medium text-emerald-900 space-y-2">
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700 mt-0.5" aria-hidden="true" />
                 <span>{successMsg}</span>
               </div>
               {devResetUrl && (
-                <div className="pt-2 border-t border-emerald-200/70 dark:border-emerald-800 space-y-1">
+                <div className="pt-2 border-t border-emerald-200/70 space-y-1">
                   <p className="text-[11px] font-bold">
                     Mode Pengembangan (SMTP belum dikonfigurasi):
                   </p>
                   <Link
                     href={devResetUrl}
-                    className="inline-flex items-center gap-1 font-bold text-[#0F7680] hover:underline break-all"
+                    className="inline-flex items-center gap-1 font-bold text-[#085A6E] hover:underline break-all"
                   >
                     <span>Buka Tautan Reset Kata Sandi</span>
-                    <ExternalLink className="h-3 w-3 shrink-0" />
+                    <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
                   </Link>
                 </div>
               )}
@@ -113,18 +113,19 @@ export default function ForgotPasswordPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+              <label htmlFor="forgot-email" className="block text-xs font-bold text-[#182230] mb-1.5">
                 {t("Alamat Email Terdaftar", "Registered Email Address")}
               </label>
               <div className="relative">
-                <Mail className="absolute left-4 top-3.5 h-4 w-4 text-zinc-400" />
+                <Mail className="absolute left-4 top-3.5 h-4 w-4 text-[#4A5568]" aria-hidden="true" />
                 <input
+                  id="forgot-email"
                   type="email"
                   required
                   placeholder="nama@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full min-h-[44px] rounded-[10px] border border-[#CFD3DB] bg-[#F6F7F9] py-2.5 pl-11 pr-4 text-xs text-[#24262D] focus:border-[#0F7680] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 pl-11 pr-4 text-xs text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790] focus:bg-white transition-colors"
                 />
               </div>
             </div>
@@ -132,7 +133,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#0F7680] hover:bg-[#0C6068] py-3 text-xs font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#AE4200] py-3 text-xs font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
             >
               <span>
                 {loading

@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   FileCheck,
   Plus,
-  Sparkles,
+  Bot,
   ExternalLink,
   Award,
   CheckCircle2,
@@ -319,26 +319,27 @@ export default function PortfolioPage() {
     (passport?.mentorValidatedCompetencies.length || 0);
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] dark:bg-[#09090b] text-[#24262D] dark:text-[#fafafa] font-sans pb-16 selection:bg-[#0F7680] selection:text-white">
-      {/* 1. Telemetry Status Strip */}
-      <div className="w-full bg-[#0A2540] text-white border-b border-[#163554] px-4 sm:px-6 lg:px-8 py-2 overflow-x-auto">
-        <div className="mx-auto max-w-7xl flex items-center gap-6 whitespace-nowrap text-[11px] font-mono tracking-wider">
-          <span className="inline-flex items-center gap-1.5 text-[#5EEAD4] font-bold">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#20A4B0] animate-pulse" />
-            MODUL PROVE // VERIFIED PORTFOLIO
+    <div className="min-h-screen bg-[#F5F9FC] text-[#182230] font-sans pb-16 selection:bg-[#0C7790] selection:text-white">
+      <div className="w-full bg-white text-[#182230] border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
+        <div className="mx-auto max-w-7xl flex items-center gap-5 whitespace-nowrap text-xs font-semibold text-[#4A5568]">
+          <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#E8F6FA] px-2.5 py-0.5 text-[11px] font-bold text-[#085A6E] border border-[#B8E3EE]">
+            MODUL 04 · PROVE
           </span>
-          <span>CREDENTIALS: {totalCompetencies}</span>
-          <span>MENTOR VALIDATED: {passport?.mentorValidatedCompetencies.length || 0}</span>
-          <span>EXHIBITS: {portfolio?.items.length || 0}</span>
+          <span>Kredensial: {totalCompetencies}</span>
+          <span className="text-[#CBD5E1]">|</span>
+          <span>Validasi Mentor: {passport?.mentorValidatedCompetencies.length || 0}</span>
+          <span className="text-[#CBD5E1]">|</span>
+          <span>Karya: {portfolio?.items.length || 0}</span>
+          <span className="text-[#CBD5E1]">|</span>
           <span>
-            ACCESS: {portfolio?.isPublic ? "PUBLIC PREVIEW READY" : "PRIVATE STORAGE ONLY"}
+            Akses: {portfolio?.isPublic ? "Pratinjau Publik Aktif" : "Penyimpanan Privat"}
           </span>
         </div>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 space-y-10">
         {statusBanner && (
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-xs font-semibold text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200 flex items-center justify-between">
+          <div className="rounded-xl border border-[#B8E3EE] bg-[#E8F6FA] px-5 py-3 text-xs font-semibold text-[#085A6E] flex items-center justify-between">
             <span>{statusBanner}</span>
             <button type="button" onClick={() => setStatusBanner(null)} className="underline cursor-pointer">
               {isEn ? "Close" : "Tutup"}
@@ -346,32 +347,30 @@ export default function PortfolioPage() {
           </div>
         )}
 
-        {/* 2. Editorial Split Masthead */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0F7680] bg-[#E0EEFA] dark:bg-[#0F7680]/20 dark:text-[#5EEAD4] px-2.5 py-1 rounded-full border border-[#B0D8F9] dark:border-[#0F7680]/40">
-                  MODUL PROVE // DIGITAL PORTFOLIO & PASSPORT
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#085A6E] bg-[#E8F6FA] px-2.5 py-1 rounded-[8px] border border-[#B8E3EE]">
+                  MODUL PROVE · DIGITAL PORTFOLIO &amp; PASSPORT
                 </span>
-                <span className="text-xs font-semibold text-stone-500">
+                <span className="text-xs font-semibold text-[#4A5568]">
                   {isEn ? "Secure Evidence & Competency Credentials" : "Kredensial & Bukti Karya Terverifikasi"}
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-stone-950 dark:text-white leading-[0.98]">
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#182230] leading-[0.98]">
                 PROVE YOUR <br />
-                <span className="text-[#0F7680]">CRAFT.</span>
+                <span className="text-[#0C7790]">CRAFT.</span>
               </h1>
 
-              <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 max-w-xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4A5568] max-w-xl leading-relaxed">
                 {isEn
                   ? "Document projects, certificates, and experiences backed by secure file uploads, link verified competencies to your Skill Passport, and unlock opportunities in MATCH."
                   : "Dokumentasikan proyek, sertifikat, dan pengalaman dengan unggahan berkas aman tervalidasi MIME/ukuran, hubungkan ke Paspor Kompetensi, dan buka peluang di MATCH."}
               </p>
             </div>
 
-            {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <button
                 type="button"
@@ -379,7 +378,7 @@ export default function PortfolioPage() {
                   setEditingItem(null);
                   setItemModalOpen(true);
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0F7680] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#0A5A62] transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-5 py-2.5 text-xs font-bold text-white transition-all cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{isEn ? "Add Entry & Evidence" : "Tambah Karya & Bukti"}</span>
@@ -388,9 +387,9 @@ export default function PortfolioPage() {
               <button
                 type="button"
                 onClick={() => setPreviewOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-stone-200/90 bg-white px-5 py-2.5 text-xs font-bold text-stone-900 hover:border-stone-950 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-5 py-2.5 text-xs font-bold text-[#182230] hover:border-[#0C7790] cursor-pointer"
               >
-                <Eye className="h-3.5 w-3.5 text-[#0F7680]" />
+                <Eye className="h-3.5 w-3.5 text-[#0C7790]" />
                 <span>{isEn ? "Preview Portfolio" : "Pratinjau Portofolio"}</span>
               </button>
 
@@ -398,33 +397,32 @@ export default function PortfolioPage() {
                 type="button"
                 onClick={handleAiReviewPortfolio}
                 disabled={aiReviewLoading}
-                className="inline-flex items-center gap-2 rounded-full border border-stone-200/90 bg-white px-4 py-2.5 text-xs font-bold text-stone-900 hover:border-stone-950 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#182230] hover:border-[#0C7790] cursor-pointer disabled:opacity-50"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[#0F7680]" />
+                <Bot className="h-3.5 w-3.5 text-[#0C7790]" />
                 <span>{aiReviewLoading ? "Menganalisis..." : "AI Review"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setShowInterviewModal(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-stone-200/90 bg-white px-4 py-2.5 text-xs font-bold text-stone-900 hover:border-stone-950 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#182230] hover:border-[#0C7790] cursor-pointer"
               >
-                <MessageSquare className="h-3.5 w-3.5 text-stone-500" />
+                <MessageSquare className="h-3.5 w-3.5 text-[#4A5568]" />
                 <span>{isEn ? "Interview Sim" : "Simulasi Wawancara"}</span>
               </button>
 
               <Link
                 href="/opportunities"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F7680] hover:underline px-2 py-2"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#085A6E] hover:underline px-2 py-2"
               >
                 <Compass className="h-3.5 w-3.5" /> MATCH Opportunities <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
 
-          {/* Right Official Passbook Card */}
           <div className="lg:col-span-5 flex flex-col">
-            <div className="rounded-[24px] border border-[#163554] bg-[#0A2540] text-white p-6 sm:p-7 h-full flex flex-col justify-between space-y-6 relative overflow-hidden">
+            <div className="rounded-2xl border border-[#0C7790]/30 bg-[#082442] text-white p-6 sm:p-7 h-full flex flex-col justify-between space-y-6 relative overflow-hidden">
               <div className="absolute -right-8 -bottom-8 opacity-10 pointer-events-none">
                 <Award className="h-48 w-48 text-white" />
               </div>
@@ -432,8 +430,8 @@ export default function PortfolioPage() {
               <div>
                 <div className="flex items-center justify-between border-b border-white/15 pb-4">
                   <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-[#20A4B0] animate-pulse" />
-                    <span className="font-mono text-xs font-bold tracking-widest text-stone-300">
+                    <span className="h-2 w-2 rounded-full bg-[#5EEAD4]" />
+                    <span className="font-mono text-xs font-bold tracking-widest text-[#E8F6FA]">
                       OFFICIAL SKILL PASSPORT
                     </span>
                   </div>
@@ -485,7 +483,7 @@ export default function PortfolioPage() {
                   </form>
                 ) : (
                   <div className="mt-5 space-y-1">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-stone-400">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-200">
                       <span>PASSPORT HOLDER</span>
                       <span className="inline-flex items-center gap-1">
                         {portfolio?.isPublic ? (
@@ -499,7 +497,7 @@ export default function PortfolioPage() {
                     <p className="text-xl sm:text-2xl font-black text-white tracking-tight">
                       {portfolio?.title || "CareerPath Portfolio"}
                     </p>
-                    <p className="text-xs text-stone-400 leading-relaxed pt-1">
+                    <p className="text-xs text-slate-200 leading-relaxed pt-1">
                       {portfolio?.summary ||
                         "Rekam jejak kompetensi terverifikasi untuk peluang magang, beasiswa, dan rekrutmen."}
                     </p>
@@ -509,7 +507,7 @@ export default function PortfolioPage() {
 
               <div className="grid grid-cols-3 gap-3 border-t border-stone-800 pt-5">
                 <div>
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-stone-400">
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-slate-200">
                     TIER 1 (KLAIM)
                   </span>
                   <p className="text-2xl font-black text-white mt-0.5">
@@ -517,7 +515,7 @@ export default function PortfolioPage() {
                   </p>
                 </div>
                 <div>
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-stone-400">
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-slate-200">
                     TIER 2 (BUKTI)
                   </span>
                   <p className="text-2xl font-black text-white mt-0.5">
@@ -537,18 +535,18 @@ export default function PortfolioPage() {
           </div>
         </div>
 
-        {/* AI Review Banner */}
         {aiReviewResult && (
-          <div className="rounded-[24px] border border-[#B0D8F9] bg-[#E0EEFA] p-6 sm:p-7 dark:border-[#0F7680]/40 dark:bg-[#0F7680]/20">
+          <div className="rounded-2xl border border-[#B8E3EE] bg-[#E8F6FA] p-6 sm:p-7">
             <div className="flex items-center justify-between mb-3">
-              <span className="flex items-center gap-2 text-xs font-bold text-[#0A2540] dark:text-[#5EEAD4]">
-                <Sparkles className="h-4 w-4 text-[#0F7680]" />
+              <span className="flex items-center gap-2 text-xs font-bold text-[#085A6E]">
+                <Bot className="h-4 w-4 text-[#0C7790]" />
                 {isEn ? "AI Mentor Portfolio Review" : "Hasil Evaluasi AI Mentor Terhadap Portofolio"}
               </span>
               <button
                 type="button"
+                aria-label={isEn ? "Close review banner" : "Tutup banner evaluasi"}
                 onClick={() => setAiReviewResult(null)}
-                className="text-stone-400 hover:text-stone-900 cursor-pointer"
+                className="text-[#4A5568] hover:text-[#182230] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -612,11 +610,11 @@ export default function PortfolioPage() {
                     className="rounded-xl bg-white dark:bg-stone-900 p-2.5 border border-stone-200/80 dark:border-stone-800 text-xs"
                   >
                     <p className="font-bold text-stone-950 dark:text-white">{c.name}</p>
-                    <p className="text-[10px] text-stone-400">{c.category} · {c.code}</p>
+                    <p className="text-[10px] text-[#4A5568]">{c.category} · {c.code}</p>
                   </div>
                 ))}
                 {(!passport?.claimedCompetencies || passport.claimedCompetencies.length === 0) && (
-                  <p className="text-xs text-stone-400 italic py-2">
+                  <p className="text-xs text-[#4A5568] italic py-2">
                     {isEn ? "No unverified claims." : "Belum ada klaim tanpa bukti."}
                   </p>
                 )}
@@ -655,7 +653,7 @@ export default function PortfolioPage() {
                   </div>
                 ))}
                 {(!passport?.evidenceBackedCompetencies || passport.evidenceBackedCompetencies.length === 0) && (
-                  <p className="text-xs text-stone-400 italic py-2">
+                  <p className="text-xs text-[#4A5568] italic py-2">
                     {isEn ? "Upload evidence to unlock Tier 2." : "Unggah berkas/tautan untuk naik ke Tier 2."}
                   </p>
                 )}
@@ -682,7 +680,7 @@ export default function PortfolioPage() {
                       <p className="font-bold text-stone-950 dark:text-white">{c.name}</p>
                       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                     </div>
-                    <p className="text-[10px] text-stone-400">
+                    <p className="text-[10px] text-[#4A5568]">
                       Mentor: <span className="text-stone-800 dark:text-stone-200 font-semibold">{c.mentorName || "Mentor Terverifikasi"}</span>
                     </p>
                     {c.evidenceUrl && (
@@ -698,7 +696,7 @@ export default function PortfolioPage() {
                   </div>
                 ))}
                 {(!passport?.mentorValidatedCompetencies || passport.mentorValidatedCompetencies.length === 0) && (
-                  <p className="text-xs text-stone-400 italic py-2">
+                  <p className="text-xs text-[#4A5568] italic py-2">
                     {isEn ? "Awaiting mentor review." : "Menunggu validasi dari mentor pembimbing."}
                   </p>
                 )}
@@ -728,7 +726,7 @@ export default function PortfolioPage() {
                       >
                         {act.status}
                       </span>
-                      <span className="font-mono text-[10px] text-stone-400">{act.targetDate}</span>
+                      <span className="font-mono text-[10px] text-[#4A5568]">{act.targetDate}</span>
                     </div>
                     <p className="font-bold text-stone-900 dark:text-white line-clamp-1">{act.title}</p>
                     <p className="text-[10px] text-stone-500 line-clamp-1">
@@ -776,7 +774,7 @@ export default function PortfolioPage() {
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-black text-stone-400 group-hover:text-[#0F7680] transition-colors">
+                      <span className="font-mono text-xs font-black text-[#4A5568] group-hover:text-[#0F7680] transition-colors">
                         EXHIBIT // {String(idx + 1).padStart(2, "0")}
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -796,7 +794,7 @@ export default function PortfolioPage() {
                     <div className="flex flex-wrap items-center gap-3 text-xs">
                       {item.role && <span className="font-semibold text-[#0F7680]">{item.role}</span>}
                       {(item.startDate || item.endDate) && (
-                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-stone-400">
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#4A5568]">
                           <Calendar className="h-3 w-3" />
                           {item.startDate || "?"} - {item.endDate || "Now"}
                         </span>
@@ -836,7 +834,7 @@ export default function PortfolioPage() {
                     {/* Attached Evidence Files List */}
                     <div className="rounded-2xl border border-stone-100 bg-stone-50/80 p-3.5 text-xs dark:border-stone-800 dark:bg-stone-950/50 space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] font-bold uppercase text-stone-400">
+                        <span className="font-mono text-[10px] font-bold uppercase text-[#4A5568]">
                           {isEn ? `SUPPORTING EVIDENCE (${item.evidence.length})` : `DOKUMEN BUKTI (${item.evidence.length})`}
                         </span>
                         <button
@@ -849,7 +847,7 @@ export default function PortfolioPage() {
                       </div>
 
                       {item.evidence.length === 0 ? (
-                        <p className="text-[11px] text-stone-400 italic">
+                        <p className="text-[11px] text-[#4A5568] italic">
                           {isEn
                             ? "No file or URL evidence uploaded yet."
                             : "Belum ada file sertifikat atau dokumen bukti terlampir."}
@@ -870,7 +868,7 @@ export default function PortfolioPage() {
                               </a>
 
                               <div className="flex items-center gap-1.5 shrink-0">
-                                <span className="font-mono text-[9px] text-stone-400">{ev.evidenceCategory}</span>
+                                <span className="font-mono text-[9px] text-[#4A5568]">{ev.evidenceCategory}</span>
                                 <span
                                   className={`rounded-full px-2 py-0.5 text-[9px] font-bold border ${
                                     ev.validationStatus === "VALIDATED"
@@ -885,7 +883,7 @@ export default function PortfolioPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteEvidence(ev.id)}
-                                  className="text-stone-400 hover:text-red-600 p-0.5 cursor-pointer"
+                                  className="text-[#4A5568] hover:text-red-600 p-0.5 cursor-pointer"
                                   title={isEn ? "Delete evidence" : "Hapus bukti"}
                                 >
                                   <Trash2 className="h-3 w-3" />
@@ -921,7 +919,7 @@ export default function PortfolioPage() {
                         {isEn ? "Open Project URL" : "Buka Tautan Karya"} <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     ) : (
-                      <span className="text-xs text-stone-400 font-mono">
+                      <span className="text-xs text-[#4A5568] font-mono">
                         {isEn ? "Stored in PROVE" : "Tersimpan di PROVE"}
                       </span>
                     )}
@@ -940,7 +938,7 @@ export default function PortfolioPage() {
                       <button
                         type="button"
                         onClick={() => handleDeleteItem(item.id)}
-                        className="rounded-full border border-stone-200 p-1.5 text-stone-400 hover:border-red-600 hover:text-red-600 dark:border-stone-700 cursor-pointer"
+                        className="rounded-full border border-stone-200 p-1.5 text-[#4A5568] hover:border-red-600 hover:text-red-600 dark:border-stone-700 cursor-pointer"
                         title={isEn ? "Delete entry" : "Hapus entri"}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -1017,21 +1015,26 @@ export default function PortfolioPage() {
         onClose={() => setPreviewOpen(false)}
       />
 
-      {/* AI Interview Simulator Modal */}
       {showInterviewModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs font-sans">
-          <div className="relative w-full max-w-lg rounded-[28px] border border-stone-200 bg-white p-7 shadow-2xl dark:border-stone-800 dark:bg-stone-900 space-y-4">
-            <div className="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082442]/60 font-sans"
+          role="dialog"
+          aria-modal="true"
+          aria-label={isEn ? "AI Interview Practice" : "Simulasi Pertanyaan Wawancara AI"}
+        >
+          <div className="relative w-full max-w-lg rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#0F7680]" />
-                <h3 className="text-base font-black text-stone-950 dark:text-white">
+                <Bot className="h-4 w-4 text-[#0C7790]" />
+                <h3 className="text-base font-black text-[#182230]">
                   {isEn ? "AI Interview Practice" : "Simulasi Pertanyaan Wawancara AI"}
                 </h3>
               </div>
               <button
                 type="button"
+                aria-label={isEn ? "Close modal" : "Tutup modal"}
                 onClick={() => setShowInterviewModal(false)}
-                className="text-stone-400 hover:text-stone-950 dark:hover:text-white cursor-pointer"
+                className="text-[#4A5568] hover:text-[#182230] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1049,7 +1052,7 @@ export default function PortfolioPage() {
               placeholder="Tuliskan jawaban Anda secara lugas dan terstruktur..."
               value={interviewAnswer}
               onChange={(e) => setInterviewAnswer(e.target.value)}
-              className="w-full rounded-2xl border border-[#E4E7EC] bg-stone-50/80 p-3 text-xs text-stone-900 focus:border-[#0F7680] focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+              className="w-full rounded-xl border border-[#CBD5E1] bg-[#F5F9FC] p-3 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white"
             />
 
             {interviewFeedback && (

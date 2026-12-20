@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   Compass,
   ArrowRight,
-  Sparkles,
+  Bot,
   Layers,
   Database,
   Cpu,
@@ -69,7 +69,7 @@ export default function ArchitecturePage() {
     },
     {
       num: 4,
-      title: t("Reasoning AI Gemini", "Gemini AI Reasoning"),
+      title: t("Reasoning AI Terstruktur", "Structured AI Reasoning"),
       icon: IconCoolAI,
       desc: t("Sintesis Rekomendasi & Explainability", "Recommendation Synthesis & Explainability"),
     },
@@ -94,15 +94,13 @@ export default function ArchitecturePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] text-[#24262D] font-sans pb-12">
-      {/* ========================================================= */}
-      {/* 1. PRESENTATION HERO MASTHEAD                             */}
-      {/* ========================================================= */}
-      <section className="bg-gradient-to-b from-white via-[#E0EEFA]/35 to-[#F6F7F9] border-b border-[#E4E7EC] pt-10 pb-12">
+    <div className="min-h-screen bg-[#F5F9FC] text-[#182230] font-sans pb-12">
+      {/* 1. Presentation Hero Masthead */}
+      <section className="bg-gradient-to-b from-white via-[#E8F6FA]/45 to-[#F5F9FC] border-b border-[#E2E8F0] pt-10 pb-12">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-4xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F7680] text-white text-xs font-black uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[10px] bg-[#0C7790] text-white text-xs font-black uppercase tracking-wider">
                 <Layers className="h-3.5 w-3.5" />
                 <span>
                   {t(
@@ -111,50 +109,48 @@ export default function ArchitecturePage() {
                   )}
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-950 leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#182230] leading-tight">
                 {language === "en" ? (
                   <>
-                    How <span className="text-[#0F7680]">CareerPath AI</span> Maps Vocational Careers End-to-End
+                    How <span className="text-[#0C7790]">CareerPath AI</span> Maps Vocational Careers End-to-End
                   </>
                 ) : (
                   <>
-                    Bagaimana <span className="text-[#0F7680]">CareerPath AI</span> Memetakan Karier dari Hulu ke Hilir
+                    Bagaimana <span className="text-[#0C7790]">CareerPath AI</span> Memetakan Karier dari Hulu ke Hilir
                   </>
                 )}
               </h1>
-              <p className="text-sm sm:text-base text-zinc-600 leading-relaxed font-medium">
+              <p className="text-sm sm:text-base text-[#4A5568] leading-relaxed font-medium">
                 {t(
                   "Alur pemrosesan menyeluruh berbasis data baku O*NET v31.0, KBJI 2026, kurikulum SKKNI, algoritma kalkulasi Skill Gap, hingga orkestrasi Reasoning AI untuk integrasi industri nasional dan global.",
-                  "Comprehensive processing pipeline grounded in official O*NET v31.0, KBJI 2026, SKKNI national curricula, mathematical Skill Gap formulation, and Gemini AI Reasoning orchestrated for multi-sectoral national and global industry integration."
+                  "Comprehensive processing pipeline grounded in official O*NET v31.0, KBJI 2026, SKKNI national curricula, mathematical Skill Gap formulation, and AI Counseling Reasoning orchestrated for multi-sectoral national and global industry integration."
                 )}
               </p>
             </div>
 
-            {/* Presenter Card & Language Toggle */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <div className="p-4 rounded-3xl bg-white border border-zinc-200 shadow-sm flex items-center gap-4 shrink-0">
+              <div className="p-4 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs flex items-center gap-4 shrink-0">
                 <CuteStudentAvatar className="w-14 h-14" showBadge={true} />
                 <div>
-                  <div className="text-[10px] font-black uppercase tracking-wider text-[#0F7680]">
-                    {t("Presenter & Peneliti", "Presenter & Lead Researcher")}
+                  <div className="text-[10px] font-black uppercase tracking-wider text-[#085A6E]">
+                    {t("Standar & Referensi Sistem", "System Standards & Governance")}
                   </div>
-                  <div className="font-extrabold text-sm text-zinc-950">
-                    Hilman Zahrawa Budiarto
+                  <div className="font-extrabold text-sm text-[#182230]">
+                    {t("Arsitektur Karier Nasional", "National Career Architecture")}
                   </div>
-                  <div className="text-xs text-zinc-500">
-                    D4 Sistem Informasi Bisnis (Polinema)
+                  <div className="text-xs text-[#4A5568]">
+                    {t("O*NET v31.0 · KBJI · KBLI · SKKNI", "O*NET v31.0 · KBJI · KBLI · SKKNI")}
                   </div>
-                  <div className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 mt-1">
+                  <div className="inline-flex items-center gap-1 text-[10px] font-bold text-[#085A6E] mt-1">
                     <CheckCircle2 className="h-3 w-3" />
-                    <span>{t("Kemitraan: Pendidikan Tinggi Vokasi & Industri", "Partnership: Higher Vocational Education & Industry")}</span>
+                    <span>{t("Kemitraan: Pendidikan Tinggi & Industri Nasional", "Partnership: Higher Education & National Industry")}</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Quick Jump Timeline Navigation & Controls */}
-          <div className="pt-6 border-t border-zinc-200/80">
+          <div className="pt-6 border-t border-[#E2E8F0]">
             <div className="flex items-center gap-2 overflow-x-auto pb-2 text-xs font-bold">
               {steps.map((s) => (
                 <a
@@ -216,13 +212,7 @@ export default function ArchitecturePage() {
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* 2. PROGRESSIVE SCROLL-DOWN ARCHITECTURE WALKTHROUGH        */}
-      {/* ========================================================= */}
       <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-16">
-        {/* --------------------------------------------------------- */}
-        {/* STEP 01: INGESTION DATA & PROFILING                       */}
-        {/* --------------------------------------------------------- */}
         <section id="step-1" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F7680] text-white font-black text-lg shrink-0">
@@ -272,9 +262,9 @@ export default function ArchitecturePage() {
               </ul>
             </div>
 
-            <div className="p-6 rounded-3xl bg-white border border-zinc-200 shadow-xs space-y-3">
-              <div className="flex items-center gap-2.5 text-[#0F7680] font-bold text-sm">
-                <Sparkles className="h-5 w-5" />
+            <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs space-y-3">
+              <div className="flex items-center gap-2.5 text-[#085A6E] font-bold text-sm">
+                <Bot className="h-5 w-5" />
                 <span>{t("2. Vektor Holland RIASEC (6 Dimensi)", "2. Holland RIASEC Hexagonal Vector (6D)")}</span>
               </div>
               <p className="text-xs text-zinc-600 leading-relaxed">
@@ -333,9 +323,6 @@ export default function ArchitecturePage() {
           </div>
         </section>
 
-        {/* --------------------------------------------------------- */}
-        {/* STEP 02: SUMBER DATA MASTER RESMI                         */}
-        {/* --------------------------------------------------------- */}
         <section id="step-2" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F7680] text-white font-black text-lg shrink-0">
@@ -439,9 +426,6 @@ export default function ArchitecturePage() {
           </div>
         </section>
 
-        {/* --------------------------------------------------------- */}
-        {/* STEP 03: ALGORITMA PENCOCOKAN & SKILL GAP                 */}
-        {/* --------------------------------------------------------- */}
         <section id="step-3" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F7680] text-white font-black text-lg shrink-0">
@@ -467,13 +451,12 @@ export default function ArchitecturePage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-            {/* Left Formula Card */}
-            <div className="lg:col-span-7 rounded-3xl bg-white border border-zinc-200 p-6 sm:p-7 shadow-xs space-y-5">
+            <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-7 shadow-xs space-y-5">
               <div className="space-y-1">
-                <span className="text-[10px] font-black uppercase tracking-wider text-zinc-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#4A5568]">
                   {t("Fungsi Objektif Rekomendasi Terbobot", "Weighted Compatibility Objective Function")}
                 </span>
-                <div className="p-4 rounded-2xl bg-zinc-900 text-white font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#082442] text-white font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">
                   S_fit(j) = (w1 × Holland_Match) + (w2 × Interest_Affinity) + (w3 × Skill_Overlap) + (w4 × Target_Alignment)
                 </div>
               </div>
@@ -585,25 +568,23 @@ export default function ArchitecturePage() {
           </div>
         </section>
 
-        {/* --------------------------------------------------------- */}
-        {/* STEP 04: REASONING AI GOOGLE GEMINI 3.5 PRO               */}
-        {/* --------------------------------------------------------- */}
+        {/* Step 04: Generative AI Reasoning */}
         <section id="step-4" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F7680] text-white font-black text-lg shrink-0">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0C7790] text-white font-black text-lg shrink-0">
               04
             </div>
             <div>
-              <div className="text-xs font-black uppercase tracking-wider text-[#0F7680]">
+              <div className="text-xs font-black uppercase tracking-wider text-[#085A6E]">
                 {t("Tahap Keempat // Generative Reasoning", "Phase 4 // Generative Reasoning")}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-zinc-950 mt-0.5">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#182230] mt-0.5">
                 {t(
-                  "Orkestrasi Reasoning AI Google Gemini 3.5 Pro",
-                  "Google Gemini 3.5 Pro Generative AI Reasoning"
+                  "Orkestrasi Reasoning AI Berkonteks Terkurasi",
+                  "Context-Grounded Generative AI Reasoning"
                 )}
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-500 mt-1 max-w-3xl">
+              <p className="text-xs sm:text-sm text-[#4A5568] mt-1 max-w-3xl">
                 {t(
                   "Bagaimana model AI disematkan dalam arsitektur untuk menghasilkan penjelasan yang manusiawi tanpa mengubah validitas data deterministik.",
                   "How the neural engine orchestrates actionable counselor narratives without altering verified deterministic metrics."
@@ -613,14 +594,14 @@ export default function ArchitecturePage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-            <div className="lg:col-span-7 rounded-3xl bg-white border border-zinc-200 p-6 sm:p-7 shadow-xs space-y-5">
-              <h3 className="font-black text-base text-zinc-950">
+            <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-7 shadow-xs space-y-5">
+              <h3 className="font-black text-base text-[#182230]">
                 {t("Prinsip Pemisahan Determinisme & Generasi Teks", "Dual-Layer Engine Architecture: Deterministic Core vs Generative Synthesis")}
               </h3>
-              <p className="text-xs text-zinc-600 leading-relaxed">
+              <p className="text-xs text-[#4A5568] leading-relaxed">
                 {t(
-                  "Sistem kami menolak pendekatan AI hitam (black box) yang rentan halusinasi. Skor kecocokan dihitung oleh algoritma deterministik PostgreSQL & TypeScript, sedangkan Google Gemini 3.5 Pro bertugas sebagai Counselor Engine:",
-                  "The platform rejects black-box models prone to hallucinations. Fit percentages are calculated deterministically in PostgreSQL/TypeScript, while Google Gemini 3.5 Pro functions purely as the Counselor Reasoning Layer:"
+                  "Sistem kami menolak pendekatan AI kotak hitam (black box) yang rentan halusinasi. Skor kecocokan dihitung oleh algoritma deterministik PostgreSQL & TypeScript, sedangkan layer AI bertugas sebagai Counselor Engine:",
+                  "The platform rejects black-box models prone to hallucinations. Fit percentages are calculated deterministically in PostgreSQL/TypeScript, while the LLM layer functions strictly as the Counselor Reasoning Layer:"
                 )}
               </p>
 
@@ -667,36 +648,34 @@ export default function ArchitecturePage() {
             </div>
 
             {/* Prompt Architecture Diagram Box */}
-            <div className="lg:col-span-5 p-6 rounded-3xl bg-zinc-900 text-zinc-200 font-mono text-xs space-y-3 flex flex-col justify-between">
+            <div className="lg:col-span-5 p-6 rounded-2xl bg-[#082442] text-slate-100 font-mono text-xs space-y-3 flex flex-col justify-between border border-[#0C7790]/30">
               <div className="space-y-3">
-                <div className="text-zinc-400 text-[10px] uppercase font-bold tracking-wider">
-                  {t("Alur Orkestrasi Prompt Engine (/api/process & /api/ai/chat)", "Prompt Orchestration Pipeline (/api/process & /api/ai/chat)")}
+                <div className="text-[#E8F6FA] text-[10px] uppercase font-bold tracking-wider">
+                  {t("Alur Orkestrasi Prompt Engine (/api/ai/conversations)", "Prompt Orchestration Pipeline (/api/ai/conversations)")}
                 </div>
-                <div className="p-3 rounded-xl bg-zinc-950/80 border border-zinc-800 text-emerald-400">
-                  <span className="text-[10px] uppercase text-zinc-500 font-bold block mb-1">[SYSTEM PROMPT]</span>
-                  &quot;You are an accredited Vocational AI Counselor aligned with O*NET v31.0 and KBJI 2026 standards.&quot;
+                <div className="p-3 rounded-xl bg-[#05182D] border border-[#0C7790]/35 text-[#E8F6FA]">
+                  <span className="text-[10px] uppercase text-[#5EEAD4] font-bold block mb-1">[SYSTEM PROMPT]</span>
+                  &quot;You are an accredited Career Counselor aligned with O*NET v31.0 and KBJI 2026 standards.&quot;
                 </div>
-                <div className="p-3 rounded-xl bg-zinc-950/80 border border-zinc-800 text-sky-300">
-                  <span className="text-[10px] uppercase text-zinc-500 font-bold block mb-1">[CONTEXT INGESTION]</span>
-                  Candidate = Talenta Vokasi (D4 SIB Polinema), GPA = 3.63, RIASEC = I-E-R, Matched = [Next.js, TS, Laravel, Postgres], Target = Software Engineer & Tech Lead.
+                <div className="p-3 rounded-xl bg-[#05182D] border border-[#0C7790]/35 text-slate-200">
+                  <span className="text-[10px] uppercase text-[#5EEAD4] font-bold block mb-1">[CONTEXT INGESTION]</span>
+                  Stage = DEVELOP, RIASEC = I-E-R, Verified Skills = [TypeScript, SQL, System Design], Target = Software Engineer.
                 </div>
-                <div className="p-3 rounded-xl bg-zinc-950/80 border border-zinc-800 text-amber-300">
-                  <span className="text-[10px] uppercase text-zinc-500 font-bold block mb-1">[STRUCTURED OUTPUT]</span>
-                  Synthesize 3-Phase Action Plan + BNSP Exam References + Curated MSIB BUMN Opportunities.
+                <div className="p-3 rounded-xl bg-[#05182D] border border-[#0C7790]/35 text-[#FFF3C4]">
+                  <span className="text-[10px] uppercase text-[#FFF3C4] font-bold block mb-1">[STRUCTURED OUTPUT]</span>
+                  Synthesize 3-Phase IDP Milestones + Relevant Competency References + Curated Opportunity Matches.
                 </div>
               </div>
 
-              <div className="text-[10px] text-zinc-500 pt-3 border-t border-zinc-800 flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#5EEAD4] shrink-0" />
-                <span>{t("Didukung oleh Google Gemini 3.5 Pro API", "Powered by Google Gemini 3.5 Pro API")}</span>
+              <div className="text-[10px] text-[#E8F6FA] pt-3 border-t border-white/15 flex items-center gap-2">
+                <Bot className="w-3.5 h-3.5 text-[#5EEAD4] shrink-0" />
+                <span>{t("Orkestrasi Provider AI Terkonfigurasi Server", "Server-Side Configured AI Provider Layer")}</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* --------------------------------------------------------- */}
-        {/* STEP 05: 5 PILAR GRAND DESIGN IMPLEMENTASI                */}
-        {/* --------------------------------------------------------- */}
+        {/* Step 05: 5 Pilar Grand Design */}
         <section id="step-5" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F7680] text-white font-black text-lg shrink-0">
@@ -794,9 +773,6 @@ export default function ArchitecturePage() {
           </div>
         </section>
 
-        {/* --------------------------------------------------------- */}
-        {/* STEP 06: METODOLOGI PENELITIAN & CONFUSION MATRIX         */}
-        {/* --------------------------------------------------------- */}
         <section id="step-6" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F7680] text-white font-black text-lg shrink-0">
@@ -963,9 +939,6 @@ export default function ArchitecturePage() {
           </div>
         </section>
 
-        {/* --------------------------------------------------------- */}
-        {/* STEP 07: TATA KELOLA & HUMAN-IN-THE-LOOP                  */}
-        {/* --------------------------------------------------------- */}
         <section id="step-7" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F7680] text-white font-black text-lg shrink-0">
@@ -1032,27 +1005,25 @@ export default function ArchitecturePage() {
           </div>
         </section>
 
-        {/* --------------------------------------------------------- */}
-        {/* BOTTOM NAVIGATION CTA                                     */}
-        {/* --------------------------------------------------------- */}
-        <section className="pt-8 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-zinc-500">
+        {/* Bottom Navigation CTA */}
+        <section className="pt-8 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-xs text-[#4A5568]">
             {t(
-              "CareerPath AI Architecture · Diterbitkan untuk Sidang Akademik & Presentasi Standar Industri Nasional",
-              "CareerPath AI Architecture · Published for Academic Defense & National Industry Standards Presentation"
+              "CareerPath AI Architecture · Dokumentasi Standar Arsitektur & Sistem Karier Nasional",
+              "CareerPath AI Architecture · National Career Systems & Architecture Documentation"
             )}
           </div>
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="px-4 py-2.5 rounded-2xl bg-white border border-zinc-200 hover:border-zinc-300 text-xs font-bold text-zinc-800 transition-all flex items-center gap-2"
+              className="px-4 py-2.5 rounded-[10px] bg-white border border-[#CBD5E1] hover:border-[#0C7790] text-xs font-bold text-[#182230] transition-all flex items-center gap-2"
             >
-              <IconCoolCompass className="h-4 w-4 text-[#0F7680]" />
+              <IconCoolCompass className="h-4 w-4 text-[#0C7790]" />
               <span>{t("Eksplorasi Peta Karier", "Explore Career Map")}</span>
             </Link>
             <Link
               href="/admin"
-              className="px-4 py-2.5 rounded-2xl bg-[#0F7680] hover:bg-[#0A5A62] text-white text-xs font-bold transition-all flex items-center gap-2"
+              className="px-4 py-2.5 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] text-white text-xs font-bold transition-all flex items-center gap-2"
             >
               <ShieldCheck className="h-4 w-4" />
               <span>{t("Pusat Kendali Admin", "Admin Control Center")}</span>

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Compass, Sparkles, ArrowRight, Target } from "lucide-react";
+import { Compass, ArrowRight, Target } from "lucide-react";
 import CareerSimulator from "@/components/CareerSimulator";
 
 export default function OutputPage() {

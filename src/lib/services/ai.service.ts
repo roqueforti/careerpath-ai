@@ -191,7 +191,7 @@ export async function retrieveAuthorizedAiContext(
         .join("; ");
       activeIdpSummary = `${String(plan.title)} (Progres: ${Number(plan.progress_percentage)}%, Tenggat: ${String(
         plan.target_end_date
-      )}) — Aktivitas: ${actBrief || "Belum ada aktivitas"}`;
+      )}) · Aktivitas: ${actBrief || "Belum ada aktivitas"}`;
     } else {
       activeIdpSummary = "Belum memiliki IDP aktif.";
     }
@@ -215,7 +215,7 @@ export async function retrieveAuthorizedAiContext(
   return {
     userName: pRow?.full_name ? String(pRow.full_name) : "Peserta Didik",
     educationSummary: prefs.includeProfile
-      ? `${String(pRow?.education_level || "Umum")}${pRow?.school_name ? ` — ${String(pRow.school_name)}` : ""}${
+      ? `${String(pRow?.education_level || "Umum")}${pRow?.school_name ? ` · ${String(pRow.school_name)}` : ""}${
           pRow?.study_program ? ` (${String(pRow.study_program)})` : ""
         }${pRow?.graduation_year ? ` Lulus ${String(pRow.graduation_year)}` : ""}`
       : "Disembunyikan oleh kontrol privasi pengguna.",
@@ -278,7 +278,7 @@ Konteks Resmi Terotorisasi Pengguna (HANYA gunakan fakta di bawah ini, jangan pe
 - Gap Kompetensi Target: ${ctx.gapCompetencies.length > 0 ? ctx.gapCompetencies.join(", ") : "Tidak ada gap kritis terdeteksi atau target belum dipilih"}
 - IDP Aktif: ${ctx.activeIdpSummary}
 - Materi Pembelajaran Tersedia: ${ctx.learningResourceHints.length > 0 ? ctx.learningResourceHints.join(" | ") : "Gunakan modul kurikulum umum relevan"}
-- Portofolio PROVE: ${ctx.portfolioSummary}${ctx.portfolioItemsBrief.length > 0 ? ` — Item: ${ctx.portfolioItemsBrief.join("; ")}` : ""}
+- Portofolio PROVE: ${ctx.portfolioSummary}${ctx.portfolioItemsBrief.length > 0 ? ` · Item: ${ctx.portfolioItemsBrief.join("; ")}` : ""}
 ${cvText ? `\nTeks CV / Resume yang Diberikan Pengguna Untuk Direview:\n"""\n${cvText.slice(0, 4000)}\n"""\n` : ""}
 
 Aturan Etika & Kualitas AI (WAJIB DIPATUHI):

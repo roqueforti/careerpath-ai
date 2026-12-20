@@ -17,7 +17,7 @@ import {
   ExternalLink,
   Pencil,
   Save,
-  Sparkles,
+  Check,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
@@ -67,14 +67,14 @@ function OnboardingWizardContent() {
   const [devVerifyLink, setDevVerifyLink] = useState<string | null>(null);
   const [profileCompletion, setProfileCompletion] = useState(0);
 
-  // Step 1 — Personal Information
+  // Personal Information
   const [fullName, setFullName] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
   const [bio, setBio] = useState("");
 
-  // Step 2 — Education Profile
+  // Education Profile
   const [educationLevel, setEducationLevel] = useState<EduLevel>("SMA");
   const [schoolName, setSchoolName] = useState("");
   const [studyProgram, setStudyProgram] = useState("");
@@ -83,19 +83,19 @@ function OnboardingWizardContent() {
   const [careerStage, setCareerStage] = useState<CareerStage>("PLAN");
   const [customStageOverride, setCustomStageOverride] = useState<boolean>(false);
 
-  // Step 3 — Career Interests
+  // Career Interests
   const [interests, setInterests] = useState("");
   const [preferredFields, setPreferredFields] = useState("");
   const [initialCareerInterests, setInitialCareerInterests] = useState("");
   const [targetCareerId, setTargetCareerId] = useState("");
 
-  // Step 4 — Career Goals
+  // Career Goals
   const [studyGoal, setStudyGoal] = useState("");
   const [careerAspiration, setCareerAspiration] = useState("");
   const [shortTermGoal, setShortTermGoal] = useState("");
   const [longTermGoal, setLongTermGoal] = useState("");
 
-  // Step 5 — Skills & Experience
+  // Skills & Experience
   const [existingSkills, setExistingSkills] = useState("");
   const [projectsSummary, setProjectsSummary] = useState("");
   const [experienceSummary, setExperienceSummary] = useState("");
@@ -330,7 +330,7 @@ function OnboardingWizardContent() {
 
           <div className="flex items-center gap-3">
             <div className="rounded-2xl border border-[#E4E7EC] dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2 text-right">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#4A5568]">
                 {t("Kelengkapan", "Completion")}
               </div>
               <div className="text-sm font-black text-zinc-950 dark:text-white">
@@ -418,7 +418,7 @@ function OnboardingWizardContent() {
             </div>
           )}
 
-          {/* STEP 1 — PERSONAL INFORMATION */}
+          {/* Personal Information */}
           {step === 1 && (
             <div className="space-y-5">
               <div>
@@ -432,75 +432,80 @@ function OnboardingWizardContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label htmlFor="onb-fullname" className="block text-xs font-bold text-[#182230] mb-1.5">
                     {t("Nama Lengkap *", "Full Name *")}
                   </label>
                   <input
+                    id="onb-fullname"
                     type="text"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Contoh: Nadia Kusuma"
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    placeholder={t("Nama lengkap Anda", "Your full name")}
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label htmlFor="onb-avatar" className="block text-xs font-bold text-[#182230] mb-1.5">
                     {t("URL Foto Profil (Opsional)", "Profile Picture URL (Optional)")}
                   </label>
                   <input
+                    id="onb-avatar"
                     type="url"
                     value={avatarUrl}
                     onChange={(e) => setAvatarUrl(e.target.value)}
                     placeholder="https://..."
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label htmlFor="onb-phone" className="block text-xs font-bold text-[#182230] mb-1.5">
                     {t("Nomor Telepon / WhatsApp", "Phone Number")}
                   </label>
                   <input
+                    id="onb-phone"
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="0812xxxxxxxx"
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                  <label htmlFor="onb-location" className="block text-xs font-bold text-[#182230] mb-1.5">
                     {t("Kota / Domisili", "City / Location")}
                   </label>
                   <input
+                    id="onb-location"
                     type="text"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    placeholder="Contoh: Surabaya, Jawa Timur"
-                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                    placeholder="Kota, Provinsi"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-zinc-900 dark:text-zinc-200 mb-1.5">
+                <label htmlFor="onb-bio" className="block text-xs font-bold text-[#182230] mb-1.5">
                   {t("Ringkasan Diri / Latar Belakang Singkat", "Short Personal Bio")}
                 </label>
                 <textarea
+                  id="onb-bio"
                   rows={3}
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder={t("Ceritakan secara singkat latar belakang belajar dan ketertarikanmu...", "Briefly describe your learning background and motivation...")}
-                  className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800 py-3 px-4 text-xs"
+                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-3 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
                 />
               </div>
             </div>
           )}
 
-          {/* STEP 2 — EDUCATION PROFILE */}
+          {/* Education Profile */}
           {step === 2 && (
             <div className="space-y-5">
               <div>
@@ -626,7 +631,7 @@ function OnboardingWizardContent() {
             </div>
           )}
 
-          {/* STEP 3 — CAREER INTERESTS */}
+          {/* Career Interests */}
           {step === 3 && (
             <div className="space-y-5">
               <div>
@@ -699,7 +704,7 @@ function OnboardingWizardContent() {
             </div>
           )}
 
-          {/* STEP 4 — CAREER GOALS */}
+          {/* Career Goals */}
           {step === 4 && (
             <div className="space-y-5">
               <div>
@@ -767,7 +772,7 @@ function OnboardingWizardContent() {
             </div>
           )}
 
-          {/* STEP 5 — SKILLS & EXPERIENCE */}
+          {/* Skills & Experience */}
           {step === 5 && (
             <div className="space-y-5">
               <div>
@@ -835,7 +840,7 @@ function OnboardingWizardContent() {
             </div>
           )}
 
-          {/* STEP 6 — CONFIRMATION */}
+          {/* Confirmation */}
           {step === 6 && (
             <div className="space-y-5">
               <div>
@@ -956,9 +961,9 @@ function OnboardingWizardContent() {
                 type="button"
                 onClick={handleFinalSubmit}
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0F7680] hover:bg-[#0A5A62] px-7 py-3.5 text-xs font-bold text-white shadow-md transition-all cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-7 py-3.5 text-xs font-bold text-white shadow-md transition-all cursor-pointer disabled:opacity-50"
               >
-                <Sparkles className="h-4 w-4" />
+                <Check className="h-4 w-4" />
                 <span>
                   {submitting
                     ? t("Menyelesaikan Onboarding...", "Submitting Profile...")

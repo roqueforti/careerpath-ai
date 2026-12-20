@@ -1,13 +1,5 @@
 import React from "react";
 
-// =========================================================================
-// 1. CUTE PERSON AVATARS (Modern Illustrated Tech Persona)
-// =========================================================================
-
-/**
- * Cute, friendly student developer avatar (Vocational / Tech Student)
- * Designed with soft gradients, stylish glasses, cool hairstyle, and hoodie.
- */
 export function CuteStudentAvatar({
   className = "w-10 h-10",
   showBadge = true,
@@ -118,11 +110,9 @@ export function CuteStudentAvatar({
         />
       </svg>
 
-      {/* Online / Ready Status Indicator Badge */}
       {showBadge && (
         <span className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#0C7790] ring-2 ring-white" />
         </span>
       )}
     </div>
@@ -227,13 +217,6 @@ export function CuteBotMascot({ className = "w-9 h-9" }: { className?: string })
   );
 }
 
-// =========================================================================
-// 2. CUSTOM COOL & UNIQUE BUTTON / FEATURE ICONS
-// =========================================================================
-
-/**
- * Futuristic 3D-styled Rocket Launch Icon (For "What's Next?", "Eksplorasi Jalur")
- */
 export function IconCoolRocket({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>

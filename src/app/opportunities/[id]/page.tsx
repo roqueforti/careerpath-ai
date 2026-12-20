@@ -11,7 +11,7 @@ import {
   CheckCircle2,
   AlertCircle,
   MapPin,
-  Sparkles,
+  Target,
   Award,
   ArrowRight,
   Lock,
@@ -244,8 +244,8 @@ export default function OpportunityDetailPage() {
           <section className="rounded-[28px] border border-stone-200/90 bg-white p-7 sm:p-8 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-stone-100 pb-4 dark:border-stone-800">
               <div>
-                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0F7680] flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5" />
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#085A6E] flex items-center gap-1.5">
+                  <Target className="h-3.5 w-3.5 text-[#0C7790]" />
                   {isEn ? "PERSONALIZED MATCHING DIAGNOSIS" : "ANALISIS KELAYAKAN & KECOCOKAN"}
                 </span>
                 <p className="text-xs text-stone-600 dark:text-stone-300 mt-1">
@@ -308,7 +308,7 @@ export default function OpportunityDetailPage() {
                     </li>
                   ))}
                   {diag.fulfilledRequirements.length === 0 && (
-                    <li className="italic text-stone-400">
+                    <li className="italic text-[#4A5568]">
                       {isEn ? "No verified qualifications matched yet." : "Belum ada kualifikasi yang terverifikasi."}
                     </li>
                   )}
@@ -355,7 +355,7 @@ export default function OpportunityDetailPage() {
                         </p>
                         <p className="text-[11px] text-stone-500">{act.reason}</p>
                       </div>
-                      <ArrowRight className="h-4 w-4 text-stone-400 group-hover:text-[#0F7680] shrink-0" />
+                      <ArrowRight className="h-4 w-4 text-[#4A5568] group-hover:text-[#0F7680] shrink-0" />
                     </Link>
                   ))}
                 </div>

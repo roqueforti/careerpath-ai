@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Sparkles,
+  Bot,
   Target,
   GraduationCap,
   Award,
@@ -118,7 +118,7 @@ export default function CareerProfilePanel({
                 ? "Unlock Your Personal Career Profile & Fit Recommendations"
                 : "Buka Profil Karier & Rekomendasi Personal Anda"}
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+            <p className="text-xs sm:text-sm text-stone-600 dark:text-[#4A5568] leading-relaxed">
               {isEn
                 ? "Sign in to connect your RIASEC interest results, competency evidence, study background, saved career pathways, and target career goal."
                 : "Masuk ke akun Anda untuk menghubungkan hasil asesmen RIASEC, bukti kompetensi, latar belakang studi, daftar jalur tersimpan, dan target karier aktif."}
@@ -166,7 +166,7 @@ export default function CareerProfilePanel({
           <h2 className="text-xl sm:text-2xl font-black tracking-tight text-stone-950 dark:text-white">
             {isEn ? `${profile.fullName}'s Career Synthesis` : `Sintesis Profil Karier: ${profile.fullName}`}
           </h2>
-          <p className="text-xs text-stone-500 dark:text-stone-400">
+          <p className="text-xs text-stone-500 dark:text-[#4A5568]">
             {profile.schoolName || (isEn ? "Education institution not set" : "Institusi pendidikan belum diisi")}
             {profile.studyProgram ? ` · ${profile.studyProgram}` : ""}
             {profile.graduationYear ? ` (${profile.graduationYear})` : ""}
@@ -207,7 +207,7 @@ export default function CareerProfilePanel({
                 <Compass className="h-3.5 w-3.5 text-[#0F7680]" />
                 {isEn ? "Interest Profile" : "Ringkasan Minat"}
               </span>
-              <span className="text-[10px] font-mono font-bold text-stone-400">40% WEIGHT</span>
+              <span className="text-[10px] font-mono font-bold text-[#4A5568]">40% WEIGHT</span>
             </div>
             {assessments.riasec ? (
               <>
@@ -217,7 +217,7 @@ export default function CareerProfilePanel({
                     ? ` · ${assessments.riasec.secondaryDimension}`
                     : ""}
                 </p>
-                <p className="text-[11px] text-stone-600 dark:text-stone-400 line-clamp-2">
+                <p className="text-[11px] text-stone-600 dark:text-[#4A5568] line-clamp-2">
                   {assessments.riasec.summary}
                 </p>
               </>
@@ -248,11 +248,11 @@ export default function CareerProfilePanel({
         <div className="rounded-2xl border border-stone-200/80 bg-stone-50/60 p-4 dark:border-stone-800 dark:bg-stone-800/40 space-y-2.5 flex flex-col justify-between">
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-500">
-                <Sparkles className="h-3.5 w-3.5 text-[#0F7680]" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#4A5568]">
+                <Bot className="h-3.5 w-3.5 text-[#0C7790]" />
                 {isEn ? "Potential & Values" : "Ringkasan Potensi"}
               </span>
-              <span className="text-[10px] font-mono font-bold text-stone-400">
+              <span className="text-[10px] font-mono font-bold text-[#4A5568]">
                 {assessments.completedCount}/3 ASSESS
               </span>
             </div>
@@ -263,7 +263,7 @@ export default function CareerProfilePanel({
                   ? assessments.competency.primaryDimension
                   : isEn ? "Ready for Potential Mapping" : "Siap Dipetakan"}
             </p>
-            <p className="text-[11px] text-stone-600 dark:text-stone-400 line-clamp-2">
+            <p className="text-[11px] text-stone-600 dark:text-[#4A5568] line-clamp-2">
               {assessments.workValues?.summary ||
                 assessments.competency?.summary ||
                 potentialSummary.experienceSummary ||
@@ -289,7 +289,7 @@ export default function CareerProfilePanel({
                 <Award className="h-3.5 w-3.5 text-[#0F7680]" />
                 {isEn ? "Competencies" : "Ringkasan Kompetensi"}
               </span>
-              <span className="text-[10px] font-mono font-bold text-stone-400">30% WEIGHT</span>
+              <span className="text-[10px] font-mono font-bold text-[#4A5568]">30% WEIGHT</span>
             </div>
             <p className="text-sm font-black text-stone-950 dark:text-white">
               {potentialSummary.provenSkills.length}{" "}
@@ -331,7 +331,7 @@ export default function CareerProfilePanel({
                 <GraduationCap className="h-3.5 w-3.5 text-[#0F7680]" />
                 {isEn ? "Aspirations & Target" : "Aspirasi & Target"}
               </span>
-              <span className="text-[10px] font-mono font-bold text-stone-400">20% ACAD</span>
+              <span className="text-[10px] font-mono font-bold text-[#4A5568]">20% ACAD</span>
             </div>
             <p className="text-sm font-black text-stone-950 dark:text-white line-clamp-1">
               {targetCareer
@@ -339,7 +339,7 @@ export default function CareerProfilePanel({
                 : aspirations.careerAspiration ||
                   (isEn ? "No Target Career Selected" : "Belum Ada Target Karier")}
             </p>
-            <p className="text-[11px] text-stone-600 dark:text-stone-400 line-clamp-2">
+            <p className="text-[11px] text-stone-600 dark:text-[#4A5568] line-clamp-2">
               {aspirations.studyGoal ||
                 aspirations.shortTermGoal ||
                 aspirations.preferredFields ||

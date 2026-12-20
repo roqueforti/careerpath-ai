@@ -61,7 +61,7 @@ export default function PortfolioPreviewModal({
     : portfolio.items;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A2540]/75 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082442]/75" role="dialog" aria-modal="true" aria-label="Pratinjau Portofolio Resmi">
       <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[24px] border border-[#E4E7EC] bg-white p-7 sm:p-10 shadow-2xl dark:border-stone-800 dark:bg-stone-950 space-y-8">
         {/* Controls Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 dark:border-stone-800">
@@ -108,7 +108,7 @@ export default function PortfolioPreviewModal({
             {portfolio.ownerName}
           </h2>
           <p className="text-sm font-bold text-[#0F7680]">{portfolio.title}</p>
-          <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed max-w-2xl">
+          <p className="text-xs text-stone-600 dark:text-[#4A5568] leading-relaxed max-w-2xl">
             {portfolio.summary}
           </p>
           {portfolio.ownerTargetCareerTitle && (
@@ -169,7 +169,7 @@ export default function PortfolioPreviewModal({
                       {item.category}
                       {item.role ? ` · ${item.role}` : ""}
                     </span>
-                    <div className="flex items-center gap-2 text-[11px] font-mono text-stone-400">
+                    <div className="flex items-center gap-2 text-[11px] font-mono text-[#4A5568]">
                       {(item.startDate || item.endDate) && (
                         <span className="inline-flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
@@ -185,7 +185,7 @@ export default function PortfolioPreviewModal({
                   </div>
 
                   <h4 className="text-base font-black text-stone-950 dark:text-white">{item.title}</h4>
-                  <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+                  <p className="text-xs text-stone-600 dark:text-[#4A5568] leading-relaxed">
                     {item.description}
                   </p>
 

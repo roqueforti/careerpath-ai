@@ -84,7 +84,7 @@ export default function CreateOpportunityModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082442]/60" role="dialog" aria-modal="true" aria-label="Publikasikan Peluang Baru">
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] border border-stone-200 bg-white p-7 shadow-2xl dark:border-stone-800 dark:bg-stone-900 space-y-4 text-xs"
@@ -93,7 +93,7 @@ export default function CreateOpportunityModal({
           <h3 className="text-base font-black text-stone-950 dark:text-white">
             {isEn ? "Publish Curated Opportunity" : "Publikasikan Peluang Baru (MATCH)"}
           </h3>
-          <button type="button" onClick={onClose} className="text-stone-400 hover:text-stone-900 cursor-pointer">
+          <button type="button" onClick={onClose} className="text-[#4A5568] hover:text-stone-900 cursor-pointer">
             <X className="h-4 w-4" />
           </button>
         </div>

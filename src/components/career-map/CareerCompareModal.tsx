@@ -138,7 +138,7 @@ export default function CareerCompareModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A2540]/70 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#082442]/70 p-4"
       role="dialog"
       aria-modal="true"
     >
@@ -159,7 +159,7 @@ export default function CareerCompareModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-stone-200 p-2 text-stone-500 hover:border-stone-950 hover:text-stone-950 dark:border-stone-800 dark:text-stone-400 cursor-pointer"
+            className="rounded-full border border-stone-200 p-2 text-stone-500 hover:border-stone-950 hover:text-stone-950 dark:border-stone-800 dark:text-[#4A5568] cursor-pointer"
             aria-label="Close comparison"
           >
             <X className="h-4 w-4" />
@@ -177,7 +177,7 @@ export default function CareerCompareModal({
           </div>
         ) : entries.length === 0 ? (
           <div className="py-12 text-center space-y-2">
-            <AlertCircle className="h-6 w-6 text-stone-400 mx-auto" />
+            <AlertCircle className="h-6 w-6 text-[#4A5568] mx-auto" />
             <p className="text-xs text-stone-500">
               {isEn
                 ? "Select 2 to 3 careers to compare side-by-side."
@@ -213,7 +213,7 @@ export default function CareerCompareModal({
                       <button
                         type="button"
                         onClick={() => onRemoveSlug(item.slug)}
-                        className="text-stone-400 hover:text-red-600 p-1 cursor-pointer"
+                        className="text-[#4A5568] hover:text-red-600 p-1 cursor-pointer"
                         title={isEn ? "Remove from comparison" : "Hapus dari perbandingan"}
                       >
                         <X className="h-3.5 w-3.5" />
@@ -234,7 +234,7 @@ export default function CareerCompareModal({
                       </div>
 
                       {item.breakdown && (
-                        <div className="grid grid-cols-2 gap-1.5 pt-1 text-[10px] text-stone-600 dark:text-stone-400 border-t border-stone-100 dark:border-stone-800">
+                        <div className="grid grid-cols-2 gap-1.5 pt-1 text-[10px] text-stone-600 dark:text-[#4A5568] border-t border-stone-100 dark:border-stone-800">
                           <span>RIASEC (40%): <strong>{item.breakdown.riasecSimilarity}%</strong></span>
                           <span>Skill (30%): <strong>{item.breakdown.skillCoverage}%</strong></span>
                           <span>Akademik (20%): <strong>{item.breakdown.academicAlignment}%</strong></span>
@@ -272,7 +272,7 @@ export default function CareerCompareModal({
                         <GraduationCap className="h-3.5 w-3.5 text-[#0F7680]" />
                         {isEn ? "Relevant Study Pathways" : "Jalur Pendidikan Relevan"}
                       </p>
-                      <p className="text-[11px] text-stone-600 dark:text-stone-400 leading-relaxed">
+                      <p className="text-[11px] text-stone-600 dark:text-[#4A5568] leading-relaxed">
                         {item.educationPaths}
                       </p>
                     </div>

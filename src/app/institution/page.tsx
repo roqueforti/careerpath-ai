@@ -99,25 +99,25 @@ export default function InstitutionPage() {
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-6 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Total Anggota Siswa</span>
           <p className="text-3xl font-black text-stone-950 dark:text-white mt-1.5">{d.totalStudents}</p>
-          <p className="text-[11px] text-stone-400 mt-1">Terdaftar aktif di sistem institusi</p>
+          <p className="text-[11px] text-[#4A5568] mt-1">Terdaftar aktif di sistem institusi</p>
         </div>
 
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-6 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Mentor Pembimbing</span>
           <p className="text-3xl font-black text-stone-950 dark:text-white mt-1.5">{d.totalMentors}</p>
-          <p className="text-[11px] text-stone-400 mt-1">Guru BK, Dosen & Konselor aktif</p>
+          <p className="text-[11px] text-[#4A5568] mt-1">Guru BK, Dosen & Konselor aktif</p>
         </div>
 
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-6 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Rata-Rata Progres IDP</span>
           <p className="text-3xl font-black text-[#0F7680] mt-1.5">{d.averageIdpCompletion}%</p>
-          <p className="text-[11px] text-stone-400 mt-1">Penyelesaian aktivitas rencana mandiri</p>
+          <p className="text-[11px] text-[#4A5568] mt-1">Penyelesaian aktivitas rencana mandiri</p>
         </div>
 
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-6 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Tingkat Privasi Data</span>
           <p className="text-3xl font-black text-stone-950 dark:text-white mt-1.5">k-Anonymity</p>
-          <p className="text-[11px] text-stone-400 mt-1">Diagregasi tanpa membocorkan privasi individu</p>
+          <p className="text-[11px] text-[#4A5568] mt-1">Diagregasi tanpa membocorkan privasi individu</p>
         </div>
       </div>
 
@@ -128,7 +128,7 @@ export default function InstitutionPage() {
             <BarChart2 className="h-5 w-5 text-[#0F7680]" />
             Distribusi Tahap Kematangan Karier Kohort (L1 - L4)
           </h2>
-          <span className="text-xs text-stone-400">Kohort 2026/2027</span>
+          <span className="text-xs text-[#4A5568]">Kohort 2026/2027</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-5 pt-1">
