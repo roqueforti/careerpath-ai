@@ -7,8 +7,8 @@ import { Bot, FileCheck, Lock, MessageSquare, UserCheck } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
 import {
-  BannerGeometricMotif,
-  OpenCanvasContourMotif,
+  ClosingElevationMotif,
+  InstitutionArchitecturalMotif,
 } from "@/components/landing/CareerMotifs";
 
 export function MentoringEcosystemCtaSection({
@@ -103,9 +103,8 @@ export function MentoringEcosystemCtaSection({
 
   return (
     <>
-      <section id="ai-mentoring" className="relative overflow-hidden bg-white border-b border-[#D8E4EE] py-14 sm:py-18 scroll-mt-16">
-        <OpenCanvasContourMotif variant="teal" />
-        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="ai-mentoring" className="bg-white border-b border-[#D8E4EE] py-14 sm:py-18 scroll-mt-16">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
@@ -182,15 +181,10 @@ export function MentoringEcosystemCtaSection({
         </div>
       </section>
 
-      <section id="ecosystem" className="relative overflow-hidden bg-[#F5F9FC] motif-editorial-stripes py-14 sm:py-18 scroll-mt-16">
-        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <section id="ecosystem" className="bg-[#F5F9FC] py-14 sm:py-18 scroll-mt-16">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="relative overflow-hidden rounded-2xl bg-[#E8F6FA] border border-[#B8E1ED] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-48 overflow-hidden select-none" aria-hidden="true">
-              <svg className="h-full w-full text-[#0C7790]" viewBox="0 0 200 160" fill="none">
-                <circle cx="170" cy="30" r="90" stroke="currentColor" strokeOpacity="0.14" strokeWidth="1.5" />
-                <circle cx="170" cy="30" r="56" stroke="#C94D00" strokeOpacity="0.18" strokeWidth="1.5" strokeDasharray="5 5" />
-              </svg>
-            </div>
+            <InstitutionArchitecturalMotif />
             <div className="relative z-10 max-w-2xl space-y-1.5">
               <h2 className="text-xl sm:text-2xl font-bold text-[#182230] tracking-tight">
                 {t(
@@ -254,7 +248,7 @@ export function MentoringEcosystemCtaSection({
           </div>
 
           <div className="relative overflow-hidden rounded-2xl ruangguru-hero-bg p-8 sm:p-12 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <BannerGeometricMotif />
+            <ClosingElevationMotif />
             <div className="relative z-10 max-w-2xl space-y-2">
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                 {t("Mulai petakan arah kariermu hari ini", "Start mapping your career pathway today")}

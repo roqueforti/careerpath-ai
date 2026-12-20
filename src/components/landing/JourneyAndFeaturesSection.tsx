@@ -8,7 +8,10 @@ import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
 import type { PublicOccupationPreview } from "@/lib/services/public-content.service";
 import { AnimatedBarFill } from "@/components/landing/MotionPrimitives";
-import { OpenCanvasContourMotif } from "@/components/landing/CareerMotifs";
+import {
+  FiveStageCycleMotif,
+  MaturityStepsMotif,
+} from "@/components/landing/CareerMotifs";
 
 export function JourneyAndFeaturesSection({
   featuredOccupations,
@@ -175,8 +178,8 @@ export function JourneyAndFeaturesSection({
       <div id="prove" className="sr-only" />
       <div id="match" className="sr-only" />
 
-      <section id="features" className="relative overflow-hidden bg-[#F5F9FC] motif-editorial-stripes border-b border-[#D8E4EE] py-14 sm:py-18 scroll-mt-16">
-        <OpenCanvasContourMotif variant="teal" />
+      <section id="features" className="relative overflow-hidden bg-[#F5F9FC] border-b border-[#D8E4EE] py-14 sm:py-18 scroll-mt-16">
+        <FiveStageCycleMotif />
         <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
@@ -381,9 +384,8 @@ export function JourneyAndFeaturesSection({
         </div>
       </section>
 
-      <section id="map" className="relative overflow-hidden bg-white py-14 sm:py-18 border-b border-[#D8E4EE] scroll-mt-16">
-        <OpenCanvasContourMotif variant="teal" />
-        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section id="map" className="bg-white py-14 sm:py-18 border-b border-[#D8E4EE] scroll-mt-16">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-2 max-w-2xl">
             <h2 className="text-2xl sm:text-4xl font-bold text-[#182230] tracking-tight">
               {t("Peta Okupasi & Jalur Studi Interaktif", "Interactive Occupation & Study Pathway Map")}
@@ -438,8 +440,8 @@ export function JourneyAndFeaturesSection({
         </div>
       </section>
 
-      <section id="career-journey" className="relative overflow-hidden bg-[#F5F9FC] motif-editorial-stripes py-14 sm:py-18 border-b border-[#D8E4EE] scroll-mt-16">
-        <OpenCanvasContourMotif variant="journey" />
+      <section id="career-journey" className="relative overflow-hidden bg-[#F5F9FC] py-14 sm:py-18 border-b border-[#D8E4EE] scroll-mt-16">
+        <MaturityStepsMotif />
         <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-2 max-w-2xl">
             <h2 className="text-2xl sm:text-4xl font-bold text-[#182230] tracking-tight">

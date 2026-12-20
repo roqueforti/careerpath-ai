@@ -16,7 +16,6 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import GoogleAuthModal, { GoogleIcon } from "@/components/GoogleAuthModal";
-import { OpenCanvasContourMotif } from "@/components/landing/CareerMotifs";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -93,9 +92,8 @@ function LoginFormContent() {
   }
 
   return (
-    <div className="relative overflow-hidden min-h-[calc(100vh-65px)] bg-[#F5F9FC] motif-editorial-stripes text-[#182230] font-sans selection:bg-[#0C7790] selection:text-white py-6 sm:py-10 lg:py-14">
-      <OpenCanvasContourMotif variant="teal" />
-      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[calc(100vh-65px)] bg-[#F5F9FC] text-[#182230] font-sans selection:bg-[#0C7790] selection:text-white py-6 sm:py-10 lg:py-14">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between">
           <Link
             href="/"

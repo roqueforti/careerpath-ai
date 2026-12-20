@@ -8,9 +8,8 @@ import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
 import type { PublicPlatformStats } from "@/lib/services/public-content.service";
 import {
-  HeroDecorativeMotif,
-  OpenCanvasContourMotif,
-  WarmCreamPrincipleMotif,
+  HeroCompassWaveMotif,
+  StatementQuoteMotif,
 } from "@/components/landing/CareerMotifs";
 
 export function HeroAndAboutSection({
@@ -84,7 +83,7 @@ export function HeroAndAboutSection({
     <>
       <section id="home" className="bg-white scroll-mt-16 overflow-hidden">
         <div className="relative overflow-hidden ruangguru-hero-bg text-white">
-          <HeroDecorativeMotif />
+          <HeroCompassWaveMotif />
           <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-20 sm:pb-24">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-7 space-y-6 animate-heroSettle">
@@ -202,7 +201,7 @@ export function HeroAndAboutSection({
       </section>
 
       <section className="relative overflow-hidden bg-[#FFF7E6] border-y border-[#F3D7B0] py-10 sm:py-12">
-        <WarmCreamPrincipleMotif />
+        <StatementQuoteMotif />
         <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl space-y-2 border-l-4 border-[#C94D00] pl-5">
             <h2 className="text-xl sm:text-3xl font-bold text-[#182230] tracking-tight leading-snug">
@@ -221,9 +220,8 @@ export function HeroAndAboutSection({
         </div>
       </section>
 
-      <section id="about" className="relative overflow-hidden bg-white py-14 sm:py-18 scroll-mt-16">
-        <OpenCanvasContourMotif variant="teal" />
-        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="about" className="bg-white py-14 sm:py-18 scroll-mt-16">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-5">
               <div className="relative p-3 rounded-2xl bg-[#E8F6FA] border border-[#B8E1ED]">
