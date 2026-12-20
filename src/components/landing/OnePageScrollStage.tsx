@@ -23,71 +23,149 @@ import {
 } from "@/components/landing/ScrollChoreography";
 
 const HERO_CARD_STAGES = [
-  { code: "L1", roleId: "Eksplorasi Minat", roleEn: "Interest Discovery" },
-  { code: "L2", roleId: "Perencanaan Jalur", roleEn: "Pathway Planning" },
-  { code: "L3", roleId: "Data Engineer", roleEn: "Data Engineer" },
-  { code: "L4", roleId: "Siap Rekrutmen", roleEn: "Industry Ready" },
+  {
+    code: "L1",
+    score: 28,
+    roleId: "Eksplorasi Minat",
+    roleEn: "Interest Discovery",
+    axes: [0.54, 0.72, 0.46, 0.68, 0.42, 0.50],
+  },
+  {
+    code: "L2",
+    score: 54,
+    roleId: "Perencanaan Jalur",
+    roleEn: "Pathway Planning",
+    axes: [0.64, 0.84, 0.52, 0.70, 0.56, 0.68],
+  },
+  {
+    code: "L3",
+    score: 76,
+    roleId: "Data Engineer",
+    roleEn: "Data Engineer",
+    axes: [0.76, 0.94, 0.48, 0.60, 0.66, 0.84],
+  },
+  {
+    code: "L4",
+    score: 91,
+    roleId: "Siap Rekrutmen",
+    roleEn: "Industry Ready",
+    axes: [0.84, 0.96, 0.58, 0.74, 0.76, 0.90],
+  },
 ];
+
+function buildSmoothClosedSpline(points: Array<{ x: number; y: number }>): string {
+  const n = points.length;
+  if (n < 3) return "";
+  let d = `M ${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = points[(i - 1 + n) % n];
+    const p1 = points[i];
+    const p2 = points[(i + 1) % n];
+    const p3 = points[(i + 2) % n];
+    const cp1x = p1.x + (p2.x - p0.x) / 6;
+    const cp1y = p1.y + (p2.y - p0.y) / 6;
+    const cp2x = p2.x - (p3.x - p1.x) / 6;
+    const cp2y = p2.y - (p3.y - p1.y) / 6;
+    d += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+  }
+  return `${d} Z`;
+}
 
 function HeroShowcaseCard({ isIndonesian }: { isIndonesian: boolean }) {
   const [stageIdx, setStageIdx] = useState(2);
   const currentStage = HERO_CARD_STAGES[stageIdx] ?? HERO_CARD_STAGES[2];
 
+  const cx = 100;
+  const cy = 100;
+  const maxR = 70;
+  const pts = currentStage.axes.map((v, idx) => {
+    const angle = -Math.PI / 2 + (idx * Math.PI * 2) / 6;
+    return {
+      x: cx + Math.cos(angle) * maxR * v,
+      y: cy + Math.sin(angle) * maxR * v,
+    };
+  });
+  const splinePath = buildSmoothClosedSpline(pts);
+  const outerRingPts = [0.85, 0.85, 0.85, 0.85, 0.85, 0.85].map((v, idx) => {
+    const angle = -Math.PI / 2 + (idx * Math.PI * 2) / 6;
+    return {
+      x: cx + Math.cos(angle) * maxR * v,
+      y: cy + Math.sin(angle) * maxR * v,
+    };
+  });
+
   return (
-    <div className="flex flex-col items-center w-[284px] sm:w-[308px] select-none">
-      <div className="relative w-full rounded-[28px] bg-[#0640E5]/88 backdrop-blur-xl border border-white/28 px-6 pt-7 pb-6 shadow-[0_32px_80px_rgba(9,17,31,0.62)] flex flex-col items-center justify-between min-h-[364px]">
-        <div className="text-center space-y-0.5">
+    <div className="flex flex-col items-center w-[288px] sm:w-[314px] select-none">
+      <div className="relative w-full overflow-hidden rounded-[32px] bg-gradient-to-br from-[#5B83F6]/36 via-[#1B4CE2]/34 to-[#0B1736]/54 backdrop-blur-2xl border border-white/25 px-6 pt-7 pb-6 shadow-[0_30px_80px_rgba(9,17,31,0.48)] flex flex-col items-center justify-between gap-4">
+        <div
+          className="pointer-events-none absolute -top-16 -right-14 h-44 w-44 rounded-full bg-[#93C5FD]/22 blur-2xl"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 text-center space-y-0.5">
           <p className="text-[18px] font-medium leading-snug text-white">
             {isIndonesian ? "Peta potensi." : "Potential map."}
           </p>
-          <p className="text-[18px] font-medium leading-snug text-[#DBEAFE]">
+          <p className="text-[18px] font-medium leading-snug text-[#DBEAFE]/90">
             {isIndonesian ? "Temukan arahmu" : "Find your path"}
           </p>
         </div>
 
-        <div className="relative my-4 flex items-center justify-center w-full">
-          <svg className="h-44 w-44 text-white" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-            <polygon
-              points="90,14 156,52 156,128 90,166 24,128 24,52"
-              stroke="currentColor"
-              strokeOpacity="0.24"
-              strokeWidth="1"
-            />
-            <polygon
-              points="90,34 138,62 138,118 90,146 42,118 42,62"
-              stroke="currentColor"
-              strokeOpacity="0.38"
-              strokeWidth="1"
-              fill="#FFFFFF"
-              fillOpacity="0.06"
-            />
-            <polygon
-              points="90,26 144,68 126,130 90,142 52,114 58,58"
-              fill="#DBEAFE"
-              fillOpacity="0.28"
+        <div className="relative z-10 flex items-center justify-center w-full py-1">
+          <svg className="h-44 w-44 text-white overflow-visible" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="riasecGlassGlow" cx="42%" cy="34%" r="65%">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.46" />
+                <stop offset="55%" stopColor="#93C5FD" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="#FDE68A" stopOpacity="0.16" />
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="72" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" />
+            <circle cx="100" cy="100" r="48" stroke="currentColor" strokeOpacity="0.14" strokeDasharray="3 5" strokeWidth="1" />
+            <circle cx="100" cy="100" r="24" stroke="currentColor" strokeOpacity="0.12" strokeWidth="1" />
+            {outerRingPts.map((pt, idx) => (
+              <circle key={idx} cx={pt.x} cy={pt.y} r="1.5" fill="#DBEAFE" fillOpacity="0.35" />
+            ))}
+            <path
+              d={splinePath}
+              fill="url(#riasecGlassGlow)"
               stroke="#FFFFFF"
+              strokeOpacity="0.88"
               strokeWidth="1.6"
+              style={{ transition: "all 450ms cubic-bezier(0.22, 1, 0.36, 1)" }}
             />
-            <line x1="90" y1="14" x2="90" y2="166" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1" />
-            <line x1="24" y1="52" x2="156" y2="128" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1" />
-            <line x1="156" y1="52" x2="24" y2="128" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1" />
-            <circle cx="90" cy="26" r="3.5" fill="#FFFFFF" />
-            <circle cx="144" cy="68" r="3.5" fill="#FDE68A" />
-            <circle cx="126" cy="130" r="2.5" fill="#DBEAFE" />
-            <circle cx="52" cy="114" r="2.5" fill="#DBEAFE" />
+            {pts.map((pt, idx) => (
+              <circle
+                key={idx}
+                cx={pt.x}
+                cy={pt.y}
+                r={idx === 1 ? "4" : "2.5"}
+                fill={idx === 1 ? "#FDE68A" : "#FFFFFF"}
+                fillOpacity={idx === 1 ? 0.95 : 0.78}
+                style={{ transition: "all 450ms cubic-bezier(0.22, 1, 0.36, 1)" }}
+              />
+            ))}
           </svg>
-
-          <button
-            type="button"
-            onClick={() => setStageIdx((prev) => (prev + 1) % HERO_CARD_STAGES.length)}
-            className="absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-[#09111F]/90 hover:bg-[#09111F] border border-white/25 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-[0_10px_24px_rgba(9,17,31,0.55)] cursor-pointer transition-colors"
-            title={isIndonesian ? "Klik untuk lihat tahap kematangan" : "Click to inspect stage"}
-          >
-            {currentStage.code} · {isIndonesian ? currentStage.roleId : currentStage.roleEn}
-          </button>
         </div>
 
-        <div className="flex items-center justify-center gap-1.5 w-full">
+        <button
+          type="button"
+          onClick={() => setStageIdx((prev) => (prev + 1) % HERO_CARD_STAGES.length)}
+          className="relative z-10 w-full rounded-2xl bg-[#09111F]/48 hover:bg-[#09111F]/68 border border-white/18 px-4 py-2.5 flex items-center justify-between text-left cursor-pointer transition-colors"
+          title={isIndonesian ? "Klik untuk ganti tahap" : "Click to switch stage"}
+        >
+          <div>
+            <div className="text-xs font-semibold text-white">
+              {currentStage.code} · {isIndonesian ? currentStage.roleId : currentStage.roleEn}
+            </div>
+            <div className="text-[11px] text-[#DBEAFE]/75">
+              {isIndonesian ? "Skor kematangan" : "Maturity score"}
+            </div>
+          </div>
+          <span className="font-mono text-sm font-semibold text-[#FDE68A]">{currentStage.score}/100</span>
+        </button>
+
+        <div className="relative z-10 flex items-center justify-center gap-1.5 w-full">
           {HERO_CARD_STAGES.map((st, idx) => {
             const active = idx === stageIdx;
             return (
@@ -95,8 +173,8 @@ function HeroShowcaseCard({ isIndonesian }: { isIndonesian: boolean }) {
                 key={st.code}
                 type="button"
                 onClick={() => setStageIdx(idx)}
-                className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold cursor-pointer transition-colors ${
-                  active ? "bg-[#EFF6FF] text-[#09111F]" : "text-white/80 hover:text-white bg-white/12"
+                className={`px-3 py-1 rounded-full text-[11px] font-mono font-semibold cursor-pointer transition-colors ${
+                  active ? "bg-[#EFF6FF] text-[#09111F] shadow-xs" : "text-white/75 hover:text-white bg-white/10"
                 }`}
               >
                 {st.code}
@@ -106,7 +184,7 @@ function HeroShowcaseCard({ isIndonesian }: { isIndonesian: boolean }) {
         </div>
       </div>
 
-      <p className="mt-3.5 text-xs font-medium text-white/90 text-center">
+      <p className="mt-3.5 text-xs font-medium text-white/85 text-center drop-shadow-[0_1px_6px_rgba(9,17,31,0.8)]">
         {isIndonesian ? "Terhubung ke O*NET dan KBJI" : "Aligned with O*NET and KBJI"}
       </p>
     </div>
@@ -540,7 +618,7 @@ export function OnePageScrollStage({
 
               <div className="col-span-5 xl:col-span-4 flex justify-end">
                 <div className="flex flex-col items-center w-[284px] sm:w-[308px] select-none">
-                  <div className="relative w-full rounded-[28px] bg-[#0640E5]/88 backdrop-blur-xl border border-white/28 px-6 pt-7 pb-6 shadow-[0_32px_80px_rgba(9,17,31,0.62)] flex flex-col items-center justify-between min-h-[364px]">
+                  <div className="relative w-full rounded-[32px] bg-gradient-to-br from-[#5B83F6]/36 via-[#1B4CE2]/34 to-[#0B1736]/54 backdrop-blur-2xl border border-white/25 px-6 pt-7 pb-6 shadow-[0_30px_80px_rgba(9,17,31,0.48)] flex flex-col items-center justify-between min-h-[364px]">
                     <div className="text-center space-y-0.5">
                       <p className="text-[18px] font-medium leading-snug text-white">
                         {t("Lingkar kesiapan.", "Readiness loop.")}
@@ -692,8 +770,8 @@ export function OnePageScrollStage({
                         href={guardProtectedHref(card.href, isAuthenticated)}
                         className={`w-[calc((100%-48px)/3)] shrink-0 group rounded-[28px] backdrop-blur-xl border p-7 min-h-[296px] flex flex-col justify-between transition-colors ${
                           highlighted
-                            ? "bg-[#0640E5]/88 border-white/30 shadow-[0_28px_70px_rgba(9,17,31,0.55)]"
-                            : "bg-[#09111F]/62 hover:bg-[#0640E5]/75 border-white/18"
+                            ? "bg-gradient-to-br from-[#5B83F6]/42 via-[#1B4CE2]/38 to-[#0B1736]/58 backdrop-blur-2xl border-white/28 shadow-[0_28px_70px_rgba(9,17,31,0.48)]"
+                            : "bg-[#09111F]/52 hover:bg-[#1B4CE2]/36 border-white/18"
                         }`}
                       >
                         <div className="space-y-4">
@@ -902,7 +980,7 @@ export function OnePageScrollStage({
 
               <div className="col-span-5 xl:col-span-4 flex justify-end">
                 <div className="flex flex-col items-center w-[284px] sm:w-[308px] select-none">
-                  <div className="relative w-full rounded-[28px] bg-[#0640E5]/88 backdrop-blur-xl border border-white/28 px-5 pt-7 pb-6 shadow-[0_32px_80px_rgba(9,17,31,0.62)] flex flex-col items-center justify-between min-h-[364px]">
+                  <div className="relative w-full rounded-[32px] bg-gradient-to-br from-[#5B83F6]/36 via-[#1B4CE2]/34 to-[#0B1736]/54 backdrop-blur-2xl border border-white/25 px-5 pt-7 pb-6 shadow-[0_30px_80px_rgba(9,17,31,0.48)] flex flex-col items-center justify-between min-h-[364px]">
                     <div className="text-center space-y-0.5">
                       <p className="text-[18px] font-medium leading-snug text-white">
                         {t("Kematangan L1–L4.", "L1–L4 Maturity.")}
@@ -1007,7 +1085,7 @@ export function OnePageScrollStage({
                   </Link>
                 </div>
 
-                <div className="rounded-[26px] bg-[#0640E5]/88 backdrop-blur-xl border border-white/28 p-7 flex items-center justify-between gap-6 shadow-[0_24px_60px_rgba(9,17,31,0.55)]">
+                <div className="rounded-[26px] bg-gradient-to-br from-[#5B83F6]/38 via-[#1B4CE2]/34 to-[#0B1736]/56 backdrop-blur-2xl border border-white/25 p-7 flex items-center justify-between gap-6 shadow-[0_24px_60px_rgba(9,17,31,0.48)]">
                   <div className="space-y-1.5">
                     <h3 className="text-xl font-medium text-white">
                       {t("Portal Pembimbing & Institusi", "Advisor & Institution Portal")}

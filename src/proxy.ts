@@ -34,7 +34,11 @@ const PROTECTED_PAGE_PREFIXES = [
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const authHeader = request.headers.get("authorization") || "";
+  const bearerToken = authHeader.toLowerCase().startsWith("bearer ")
+    ? authHeader.slice(7).trim()
+    : "";
+  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value || bearerToken || undefined;
   const payload = token ? await verifySessionTokenEdge(token) : null;
 
   // 1. Protect private API routes

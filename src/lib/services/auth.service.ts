@@ -5,6 +5,7 @@ import {
   setSessionCookie,
   clearSessionCookie,
   revokeAllUserSessions,
+  signSessionToken,
   SessionUser,
 } from "../auth/session";
 import { logAudit } from "./audit.service";
@@ -83,6 +84,7 @@ export async function loginUser(
 ): Promise<{
   success: boolean;
   user?: SessionUser;
+  token?: string;
   redirectTo?: string;
   error?: string;
 }> {
@@ -130,6 +132,7 @@ export async function loginUser(
   return {
     success: true,
     user: activeUser,
+    token: signSessionToken(activeUser),
     redirectTo: getPostAuthRedirect(activeUser),
   };
 }
@@ -150,6 +153,7 @@ export async function registerUser(
   success: boolean;
   duplicateEmail?: boolean;
   user?: SessionUser;
+  token?: string;
   redirectTo?: string;
   emailVerificationSent?: boolean;
   emailDeliveryConfigured?: boolean;
@@ -274,6 +278,7 @@ export async function registerUser(
   return {
     success: true,
     user: activeUser,
+    token: signSessionToken(activeUser),
     redirectTo: "/onboarding",
     emailVerificationSent: emailSent,
     emailDeliveryConfigured: emailConfigured,
@@ -893,6 +898,7 @@ export async function loginOrRegisterWithGoogle(data: {
 }): Promise<{
   success: boolean;
   user?: SessionUser;
+  token?: string;
   isNewUser?: boolean;
   redirectTo?: string;
   error?: string;
@@ -950,6 +956,7 @@ export async function loginOrRegisterWithGoogle(data: {
     return {
       success: true,
       user: activeUser,
+      token: signSessionToken(activeUser),
       isNewUser: false,
       redirectTo: getPostAuthRedirect(activeUser),
     };
@@ -1010,6 +1017,7 @@ export async function loginOrRegisterWithGoogle(data: {
   return {
     success: true,
     user: activeUser,
+    token: signSessionToken(activeUser),
     isNewUser: true,
     redirectTo: "/onboarding",
   };

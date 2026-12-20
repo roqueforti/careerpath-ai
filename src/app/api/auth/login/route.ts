@@ -61,9 +61,11 @@ export async function POST(request: Request) {
     }
 
     await clearRateLimit(rateKey);
+    const isMobileClient = request.headers.get("x-client-platform")?.toLowerCase() === "mobile";
     return NextResponse.json({
       success: true,
       user: result.user,
+      ...(isMobileClient && result.token ? { token: result.token } : {}),
       onboardingCompleted: Boolean(result.user?.onboardingCompleted),
       redirectTo: result.redirectTo || "/dashboard",
     });

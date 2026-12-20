@@ -95,10 +95,12 @@ export async function POST(request: Request) {
       );
     }
 
+    const isMobileClient = request.headers.get("x-client-platform")?.toLowerCase() === "mobile";
     return NextResponse.json(
       {
         success: true,
         user: result.user,
+        ...(isMobileClient && result.token ? { token: result.token } : {}),
         redirectTo: result.redirectTo || "/onboarding",
         emailVerificationSent: Boolean(result.emailVerificationSent),
         emailDeliveryConfigured: Boolean(result.emailDeliveryConfigured),

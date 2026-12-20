@@ -38,14 +38,34 @@ export function verifySessionToken(token: string): SessionUser | null {
   }
 }
 
+export async function resolveRequestToken(): Promise<string | undefined> {
+  try {
+    const hdrs = await headers();
+    const authHeader = hdrs.get("authorization") || hdrs.get("Authorization") || "";
+    if (authHeader.toLowerCase().startsWith("bearer ")) {
+      const bearer = authHeader.slice(7).trim();
+      if (bearer) return bearer;
+    }
+  } catch {
+    // headers() may be unavailable outside request context
+  }
+
+  try {
+    const cookieStore = await cookies();
+    return cookieStore.get(SESSION_COOKIE_NAME)?.value;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Resolves the currently authenticated user by validating BOTH the signed JWT
+ * (from Authorization Bearer header or HTTP-only session cookie)
  * and the persistent server-side session record + user token_version.
  * This prevents session reuse after logout or password resets.
  */
 export async function getCurrentUser(): Promise<SessionUser | null> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+  const token = await resolveRequestToken();
   if (!token) return null;
 
   const decoded = verifySessionToken(token);
@@ -161,7 +181,7 @@ export async function setSessionCookie(user: SessionUser): Promise<SessionUser> 
 
 export async function clearSessionCookie(): Promise<string | null> {
   const cookieStore = await cookies();
-  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+  const token = await resolveRequestToken();
   let revokedUserId: string | null = null;
 
   if (token) {

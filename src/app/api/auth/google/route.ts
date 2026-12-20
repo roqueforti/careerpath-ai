@@ -67,9 +67,11 @@ export async function POST(request: Request) {
       );
     }
 
+    const isMobileClient = request.headers.get("x-client-platform")?.toLowerCase() === "mobile";
     return NextResponse.json({
       success: true,
       user: result.user,
+      ...(isMobileClient && result.token ? { token: result.token } : {}),
       isNewUser: result.isNewUser,
       redirectTo: result.redirectTo || "/dashboard",
       message: result.isNewUser
