@@ -189,7 +189,7 @@ export default function CareerProfilePanel({
           <button
             type="button"
             onClick={onOpenGoalsTab}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E8EF] bg-[#F5F7FA] px-4 py-2 text-xs font-bold text-[#0F172A] hover:border-[#0640E5] hover:text-[#0640E5] dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F4F6FB] px-4 py-2 text-xs font-bold text-[#0B1220] hover:border-[#0640E5] hover:text-[#0640E5] dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 cursor-pointer"
           >
             <BookmarkCheck className="h-3.5 w-3.5 text-[#0640E5]" />
             {isEn ? `Saved (${profile.savedCareersCount})` : `Tersimpan (${profile.savedCareersCount})`}
@@ -352,7 +352,7 @@ export default function CareerProfilePanel({
           <div className="flex items-center justify-between gap-2 pt-1">
             <Link
               href="/profile"
-              className="text-[11px] font-bold text-[#0F172A] hover:text-[#0640E5] dark:text-stone-300 inline-flex items-center gap-1"
+              className="text-[11px] font-bold text-[#0B1220] hover:text-[#0640E5] dark:text-stone-300 inline-flex items-center gap-1"
             >
               {isEn ? "Edit aspirations" : "Ubah aspirasi"}
             </Link>

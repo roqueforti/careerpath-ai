@@ -305,7 +305,7 @@ export default function PortfolioPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-24 text-center font-sans">
-        <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#0640E5] mx-auto mb-4" />
+        <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5] mx-auto mb-4" />
         <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
           {isEn ? "Synchronizing Portfolio & Skill Passport..." : "Sinkronisasi Bukti Karya & Paspor Kompetensi..."}
         </p>
@@ -319,8 +319,8 @@ export default function PortfolioPage() {
     (passport?.mentorValidatedCompetencies.length || 0);
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#0F172A] font-sans pb-16 selection:bg-[#0640E5] selection:text-white">
-      <div className="w-full bg-white text-[#0F172A] border-b border-[#E5E8EF] px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
+    <div className="min-h-screen bg-[#F4F6FB] text-[#0B1220] font-sans pb-16 selection:bg-[#0640E5] selection:text-white">
+      <div className="w-full bg-white text-[#0B1220] border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
         <div className="mx-auto max-w-7xl flex items-center gap-5 whitespace-nowrap text-xs font-semibold text-[#475569]">
           <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1E40AF] border border-[#A7F3D0]">
             MODUL 04 · PROVE
@@ -359,7 +359,7 @@ export default function PortfolioPage() {
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#0F172A] leading-[0.98]">
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#0B1220] leading-[0.98]">
                 PROVE YOUR <br />
                 <span className="text-[#0640E5]">CRAFT.</span>
               </h1>
@@ -378,7 +378,7 @@ export default function PortfolioPage() {
                   setEditingItem(null);
                   setItemModalOpen(true);
                 }}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#0640E5] hover:bg-[#92400E] px-5 py-2.5 text-xs font-bold text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#0640E5] hover:bg-[#0369A1] px-5 py-2.5 text-xs font-bold text-white transition-colors cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{isEn ? "Add Entry & Evidence" : "Tambah Karya & Bukti"}</span>
@@ -387,7 +387,7 @@ export default function PortfolioPage() {
               <button
                 type="button"
                 onClick={() => setPreviewOpen(true)}
-                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-5 py-2.5 text-xs font-bold text-[#0F172A] hover:border-[#0640E5] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-5 py-2.5 text-xs font-bold text-[#0B1220] hover:border-[#0640E5] cursor-pointer"
               >
                 <Eye className="h-3.5 w-3.5 text-[#0640E5]" />
                 <span>{isEn ? "Preview Portfolio" : "Pratinjau Portofolio"}</span>
@@ -397,7 +397,7 @@ export default function PortfolioPage() {
                 type="button"
                 onClick={handleAiReviewPortfolio}
                 disabled={aiReviewLoading}
-                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A] hover:border-[#0640E5] cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#0B1220] hover:border-[#0640E5] cursor-pointer disabled:opacity-50"
               >
                 <Bot className="h-3.5 w-3.5 text-[#0640E5]" />
                 <span>{aiReviewLoading ? "Menganalisis..." : "AI Review"}</span>
@@ -406,7 +406,7 @@ export default function PortfolioPage() {
               <button
                 type="button"
                 onClick={() => setShowInterviewModal(true)}
-                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A] hover:border-[#0640E5] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#0B1220] hover:border-[#0640E5] cursor-pointer"
               >
                 <MessageSquare className="h-3.5 w-3.5 text-[#475569]" />
                 <span>{isEn ? "Interview Sim" : "Simulasi Wawancara"}</span>
@@ -422,7 +422,7 @@ export default function PortfolioPage() {
           </div>
 
           <div className="lg:col-span-5 flex flex-col">
-            <div className="rounded-2xl border border-[#0640E5]/30 bg-[#0F172A] text-white p-6 sm:p-7 h-full flex flex-col justify-between space-y-6 relative overflow-hidden">
+            <div className="rounded-2xl border border-[#0640E5]/30 bg-[#0B1220] text-white p-6 sm:p-7 h-full flex flex-col justify-between space-y-6 relative overflow-hidden">
               <div className="absolute -right-8 -bottom-8 opacity-10 pointer-events-none">
                 <Award className="h-48 w-48 text-white" />
               </div>
@@ -546,12 +546,12 @@ export default function PortfolioPage() {
                 type="button"
                 aria-label={isEn ? "Close review banner" : "Tutup banner evaluasi"}
                 onClick={() => setAiReviewResult(null)}
-                className="text-[#475569] hover:text-[#0F172A] cursor-pointer"
+                className="text-[#475569] hover:text-[#0B1220] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="text-xs text-[#0F172A] dark:text-stone-200 leading-relaxed whitespace-pre-line">
+            <div className="text-xs text-[#0B1220] dark:text-stone-200 leading-relaxed whitespace-pre-line">
               {aiReviewResult}
             </div>
           </div>
@@ -587,7 +587,7 @@ export default function PortfolioPage() {
                 type="button"
                 onClick={handleClaimCompetency}
                 disabled={!claimCompId}
-                className="rounded-full bg-[#0F172A] px-3.5 py-1.5 text-xs font-bold text-white disabled:opacity-40 cursor-pointer dark:bg-white dark:text-[#0F172A]"
+                className="rounded-full bg-[#0B1220] px-3.5 py-1.5 text-xs font-bold text-white disabled:opacity-40 cursor-pointer dark:bg-white dark:text-[#0B1220]"
               >
                 {isEn ? "Add" : "Tambah"}
               </button>
@@ -627,7 +627,7 @@ export default function PortfolioPage() {
                 <span className="font-mono text-xs font-bold text-stone-800 dark:text-stone-200">
                   TIER 02 // EVIDENCE-BACKED
                 </span>
-                <span className="rounded-full bg-[#0F172A] text-white dark:bg-white dark:text-[#0F172A] px-2 py-0.5 text-xs font-black">
+                <span className="rounded-full bg-[#0B1220] text-white dark:bg-white dark:text-[#0B1220] px-2 py-0.5 text-xs font-black">
                   {passport?.evidenceBackedCompetencies.length || 0}
                 </span>
               </div>
@@ -759,7 +759,7 @@ export default function PortfolioPage() {
                 setEditingItem(null);
                 setItemModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] hover:bg-[#1F2937] text-white px-4 py-2 text-xs font-bold self-start transition-colors cursor-pointer dark:bg-white dark:text-[#0F172A]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0B1220] hover:bg-[#1F2937] text-white px-4 py-2 text-xs font-bold self-start transition-colors cursor-pointer dark:bg-white dark:text-[#0B1220]"
             >
               <Plus className="h-3.5 w-3.5" /> {isEn ? "New Entry" : "Tambah Entri Baru"}
             </button>
@@ -1017,16 +1017,16 @@ export default function PortfolioPage() {
 
       {showInterviewModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/60 font-sans"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/60 font-sans"
           role="dialog"
           aria-modal="true"
           aria-label={isEn ? "AI Interview Practice" : "Simulasi Pertanyaan Wawancara AI"}
         >
-          <div className="relative w-full max-w-lg rounded-2xl border border-[#E5E8EF] bg-white p-7 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E5E8EF] pb-3">
+          <div className="relative w-full max-w-lg rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
               <div className="flex items-center gap-2">
                 <Bot className="h-4 w-4 text-[#0640E5]" />
-                <h3 className="text-base font-black text-[#0F172A]">
+                <h3 className="text-base font-black text-[#0B1220]">
                   {isEn ? "AI Interview Practice" : "Simulasi Pertanyaan Wawancara AI"}
                 </h3>
               </div>
@@ -1034,7 +1034,7 @@ export default function PortfolioPage() {
                 type="button"
                 aria-label={isEn ? "Close modal" : "Tutup modal"}
                 onClick={() => setShowInterviewModal(false)}
-                className="text-[#475569] hover:text-[#0F172A] cursor-pointer"
+                className="text-[#475569] hover:text-[#0B1220] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1052,7 +1052,7 @@ export default function PortfolioPage() {
               placeholder="Tuliskan jawaban Anda secara lugas dan terstruktur..."
               value={interviewAnswer}
               onChange={(e) => setInterviewAnswer(e.target.value)}
-              className="w-full rounded-xl border border-[#CBD5E1] bg-[#F5F7FA] p-3 text-xs text-[#0F172A] focus:border-[#0640E5] focus:bg-white"
+              className="w-full rounded-xl border border-[#CBD5E1] bg-[#F4F6FB] p-3 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white"
             />
 
             {interviewFeedback && (

@@ -60,8 +60,8 @@ function AuthErrorContent() {
   const info = errorMap[reason] || errorMap.unauthorized;
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-lg rounded-[24px] border border-[#E5E8EF] bg-white p-7 sm:p-10 space-y-6 text-center">
+    <div className="min-h-screen bg-[#F4F6FB] flex items-center justify-center p-4 sm:p-6">
+      <div className="w-full max-w-lg rounded-[24px] border border-[#E2E8F0] bg-white p-7 sm:p-10 space-y-6 text-center">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#0640E5]">
           {reason === "forbidden" ? (
             <ShieldAlert className="h-7 w-7" />

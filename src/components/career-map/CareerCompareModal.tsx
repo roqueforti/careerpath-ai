@@ -138,11 +138,11 @@ export default function CareerCompareModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/70 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1220]/70 p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-[24px] border border-[#E5E8EF] bg-white p-6 sm:p-8 shadow-2xl dark:border-stone-800 dark:bg-stone-950 space-y-6">
+      <div className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-[24px] border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-2xl dark:border-stone-800 dark:bg-stone-950 space-y-6">
         <div className="flex items-start justify-between gap-4 border-b border-stone-100 pb-4 dark:border-stone-800">
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-[#0640E5]">
@@ -168,7 +168,7 @@ export default function CareerCompareModal({
 
         {loading ? (
           <div className="py-16 text-center space-y-3">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#0640E5] mx-auto" />
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5] mx-auto" />
             <p className="text-xs font-semibold text-stone-500">
               {isEn
                 ? "Loading competencies, study pathways & skill gap metrics..."

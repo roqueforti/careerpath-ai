@@ -325,8 +325,8 @@ export default function CareerMapPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#0F172A] font-sans pb-20 selection:bg-[#0640E5] selection:text-white">
-      <div className="w-full bg-white text-[#0F172A] border-b border-[#E5E8EF] px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
+    <div className="min-h-screen bg-[#F4F6FB] text-[#0B1220] font-sans pb-20 selection:bg-[#0640E5] selection:text-white">
+      <div className="w-full bg-white text-[#0B1220] border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
         <div className="mx-auto max-w-[1720px] flex items-center gap-5 whitespace-nowrap text-xs font-semibold text-[#475569]">
           <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1E40AF] border border-[#A7F3D0]">
             MODUL 02 · MAP
@@ -399,7 +399,7 @@ export default function CareerMapPage() {
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#0F172A] leading-[0.98]">
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#0B1220] leading-[0.98]">
                 {isEn ? "MAP YOUR" : "PETAKAN"} <br />
                 <span className="text-[#0640E5]">TRAJECTORY.</span>
               </h1>
@@ -419,7 +419,7 @@ export default function CareerMapPage() {
                   className={`shrink-0 inline-flex items-center gap-2 rounded-[10px] px-4 sm:px-5 py-2 text-xs font-bold transition-colors border cursor-pointer ${
                     activeTab === "RECOMMENDED"
                       ? "bg-[#0640E5] text-white border-[#0640E5]"
-                      : "bg-white text-[#0F172A] border-[#CBD5E1] hover:border-[#0640E5]"
+                      : "bg-white text-[#0B1220] border-[#CBD5E1] hover:border-[#0640E5]"
                   }`}
                 >
                   <span className={`h-1.5 w-1.5 rounded-full ${activeTab === "RECOMMENDED" ? "bg-white" : "bg-[#0640E5]"}`} />
@@ -434,7 +434,7 @@ export default function CareerMapPage() {
                   className={`shrink-0 inline-flex items-center gap-2 rounded-[10px] px-4 sm:px-5 py-2 text-xs font-bold transition-colors border cursor-pointer ${
                     activeTab === "ALL"
                       ? "bg-[#0640E5] text-white border-[#0640E5]"
-                      : "bg-white text-[#0F172A] border-[#CBD5E1] hover:border-[#0640E5]"
+                      : "bg-white text-[#0B1220] border-[#CBD5E1] hover:border-[#0640E5]"
                   }`}
                 >
                   <Compass className={`h-3.5 w-3.5 ${activeTab === "ALL" ? "text-white" : "text-[#475569]"}`} />
@@ -449,7 +449,7 @@ export default function CareerMapPage() {
                   className={`shrink-0 inline-flex items-center gap-2 rounded-[10px] px-4 sm:px-5 py-2 text-xs font-bold transition-colors border cursor-pointer ${
                     activeTab === "GOALS"
                       ? "bg-[#0640E5] text-white border-[#0640E5]"
-                      : "bg-white text-[#0F172A] border-[#CBD5E1] hover:border-[#0640E5]"
+                      : "bg-white text-[#0B1220] border-[#CBD5E1] hover:border-[#0640E5]"
                   }`}
                 >
                   <BookmarkCheck className={`h-3.5 w-3.5 ${activeTab === "GOALS" ? "text-white" : "text-[#0640E5]"}`} />
@@ -465,7 +465,7 @@ export default function CareerMapPage() {
                     aria-label={isEn ? "Filter by career cluster" : "Filter klaster bidang karier"}
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full sm:w-auto rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 sm:py-2 text-xs font-semibold text-[#0F172A] shadow-2xs focus:border-[#0640E5] cursor-pointer"
+                    className="w-full sm:w-auto rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 sm:py-2 text-xs font-semibold text-[#0B1220] shadow-2xs focus:border-[#0640E5] cursor-pointer"
                   >
                     {categories.map((c) => (
                       <option key={c} value={c}>
@@ -486,7 +486,7 @@ export default function CareerMapPage() {
                       }
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
-                      className="w-full rounded-[10px] border border-[#CBD5E1] bg-white pl-9 pr-4 py-2.5 sm:py-2 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#0640E5] shadow-2xs"
+                      className="w-full rounded-[10px] border border-[#CBD5E1] bg-white pl-9 pr-4 py-2.5 sm:py-2 text-xs font-medium text-[#0B1220] placeholder:text-[#475569] focus:border-[#0640E5] shadow-2xs"
                     />
                   </div>
                 </div>
@@ -495,7 +495,7 @@ export default function CareerMapPage() {
           </div>
 
           <div className="lg:col-span-5 flex flex-col">
-            <div className="rounded-2xl border border-[#E5E8EF] bg-white p-6 space-y-5 h-full flex flex-col justify-between">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 space-y-5 h-full flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E40AF]">
@@ -511,10 +511,10 @@ export default function CareerMapPage() {
                     { label: isEn ? "RIASEC Cosine Similarity" : "Kemiripan Kosinus RIASEC", pct: 40, color: "bg-[#0640E5]" },
                     { label: isEn ? "Competency Coverage" : "Cakupan Kompetensi", pct: 30, color: "bg-[#047857]" },
                     { label: isEn ? "Academic & Major Fit" : "Kesesuaian Akademik & Jurusan", pct: 20, color: "bg-[#B45309]" },
-                    { label: isEn ? "Experience & Evidence" : "Pengalaman & Bukti Karya", pct: 10, color: "bg-[#0F172A]" },
+                    { label: isEn ? "Experience & Evidence" : "Pengalaman & Bukti Karya", pct: 10, color: "bg-[#0B1220]" },
                   ].map((item) => (
                     <div key={item.label} className="space-y-1">
-                      <div className="flex items-center justify-between text-xs font-semibold text-[#0F172A]">
+                      <div className="flex items-center justify-between text-xs font-semibold text-[#0B1220]">
                         <span>{item.label}</span>
                         <span className="font-extrabold tabular-nums text-[#1E40AF]">{item.pct}%</span>
                       </div>
@@ -526,8 +526,8 @@ export default function CareerMapPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#F5F7FA] border border-[#E5E8EF] p-4 space-y-1">
-                <div className="text-xs font-bold text-[#0F172A]">
+              <div className="rounded-xl bg-[#F4F6FB] border border-[#E2E8F0] p-4 space-y-1">
+                <div className="text-xs font-bold text-[#0B1220]">
                   {isEn ? "Transparent Pathway Justification" : "Transparansi Perhitungan Kecocokan"}
                 </div>
                 <p className="text-[11px] text-[#475569] leading-relaxed">
@@ -543,7 +543,7 @@ export default function CareerMapPage() {
         {/* 5. Tab Content Area */}
         {loading ? (
           <div className="p-16 text-center">
-            <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#0640E5] mx-auto mb-3" />
+            <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5] mx-auto mb-3" />
             <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
               {isEn ? "Calculating Career Fit..." : "Mengalkulasi Kecocokan Algoritma Karier..."}
             </p>
@@ -691,7 +691,7 @@ export default function CareerMapPage() {
                             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
                               isTarget
                                 ? "bg-emerald-600 text-white hover:bg-emerald-700"
-                                : "bg-white border border-[#E5E8EF] text-[#0F172A] hover:border-[#0640E5] hover:text-[#0640E5] dark:bg-stone-800 dark:border-stone-700 dark:text-stone-200"
+                                : "bg-white border border-[#E2E8F0] text-[#0B1220] hover:border-[#0640E5] hover:text-[#0640E5] dark:bg-stone-800 dark:border-stone-700 dark:text-stone-200"
                             }`}
                           >
                             {isTarget ? (
@@ -757,11 +757,11 @@ export default function CareerMapPage() {
                         </div>
                       )}
 
-                      <div className="rounded-xl bg-[#F5F7FA] p-4 sm:p-5 border border-[#E5E8EF] text-xs space-y-3">
+                      <div className="rounded-xl bg-[#F4F6FB] p-4 sm:p-5 border border-[#E2E8F0] text-xs space-y-3">
                         <div className="flex items-start gap-2.5">
                           <Bot className="h-4 w-4 text-[#0640E5] shrink-0 mt-0.5" />
                           <div className="space-y-1">
-                            <p className="font-bold text-[#0F172A]">
+                            <p className="font-bold text-[#0B1220]">
                               {isEn ? "Recommendation Rationale:" : "Rasionalisasi Kecocokan:"}
                             </p>
                             <p className="text-[#475569] text-[11px] leading-relaxed">
@@ -805,7 +805,7 @@ export default function CareerMapPage() {
                               {rec.factors.gap_skills.map((s) => (
                                 <span
                                   key={s}
-                                  className="rounded-full bg-[#FEF3C7] dark:bg-amber-950/50 border border-[#FDE68A] dark:border-amber-900 px-2.5 py-0.5 text-[10px] font-semibold text-[#92400E] dark:text-amber-300"
+                                  className="rounded-full bg-[#E0F2FE] dark:bg-amber-950/50 border border-[#BAE6FD] dark:border-amber-900 px-2.5 py-0.5 text-[10px] font-semibold text-[#0369A1] dark:text-amber-300"
                                 >
                                   • {s}
                                 </span>
@@ -927,7 +927,7 @@ export default function CareerMapPage() {
                           className={`rounded-full border p-1.5 transition-colors cursor-pointer ${
                             isTarget
                               ? "border-emerald-600 bg-emerald-600 text-white"
-                              : "border-[#E5E8EF] text-stone-500 hover:border-[#0640E5] hover:text-[#0640E5] dark:border-stone-700 dark:text-stone-400"
+                              : "border-[#E2E8F0] text-stone-500 hover:border-[#0640E5] hover:text-[#0640E5] dark:border-stone-700 dark:text-stone-400"
                           }`}
                           title={isEn ? "Set as Target Career" : "Jadikan Target Karier"}
                         >
@@ -941,7 +941,7 @@ export default function CareerMapPage() {
 
                       <Link
                         href={`/career-map/${occ.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#0F172A] hover:text-[#0640E5] dark:text-white transition-colors"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#0B1220] hover:text-[#0640E5] dark:text-white transition-colors"
                       >
                         {isEn ? "Details" : "Detail"} <ArrowRight className="h-3 w-3" />
                       </Link>
@@ -1119,7 +1119,7 @@ export default function CareerMapPage() {
 
                             <Link
                               href={`/career-map/${item.slug}`}
-                              className="text-xs font-bold text-[#0F172A] hover:text-[#0640E5] dark:text-white inline-flex items-center gap-1"
+                              className="text-xs font-bold text-[#0B1220] hover:text-[#0640E5] dark:text-white inline-flex items-center gap-1"
                             >
                               {isEn ? "Open" : "Detail"} <ArrowRight className="h-3 w-3" />
                             </Link>
@@ -1137,7 +1137,7 @@ export default function CareerMapPage() {
 
       {/* Floating Compare Tray */}
       {compareSlugs.length > 0 && (
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl rounded-2xl border border-[#0640E5]/40 bg-[#0F172A] text-white px-5 py-3 shadow-xl flex items-center justify-between gap-4">
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl rounded-2xl border border-[#0640E5]/40 bg-[#0B1220] text-white px-5 py-3 shadow-xl flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
             <Scale className="h-4 w-4 text-[#6EE7B7] shrink-0" />
             <span className="font-bold whitespace-nowrap">

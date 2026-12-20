@@ -58,7 +58,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
   if (loading) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-20 text-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#0640E5] mx-auto mb-3" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5] mx-auto mb-3" />
         <p className="text-xs font-semibold tracking-tight text-stone-500">
           Menyusun laporan hasil asesmen...
         </p>
@@ -112,7 +112,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
       </div>
 
       {/* Top Header Card */}
-      <div className="rounded-[24px] border border-[#1F2937] bg-[#0F172A] p-7 sm:p-9 text-white">
+      <div className="rounded-[24px] border border-[#1F2937] bg-[#0B1220] p-7 sm:p-9 text-white">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div className="space-y-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-bold text-[#EFF6FF]">
@@ -176,7 +176,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
                       </span>
                     )}
                     {isSecondary && (
-                      <span className="rounded-full bg-[#0F172A] px-2 py-0.5 text-[9px] font-bold text-white dark:bg-stone-700">
+                      <span className="rounded-full bg-[#0B1220] px-2 py-0.5 text-[9px] font-bold text-white dark:bg-stone-700">
                         SEKUNDER
                       </span>
                     )}
@@ -192,7 +192,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
                       isPrimary
                         ? "bg-[#0640E5]"
                         : isSecondary
-                        ? "bg-[#0F172A] dark:bg-stone-400"
+                        ? "bg-[#0B1220] dark:bg-stone-400"
                         : "bg-stone-300 dark:bg-stone-600"
                     }`}
                     style={{ width: `${percent}%` }}
@@ -222,7 +222,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
           <div>
             <div className="flex items-center gap-2 mb-3">
               <TargetIcon className="h-4 w-4 text-[#0640E5]" />
-              <h3 className="text-base font-black tracking-tight text-[#0F172A]">
+              <h3 className="text-base font-black tracking-tight text-[#0B1220]">
                 Rekomendasi Langkah Aksi
               </h3>
             </div>

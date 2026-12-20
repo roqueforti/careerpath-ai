@@ -55,22 +55,22 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] py-10 sm:py-16 px-4 text-[#0F172A]">
+    <div className="min-h-screen bg-[#F4F6FB] py-10 sm:py-16 px-4 text-[#0B1220]">
       <div className="mx-auto max-w-lg space-y-6">
         <Link
           href="/login"
-          className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:border-[#0640E5] transition-colors"
+          className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold text-[#0B1220] hover:border-[#0640E5] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{t("Kembali ke Login", "Back to Login")}</span>
         </Link>
 
-        <div className="rounded-2xl border border-[#E5E8EF] bg-white p-7 sm:p-9 space-y-6">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-7 sm:p-9 space-y-6">
           <div className="space-y-2">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1E40AF]">
               <KeyRound className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h1 className="text-2xl font-extrabold text-[#0F172A] tracking-tight">
+            <h1 className="text-2xl font-extrabold text-[#0B1220] tracking-tight">
               {t("Lupa Kata Sandi?", "Forgot Password?")}
             </h1>
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
@@ -113,7 +113,7 @@ export default function ForgotPasswordPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="forgot-email" className="block text-xs font-bold text-[#0F172A] mb-1.5">
+              <label htmlFor="forgot-email" className="block text-xs font-bold text-[#0B1220] mb-1.5">
                 {t("Alamat Email Terdaftar", "Registered Email Address")}
               </label>
               <div className="relative">
@@ -125,7 +125,7 @@ export default function ForgotPasswordPage() {
                   placeholder="nama@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F7FA] py-2.5 pl-11 pr-4 text-xs text-[#0F172A] placeholder:text-[#475569] focus:border-[#0640E5] focus:bg-white transition-colors"
+                  className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F4F6FB] py-2.5 pl-11 pr-4 text-xs text-[#0B1220] placeholder:text-[#475569] focus:border-[#0640E5] focus:bg-white transition-colors"
                 />
               </div>
             </div>

@@ -94,9 +94,9 @@ export default function ArchitecturePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#0F172A] font-sans pb-12">
+    <div className="min-h-screen bg-[#F4F6FB] text-[#0B1220] font-sans pb-12">
       {/* 1. Presentation Hero Masthead */}
-      <section className="bg-gradient-to-b from-white via-[#EFF6FF]/45 to-[#F5F7FA] border-b border-[#E5E8EF] pt-10 pb-12">
+      <section className="bg-gradient-to-b from-white via-[#EFF6FF]/45 to-[#F4F6FB] border-b border-[#E2E8F0] pt-10 pb-12">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-4xl">
@@ -109,7 +109,7 @@ export default function ArchitecturePage() {
                   )}
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0F172A] leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0B1220] leading-tight">
                 {language === "en" ? (
                   <>
                     How <span className="text-[#0640E5]">CareerPath AI</span> Maps Vocational Careers End-to-End
@@ -129,13 +129,13 @@ export default function ArchitecturePage() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <div className="p-4 rounded-2xl bg-white border border-[#E5E8EF] shadow-xs flex items-center gap-4 shrink-0">
+              <div className="p-4 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs flex items-center gap-4 shrink-0">
                 <CuteStudentAvatar className="w-14 h-14" showBadge={true} />
                 <div>
                   <div className="text-[10px] font-black uppercase tracking-wider text-[#1E40AF]">
                     {t("Standar & Referensi Sistem", "System Standards & Governance")}
                   </div>
-                  <div className="font-extrabold text-sm text-[#0F172A]">
+                  <div className="font-extrabold text-sm text-[#0B1220]">
                     {t("Arsitektur Karier Nasional", "National Career Architecture")}
                   </div>
                   <div className="text-xs text-[#475569]">
@@ -150,7 +150,7 @@ export default function ArchitecturePage() {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-[#E5E8EF]">
+          <div className="pt-6 border-t border-[#E2E8F0]">
             <div className="flex items-center gap-2 overflow-x-auto pb-2 text-xs font-bold">
               {steps.map((s) => (
                 <a
@@ -262,7 +262,7 @@ export default function ArchitecturePage() {
               </ul>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-[#E5E8EF] shadow-xs space-y-3">
+            <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs space-y-3">
               <div className="flex items-center gap-2.5 text-[#1E40AF] font-bold text-sm">
                 <Bot className="h-5 w-5" />
                 <span>{t("2. Vektor Holland RIASEC (6 Dimensi)", "2. Holland RIASEC Hexagonal Vector (6D)")}</span>
@@ -451,12 +451,12 @@ export default function ArchitecturePage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-            <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E5E8EF] p-6 sm:p-7 shadow-xs space-y-5">
+            <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-7 shadow-xs space-y-5">
               <div className="space-y-1">
                 <span className="text-[10px] font-black uppercase tracking-wider text-[#475569]">
                   {t("Fungsi Objektif Rekomendasi Terbobot", "Weighted Compatibility Objective Function")}
                 </span>
-                <div className="p-4 rounded-xl bg-[#0F172A] text-white font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#0B1220] text-white font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">
                   S_fit(j) = (w1 × Holland_Match) + (w2 × Interest_Affinity) + (w3 × Skill_Overlap) + (w4 × Target_Alignment)
                 </div>
               </div>
@@ -526,7 +526,7 @@ export default function ArchitecturePage() {
                   )}
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#EFF6FF]/70 border border-[#A7F3D0] font-mono text-xs text-[#0F172A] space-y-2">
+                <div className="p-4 rounded-2xl bg-[#EFF6FF]/70 border border-[#A7F3D0] font-mono text-xs text-[#0B1220] space-y-2">
                   <div className="font-bold">
                     Skill_Gap = S_required(j) \ S_matched(u)
                   </div>
@@ -578,7 +578,7 @@ export default function ArchitecturePage() {
               <div className="text-xs font-black uppercase tracking-wider text-[#1E40AF]">
                 {t("Tahap Keempat // Generative Reasoning", "Phase 4 // Generative Reasoning")}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#0F172A] mt-0.5">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0B1220] mt-0.5">
                 {t(
                   "Orkestrasi Reasoning AI Berkonteks Terkurasi",
                   "Context-Grounded Generative AI Reasoning"
@@ -594,8 +594,8 @@ export default function ArchitecturePage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-            <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E5E8EF] p-6 sm:p-7 shadow-xs space-y-5">
-              <h3 className="font-black text-base text-[#0F172A]">
+            <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-7 shadow-xs space-y-5">
+              <h3 className="font-black text-base text-[#0B1220]">
                 {t("Prinsip Pemisahan Determinisme & Generasi Teks", "Dual-Layer Engine Architecture: Deterministic Core vs Generative Synthesis")}
               </h3>
               <p className="text-xs text-[#475569] leading-relaxed">
@@ -648,21 +648,21 @@ export default function ArchitecturePage() {
             </div>
 
             {/* Prompt Architecture Diagram Box */}
-            <div className="lg:col-span-5 p-6 rounded-2xl bg-[#0F172A] text-slate-100 font-mono text-xs space-y-3 flex flex-col justify-between border border-[#0640E5]/30">
+            <div className="lg:col-span-5 p-6 rounded-2xl bg-[#0B1220] text-slate-100 font-mono text-xs space-y-3 flex flex-col justify-between border border-[#0640E5]/30">
               <div className="space-y-3">
                 <div className="text-[#EFF6FF] text-[10px] uppercase font-bold tracking-wider">
                   {t("Alur Orkestrasi Prompt Engine (/api/ai/conversations)", "Prompt Orchestration Pipeline (/api/ai/conversations)")}
                 </div>
-                <div className="p-3 rounded-xl bg-[#0F172A] border border-[#0640E5]/35 text-[#EFF6FF]">
+                <div className="p-3 rounded-xl bg-[#0B1220] border border-[#0640E5]/35 text-[#EFF6FF]">
                   <span className="text-[10px] uppercase text-[#6EE7B7] font-bold block mb-1">[SYSTEM PROMPT]</span>
                   &quot;You are an accredited Career Counselor aligned with O*NET v31.0 and KBJI 2026 standards.&quot;
                 </div>
-                <div className="p-3 rounded-xl bg-[#0F172A] border border-[#0640E5]/35 text-slate-200">
+                <div className="p-3 rounded-xl bg-[#0B1220] border border-[#0640E5]/35 text-slate-200">
                   <span className="text-[10px] uppercase text-[#6EE7B7] font-bold block mb-1">[CONTEXT INGESTION]</span>
                   Stage = DEVELOP, RIASEC = I-E-R, Verified Skills = [TypeScript, SQL, System Design], Target = Software Engineer.
                 </div>
-                <div className="p-3 rounded-xl bg-[#0F172A] border border-[#0640E5]/35 text-[#FEF3C7]">
-                  <span className="text-[10px] uppercase text-[#FEF3C7] font-bold block mb-1">[STRUCTURED OUTPUT]</span>
+                <div className="p-3 rounded-xl bg-[#0B1220] border border-[#0640E5]/35 text-[#E0F2FE]">
+                  <span className="text-[10px] uppercase text-[#E0F2FE] font-bold block mb-1">[STRUCTURED OUTPUT]</span>
                   Synthesize 3-Phase IDP Milestones + Relevant Competency References + Curated Opportunity Matches.
                 </div>
               </div>
@@ -825,7 +825,7 @@ export default function ArchitecturePage() {
                   </thead>
                   <tbody>
                     <tr>
-                      <td className="p-2.5 border border-zinc-200 bg-[#EFF6FF] text-[#0F172A] font-bold text-left">
+                      <td className="p-2.5 border border-zinc-200 bg-[#EFF6FF] text-[#0B1220] font-bold text-left">
                         {t("Prediksi AI: POSITIF", "AI Prediction: POSITIVE")}
                       </td>
                       <td className="p-4 border border-zinc-200 bg-emerald-100/70 font-black text-emerald-950">
@@ -1006,7 +1006,7 @@ export default function ArchitecturePage() {
         </section>
 
         {/* Bottom Navigation CTA */}
-        <section className="pt-8 border-t border-[#E5E8EF] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <section className="pt-8 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-[#475569]">
             {t(
               "CareerPath AI Architecture · Dokumentasi Standar Arsitektur & Sistem Karier Nasional",
@@ -1016,14 +1016,14 @@ export default function ArchitecturePage() {
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="px-4 py-2.5 rounded-[10px] bg-white border border-[#CBD5E1] hover:border-[#0640E5] text-xs font-bold text-[#0F172A] transition-colors flex items-center gap-2"
+              className="px-4 py-2.5 rounded-[10px] bg-white border border-[#CBD5E1] hover:border-[#0640E5] text-xs font-bold text-[#0B1220] transition-colors flex items-center gap-2"
             >
               <IconCoolCompass className="h-4 w-4 text-[#0640E5]" />
               <span>{t("Eksplorasi Peta Karier", "Explore Career Map")}</span>
             </Link>
             <Link
               href="/admin"
-              className="px-4 py-2.5 rounded-[10px] bg-[#0640E5] hover:bg-[#92400E] text-white text-xs font-bold transition-colors flex items-center gap-2"
+              className="px-4 py-2.5 rounded-[10px] bg-[#0640E5] hover:bg-[#0369A1] text-white text-xs font-bold transition-colors flex items-center gap-2"
             >
               <ShieldCheck className="h-4 w-4" />
               <span>{t("Pusat Kendali Admin", "Admin Control Center")}</span>

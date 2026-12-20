@@ -288,8 +288,8 @@ function OnboardingWizardContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5F7FA] dark:bg-[#0F172A]">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#0640E5]" />
+      <div className="min-h-screen flex items-center justify-center bg-[#F4F6FB] dark:bg-[#0B1220]">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5]" />
       </div>
     );
   }
@@ -314,7 +314,7 @@ function OnboardingWizardContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] dark:bg-[#0F172A] py-8 sm:py-12 px-4">
+    <div className="min-h-screen bg-[#F4F6FB] dark:bg-[#0B1220] py-8 sm:py-12 px-4">
       <div className="mx-auto max-w-4xl space-y-6">
         {/* Header Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -329,7 +329,7 @@ function OnboardingWizardContent() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="rounded-2xl border border-[#E5E8EF] dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2 text-right">
+            <div className="rounded-2xl border border-[#E2E8F0] dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2 text-right">
               <div className="text-[10px] font-bold uppercase tracking-wider text-[#475569]">
                 {t("Kelengkapan", "Completion")}
               </div>
@@ -341,7 +341,7 @@ function OnboardingWizardContent() {
               <div className="text-[10px] font-bold uppercase tracking-wider text-[#0640E5] dark:text-[#6EE7B7]">
                 Career Stage
               </div>
-              <div className="text-sm font-black text-[#0F172A] dark:text-white">
+              <div className="text-sm font-black text-[#0B1220] dark:text-white">
                 {careerStage}
               </div>
             </div>
@@ -365,7 +365,7 @@ function OnboardingWizardContent() {
                     ? "border-[#0640E5] bg-[#0640E5] text-white"
                     : isDone
                     ? "border-emerald-200 bg-emerald-50/70 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
-                    : "border-[#E5E8EF] bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 hover:border-[#0640E5]"
+                    : "border-[#E2E8F0] bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 hover:border-[#0640E5]"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -432,7 +432,7 @@ function OnboardingWizardContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="onb-fullname" className="block text-xs font-bold text-[#0F172A] mb-1.5">
+                  <label htmlFor="onb-fullname" className="block text-xs font-bold text-[#0B1220] mb-1.5">
                     {t("Nama Lengkap *", "Full Name *")}
                   </label>
                   <input
@@ -442,12 +442,12 @@ function OnboardingWizardContent() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder={t("Nama lengkap Anda", "Your full name")}
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F7FA] py-2.5 px-4 text-xs text-[#0F172A] focus:border-[#0640E5] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F4F6FB] py-2.5 px-4 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="onb-avatar" className="block text-xs font-bold text-[#0F172A] mb-1.5">
+                  <label htmlFor="onb-avatar" className="block text-xs font-bold text-[#0B1220] mb-1.5">
                     {t("URL Foto Profil (Opsional)", "Profile Picture URL (Optional)")}
                   </label>
                   <input
@@ -456,12 +456,12 @@ function OnboardingWizardContent() {
                     value={avatarUrl}
                     onChange={(e) => setAvatarUrl(e.target.value)}
                     placeholder="https://..."
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F7FA] py-2.5 px-4 text-xs text-[#0F172A] focus:border-[#0640E5] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F4F6FB] py-2.5 px-4 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="onb-phone" className="block text-xs font-bold text-[#0F172A] mb-1.5">
+                  <label htmlFor="onb-phone" className="block text-xs font-bold text-[#0B1220] mb-1.5">
                     {t("Nomor Telepon / WhatsApp", "Phone Number")}
                   </label>
                   <input
@@ -470,12 +470,12 @@ function OnboardingWizardContent() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="0812xxxxxxxx"
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F7FA] py-2.5 px-4 text-xs text-[#0F172A] focus:border-[#0640E5] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F4F6FB] py-2.5 px-4 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="onb-location" className="block text-xs font-bold text-[#0F172A] mb-1.5">
+                  <label htmlFor="onb-location" className="block text-xs font-bold text-[#0B1220] mb-1.5">
                     {t("Kota / Domisili", "City / Location")}
                   </label>
                   <input
@@ -484,13 +484,13 @@ function OnboardingWizardContent() {
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="Kota, Provinsi"
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F7FA] py-2.5 px-4 text-xs text-[#0F172A] focus:border-[#0640E5] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F4F6FB] py-2.5 px-4 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="onb-bio" className="block text-xs font-bold text-[#0F172A] mb-1.5">
+                <label htmlFor="onb-bio" className="block text-xs font-bold text-[#0B1220] mb-1.5">
                   {t("Ringkasan Diri / Latar Belakang Singkat", "Short Personal Bio")}
                 </label>
                 <textarea
@@ -499,7 +499,7 @@ function OnboardingWizardContent() {
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder={t("Ceritakan secara singkat latar belakang belajar dan ketertarikanmu...", "Briefly describe your learning background and motivation...")}
-                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F7FA] py-3 px-4 text-xs text-[#0F172A] focus:border-[#0640E5] focus:bg-white transition-colors"
+                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F4F6FB] py-3 px-4 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white transition-colors"
                 />
               </div>
             </div>
@@ -961,7 +961,7 @@ function OnboardingWizardContent() {
                 type="button"
                 onClick={handleFinalSubmit}
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#0640E5] hover:bg-[#92400E] px-7 py-3.5 text-xs font-bold text-white shadow-md transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#0640E5] hover:bg-[#0369A1] px-7 py-3.5 text-xs font-bold text-white shadow-md transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Check className="h-4 w-4" />
                 <span>

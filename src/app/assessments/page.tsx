@@ -100,8 +100,8 @@ export default function AssessmentsPage() {
   const totalQuestions = assessments.reduce((sum, item) => sum + item.questionCount, 0);
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#0F172A] font-sans pb-24 lg:pb-12 selection:bg-[#0640E5] selection:text-white">
-      <div className="w-full bg-white text-[#0F172A] border-b border-[#E5E8EF] px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
+    <div className="min-h-screen bg-[#F4F6FB] text-[#0B1220] font-sans pb-24 lg:pb-12 selection:bg-[#0640E5] selection:text-white">
+      <div className="w-full bg-white text-[#0B1220] border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
         <div className="mx-auto max-w-7xl flex items-center gap-5 whitespace-nowrap text-xs font-semibold text-[#475569]">
           <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1E40AF] border border-[#A7F3D0]">
             MODUL 01 · ASSESS
@@ -128,7 +128,7 @@ export default function AssessmentsPage() {
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#0F172A] leading-[0.98]">
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#0B1220] leading-[0.98]">
                 DECODE YOUR <br />
                 <span className="text-[#0640E5]">CAREER DNA.</span>
               </h1>
@@ -149,7 +149,7 @@ export default function AssessmentsPage() {
                 {riasecDimensions.map((dim) => (
                   <div
                     key={dim.code}
-                    className="flex items-center gap-2.5 rounded-xl bg-white border border-[#E5E8EF] p-2.5 shadow-2xs"
+                    className="flex items-center gap-2.5 rounded-xl bg-white border border-[#E2E8F0] p-2.5 shadow-2xs"
                   >
                     <div
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-black ${dim.color}`}
@@ -157,7 +157,7 @@ export default function AssessmentsPage() {
                       {dim.code}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#0F172A] truncate">
+                      <p className="text-xs font-bold text-[#0B1220] truncate">
                         {dim.name}
                       </p>
                       <p className="text-[11px] text-[#475569] truncate">{dim.label}</p>
@@ -169,7 +169,7 @@ export default function AssessmentsPage() {
           </div>
 
           <div className="lg:col-span-5 flex flex-col">
-            <div className="rounded-2xl border border-[#E5E8EF] bg-white p-6 space-y-5 h-full flex flex-col justify-between">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 space-y-5 h-full flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E40AF]">
@@ -181,7 +181,7 @@ export default function AssessmentsPage() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-[#F5F7FA] border border-[#E5E8EF] p-3.5">
+                  <div className="rounded-xl bg-[#F4F6FB] border border-[#E2E8F0] p-3.5">
                     <div className="text-[11px] font-semibold text-[#475569]">
                       {t("Instrumen Tersedia", "Available Suites")}
                     </div>
@@ -189,18 +189,18 @@ export default function AssessmentsPage() {
                       {assessments.length}
                     </div>
                   </div>
-                  <div className="rounded-xl bg-[#F5F7FA] border border-[#E5E8EF] p-3.5">
+                  <div className="rounded-xl bg-[#F4F6FB] border border-[#E2E8F0] p-3.5">
                     <div className="text-[11px] font-semibold text-[#475569]">
                       {t("Total Butir Soal", "Total Questions")}
                     </div>
-                    <div className="text-2xl font-extrabold text-[#0F172A] tabular-nums mt-0.5">
+                    <div className="text-2xl font-extrabold text-[#0B1220] tabular-nums mt-0.5">
                       {totalQuestions}
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-xs font-bold text-[#0F172A]">
+                  <p className="text-xs font-bold text-[#0B1220]">
                     {t("Skoring Deterministik & Terhubung ke MAP", "Deterministic Scoring Connected to MAP")}
                   </p>
                   <p className="text-xs text-[#475569] leading-relaxed">
@@ -212,7 +212,7 @@ export default function AssessmentsPage() {
                 </div>
               </div>
 
-              <div className="divide-y divide-[#E5E8EF] border-t border-[#E5E8EF] pt-2 text-[11px]">
+              <div className="divide-y divide-[#E2E8F0] border-t border-[#E2E8F0] pt-2 text-[11px]">
                 <div className="py-2 flex items-center justify-between">
                   <span className="font-semibold text-[#475569]">Holland Code (RIASEC)</span>
                   <span className="font-bold text-[#0640E5]">6 Dimensi Baku</span>
@@ -252,7 +252,7 @@ export default function AssessmentsPage() {
                   className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition-colors cursor-pointer ${
                     selectedCategory === cat.id
                       ? "bg-[#0640E5] border-[#0640E5] text-white"
-                      : "bg-white dark:bg-stone-900 border-[#E5E8EF] dark:border-stone-700 text-[#0F172A] dark:text-stone-300 hover:border-[#0640E5]"
+                      : "bg-white dark:bg-stone-900 border-[#E2E8F0] dark:border-stone-700 text-[#0B1220] dark:text-stone-300 hover:border-[#0640E5]"
                   }`}
                 >
                   {cat.label}
@@ -263,7 +263,7 @@ export default function AssessmentsPage() {
 
           {loading ? (
             <div className="p-16 text-center">
-              <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#0640E5] mx-auto mb-3" />
+              <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5] mx-auto mb-3" />
               <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
                 {t("Memuat Instrumen Asesmen...", "Loading Assessment Instruments...")}
               </p>
@@ -277,7 +277,7 @@ export default function AssessmentsPage() {
               {filteredAssessments.map((a, idx) => (
                 <div
                   key={a.id}
-                  className="rounded-[24px] border border-[#E5E8EF] bg-white p-6 sm:p-7 hover:border-[#0640E5] transition-colors dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between space-y-6 group"
+                  className="rounded-[24px] border border-[#E2E8F0] bg-white p-6 sm:p-7 hover:border-[#0640E5] transition-colors dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between space-y-6 group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">

@@ -61,8 +61,8 @@ export default function PortfolioPreviewModal({
     : portfolio.items;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/75" role="dialog" aria-modal="true" aria-label="Pratinjau Portofolio Resmi">
-      <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-[24px] border border-[#E5E8EF] bg-white p-7 sm:p-10 shadow-2xl dark:border-stone-800 dark:bg-stone-950 space-y-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/75" role="dialog" aria-modal="true" aria-label="Pratinjau Portofolio Resmi">
+      <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-[24px] border border-[#E2E8F0] bg-white p-7 sm:p-10 shadow-2xl dark:border-stone-800 dark:bg-stone-950 space-y-8">
         {/* Controls Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 dark:border-stone-800">
           <div className="flex items-center gap-2">

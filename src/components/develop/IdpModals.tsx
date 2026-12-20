@@ -84,7 +84,7 @@ export function AddActivityModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1220]/60 p-4">
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-lg rounded-3xl bg-white p-7 sm:p-8 shadow-2xl border border-stone-200 dark:border-stone-800 dark:bg-stone-900 space-y-5"
@@ -284,7 +284,7 @@ export function SubmitEvidenceModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1220]/60 p-4">
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-lg rounded-3xl bg-white p-7 sm:p-8 shadow-2xl border border-stone-200 dark:border-stone-800 dark:bg-stone-900 space-y-5"
@@ -549,7 +549,7 @@ export function CreatePlanModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1220]/60 p-4">
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-7 sm:p-8 shadow-2xl border border-stone-200 dark:border-stone-800 dark:bg-stone-900 space-y-5"

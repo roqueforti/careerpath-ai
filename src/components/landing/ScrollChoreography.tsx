@@ -57,7 +57,7 @@ export function usePinnedScrollProgress(
 }
 
 /**
- * Rotating radial reticle dial SVG calibrated for Royal Cobalt + 10% Amber Highlight.
+ * Precision rotating radial dial SVG built for pure Royal Cobalt + Midnight Sapphire system.
  */
 export function RotatingDialReticle({
   progress,
@@ -85,7 +85,7 @@ export function RotatingDialReticle({
         }}
         aria-hidden="true"
       >
-        <circle cx="160" cy="160" r="144" stroke="#E5E8EF" strokeWidth="1.5" />
+        <circle cx="160" cy="160" r="144" stroke="#E2E8F0" strokeWidth="1.5" />
         <circle
           cx="160"
           cy="160"
@@ -107,24 +107,24 @@ export function RotatingDialReticle({
               y1={160 + Math.sin(angle) * rInner}
               x2={160 + Math.cos(angle) * rOuter}
               y2={160 + Math.sin(angle) * rOuter}
-              stroke={isMajor ? "#C2410C" : "#94A3B8"}
+              stroke={isMajor ? "#0640E5" : "#94A3B8"}
               strokeWidth={isMajor ? "2.2" : "1.2"}
               strokeOpacity={isMajor ? 0.9 : 0.45}
             />
           );
         })}
-        <circle cx="160" cy="16" r="6" fill="#C2410C" />
-        <circle cx="160" cy="16" r="11" stroke="#F59E0B" strokeOpacity="0.5" strokeWidth="2" />
+        <circle cx="160" cy="16" r="6" fill="#0640E5" />
+        <circle cx="160" cy="16" r="11" stroke="#38BDF8" strokeOpacity="0.7" strokeWidth="2" />
       </svg>
 
       <div
         key={activeIndex}
-        className="animate-stageSwitch relative z-10 flex h-40 w-40 sm:h-48 sm:w-48 flex-col items-center justify-center rounded-full bg-white border border-[#E5E8EF] shadow-[0_14px_38px_rgba(6,64,229,0.14)] p-4 text-center"
+        className="animate-stageSwitch relative z-10 flex h-40 w-40 sm:h-48 sm:w-48 flex-col items-center justify-center rounded-full bg-white border border-[#E2E8F0] shadow-[0_14px_38px_rgba(6,64,229,0.14)] p-4 text-center"
       >
-        <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] border border-[#F59E0B]/40 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#92400E]">
+        <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#1E40AF]">
           0{activeIndex + 1} / 05
         </div>
-        <div className="text-lg sm:text-2xl font-semibold text-[#0F172A] tracking-tight">
+        <div className="text-lg sm:text-2xl font-semibold text-[#0B1220] tracking-tight">
           {centerValue}
         </div>
         <div className="mt-1 text-xs font-medium text-[#0640E5]">{centerLabel}</div>
@@ -133,7 +133,7 @@ export function RotatingDialReticle({
             <span
               key={dot}
               className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
-                dot === activeIndex ? "w-5 bg-[#C2410C]" : "w-1.5 bg-[#CBD5E1]"
+                dot === activeIndex ? "w-5 bg-[#0640E5]" : "w-1.5 bg-[#CBD5E1]"
               }`}
             />
           ))}

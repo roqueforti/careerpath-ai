@@ -4,37 +4,28 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Compass,
-  LayoutDashboard,
-  Map,
-  GraduationCap,
-  FileCheck,
-  Briefcase,
-  ShieldCheck,
-  Bell,
-  ChevronDown,
-  User,
-  LogOut,
-  Menu,
-  X,
-  MessageSquare,
-  Bot,
-  Award,
-  CheckCircle2,
   ArrowRight,
+  Award,
+  Bell,
+  Bot,
+  Briefcase,
+  CheckCircle2,
+  ChevronDown,
+  Compass,
+  FileCheck,
+  GraduationCap,
+  LayoutDashboard,
   Lock,
+  LogOut,
+  Map,
+  Menu,
+  MessageSquare,
+  ShieldCheck,
+  Target,
+  User,
+  X,
 } from "lucide-react";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
-import {
-  CuteStudentAvatar,
-  CuteMentorAvatar,
-  CuteBotMascot,
-  IconCoolRocket,
-  IconCoolCompass,
-  IconCoolPassport,
-  IconCoolTarget,
-  IconCoolAI,
-} from "@/components/CustomIcons";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import {
   FlutterMobileBottomBar,
@@ -45,6 +36,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { language, setLanguage, t } = useLanguage();
+
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [publicMobileMenuOpen, setPublicMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -53,7 +45,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
-  // Authenticated user & notifications state
   const [currentUser, setCurrentUser] = useState<{
     id: string;
     email: string;
@@ -127,7 +118,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         setUnreadCount((prev) => (markAll ? 0 : Math.max(0, prev - 1)));
       }
     } catch {
-      // ignore network transient failure
+      // keep existing UI state on transient failure
     }
   }
 
@@ -168,23 +159,23 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   const logoutConfirmModal = logoutConfirmOpen ? (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/45"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#081C54]/45"
       role="dialog"
       aria-modal="true"
       aria-labelledby="logout-confirm-title"
     >
-      <div className="w-full max-w-sm rounded-2xl bg-white border border-[#E5E8EF] p-6 shadow-xl space-y-4">
+      <div className="w-full max-w-sm rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-xl space-y-4 overscroll-contain">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1E40AF] shrink-0">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#0640E5] shrink-0">
             <LogOut className="h-5 w-5" />
           </div>
           <div className="space-y-1">
-            <h3 id="logout-confirm-title" className="text-base font-bold text-[#0F172A]">
+            <h3 id="logout-confirm-title" className="text-base font-semibold text-[#0B1220]">
               {t("Konfirmasi Keluar Akun", "Confirm Sign Out")}
             </h3>
             <p className="text-xs text-[#475569] leading-relaxed">
               {t(
-                "Sesi login Anda saat ini akan diakhiri dan Anda akan diarahkan kembali ke beranda publik.",
+                "Sesi login Anda akan diakhiri dan Anda akan kembali ke beranda publik.",
                 "Your active session will be revoked and you will be redirected to the public landing page."
               )}
             </p>
@@ -195,7 +186,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             disabled={loggingOut}
             onClick={() => setLogoutConfirmOpen(false)}
-            className="min-h-[40px] px-4 py-2 rounded-[10px] border border-[#CBD5E1] text-xs font-semibold text-[#0F172A] hover:bg-[#F5F7FA] cursor-pointer"
+            className="h-9 px-4 rounded-[8px] border border-[#CBD5E1] text-xs font-medium text-[#0B1220] hover:bg-[#F4F6FB] cursor-pointer"
           >
             {t("Batal", "Cancel")}
           </button>
@@ -203,9 +194,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             disabled={loggingOut}
             onClick={confirmLogout}
-            className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[#0640E5] hover:bg-[#1D4ED8] text-xs font-bold text-white shadow-xs disabled:opacity-50 cursor-pointer"
+            className="h-9 px-4 rounded-[8px] bg-[#0640E5] hover:bg-[#0535C2] text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
           >
-            {loggingOut ? t("Memproses...", "Signing out...") : t("Ya, Keluar", "Yes, Sign Out")}
+            {loggingOut ? t("Memproses…", "Signing out…") : t("Ya, Keluar", "Yes, Sign Out")}
           </button>
         </div>
       </div>
@@ -220,6 +211,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname === "/verify-email" ||
     pathname === "/onboarding" ||
     pathname === "/auth-error";
+
   const isPublicPage =
     pathname === "/" ||
     pathname === "/architecture" ||
@@ -232,68 +224,52 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     return pathname === path || pathname.startsWith(`${path}/`);
   };
 
-  const navTools = [
-    { name: t("Katalog Asesmen (RIASEC)", "RIASEC Assessments"), href: "/assessments", icon: IconCoolTarget, badge: "Assess" },
-    { name: t("Simulasi & Skor Cepat", "Quick Fit Simulator"), href: "/input", icon: IconCoolCompass },
-    { name: t("Peta Okupasi (1.016+)", "Career Map (1,016+)"), href: "/career-map", icon: Map },
-    { name: t("Hasil Peta Karier", "Career Output"), href: "/output", icon: Compass },
-  ];
-
-  const navTasks = [
-    { name: t("Rencana Aksi (IDP)", "Individual Plan (IDP)"), href: "/development-plans", icon: IconCoolRocket },
-    { name: t("Digital Skill Passport", "Digital Skill Passport"), href: "/portfolio", icon: IconCoolPassport },
-    { name: t("Peluang Karier & Magang", "Career & Internships"), href: "/opportunities", icon: Briefcase },
-    { name: t("AI Career Mentor", "AI Career Mentor"), href: "/ai-mentor", icon: Bot },
-  ];
-
-  const navAdmin = [
-    { name: t("Portal Mentor", "Mentor Portal"), href: "/mentoring", icon: MessageSquare },
-    { name: t("Analitik Institusi", "Institution Analytics"), href: "/institution", icon: GraduationCap },
-    { name: t("Pusat Kendali Admin", "Admin Control Center"), href: "/admin", icon: ShieldCheck },
-  ];
-
   if (isAuthPage) {
     return <>{children}</>;
   }
 
   if (isPublicPage) {
     return (
-      <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#FFFFFF] text-[#0F172A] font-sans antialiased">
+      <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-white text-[#0B1220] font-sans antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[8px] focus:bg-[#0F172A] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[8px] focus:bg-[#0B1220] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
         >
           {t("Lewati ke konten utama", "Skip to main content")}
         </a>
+
         <header className="sticky top-0 z-40 w-full max-w-full px-4 sm:px-8 pt-3 pb-2 pointer-events-none flutter-top-bar">
           <div className="max-w-[1320px] mx-auto h-14 flex items-center justify-between gap-3">
-            <Link href="/#home" className="pointer-events-auto flex items-center gap-2.5 rounded-xl bg-white/95 border border-[#E5E8EF] px-3.5 py-2 shadow-[0_4px_16px_rgba(10,37,110,0.08)] shrink-0">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0640E5] text-[#FEF3C7] shrink-0">
+            <Link
+              href="/#home"
+              className="pointer-events-auto flex items-center gap-2.5 rounded-xl bg-white/95 border border-[#E2E8F0] px-3.5 py-2 shadow-[0_4px_16px_rgba(8,28,84,0.06)] shrink-0"
+            >
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0640E5] text-white shrink-0">
                 <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </div>
-              <span className="text-sm sm:text-base font-semibold tracking-tight text-[#0F172A]">
+              <span className="text-sm sm:text-base font-semibold tracking-tight text-[#0B1220]">
                 CareerPath
               </span>
             </Link>
 
             <nav
-              className="pointer-events-auto hidden lg:flex items-center gap-6 rounded-xl bg-white/95 border border-[#E5E8EF] px-6 py-2 shadow-[0_4px_16px_rgba(10,37,110,0.08)] text-xs font-medium text-[#334155]"
+              className="pointer-events-auto hidden lg:flex items-center gap-6 rounded-xl bg-white/95 border border-[#E2E8F0] px-6 py-2 shadow-[0_4px_16px_rgba(8,28,84,0.06)] text-xs font-medium text-[#334155]"
               aria-label={t("Navigasi Utama", "Primary Navigation")}
             >
               <Link href="/#ch-orbit" className="py-1 hover:text-[#0640E5]">
-                {t("Orbit Misi", "Mission")}
+                {t("Misi", "Mission")}
               </Link>
               <Link href="/#ch-pipeline" className="py-1 hover:text-[#0640E5]">
-                {t("Alur Modul", "Workflow")}
+                {t("Modul", "Modules")}
               </Link>
               <Link href="/#ch-dial" className="py-1 hover:text-[#0640E5]">
-                {t("Dial L1-L4", "L1-L4 Dial")}
+                {t("Tahap L1-L4", "Maturity")}
               </Link>
               <Link
                 href={guardProtectedHref("/career-map", Boolean(currentUser))}
                 className="py-1 hover:text-[#0640E5] inline-flex items-center gap-1.5"
               >
-                {!currentUser && <Lock className="h-3 w-3 text-[#C2410C]" strokeWidth={1.75} aria-hidden="true" />}
+                {!currentUser && <Lock className="h-3 w-3 text-[#475569]" strokeWidth={1.75} aria-hidden="true" />}
                 <span>{t("Peta Okupasi", "Occupations")}</span>
               </Link>
               <Link href="/#ch-ecosystem" className="py-1 hover:text-[#0640E5]">
@@ -301,15 +277,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             </nav>
 
-            <div className="pointer-events-auto flex items-center gap-2 rounded-xl bg-white/95 border border-[#E5E8EF] px-2.5 py-1.5 shadow-[0_4px_16px_rgba(10,37,110,0.08)] shrink-0">
-              <div className="flex items-center p-0.5 rounded-[8px] bg-[#ECEFF4] border border-[#E5E8EF] shrink-0">
+            <div className="pointer-events-auto flex items-center gap-2 rounded-xl bg-white/95 border border-[#E2E8F0] px-2.5 py-1.5 shadow-[0_4px_16px_rgba(8,28,84,0.06)] shrink-0">
+              <div className="flex items-center p-0.5 rounded-[8px] bg-[#EAEEF6] border border-[#E2E8F0] shrink-0">
                 <button
                   type="button"
                   onClick={() => setLanguage("id")}
                   className={`px-2 py-1 rounded-[6px] text-[11px] font-semibold cursor-pointer ${
-                    language === "id"
-                      ? "bg-white text-[#0F172A] shadow-2xs"
-                      : "text-[#475569] hover:text-[#0F172A]"
+                    language === "id" ? "bg-white text-[#0B1220] shadow-2xs" : "text-[#475569] hover:text-[#0B1220]"
                   }`}
                   title="Bahasa Indonesia"
                   aria-label="Ubah ke Bahasa Indonesia"
@@ -320,9 +294,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={() => setLanguage("en")}
                   className={`px-2 py-1 rounded-[6px] text-[11px] font-semibold cursor-pointer ${
-                    language === "en"
-                      ? "bg-white text-[#0F172A] shadow-2xs"
-                      : "text-[#475569] hover:text-[#0F172A]"
+                    language === "en" ? "bg-white text-[#0B1220] shadow-2xs" : "text-[#475569] hover:text-[#0B1220]"
                   }`}
                   title="English"
                   aria-label="Switch to English"
@@ -343,16 +315,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                         ? "/mentoring"
                         : "/dashboard"
                     }
-                    className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] bg-[#0640E5] hover:bg-[#1D4ED8] text-white text-xs font-semibold cursor-pointer"
+                    className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] bg-[#0640E5] hover:bg-[#0535C2] text-white text-xs font-semibold"
                   >
-                    <span>{t("Dashboard", "Dashboard")}</span>
+                    <span>Dashboard</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
-
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="p-1.5 text-[#475569] hover:text-[#0F172A] hover:bg-[#ECEFF4] rounded-[8px] cursor-pointer"
+                    className="p-1.5 text-[#475569] hover:text-[#0B1220] hover:bg-[#EAEEF6] rounded-[8px] cursor-pointer"
                     title={t("Keluar Akun", "Sign Out")}
                     aria-label={t("Keluar Akun", "Sign Out")}
                   >
@@ -361,15 +332,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
               ) : (
                 <div className="hidden sm:flex items-center gap-3 pl-1">
-                  <Link
-                    href="/login"
-                    className="text-xs font-medium text-[#334155] hover:text-[#0640E5]"
-                  >
+                  <Link href="/login" className="text-xs font-medium text-[#334155] hover:text-[#0640E5]">
                     {t("Masuk", "Sign in")}
                   </Link>
                   <Link
                     href="/register"
-                    className="h-8 px-3.5 rounded-[8px] bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold flex items-center cursor-pointer shadow-2xs"
+                    className="h-8 px-3.5 rounded-[8px] bg-[#0640E5] hover:bg-[#0535C2] text-white text-xs font-semibold flex items-center"
                   >
                     {t("Daftar gratis", "Get started")}
                   </Link>
@@ -379,16 +347,18 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setPublicMobileMenuOpen(true)}
-                className="lg:hidden w-8 h-8 rounded-[8px] bg-[#F5F7FA] border border-[#E5E8EF] flex items-center justify-center text-[#0F172A] hover:bg-[#ECEFF4] cursor-pointer shrink-0"
+                className="lg:hidden w-8 h-8 rounded-[8px] bg-[#F4F6FB] border border-[#E2E8F0] flex items-center justify-center text-[#0B1220] hover:bg-[#EAEEF6] cursor-pointer shrink-0"
                 aria-label="Open navigation menu"
               >
-                <Menu className="h-4 w-4 text-[#0F172A]" strokeWidth={1.5} aria-hidden="true" />
+                <Menu className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
             </div>
           </div>
         </header>
 
-        <main id="main-content" className="flex-1 w-full max-w-full overflow-x-clip">{children}</main>
+        <main id="main-content" className="flex-1 w-full max-w-full overflow-x-clip">
+          {children}
+        </main>
 
         <FlutterMobileDrawer
           isOpen={publicMobileMenuOpen}
@@ -402,222 +372,165 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     );
   }
 
+  const navGroups = [
+    {
+      label: t("Modul Utama", "Core Modules"),
+      items: [
+        { name: t("Asesmen RIASEC", "RIASEC Assessments"), href: "/assessments", icon: Target },
+        { name: t("Simulasi Cepat", "Quick Fit Simulator"), href: "/input", icon: Compass },
+        { name: t("Peta Okupasi", "Occupation Map"), href: "/career-map", icon: Map },
+        { name: t("Rencana Aksi (IDP)", "Action Plan (IDP)"), href: "/development-plans", icon: GraduationCap },
+        { name: t("Skill Passport", "Skill Passport"), href: "/portfolio", icon: FileCheck },
+        { name: t("Peluang Karier", "Opportunities"), href: "/opportunities", icon: Briefcase },
+        { name: "AI Career Mentor", href: "/ai-mentor", icon: Bot },
+      ],
+    },
+    {
+      label: t("Bimbingan & Institusi", "Advising & Governance"),
+      items: [
+        { name: t("Portal Mentor", "Mentor Portal"), href: "/mentoring", icon: MessageSquare },
+        { name: t("Analitik Institusi", "Institution Analytics"), href: "/institution", icon: Award },
+        { name: t("Kendali Admin", "Admin Center"), href: "/admin", icon: ShieldCheck },
+      ],
+    },
+  ];
+
   return (
-    <div className="min-h-screen flex bg-[#F5F7FA] text-[#0F172A] font-sans antialiased">
+    <div className="min-h-screen flex bg-[#F4F6FB] text-[#0B1220] font-sans antialiased">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[10px] focus:bg-[#0F172A] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[8px] focus:bg-[#0B1220] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
       >
         {t("Lewati ke konten utama", "Skip to main content")}
       </a>
-      {/* Persistent Desktop App Sidebar */}
-      <aside className="hidden lg:flex fixed top-0 bottom-0 left-0 z-40 w-64 border-r border-[#E5E8EF] bg-white flex-col justify-between">
-        <div className="flex flex-col flex-1 overflow-y-auto px-4 py-5 space-y-6">
-          <div className="flex items-center justify-between px-2">
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0640E5] text-white transition-colors group-hover:bg-[#1E40AF]">
-                <Compass className="h-5 w-5" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xl font-bold tracking-tight text-[#0F172A]">
-                  Career<span className="text-[#0640E5]">Path.</span>
-                </span>
-                <span className="text-[10px] font-semibold text-[#475569] -mt-1 tracking-wider uppercase">
-                  Career Platform
-                </span>
-              </div>
-            </Link>
-          </div>
 
-          <nav className="space-y-6 text-xs font-semibold" aria-label={t("Navigasi Aplikasi", "Application Navigation")}>
+      <aside className="hidden lg:flex fixed top-0 bottom-0 left-0 z-40 w-64 border-r border-[#E2E8F0] bg-white flex-col justify-between">
+        <div className="flex flex-col flex-1 overflow-y-auto px-4 py-5 space-y-6">
+          <Link href="/" className="flex items-center gap-2.5 px-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0640E5] text-white">
+              <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            </div>
+            <span className="text-lg font-semibold tracking-tight text-[#0B1220]">CareerPath</span>
+          </Link>
+
+          <nav className="space-y-5 text-xs font-medium" aria-label={t("Navigasi Aplikasi", "Application Navigation")}>
             <div>
               <Link
                 href="/dashboard"
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-colors ${
+                className={`flex items-center gap-3 px-3 py-2 rounded-[8px] ${
                   isActive("/dashboard")
-                    ? "bg-[#EFF6FF] text-[#1E40AF] font-bold border border-[#BFDBFE]"
-                    : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F5F7FA]"
+                    ? "bg-[#EFF6FF] text-[#0640E5] font-semibold"
+                    : "text-[#475569] hover:text-[#0B1220] hover:bg-[#F4F6FB]"
                 }`}
               >
-                <LayoutDashboard className="h-4 w-4" />
+                <LayoutDashboard className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span>Dashboard</span>
               </Link>
             </div>
 
-            <div className="space-y-1">
-              <div className="px-3 text-[10px] font-bold uppercase tracking-widest text-[#475569]">
-                TOOLS
+            {navGroups.map((group) => (
+              <div key={group.label} className="space-y-1">
+                <div className="px-3 pb-1 text-[11px] font-semibold text-[#475569]">
+                  {group.label}
+                </div>
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const active = isActive(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`flex items-center gap-3 px-3 py-2 rounded-[8px] ${
+                        active
+                          ? "bg-[#EFF6FF] text-[#0640E5] font-semibold"
+                          : "text-[#475569] hover:text-[#0B1220] hover:bg-[#F4F6FB]"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      <span className="truncate">{item.name}</span>
+                    </Link>
+                  );
+                })}
               </div>
-              {navTools.map((item) => {
-                const Icon = item.icon;
-                const active = isActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex items-center justify-between px-3 py-2 rounded-[10px] transition-colors ${
-                      active
-                        ? "bg-[#EFF6FF] text-[#1E40AF] font-bold border border-[#BFDBFE]"
-                        : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F5F7FA]"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <Icon className="h-4 w-4" />
-                      <span>{item.name}</span>
-                    </div>
-                    {item.badge && (
-                      <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-[#EFF6FF] text-[#1E40AF] border border-[#BFDBFE]">
-                        {item.badge}
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-            </div>
-
-            <div className="space-y-1">
-              <div className="px-3 text-[10px] font-bold uppercase tracking-widest text-[#475569]">
-                TASKS &amp; DEVELOPMENT
-              </div>
-              {navTasks.map((item) => {
-                const Icon = item.icon;
-                const active = isActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex items-center gap-3 px-3 py-2 rounded-[10px] transition-colors ${
-                      active
-                        ? "bg-[#EFF6FF] text-[#1E40AF] font-bold border border-[#BFDBFE]"
-                        : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F5F7FA]"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" />
-                    <span>{item.name}</span>
-                  </Link>
-                );
-              })}
-            </div>
-
-            <div className="space-y-1">
-              <div className="px-3 text-[10px] font-bold uppercase tracking-widest text-[#475569]">
-                GOVERNANCE
-              </div>
-              {navAdmin.map((item) => {
-                const Icon = item.icon;
-                const active = isActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex items-center gap-3 px-3 py-2 rounded-[10px] transition-colors ${
-                      active
-                        ? "bg-[#EFF6FF] text-[#1E40AF] font-bold border border-[#BFDBFE]"
-                        : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F5F7FA]"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" />
-                    <span>{item.name}</span>
-                  </Link>
-                );
-              })}
-            </div>
+            ))}
           </nav>
         </div>
 
-        <div className="p-4 border-t border-[#E5E8EF]">
-          <div className="rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] p-4 space-y-3">
-            <div className="flex items-center gap-3">
-              <CuteBotMascot className="w-10 h-10" />
-              <div>
-                <div className="font-bold text-[#0F172A] text-xs">
-                  {t("Butuh Bimbingan Karier?", "Need Career Guidance?")}
-                </div>
-                <div className="text-[11px] text-[#475569] leading-snug mt-0.5">
-                  {t("Konsultasikan target karier Anda dengan mentor ahli.", "Consult your career target with an expert mentor.")}
-                </div>
-              </div>
+        <div className="p-4 border-t border-[#E2E8F0]">
+          <div className="rounded-xl bg-[#F4F6FB] border border-[#E2E8F0] p-3.5 space-y-2.5">
+            <div className="text-xs font-semibold text-[#0B1220]">
+              {t("Bimbingan Pembimbing", "Advisor Consultation")}
             </div>
+            <p className="text-[11px] text-[#475569] leading-snug">
+              {t(
+                "Hubungkan target IDP dengan umpan balik mentor resmi.",
+                "Connect IDP milestones with authorized mentor feedback."
+              )}
+            </p>
             <button
               type="button"
               onClick={() => setMentorModalOpen(true)}
-              className="w-full py-2 px-3 rounded-[10px] bg-[#0640E5] hover:bg-[#1E40AF] text-white text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+              className="w-full h-8 rounded-[8px] bg-[#0640E5] hover:bg-[#0535C2] text-white text-xs font-semibold cursor-pointer"
             >
-              <IconCoolAI className="w-3.5 h-3.5" />
-              <span>{t("Hubungi Mentor", "Contact Mentor")}</span>
+              {t("Info Bimbingan", "Advising Info")}
             </button>
           </div>
         </div>
       </aside>
 
-      <div className="flex-1 flex flex-col min-w-0 w-full max-w-full overflow-x-hidden lg:pl-64">
-        <header className="sticky top-0 z-30 h-16 border-b border-[#E5E8EF] bg-white px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 w-full max-w-full flutter-top-bar">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 w-full max-w-full overflow-x-clip lg:pl-64">
+        <header className="sticky top-0 z-30 h-14 border-b border-[#E2E8F0] bg-white px-4 sm:px-6 flex items-center justify-between gap-2 w-full max-w-full flutter-top-bar">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(true)}
-              className="lg:hidden w-10 h-10 rounded-[10px] bg-[#F5F7FA] border border-[#CBD5E1] flex items-center justify-center text-[#0F172A] hover:bg-[#EFF6FF] transition-colors shrink-0"
+              className="lg:hidden w-9 h-9 rounded-[8px] bg-[#F4F6FB] border border-[#CBD5E1] flex items-center justify-center text-[#0B1220] shrink-0"
               aria-label="Open navigation menu"
             >
-              <Menu className="h-5 w-5 text-[#1E40AF]" aria-hidden="true" />
+              <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
-
-            <Link href="/" className="lg:hidden flex items-center gap-1.5 shrink-0">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0640E5] text-white">
-                <Compass className="h-4 w-4" />
-              </div>
-              <span className="text-sm font-bold tracking-tight text-[#0F172A]">
-                Career<span className="text-[#0640E5]">Path</span>
-              </span>
+            <Link href="/" className="lg:hidden text-sm font-semibold text-[#0B1220]">
+              CareerPath
             </Link>
-
-            <div className="hidden sm:flex items-center gap-2 text-xs truncate">
-              <span className="font-medium text-[#475569]">CareerPath</span>
-              <span className="text-[#94A3B8]">/</span>
-              <span className="font-bold text-[#0F172A] truncate">
-                {pathname === "/dashboard" && t("Dashboard Karier Mahasiswa", "Student Career Dashboard")}
-                {pathname.startsWith("/assessments") && t("Asesmen Minat (Holland RIASEC)", "Holland RIASEC Assessment")}
-                {pathname.startsWith("/assessment-results") && t("Hasil Asesmen Psikometrik", "Psychometric Assessment Results")}
-                {pathname === "/input" && t("Simulasi & Skor Keselarasan", "Quick Career Fit Simulator")}
-                {pathname === "/output" && t("Hasil Peta Karier & O*NET", "Career Map & O*NET Output")}
-                {pathname.startsWith("/career-map") && t("Peta Okupasi (1.016+ O*NET & KBJI)", "Occupational Map (1,016+ O*NET)")}
-                {pathname === "/development-plans" && t("Rencana Aksi Individu (IDP)", "Individual Development Plan (IDP)")}
-                {pathname === "/portfolio" && t("Digital Skill Passport", "Digital Skill Passport")}
-                {pathname === "/opportunities" && t("Peluang Karier & Rekrutmen Industri", "Career & Industry Opportunities")}
-                {pathname === "/ai-mentor" && t("AI Career Mentor Studio", "AI Career Mentor Studio")}
-                {pathname === "/mentoring" && t("Portal Bimbingan Mentor", "Mentor Studio & Guidance")}
-                {pathname === "/institution" && t("Analitik Institusi Mitra", "Partner Institution Analytics")}
-                {pathname === "/profile" && t("Profil & Pengaturan Akun", "Profile & Account Settings")}
-                {pathname === "/admin" && t("Pusat Kendali & Tata Kelola Platform", "Governance & Admin Control Center")}
+            <div className="hidden sm:flex items-center gap-2 text-xs text-[#475569] truncate">
+              <span>CareerPath</span>
+              <span>/</span>
+              <span className="font-semibold text-[#0B1220] truncate">
+                {pathname === "/dashboard" && "Dashboard"}
+                {pathname.startsWith("/assessments") && t("Asesmen RIASEC", "Assessments")}
+                {pathname.startsWith("/assessment-results") && t("Hasil Asesmen", "Assessment Results")}
+                {pathname === "/input" && t("Simulasi Cepat", "Quick Fit Simulator")}
+                {pathname === "/output" && t("Hasil Peta Karier", "Career Output")}
+                {pathname.startsWith("/career-map") && t("Peta Okupasi", "Career Map")}
+                {pathname === "/development-plans" && t("Rencana Aksi IDP", "IDP Workspace")}
+                {pathname === "/portfolio" && "Skill Passport"}
+                {pathname.startsWith("/opportunities") && t("Peluang Karier", "Opportunities")}
+                {pathname === "/ai-mentor" && "AI Career Mentor"}
+                {pathname === "/mentoring" && t("Portal Mentor", "Mentoring")}
+                {pathname === "/institution" && t("Analitik Institusi", "Institution Analytics")}
+                {pathname === "/profile" && t("Profil & Akun", "Profile & Account")}
+                {pathname === "/admin" && t("Admin Center", "Admin Center")}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            <div className="flex items-center p-0.5 rounded-[8px] bg-[#F5F7FA] border border-[#CBD5E1] shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center p-0.5 rounded-[8px] bg-[#F4F6FB] border border-[#E2E8F0]">
               <button
                 type="button"
                 onClick={() => setLanguage("id")}
-                className={`px-2 py-1 rounded-[6px] transition-colors text-[11px] font-bold cursor-pointer ${
-                  language === "id"
-                    ? "bg-white text-[#1E40AF]"
-                    : "text-[#475569] hover:text-[#0F172A]"
+                className={`px-2 py-1 rounded-[6px] text-[11px] font-semibold cursor-pointer ${
+                  language === "id" ? "bg-white text-[#0640E5]" : "text-[#475569]"
                 }`}
-                title="Bahasa Indonesia"
-                aria-label="Ubah ke Bahasa Indonesia"
               >
                 ID
               </button>
               <button
                 type="button"
                 onClick={() => setLanguage("en")}
-                className={`px-2 py-1 rounded-[6px] transition-colors text-[11px] font-bold cursor-pointer ${
-                  language === "en"
-                    ? "bg-white text-[#1E40AF]"
-                    : "text-[#475569] hover:text-[#0F172A]"
+                className={`px-2 py-1 rounded-[6px] text-[11px] font-semibold cursor-pointer ${
+                  language === "en" ? "bg-white text-[#0640E5]" : "text-[#475569]"
                 }`}
-                title="English"
-                aria-label="Switch to English"
               >
                 EN
               </button>
@@ -630,35 +543,30 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   setNotificationsOpen(!notificationsOpen);
                   setUserMenuOpen(false);
                 }}
-                className="relative p-2 rounded-xl text-[#475569] hover:text-[#0F172A] hover:bg-[#F5F7FA] transition-colors cursor-pointer"
+                className="relative p-2 rounded-[8px] text-[#475569] hover:text-[#0B1220] hover:bg-[#F4F6FB] cursor-pointer"
                 aria-label="Notifications"
               >
-                <Bell className="h-5 w-5" aria-hidden="true" />
+                <Bell className="h-4 w-4" aria-hidden="true" />
                 {unreadCount > 0 && (
                   <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#0640E5] ring-2 ring-white" />
                 )}
               </button>
 
               {notificationsOpen && (
-                <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-80 rounded-2xl bg-white border border-[#E5E8EF] shadow-xl py-3 z-50 text-xs divide-y divide-[#E5E8EF]">
+                <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-80 rounded-xl bg-white border border-[#E2E8F0] shadow-xl py-3 z-50 text-xs divide-y divide-[#E2E8F0]">
                   <div className="px-4 pb-2 flex items-center justify-between gap-2">
-                    <span className="font-bold text-[#0F172A] text-sm">{t("Notifikasi Karier", "Notifications")}</span>
-                    <div className="flex items-center gap-2">
-                      {unreadCount > 0 && (
-                        <button
-                          type="button"
-                          onClick={() => markNotificationRead(undefined, true)}
-                          className="text-[10px] font-bold text-[#475569] hover:text-[#1E40AF] cursor-pointer"
-                        >
-                          {t("Tandai Dibaca", "Mark Read")}
-                        </button>
-                      )}
-                      <span className="text-[10px] font-bold text-[#1E40AF] bg-[#EFF6FF] px-2 py-0.5 rounded-full">
-                        {unreadCount} {t("Baru", "New")}
-                      </span>
-                    </div>
+                    <span className="font-semibold text-[#0B1220]">{t("Notifikasi", "Notifications")}</span>
+                    {unreadCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => markNotificationRead(undefined, true)}
+                        className="text-[11px] font-medium text-[#0640E5] hover:underline cursor-pointer"
+                      >
+                        {t("Tandai Dibaca", "Mark All Read")}
+                      </button>
+                    )}
                   </div>
-                  <div className="max-h-72 overflow-y-auto divide-y divide-[#F5F7FA]">
+                  <div className="max-h-72 overflow-y-auto divide-y divide-[#F4F6FB]">
                     {notifications.length > 0 ? (
                       notifications.slice(0, 6).map((n) => (
                         <button
@@ -669,46 +577,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             setNotificationsOpen(false);
                             if (n.linkUrl) router.push(n.linkUrl);
                           }}
-                          className={`w-full text-left px-4 py-2.5 hover:bg-[#F5F7FA] transition-colors cursor-pointer ${
+                          className={`w-full text-left px-4 py-2.5 hover:bg-[#F4F6FB] cursor-pointer ${
                             !n.isRead ? "bg-[#EFF6FF]/60" : ""
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-bold text-[#0F172A]">{n.title}</span>
-                            {!n.isRead && <span className="h-1.5 w-1.5 rounded-full bg-[#0640E5] shrink-0" />}
-                          </div>
-                          <div className="text-[11px] text-[#475569] mt-0.5 line-clamp-2">
-                            {n.message}
-                          </div>
-                          <div className="text-[10px] text-[#475569] mt-1">
-                            {new Date(n.createdAt).toLocaleDateString("id-ID", {
-                              day: "numeric",
-                              month: "short",
-                            })}
-                          </div>
+                          <div className="font-semibold text-[#0B1220]">{n.title}</div>
+                          <div className="text-[11px] text-[#475569] mt-0.5 line-clamp-2">{n.message}</div>
                         </button>
                       ))
                     ) : (
                       <div className="px-4 py-6 text-center text-[11px] text-[#475569]">
-                        {t("Belum ada notifikasi akun atau progres baru.", "No new account or progress notifications.")}
+                        {t("Belum ada notifikasi baru.", "No new notifications.")}
                       </div>
                     )}
-                  </div>
-                  <div className="px-4 pt-2.5 flex items-center justify-between text-[11px]">
-                    <Link
-                      href="/profile?tab=settings#notifications"
-                      onClick={() => setNotificationsOpen(false)}
-                      className="font-bold text-[#1E40AF] hover:underline"
-                    >
-                      {t("Preferensi Notifikasi", "Notification Preferences")}
-                    </Link>
-                    <Link
-                      href="/profile?tab=history"
-                      onClick={() => setNotificationsOpen(false)}
-                      className="font-semibold text-[#475569] hover:text-[#0F172A]"
-                    >
-                      {t("Riwayat Akun", "Account History")}
-                    </Link>
                   </div>
                 </div>
               )}
@@ -722,174 +603,113 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     setUserMenuOpen(!userMenuOpen);
                     setNotificationsOpen(false);
                   }}
-                  className="flex items-center gap-2.5 p-1 sm:pr-3 rounded-full sm:rounded-2xl border border-[#E5E8EF] hover:border-[#0640E5] bg-white hover:bg-[#F5F7FA] transition-colors cursor-pointer"
+                  className="flex items-center gap-2 p-1 sm:pr-2.5 rounded-[8px] border border-[#E2E8F0] hover:border-[#0640E5] bg-white cursor-pointer"
                 >
-                  <CuteStudentAvatar className="w-8 h-8" showBadge={true} />
-                  <div className="flex flex-col text-left leading-tight hidden sm:block">
-                    <span className="font-bold text-[#0F172A] text-xs">{currentUser.fullName}</span>
-                    <span className="text-[10px] text-[#475569]">{currentUser.role}</span>
+                  <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#EFF6FF] text-[#0640E5]">
+                    <User className="h-3.5 w-3.5" aria-hidden="true" />
                   </div>
-                  <ChevronDown className="h-3.5 w-3.5 text-[#475569] hidden sm:block ml-0.5" aria-hidden="true" />
+                  <span className="hidden sm:inline text-xs font-semibold text-[#0B1220]">
+                    {currentUser.fullName}
+                  </span>
+                  <ChevronDown className="h-3.5 w-3.5 text-[#475569] hidden sm:block" aria-hidden="true" />
                 </button>
 
                 {userMenuOpen && (
                   <div
-                    className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-72 rounded-2xl bg-white border border-[#E5E8EF] shadow-xl py-2 z-50 text-xs divide-y divide-[#E5E8EF] animate-fadeIn"
+                    className="absolute right-0 mt-2 w-60 rounded-xl bg-white border border-[#E2E8F0] shadow-xl py-2 z-50 text-xs divide-y divide-[#E2E8F0]"
                     onClick={() => setUserMenuOpen(false)}
                   >
-                    <div className="p-3.5 flex items-center gap-3 min-w-0">
-                      <CuteStudentAvatar className="w-12 h-12 shrink-0" showBadge={false} />
-                      <div className="leading-tight min-w-0 flex-1">
-                        <div className="font-bold text-sm text-[#0F172A] truncate">{currentUser.fullName}</div>
-                        <div className="text-[11px] text-[#475569] truncate">{currentUser.email}</div>
-                        <div className="inline-flex items-center gap-1 text-[10px] font-bold text-[#1E40AF] mt-0.5">
-                          <Award className="h-3 w-3 shrink-0" />
-                          <span>{currentUser.role}</span>
-                        </div>
-                      </div>
+                    <div className="px-3.5 py-2.5">
+                      <div className="font-semibold text-[#0B1220] truncate">{currentUser.fullName}</div>
+                      <div className="text-[11px] text-[#475569] truncate">{currentUser.email}</div>
                     </div>
-
-                    <div className="p-2 space-y-0.5">
-                      <Link
-                        href="/profile"
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#0F172A] hover:bg-[#F5F7FA] font-semibold"
-                      >
-                        <User className="h-4 w-4 text-[#475569]" />
-                        <span>Profil Akun Saya</span>
+                    <div className="p-1.5 space-y-0.5">
+                      <Link href="/profile" className="block px-3 py-1.5 rounded-md hover:bg-[#F4F6FB] font-medium">
+                        {t("Profil & Pengaturan", "Profile & Settings")}
                       </Link>
-                      <Link
-                        href="/portfolio"
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#0F172A] hover:bg-[#F5F7FA] font-semibold"
-                      >
-                        <FileCheck className="h-4 w-4 text-[#475569]" />
-                        <span>{t("Portofolio Terverifikasi", "Verified Portfolio")}</span>
-                      </Link>
-                      <Link
-                        href="/development-plans"
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#0F172A] hover:bg-[#F5F7FA] font-semibold"
-                      >
-                        <GraduationCap className="h-4 w-4 text-[#475569]" />
-                        <span>Rencana Aksi IDP (3 Fase)</span>
-                      </Link>
-                      <Link
-                        href="/admin"
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#0F172A] hover:bg-[#F5F7FA] font-semibold"
-                      >
-                        <ShieldCheck className="h-4 w-4 text-[#475569]" />
-                        <span>Pusat Tata Kelola Platform</span>
+                      <Link href="/portfolio" className="block px-3 py-1.5 rounded-md hover:bg-[#F4F6FB] font-medium">
+                        Skill Passport
                       </Link>
                     </div>
-
-                    <div className="p-2">
+                    <div className="p-1.5">
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#1E40AF] hover:bg-[#EFF6FF] font-bold transition-colors cursor-pointer text-left"
+                        className="w-full text-left px-3 py-1.5 rounded-md text-[#0640E5] hover:bg-[#EFF6FF] font-semibold cursor-pointer"
                       >
-                        <LogOut className="h-4 w-4" />
-                        <span>{t("Keluar / Ganti Akun", "Sign Out / Switch Account")}</span>
+                        {t("Keluar Akun", "Sign Out")}
                       </button>
                     </div>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-2">
-                <Link
-                  href="/login"
-                  className="px-3.5 py-2 rounded-[10px] text-xs font-bold bg-[#0640E5] text-white hover:bg-[#1E40AF] transition-colors"
-                >
-                  {t("Masuk Akun", "Sign In")}
-                </Link>
-              </div>
+              <Link
+                href="/login"
+                className="h-8 px-3.5 rounded-[8px] bg-[#0640E5] hover:bg-[#0535C2] text-white text-xs font-semibold flex items-center"
+              >
+                {t("Masuk", "Sign in")}
+              </Link>
             )}
           </div>
         </header>
 
-        <main id="main-content" className="flex-1 w-full">{children}</main>
+        <main id="main-content" className="flex-1 w-full">
+          {children}
+        </main>
       </div>
 
       {mentorModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/45 animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#081C54]/45 animate-fadeIn"
           role="dialog"
           aria-modal="true"
           aria-labelledby="app-mentor-modal-title"
-          onKeyDown={(e) => {
-            if (e.key === "Escape") setMentorModalOpen(false);
-          }}
         >
-          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#E5E8EF] p-6 sm:p-7 shadow-xl space-y-5 overscroll-contain animate-scaleUp">
+          <div className="w-full max-w-md rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-xl space-y-4 overscroll-contain">
             <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <CuteMentorAvatar className="w-12 h-12" />
-                <div>
-                  <h3 id="app-mentor-modal-title" className="text-lg font-extrabold text-[#0F172A]">
-                    Bimbingan Mentor & Konselor Vokasi
-                  </h3>
-                  <p className="text-xs text-[#475569]">
-                    {t(
-                      "Konsultasi penyelarasan profil dengan standar kompetensi industri nasional.",
-                      "Consultation aligning student profile with national industry standards."
-                    )}
-                  </p>
-                </div>
-              </div>
+              <h3 id="app-mentor-modal-title" className="text-base font-semibold text-[#0B1220]">
+                {t("Portal Bimbingan Pembimbing", "Advisor & Mentor Portal")}
+              </h3>
               <button
                 type="button"
                 onClick={() => setMentorModalOpen(false)}
-                aria-label={t("Tutup modal mentor", "Close mentor dialog")}
-                className="p-1.5 rounded-xl text-[#475569] hover:text-[#0F172A] hover:bg-[#F5F7FA] cursor-pointer"
+                aria-label={t("Tutup dialog", "Close dialog")}
+                className="p-1 rounded-md text-[#475569] hover:bg-[#F4F6FB]"
               >
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-
-            <div className="space-y-3 text-xs">
-              <div className="rounded-xl border border-[#E5E8EF] bg-[#F5F7FA] p-4 space-y-2">
-                <div className="font-bold text-[#0F172A] flex items-center gap-2">
-                  <Award className="h-4 w-4 text-[#0640E5]" />
-                  <span>Saran AI Mentor:</span>
-                </div>
-                <p className="text-[#475569] leading-relaxed">
-                  {t(
-                    "\"Profil talenta dengan dasar akademik kuat dan portofolio terverifikasi memberikan kesiapan tinggi pada posisi teknis. Fokuskan 6 bulan ke depan pada sertifikasi kompetensi dan bukti proyek yang terukur.\"",
-                    "\"A strong academic profile combined with verified project portfolios yields high readiness for technical roles. Focus the next 6 months on competency certification and measurable project artifacts.\""
-                  )}
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-4 space-y-1.5">
-                <div className="font-bold text-[#0F172A] flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#1E40AF]" />
-                  <span>Konselor Human-in-the-Loop:</span>
-                </div>
-                <p className="text-[#0F172A] leading-relaxed text-[11px]">
-                  Diskusi asinkron dan tinjauan bukti kompetensi tersedia melalui Portal Bimbingan bersama Guru BK, Dosen, atau Mentor Industri terotorisasi.
-                </p>
-              </div>
+            <p className="text-xs text-[#475569] leading-relaxed">
+              {t(
+                "Diskusi asinkron, pemberian tugas bertenggat, dan tinjauan Skill Passport oleh Guru BK, Dosen, atau Praktisi tersedia pada Portal Mentoring.",
+                "Asynchronous threads, dated milestone tasks, and Skill Passport artifact reviews live inside the Mentoring Portal."
+              )}
+            </p>
+            <div className="rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] p-3 flex items-center gap-2 text-xs text-[#1E40AF]">
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <span>{t("Terhubung langsung ke IDP & Skill Passport", "Connected to IDP & Skill Passport")}</span>
             </div>
-
-            <div className="pt-2 flex items-center justify-end gap-2.5">
+            <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setMentorModalOpen(false)}
-                className="px-4 py-2 rounded-[10px] border border-[#CBD5E1] text-[#0F172A] hover:bg-[#F5F7FA] text-xs font-bold cursor-pointer"
+                className="h-9 px-3.5 rounded-[8px] border border-[#CBD5E1] text-xs font-medium"
               >
-                Tutup
+                {t("Tutup", "Close")}
               </button>
               <Link
                 href="/mentoring"
                 onClick={() => setMentorModalOpen(false)}
-                className="px-4 py-2 rounded-[10px] bg-[#0640E5] hover:bg-[#1D4ED8] text-white text-xs font-bold"
+                className="h-9 px-4 rounded-[8px] bg-[#0640E5] text-white text-xs font-semibold flex items-center"
               >
-                Buka Portal Bimbingan
+                {t("Buka Portal Mentoring", "Open Mentoring Portal")}
               </Link>
             </div>
           </div>
         </div>
       )}
-      {/* Flutter Native Mobile Drawer & Material 3 Bottom Navigation Bar */}
+
       <FlutterMobileDrawer
         isOpen={mobileSidebarOpen}
         onClose={() => setMobileSidebarOpen(false)}

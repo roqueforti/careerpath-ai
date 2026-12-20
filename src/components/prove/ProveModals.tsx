@@ -134,7 +134,7 @@ export function PortfolioItemModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/60 font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/60 font-sans">
       <form
         onSubmit={handleSubmit}
         className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-[28px] border border-stone-200 bg-white p-7 shadow-2xl dark:border-stone-800 dark:bg-stone-900 space-y-5"
@@ -171,7 +171,7 @@ export function PortfolioItemModal({
               placeholder="Contoh: Aplikasi Analisis Prediksi Sentimen Pelanggan"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-xl border border-[#CBD5E1] bg-[#F5F7FA] px-4 py-2.5 text-xs text-[#0F172A] focus:border-[#0640E5] focus:bg-white"
+              className="w-full rounded-xl border border-[#CBD5E1] bg-[#F4F6FB] px-4 py-2.5 text-xs text-[#0B1220] focus:border-[#0640E5] focus:bg-white"
             />
           </div>
 
@@ -183,7 +183,7 @@ export function PortfolioItemModal({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as EditablePortfolioItem["category"])}
-                className="w-full rounded-2xl border border-[#E5E8EF] bg-stone-50/80 px-4 py-2.5 text-xs text-stone-900 focus:border-[#0640E5] dark:border-stone-700 dark:bg-stone-800 dark:text-white cursor-pointer"
+                className="w-full rounded-2xl border border-[#E2E8F0] bg-stone-50/80 px-4 py-2.5 text-xs text-stone-900 focus:border-[#0640E5] dark:border-stone-700 dark:bg-stone-800 dark:text-white cursor-pointer"
               >
                 <option value="PROJECT">PROJECT: Proyek Mandiri / Tim</option>
                 <option value="CERTIFICATE">CERTIFICATE: Sertifikat & Lisensi</option>
@@ -202,7 +202,7 @@ export function PortfolioItemModal({
                 placeholder="Contoh: Lead Backend Engineer"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                className="w-full rounded-2xl border border-[#E5E8EF] bg-stone-50/80 px-4 py-2.5 text-xs text-stone-900 focus:border-[#0640E5] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                className="w-full rounded-2xl border border-[#E2E8F0] bg-stone-50/80 px-4 py-2.5 text-xs text-stone-900 focus:border-[#0640E5] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               />
             </div>
           </div>
@@ -242,7 +242,7 @@ export function PortfolioItemModal({
               placeholder="Jelaskan permasalahan, metode yang digunakan, dan capaian terukur..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-2xl border border-[#E5E8EF] bg-stone-50/80 p-3 text-xs text-stone-900 focus:border-[#0640E5] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+              className="w-full rounded-2xl border border-[#E2E8F0] bg-stone-50/80 p-3 text-xs text-stone-900 focus:border-[#0640E5] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
             />
           </div>
 
@@ -476,7 +476,7 @@ export function AttachEvidenceModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/60">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/60">
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-lg rounded-[28px] border border-stone-200 bg-white p-7 shadow-2xl dark:border-stone-800 dark:bg-stone-900 space-y-4 text-xs"
@@ -509,7 +509,7 @@ export function AttachEvidenceModal({
             onClick={() => setMode("FILE")}
             className={`flex-1 rounded-full py-2 font-bold border cursor-pointer ${
               mode === "FILE"
-                ? "border-[#0F172A] bg-[#0F172A] text-white"
+                ? "border-[#0B1220] bg-[#0B1220] text-white"
                 : "border-stone-200 text-stone-600 dark:border-stone-700 dark:text-stone-300"
             }`}
           >
@@ -521,7 +521,7 @@ export function AttachEvidenceModal({
             onClick={() => setMode("URL")}
             className={`flex-1 rounded-full py-2 font-bold border cursor-pointer ${
               mode === "URL"
-                ? "border-[#0F172A] bg-[#0F172A] text-white"
+                ? "border-[#0B1220] bg-[#0B1220] text-white"
                 : "border-stone-200 text-stone-600 dark:border-stone-700 dark:text-stone-300"
             }`}
           >

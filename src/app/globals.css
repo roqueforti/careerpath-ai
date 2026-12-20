@@ -6,25 +6,21 @@
 }
 
 :root {
-  --background: #F5F7FA;
-  --foreground: #0F172A;
+  --background: #F4F6FB;
+  --foreground: #0B1220;
   --surface: #FFFFFF;
-  --surface-raised: #ECEFF4;
+  --surface-raised: #EAEEF6;
   --primary: #0640E5;
-  --primary-hover: #1D4ED8;
-  --primary-deep: #0A256E;
+  --primary-hover: #0535C2;
+  --primary-deep: #081C54;
   --primary-ink: #1E40AF;
   --primary-tint: #EFF6FF;
   --secondary: #334155;
   --muted: #475569;
-  --border-hairline: #E5E8EF;
+  --border-hairline: #E2E8F0;
   --border-control: #CBD5E1;
   --growth: #047857;
   --growth-tint: #ECFDF5;
-  --accent-amber: #C2410C;
-  --accent-amber-hover: #9A3412;
-  --accent-amber-ink: #92400E;
-  --accent-amber-tint: #FEF3C7;
 }
 
 html {
@@ -45,7 +41,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-sans), system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   font-weight: 600;
 }
 
@@ -59,7 +55,7 @@ h1, h2 {
 
 .clean-card {
   background: #FFFFFF;
-  border: 1px solid #E5E8EF;
+  border: 1px solid #E2E8F0;
   border-radius: 14px;
   transition-property: border-color, box-shadow;
   transition-duration: 160ms;

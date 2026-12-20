@@ -100,17 +100,17 @@ function VerifyEmailContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] py-10 sm:py-16 px-4">
+    <div className="min-h-screen bg-[#F4F6FB] py-10 sm:py-16 px-4">
       <div className="mx-auto max-w-lg space-y-6">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 rounded-[8px] border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-bold text-[#0F172A]"
+          className="inline-flex items-center gap-2 rounded-[8px] border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-bold text-[#0B1220]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>{t("Ke Dashboard", "Go to Dashboard")}</span>
         </Link>
 
-        <div className="rounded-[24px] border border-[#E5E8EF] bg-white p-7 sm:p-9 space-y-6 text-center">
+        <div className="rounded-[24px] border border-[#E2E8F0] bg-white p-7 sm:p-9 space-y-6 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#0640E5]">
             <MailCheck className="h-6 w-6" />
           </div>
@@ -129,7 +129,7 @@ function VerifyEmailContent() {
 
           {status === "verifying" && (
             <div className="py-4 space-y-2">
-              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#0640E5]" />
+              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5]" />
               <p className="text-xs text-zinc-500">
                 {t("Memverifikasi token Anda...", "Verifying your token...")}
               </p>

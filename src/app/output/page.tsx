@@ -26,16 +26,16 @@ export default function OutputPage() {
 
   if (hasResult === null) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5F7FA] dark:bg-[#0F172A]">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#0640E5]" />
+      <div className="min-h-screen flex items-center justify-center bg-[#F4F6FB] dark:bg-[#0B1220]">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5]" />
       </div>
     );
   }
 
   if (!hasResult) {
     return (
-      <div className="min-h-screen bg-[#F5F7FA] dark:bg-[#0F172A] text-[#0F172A] dark:text-zinc-100 font-sans flex items-center justify-center p-4">
-        <div className="max-w-md w-full rounded-[24px] border border-[#E5E8EF] bg-white p-8 text-center space-y-5">
+      <div className="min-h-screen bg-[#F4F6FB] dark:bg-[#0B1220] text-[#0B1220] dark:text-zinc-100 font-sans flex items-center justify-center p-4">
+        <div className="max-w-md w-full rounded-[24px] border border-[#E2E8F0] bg-white p-8 text-center space-y-5">
           <div className="h-14 w-14 rounded-2xl bg-[#EFF6FF] text-[#0640E5] flex items-center justify-center mx-auto">
             <Compass className="h-7 w-7" />
           </div>
@@ -67,7 +67,7 @@ export default function OutputPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] dark:bg-[#0F172A] text-[#0F172A] dark:text-zinc-100 font-sans pb-12 selection:bg-[#0640E5] selection:text-white">
+    <div className="min-h-screen bg-[#F4F6FB] dark:bg-[#0B1220] text-[#0B1220] dark:text-zinc-100 font-sans pb-12 selection:bg-[#0640E5] selection:text-white">
       <CareerSimulator initialTab="overview" />
     </div>
   );

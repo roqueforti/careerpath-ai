@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Compass,
@@ -24,7 +24,6 @@ import {
   LogIn,
 } from "lucide-react";
 import { buildLoginGateHref } from "@/lib/auth/gate-href";
-import { useInViewOnce } from "@/components/landing/MotionPrimitives";
 import {
   CuteStudentAvatar,
   IconCoolRocket,
@@ -74,7 +73,27 @@ export default function CareerExplorerGraph({
   const [selectedNode, setSelectedNode] = useState<CareerNodeDetail | null>(null);
   const [activeBranch, setActiveBranch] = useState<string>("se");
   const [authModalNext, setAuthModalNext] = useState<string | null>(null);
-  const [canvasRef, canvasVisible] = useInViewOnce(0.15);
+  const canvasRef = useRef<HTMLDivElement | null>(null);
+  const [canvasVisible, setCanvasVisible] = useState(false);
+
+  useEffect(() => {
+    const node = canvasRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      const id = requestAnimationFrame(() => setCanvasVisible(true));
+      return () => cancelAnimationFrame(id);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setCanvasVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!selectedNode && !authModalNext) return;
@@ -318,7 +337,7 @@ export default function CareerExplorerGraph({
 
       {requireAuthForInteraction && (
         <div className="rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 font-semibold text-[#0F172A]">
+          <div className="flex items-center gap-2 font-semibold text-[#0B1220]">
             <Lock className="h-4 w-4 text-[#0640E5] shrink-0" />
             <span>
               Mode pratinjau publik: silakan masuk akun terlebih dahulu untuk membuka detail okupasi, filter, dan simulasi IDP interaktif.
@@ -389,11 +408,11 @@ export default function CareerExplorerGraph({
               <div
                 key={node.id}
                 onClick={() => openNodeOrAuth(node)}
-                className="p-4 rounded-2xl bg-white border border-[#E5E8EF] hover:border-[#0640E5] transition-colors cursor-pointer space-y-2.5 active:scale-[0.99]"
+                className="p-4 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#0640E5] transition-colors cursor-pointer space-y-2.5 active:scale-[0.99]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h4 className="font-bold text-sm text-[#0F172A]">{node.title}</h4>
+                    <h4 className="font-bold text-sm text-[#0B1220]">{node.title}</h4>
                     <p className="text-[11px] text-[#475569] font-medium">{node.category}</p>
                     <p className="text-[10px] text-[#475569] font-mono mt-0.5">{node.onetCode}</p>
                   </div>
@@ -404,7 +423,7 @@ export default function CareerExplorerGraph({
 
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {node.badges.map((b) => (
-                    <span key={b} className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F5F7FA] text-[#0F172A] border border-[#E5E8EF]">
+                    <span key={b} className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F4F6FB] text-[#0B1220] border border-[#E2E8F0]">
                       {b}
                     </span>
                   ))}
@@ -412,7 +431,7 @@ export default function CareerExplorerGraph({
 
                 <button
                   type="button"
-                  className="w-full py-2 px-3 rounded-[8px] bg-[#F5F7FA] hover:bg-[#EFF6FF] text-[#0F172A] hover:text-[#0640E5] border border-[#E5E8EF] text-xs font-bold transition-colors flex items-center justify-center gap-1.5 mt-2"
+                  className="w-full py-2 px-3 rounded-[8px] bg-[#F4F6FB] hover:bg-[#EFF6FF] text-[#0B1220] hover:text-[#0640E5] border border-[#E2E8F0] text-xs font-bold transition-colors flex items-center justify-center gap-1.5 mt-2"
                 >
                   <span>Lihat Analisis Kecocokan &amp; IDP</span>
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -424,7 +443,7 @@ export default function CareerExplorerGraph({
       </div>
 
       <div ref={canvasRef} className="hidden lg:block w-full max-w-full overflow-hidden">
-        <div className="relative w-full rounded-2xl border border-[#E5E8EF] bg-[#FFFFFF] p-6 sm:p-8 shadow-xs overflow-x-auto min-h-[660px]">
+        <div className="relative w-full rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 sm:p-8 shadow-xs overflow-x-auto min-h-[660px]">
 
         {/* SVG Ribbon Curves Connection Layer */}
         <svg
@@ -443,7 +462,7 @@ export default function CareerExplorerGraph({
             <linearGradient id="curveGradientIndigo" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#0640E5" stopOpacity="0.5" />
               <stop offset="60%" stopColor="#0640E5" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#0F172A" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="#0B1220" stopOpacity="0.75" />
             </linearGradient>
 
             <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
@@ -488,7 +507,7 @@ export default function CareerExplorerGraph({
           {/* Ribbon 4: Origin Card -> Data Architect (Far Bottom) */}
           <path
             d="M 280 280 C 440 280, 560 570, 750 570"
-            stroke="#E5E8EF"
+            stroke="#E2E8F0"
             strokeWidth="5"
             fill="none"
             strokeLinecap="round"
@@ -511,18 +530,18 @@ export default function CareerExplorerGraph({
                   <div className="text-[10px] font-bold uppercase tracking-wider text-[#1E40AF] bg-[#EFF6FF] px-2 py-0.5 rounded-full inline-block">
                     {candidateLevel}
                   </div>
-                  <h3 className="font-bold text-[#0F172A] text-sm mt-0.5">
+                  <h3 className="font-bold text-[#0B1220] text-sm mt-0.5">
                     {candidateName}
                   </h3>
                 </div>
               </div>
 
               {/* Goal Description */}
-              <div className="border-t border-[#E5E8EF] pt-3 space-y-1">
+              <div className="border-t border-[#E2E8F0] pt-3 space-y-1">
                 <span className="text-[10px] font-bold text-[#475569] uppercase tracking-wider">
                   Target Jangka Panjang:
                 </span>
-                <p className="font-bold text-[#0F172A] text-sm leading-snug">
+                <p className="font-bold text-[#0B1220] text-sm leading-snug">
                   {targetCareer}
                 </p>
                 <p className="text-[11px] text-[#475569]">
@@ -537,7 +556,7 @@ export default function CareerExplorerGraph({
                     setActiveBranch("se");
                     openNodeOrAuth(CAREER_NODES.se);
                   }}
-                  className="w-full py-2 px-3 rounded-[8px] border border-[#CBD5E1] hover:border-[#0640E5] hover:text-[#0640E5] bg-[#F5F7FA] hover:bg-[#EFF6FF] text-[#0F172A] text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-2 px-3 rounded-[8px] border border-[#CBD5E1] hover:border-[#0640E5] hover:text-[#0640E5] bg-[#F4F6FB] hover:bg-[#EFF6FF] text-[#0B1220] text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
                 >
                   <IconCoolRocket className="w-3.5 h-3.5" />
                   <span>Eksplorasi Jalur Terkait</span>
@@ -555,9 +574,9 @@ export default function CareerExplorerGraph({
             </div>
 
             {/* Stepping Stone 1: Certification Milestones */}
-            <div className="rounded-2xl border border-[#E5E8EF] bg-white p-3.5 space-y-1.5 text-xs">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5 space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 font-bold text-[#0F172A]">
+                <div className="flex items-center gap-1.5 font-bold text-[#0B1220]">
                   <IconCoolPassport className="w-4 h-4" />
                   <span>Sertifikasi BNSP</span>
                 </div>
@@ -659,7 +678,7 @@ export default function CareerExplorerGraph({
               <div className="rounded-3xl border-2 border-[#0640E5] bg-white p-5 space-y-3 transition-colors hover:border-[#1E40AF]">
                 <div>
                   <div className="flex items-center justify-between">
-                    <h3 className="font-bold text-base text-[#0F172A]">
+                    <h3 className="font-bold text-base text-[#0B1220]">
                       Software Engineer &amp; Tech Lead
                     </h3>
                     <div className="flex items-center gap-1">
@@ -684,7 +703,7 @@ export default function CareerExplorerGraph({
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1E40AF] border border-[#A7F3D0]">
                     Most Popular
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD]">
                     Recommended
                   </span>
                 </div>
@@ -700,7 +719,7 @@ export default function CareerExplorerGraph({
 
                   <Link
                     href={requireAuthForInteraction ? buildLoginGateHref("/development-plans") : "/development-plans"}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[10px] bg-[#0F172A] hover:bg-[#1F2937] text-white text-xs font-bold transition-colors shrink-0 group"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[10px] bg-[#0B1220] hover:bg-[#1F2937] text-white text-xs font-bold transition-colors shrink-0 group"
                   >
                     <IconCoolRocket className="w-3.5 h-3.5 text-[#0640E5] group-hover:translate-x-0.5 transition-transform" />
                     <span>What&apos;s Next?</span>
@@ -804,7 +823,7 @@ export default function CareerExplorerGraph({
       {/* ========================================================= */}
       {selectedNode && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/50"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/50"
           role="dialog"
           aria-modal="true"
           aria-labelledby="career-node-modal-title"
@@ -821,7 +840,7 @@ export default function CareerExplorerGraph({
                     {selectedNode.onetCode}
                   </span>
                 </div>
-                <h2 id="career-node-modal-title" className="text-xl sm:text-2xl font-black text-[#0F172A] mt-1">
+                <h2 id="career-node-modal-title" className="text-xl sm:text-2xl font-black text-[#0B1220] mt-1">
                   {selectedNode.title}
                 </h2>
                 <p className="text-xs text-[#475569] font-medium">
@@ -833,30 +852,30 @@ export default function CareerExplorerGraph({
                 type="button"
                 aria-label="Tutup detail karier"
                 onClick={() => setSelectedNode(null)}
-                className="p-1.5 rounded-xl text-[#475569] hover:text-[#0F172A] hover:bg-[#F5F7FA] transition-colors"
+                className="p-1.5 rounded-xl text-[#475569] hover:text-[#0B1220] hover:bg-[#F4F6FB] transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div className="p-3 rounded-xl bg-[#F5F7FA] border border-[#E5E8EF]">
+              <div className="p-3 rounded-xl bg-[#F4F6FB] border border-[#E2E8F0]">
                 <div className="text-[10px] font-bold text-[#475569] uppercase">Rentang Gaji</div>
-                <div className="text-xs font-black text-[#0F172A] mt-0.5">{selectedNode.salaryRange}</div>
+                <div className="text-xs font-black text-[#0B1220] mt-0.5">{selectedNode.salaryRange}</div>
               </div>
-              <div className="p-3 rounded-xl bg-[#F5F7FA] border border-[#E5E8EF]">
+              <div className="p-3 rounded-xl bg-[#F4F6FB] border border-[#E2E8F0]">
                 <div className="text-[10px] font-bold text-[#475569] uppercase">Waktu Capai</div>
-                <div className="text-xs font-black text-[#0F172A] mt-0.5">{selectedNode.timeToAchieve}</div>
+                <div className="text-xs font-black text-[#0B1220] mt-0.5">{selectedNode.timeToAchieve}</div>
               </div>
-              <div className="p-3 rounded-xl bg-[#F5F7FA] border border-[#E5E8EF] col-span-2 sm:col-span-1">
+              <div className="p-3 rounded-xl bg-[#F4F6FB] border border-[#E2E8F0] col-span-2 sm:col-span-1">
                 <div className="text-[10px] font-bold text-[#475569] uppercase">Standar Baku</div>
-                <div className="text-xs font-black text-[#0F172A] mt-0.5">{selectedNode.kbjiCode}</div>
+                <div className="text-xs font-black text-[#0B1220] mt-0.5">{selectedNode.kbjiCode}</div>
               </div>
             </div>
 
             <div className="space-y-3 text-xs leading-relaxed">
               <div>
-                <div className="font-bold text-[#0F172A] mb-1">Deskripsi Peran Industri:</div>
+                <div className="font-bold text-[#0B1220] mb-1">Deskripsi Peran Industri:</div>
                 <p className="text-[#475569]">{selectedNode.description}</p>
               </div>
               <div className="rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] p-3.5 space-y-1">
@@ -864,7 +883,7 @@ export default function CareerExplorerGraph({
                   <Bot className="h-3.5 w-3.5 text-[#0640E5]" />
                   <span>Mengapa Anda Sangat Cocok (Analisis Kecocokan):</span>
                 </div>
-                <p className="text-[#0F172A]">{selectedNode.whyFit}</p>
+                <p className="text-[#0B1220]">{selectedNode.whyFit}</p>
               </div>
             </div>
 
@@ -945,19 +964,19 @@ export default function CareerExplorerGraph({
       {/* ========================================================= */}
       {authModalNext && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/50"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/50"
           role="dialog"
           aria-modal="true"
           aria-labelledby="career-auth-modal-title"
         >
-          <div className="w-full max-w-md rounded-2xl bg-white border border-[#E5E8EF] p-6 shadow-2xl space-y-5">
+          <div className="w-full max-w-md rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-2xl space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1E40AF] shrink-0">
                   <Lock className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 id="career-auth-modal-title" className="text-base font-bold text-[#0F172A]">
+                  <h3 id="career-auth-modal-title" className="text-base font-bold text-[#0B1220]">
                     Masuk Akun Diperlukan
                   </h3>
                   <p className="text-xs text-[#475569]">
@@ -968,14 +987,14 @@ export default function CareerExplorerGraph({
               <button
                 type="button"
                 onClick={() => setAuthModalNext(null)}
-                className="p-1.5 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F5F7FA]"
+                className="p-1.5 rounded-lg text-[#475569] hover:text-[#0B1220] hover:bg-[#F4F6FB]"
                 aria-label="Tutup modal"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="text-xs text-[#0F172A] leading-relaxed">
+            <p className="text-xs text-[#0B1220] leading-relaxed">
               Silakan masuk terlebih dahulu atau daftar akun baru untuk membuka peta okupasi O*NET &amp; KBJI, asesmen RIASEC, skill gap analysis, dan penyusunan Rencana Aksi IDP personal Anda.
             </p>
 
@@ -989,7 +1008,7 @@ export default function CareerExplorerGraph({
               </Link>
               <Link
                 href="/register"
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#0640E5] hover:bg-[#92400E] px-4 py-2.5 text-xs font-bold text-white transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#0640E5] hover:bg-[#0369A1] px-4 py-2.5 text-xs font-bold text-white transition-colors"
               >
                 <Bot className="h-4 w-4" />
                 <span>Daftar Akun Baru</span>

@@ -203,7 +203,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
   if (loading) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-20 text-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#0640E5] mx-auto mb-3" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5] mx-auto mb-3" />
         <p className="text-xs font-semibold tracking-tight text-stone-500">
           {isEn
             ? "Loading profession profile & skill gap analysis..."
@@ -221,7 +221,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
         </p>
         <Link
           href="/career-map"
-          className="mt-3 inline-block text-xs font-bold text-[#0F172A] hover:text-[#0640E5] underline"
+          className="mt-3 inline-block text-xs font-bold text-[#0B1220] hover:text-[#0640E5] underline"
         >
           {isEn ? "Back to Career Map" : "Kembali ke Peta Karier"}
         </Link>
@@ -243,7 +243,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
         {!isGuest && (
           <Link
             href="/development-plans"
-            className="inline-flex items-center gap-2 rounded-full border border-[#E5E8EF] bg-white px-4 py-1.5 text-xs font-bold text-[#0F172A] hover:border-[#0640E5] hover:text-[#0640E5] transition-colors dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 py-1.5 text-xs font-bold text-[#0B1220] hover:border-[#0640E5] hover:text-[#0640E5] transition-colors dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200"
           >
             <Briefcase className="h-3.5 w-3.5 text-[#0640E5]" />
             {isEn ? "Open IDP Builder (DEVELOP)" : "Susun IDP di Modul DEVELOP"}
@@ -362,7 +362,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
         {recMatch?.factors?.breakdown && (
           <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-5 dark:border-stone-800 dark:bg-stone-950/50 space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <span className="text-xs font-black text-[#0F172A] inline-flex items-center gap-2">
+              <span className="text-xs font-black text-[#0B1220] inline-flex items-center gap-2">
                 <Compass className="h-4 w-4 text-[#0640E5]" />
                 {isEn
                   ? `Your Personalized Fit Score: ${recMatch.matchScore}%`
@@ -404,7 +404,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
           <div className="flex items-center justify-between border-b border-stone-100 pb-4 dark:border-stone-800">
             <div className="flex items-center gap-2.5">
               <Compass className="h-4 w-4 text-[#0640E5]" />
-              <h2 className="text-base font-black tracking-tight text-[#0F172A]">
+              <h2 className="text-base font-black tracking-tight text-[#0B1220]">
                 {isEn
                   ? "Competency Readiness & Skill Gap Analysis"
                   : "Analisis Kesiapan & Kesenjangan Keterampilan (Skill Gap)"}

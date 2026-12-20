@@ -23,7 +23,6 @@ import {
 } from "lucide-react";
 import { MaturityBadge } from "@/components/MaturityBadge";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { DashboardStageBarsMotif } from "@/components/landing/CareerMotifs";
 import type { StudentDashboardData } from "@/lib/services/analytics.service";
 
 function getPersonalizedGreeting(t: (id: string, en: string) => string): string {
@@ -117,7 +116,7 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 text-center font-sans">
-        <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#0640E5] mx-auto mb-4" />
+        <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5] mx-auto mb-4" />
         <p className="text-xs font-semibold text-[#475569]">
           {t("Memuat Dashboard Karier Personal…", "Loading Personalized Career Dashboard…")}
         </p>
@@ -129,7 +128,7 @@ export default function DashboardPage() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center space-y-4">
         <AlertCircle className="h-10 w-10 text-[#0640E5] mx-auto" aria-hidden="true" />
-        <h1 className="text-xl font-bold text-[#0F172A]">
+        <h1 className="text-xl font-bold text-[#0B1220]">
           {t("Data Dashboard Belum Dapat Dimuat", "Unable to Load Dashboard")}
         </h1>
         <p className="text-xs sm:text-sm text-[#475569]">
@@ -282,13 +281,12 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#0F172A] font-sans pb-24 lg:pb-12 selection:bg-[#0640E5] selection:text-white">
+    <div className="min-h-screen bg-[#F4F6FB] text-[#0B1220] font-sans pb-24 lg:pb-12 selection:bg-[#0640E5] selection:text-white">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-8">
-        <section className="relative overflow-hidden rounded-2xl border border-[#E5E8EF] bg-white p-6 sm:p-8">
-          <DashboardStageBarsMotif />
+        <section className="relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
-              <div className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden bg-[#0F172A] text-white flex items-center justify-center font-extrabold text-xl shrink-0 border border-[#E5E8EF]">
+              <div className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden bg-[#0B1220] text-white flex items-center justify-center font-extrabold text-xl shrink-0 border border-[#E2E8F0]">
                 {d.avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -309,13 +307,13 @@ export default function DashboardPage() {
                     <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Career Stage: {d.careerStage}</span>
                   </span>
-                  <span className="rounded-full bg-[#F5F7FA] border border-[#E5E8EF] px-2.5 py-0.5 text-[11px] font-bold text-[#0F172A]">
+                  <span className="rounded-full bg-[#F4F6FB] border border-[#E2E8F0] px-2.5 py-0.5 text-[11px] font-bold text-[#0B1220]">
                     {d.educationLevel}
                   </span>
                   <MaturityBadge stage={d.careerMaturity} />
                 </div>
 
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220] tracking-tight">
                   {getPersonalizedGreeting(t)}, {d.studentName}
                 </h1>
 
@@ -340,7 +338,7 @@ export default function DashboardPage() {
                 type="button"
                 onClick={() => loadDashboard(true)}
                 disabled={refreshing}
-                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A] hover:bg-[#F5F7FA] transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#0B1220] hover:bg-[#F4F6FB] transition-colors cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className={`h-3.5 w-3.5 text-[#0640E5] ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
                 <span>{refreshing ? t("Menyinkronkan…", "Syncing…") : t("Muat Ulang Data", "Refresh")}</span>
@@ -348,7 +346,7 @@ export default function DashboardPage() {
 
               <Link
                 href={!d.onboardingCompleted ? "/onboarding" : "/profile"}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#0F172A] hover:bg-[#0640E5] px-5 py-2.5 text-xs font-bold text-white transition-colors"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#0B1220] hover:bg-[#0640E5] px-5 py-2.5 text-xs font-bold text-white transition-colors"
               >
                 <UserCheck className="h-3.5 w-3.5" />
                 <span>
@@ -365,7 +363,7 @@ export default function DashboardPage() {
         {/* 2. CAREER JOURNEY & 3. CAREER MATURITY (L1 - L4)          */}
         {/* ========================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <section className="lg:col-span-6 rounded-2xl border border-[#E5E8EF] bg-white p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <section className="lg:col-span-6 rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 flex flex-col justify-between space-y-5">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-[#1E40AF]">
@@ -375,7 +373,7 @@ export default function DashboardPage() {
                   {d.careerStage} ({journeyPercent}%)
                 </span>
               </div>
-              <h2 className="text-xl font-bold text-[#0F172A] tracking-tight">
+              <h2 className="text-xl font-bold text-[#0B1220] tracking-tight">
                 {t("Tahapan Karier Saat Ini", "Current Journey Stage")}
               </h2>
               <div className="h-2 w-full rounded-full bg-[#EFF6FF] overflow-hidden">
@@ -397,12 +395,12 @@ export default function DashboardPage() {
                       isCurrent
                         ? "border-[#0640E5] bg-[#EFF6FF] ring-1 ring-[#0640E5]"
                         : isPassed
-                        ? "border-[#BFDBFE] bg-[#F5F7FA]"
-                        : "border-[#E5E8EF] bg-[#F5F7FA]"
+                        ? "border-[#BFDBFE] bg-[#F4F6FB]"
+                        : "border-[#E2E8F0] bg-[#F4F6FB]"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#0F172A]">
+                      <span className="text-xs font-bold text-[#0B1220]">
                         {stage.title}
                       </span>
                       <span
@@ -411,7 +409,7 @@ export default function DashboardPage() {
                             ? "bg-[#0640E5] text-white"
                             : isPassed
                             ? "bg-[#EFF6FF] text-[#1E40AF] border border-[#BFDBFE]"
-                            : "bg-white text-[#475569] border border-[#E5E8EF]"
+                            : "bg-white text-[#475569] border border-[#E2E8F0]"
                         }`}
                       >
                         {isCurrent ? t("Aktif", "Current") : stage.subtitle}
@@ -424,18 +422,18 @@ export default function DashboardPage() {
             </div>
           </section>
 
-          <section className="lg:col-span-6 rounded-2xl border border-[#E5E8EF] bg-white p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <section className="lg:col-span-6 rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 flex flex-col justify-between space-y-5">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-[#1E40AF]">
                   {t("Kematangan Karier (Berbasis Bukti Progres)", "Career Maturity (Evidence-Based)")}
                 </span>
-                <span className="text-sm font-extrabold text-[#0F172A] tabular-nums">
+                <span className="text-sm font-extrabold text-[#0B1220] tabular-nums">
                   {d.careerMaturityScore}/100
                 </span>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-xl font-bold text-[#0F172A] tracking-tight">
+                <h2 className="text-xl font-bold text-[#0B1220] tracking-tight">
                   {t("Indikator L1–L4", "L1–L4 Maturity Indicators")}
                 </h2>
                 <MaturityBadge stage={d.careerMaturity} />
@@ -456,12 +454,12 @@ export default function DashboardPage() {
                     key={lvl.tier}
                     className={`rounded-xl border p-3 space-y-1 ${
                       active
-                        ? "border-[#0F172A] bg-[#0F172A] text-white"
-                        : "border-[#E5E8EF] bg-[#F5F7FA] text-[#0F172A]"
+                        ? "border-[#0B1220] bg-[#0B1220] text-white"
+                        : "border-[#E2E8F0] bg-[#F4F6FB] text-[#0B1220]"
                     }`}
                   >
                     <div className="text-[11px] font-bold">{lvl.label}</div>
-                    <div className={`text-[10px] font-mono tabular-nums ${active ? "text-[#FEF3C7]" : "text-[#1E40AF]"}`}>
+                    <div className={`text-[10px] font-mono tabular-nums ${active ? "text-[#E0F2FE]" : "text-[#1E40AF]"}`}>
                       {lvl.range} pts
                     </div>
                     <p className={`text-[10px] leading-snug ${active ? "text-slate-200" : "text-[#475569]"}`}>
@@ -472,28 +470,28 @@ export default function DashboardPage() {
               })}
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#E5E8EF] text-[11px]">
-              <div className="rounded-xl bg-[#F5F7FA] border border-[#E5E8EF] p-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#E2E8F0] text-[11px]">
+              <div className="rounded-xl bg-[#F4F6FB] border border-[#E2E8F0] p-2.5">
                 <div className="text-[#475569]">Asesmen</div>
-                <div className="font-bold text-[#0F172A] tabular-nums">
+                <div className="font-bold text-[#0B1220] tabular-nums">
                   {d.maturityBreakdown.assessmentPoints}/20
                 </div>
               </div>
-              <div className="rounded-xl bg-[#F5F7FA] border border-[#E5E8EF] p-2.5">
+              <div className="rounded-xl bg-[#F4F6FB] border border-[#E2E8F0] p-2.5">
                 <div className="text-[#475569]">Target Karier</div>
-                <div className="font-bold text-[#0F172A] tabular-nums">
+                <div className="font-bold text-[#0B1220] tabular-nums">
                   {d.maturityBreakdown.targetCareerPoints}/20
                 </div>
               </div>
-              <div className="rounded-xl bg-[#F5F7FA] border border-[#E5E8EF] p-2.5">
+              <div className="rounded-xl bg-[#F4F6FB] border border-[#E2E8F0] p-2.5">
                 <div className="text-[#475569]">Progres IDP</div>
-                <div className="font-bold text-[#0F172A] tabular-nums">
+                <div className="font-bold text-[#0B1220] tabular-nums">
                   {d.maturityBreakdown.idpPoints}/30
                 </div>
               </div>
-              <div className="rounded-xl bg-[#F5F7FA] border border-[#E5E8EF] p-2.5">
+              <div className="rounded-xl bg-[#F4F6FB] border border-[#E2E8F0] p-2.5">
                 <div className="text-[#475569]">Bukti Karya</div>
-                <div className="font-bold text-[#0F172A] tabular-nums">
+                <div className="font-bold text-[#0B1220] tabular-nums">
                   {d.maturityBreakdown.evidencePoints}/30
                 </div>
               </div>
@@ -503,7 +501,7 @@ export default function DashboardPage() {
 
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0B1220] tracking-tight">
               {t("Ringkasan Progres Nyata", "Progress Overview")}
             </h2>
             <span className="text-xs font-medium text-[#475569]">
@@ -512,12 +510,12 @@ export default function DashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="rounded-2xl border border-[#E5E8EF] bg-white p-5 space-y-2">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                 <span>{t("Asesmen Minat", "Assessments")}</span>
                 <Target className="h-4 w-4 text-[#0640E5]" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-extrabold text-[#0F172A]">
+              <div className="text-2xl font-extrabold text-[#0B1220]">
                 {d.assessmentCompleted ? t("Selesai", "Completed") : t("Belum Ada", "Pending")}
               </div>
               <p className="text-[11px] text-[#475569] line-clamp-2">
@@ -527,12 +525,12 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E5E8EF] bg-white p-5 space-y-2">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                 <span>{t("Kelengkapan Profil", "Career Profile")}</span>
                 <UserCheck className="h-4 w-4 text-[#0640E5]" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-extrabold text-[#0F172A] tabular-nums">
+              <div className="text-2xl font-extrabold text-[#0B1220] tabular-nums">
                 {d.profileCompletion}%
               </div>
               <p className="text-[11px] text-[#475569] line-clamp-2">
@@ -542,12 +540,12 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E5E8EF] bg-white p-5 space-y-2">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                 <span>{t("Progres IDP", "IDP Progress")}</span>
                 <TrendingUp className="h-4 w-4 text-[#0640E5]" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-extrabold text-[#0F172A] tabular-nums">
+              <div className="text-2xl font-extrabold text-[#0B1220] tabular-nums">
                 {d.activeIdp ? `${d.activeIdp.progressPercentage}%` : "0%"}
               </div>
               <p className="text-[11px] text-[#475569] line-clamp-2">
@@ -557,12 +555,12 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E5E8EF] bg-white p-5 space-y-2">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                 <span>{t("Bukti Portofolio", "Portfolio Evidence")}</span>
                 <FileCheck className="h-4 w-4 text-[#0640E5]" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-extrabold text-[#0F172A] tabular-nums">
+              <div className="text-2xl font-extrabold text-[#0B1220] tabular-nums">
                 {d.evidenceFilesCount} {t("Bukti", "Files")}
               </div>
               <p className="text-[11px] text-[#475569]">
@@ -575,7 +573,7 @@ export default function DashboardPage() {
                 <span>{t("Kesiapan Karier", "Career Readiness")}</span>
                 <Award className="h-4 w-4 text-[#0640E5]" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-extrabold text-[#0F172A] tabular-nums">
+              <div className="text-2xl font-extrabold text-[#0B1220] tabular-nums">
                 {d.careerMaturityScore}/100
               </div>
               <p className="text-[11px] text-[#475569]">
@@ -590,13 +588,13 @@ export default function DashboardPage() {
         </section>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <section className="lg:col-span-7 rounded-2xl border border-[#E5E8EF] bg-white p-6 sm:p-7 space-y-5">
-            <div className="flex items-center justify-between border-b border-[#E5E8EF] pb-4">
+          <section className="lg:col-span-7 rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 space-y-5">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
               <div>
                 <span className="text-xs font-bold text-[#1E40AF]">
                   {t("Langkah Berikutnya yang Disarankan", "Recommended Next Steps")}
                 </span>
-                <h2 className="text-xl font-bold text-[#0F172A] mt-0.5">
+                <h2 className="text-xl font-bold text-[#0B1220] mt-0.5">
                   {t("Rekomendasi Aktivitas Personal", "Recommended Activities")}
                 </h2>
               </div>
@@ -610,7 +608,7 @@ export default function DashboardPage() {
                 {d.recommendedActivities.map((rec) => (
                   <div
                     key={rec.id}
-                    className="rounded-xl border border-[#E5E8EF] bg-[#F5F7FA] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#0640E5] transition-colors"
+                    className="rounded-xl border border-[#E2E8F0] bg-[#F4F6FB] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#0640E5] transition-colors"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
@@ -620,14 +618,14 @@ export default function DashboardPage() {
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
                             rec.priority === "HIGH"
-                              ? "bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]"
-                              : "bg-white text-[#475569] border border-[#E5E8EF]"
+                              ? "bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD]"
+                              : "bg-white text-[#475569] border border-[#E2E8F0]"
                           }`}
                         >
                           {rec.priority}
                         </span>
                       </div>
-                      <h3 className="text-sm font-bold text-[#0F172A]">
+                      <h3 className="text-sm font-bold text-[#0B1220]">
                         {rec.title}
                       </h3>
                       <p className="text-xs text-[#475569] leading-relaxed">
@@ -654,12 +652,12 @@ export default function DashboardPage() {
             )}
           </section>
 
-          <section className="lg:col-span-5 rounded-2xl border border-[#E5E8EF] bg-white p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <section className="lg:col-span-5 rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 flex flex-col justify-between space-y-5">
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E5E8EF] pb-4">
+              <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
                 <div className="flex items-center gap-2">
                   <Bell className="h-4 w-4 text-[#0640E5]" aria-hidden="true" />
-                  <h2 className="text-lg font-bold text-[#0F172A]">
+                  <h2 className="text-lg font-bold text-[#0B1220]">
                     {t("Notifikasi Akun & Progres", "Notifications")}
                   </h2>
                 </div>
@@ -675,12 +673,12 @@ export default function DashboardPage() {
                       key={notif.id}
                       className={`rounded-xl border p-3.5 space-y-1.5 transition-colors ${
                         notif.isRead
-                          ? "border-[#E5E8EF] bg-[#F5F7FA]"
+                          ? "border-[#E2E8F0] bg-[#F4F6FB]"
                           : "border-[#BFDBFE] bg-[#EFF6FF]"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-xs font-bold text-[#0F172A]">
+                        <span className="text-xs font-bold text-[#0B1220]">
                           {notif.title}
                         </span>
                         {!notif.isRead && (
@@ -724,7 +722,7 @@ export default function DashboardPage() {
               )}
             </div>
 
-            <div className="pt-4 border-t border-[#E5E8EF]">
+            <div className="pt-4 border-t border-[#E2E8F0]">
               <Link
                 href="/mentoring"
                 className="flex items-center justify-between text-xs font-bold text-[#1E40AF] hover:text-[#0640E5] transition-colors"
@@ -738,7 +736,7 @@ export default function DashboardPage() {
 
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0B1220] tracking-tight">
               {t("Akses Cepat Modul CareerPath", "Quick Access")}
             </h2>
             <span className="text-xs text-[#475569]">
@@ -753,7 +751,7 @@ export default function DashboardPage() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="rounded-2xl border border-[#E5E8EF] bg-white p-4 hover:border-[#0640E5] transition-colors group flex flex-col justify-between gap-3"
+                  className="rounded-2xl border border-[#E2E8F0] bg-white p-4 hover:border-[#0640E5] transition-colors group flex flex-col justify-between gap-3"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1E40AF]">
@@ -762,7 +760,7 @@ export default function DashboardPage() {
                     <Icon className="h-4 w-4 text-[#0640E5]" aria-hidden="true" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-[#0F172A] group-hover:text-[#0640E5] transition-colors">
+                    <div className="text-sm font-bold text-[#0B1220] group-hover:text-[#0640E5] transition-colors">
                       {item.name}
                     </div>
                     <p className="text-[11px] text-[#475569] mt-0.5 line-clamp-2">{item.desc}</p>

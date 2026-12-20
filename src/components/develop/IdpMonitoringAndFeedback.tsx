@@ -237,7 +237,7 @@ export function MilestonesSection({
         <button
           type="submit"
           disabled={saving}
-          className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-xl bg-[#0F172A] px-3 py-2 text-xs font-bold text-white hover:bg-[#0640E5] disabled:opacity-50 cursor-pointer dark:bg-white dark:text-[#0F172A]"
+          className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-xl bg-[#0B1220] px-3 py-2 text-xs font-bold text-white hover:bg-[#0640E5] disabled:opacity-50 cursor-pointer dark:bg-white dark:text-[#0B1220]"
         >
           <Plus className="h-3.5 w-3.5" />
           {isEn ? "Add" : "Tambah"}
@@ -379,7 +379,7 @@ export function IdpMonitoringAndFeedback({
                       type="button"
                       onClick={() => handleSendReply(d.id)}
                       disabled={sendingDiscId === d.id}
-                      className="inline-flex items-center gap-1 rounded-xl bg-[#0F172A] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0640E5] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-xl bg-[#0B1220] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0640E5] cursor-pointer"
                     >
                       <Send className="h-3.5 w-3.5" />
                     </button>

@@ -465,7 +465,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   className={`px-4 py-2 rounded-xl transition-colors flex items-center gap-2 cursor-pointer ${
                     activeTab === "mentor"
                       ? "bg-[#0640E5] text-white font-black"
-                      : "bg-[#F5F7FA] hover:bg-[#EFF6FF] text-[#0F172A]"
+                      : "bg-[#F4F6FB] hover:bg-[#EFF6FF] text-[#0B1220]"
                   }`}
                 >
                   <Bot className="h-3.5 w-3.5" />
@@ -501,14 +501,14 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
 
       <main className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
         {activeTab === "assess" && (
-          <div className="rounded-2xl border border-[#E5E8EF] bg-white p-6 sm:p-9 shadow-xs space-y-7 max-w-5xl mx-auto">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E8EF] pb-5">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-9 shadow-xs space-y-7 max-w-5xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-5">
               <div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#0640E5] text-white text-xs font-black uppercase tracking-wider mb-2">
                   <Target className="h-3.5 w-3.5" />
                   Modul 01 ASSESS · Input Minat &amp; Kompetensi
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-black text-[#0F172A]">
+                <h1 className="text-2xl sm:text-3xl font-black text-[#0B1220]">
                   Formulir Pemetaan Karier Presisi
                 </h1>
                 <p className="text-xs sm:text-sm text-[#475569] mt-1">
@@ -548,18 +548,18 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Contoh: Budi Pratama"
-                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-white py-2.5 px-3.5 text-xs sm:text-sm text-[#0F172A] font-semibold focus:border-[#0640E5]"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-white py-2.5 px-3.5 text-xs sm:text-sm text-[#0B1220] font-semibold focus:border-[#0640E5]"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#0F172A]">
+                  <label className="block text-xs font-bold text-[#0B1220]">
                     Jenjang Perjalanan Karier:
                   </label>
                   <select
                     value={educationLevel}
                     onChange={(e) => setEducationLevel(e.target.value)}
-                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-white py-2.5 px-3.5 text-xs sm:text-sm font-semibold text-[#0F172A] focus:border-[#0640E5] cursor-pointer"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-white py-2.5 px-3.5 text-xs sm:text-sm font-semibold text-[#0B1220] focus:border-[#0640E5] cursor-pointer"
                   >
                     <option value="SMP">Level 1: SMP / MTs (L1: EXPLORE - Eksplorasi Minat)</option>
                     <option value="SMA">Level 2: SMA / SMK / MA (L2: PLAN - Pilihan Penjurusan)</option>
@@ -588,7 +588,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                         onClick={() => toggleInterest(interest)}
                         className={`text-left p-3 rounded-xl border-2 text-xs font-medium transition-colors flex items-center justify-between cursor-pointer ${
                           isSelected
-                            ? "bg-[#EFF6FF] dark:bg-[#0640E5]/20 border-[#0640E5] text-[#0F172A] dark:text-[#6EE7B7] font-bold"
+                            ? "bg-[#EFF6FF] dark:bg-[#0640E5]/20 border-[#0640E5] text-[#0B1220] dark:text-[#6EE7B7] font-bold"
                             : "bg-white dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-750 text-zinc-700 dark:text-zinc-300 hover:border-[#0640E5]"
                         }`}
                       >
@@ -656,7 +656,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                       }
                     }}
                     placeholder="Ketik keahlian spesifik lain lalu tekan Enter..."
-                    className="flex-1 rounded-[10px] border border-[#CBD5E1] bg-white py-2 px-3.5 text-xs text-[#0F172A] placeholder:text-[#475569] focus:border-[#0640E5]"
+                    className="flex-1 rounded-[10px] border border-[#CBD5E1] bg-white py-2 px-3.5 text-xs text-[#0B1220] placeholder:text-[#475569] focus:border-[#0640E5]"
                   />
                   <button
                     type="button"
@@ -687,7 +687,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                         onClick={() => toggleTrait(trait.code)}
                         className={`text-left p-3 rounded-xl border-2 text-xs leading-relaxed transition-colors flex items-start justify-between cursor-pointer ${
                           isSelected
-                            ? "bg-[#EFF6FF] dark:bg-[#0640E5]/20 border-[#0640E5] text-[#0F172A] dark:text-white font-medium"
+                            ? "bg-[#EFF6FF] dark:bg-[#0640E5]/20 border-[#0640E5] text-[#0B1220] dark:text-white font-medium"
                             : "bg-white dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-750 text-zinc-600 dark:text-zinc-300 hover:border-[#0640E5]"
                         }`}
                       >
@@ -727,11 +727,11 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   value={targetCareerWish}
                   onChange={(e) => setTargetCareerWish(e.target.value)}
                   placeholder="Contoh: Software Engineer, Data Scientist, UI/UX Designer, Cybersecurity..."
-                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-white py-2.5 px-3.5 text-xs sm:text-sm text-[#0F172A] font-medium focus:border-[#0640E5]"
+                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-white py-2.5 px-3.5 text-xs sm:text-sm text-[#0B1220] font-medium focus:border-[#0640E5]"
                 />
               </div>
 
-              <div className="pt-4 border-t border-[#E5E8EF] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <span className="text-xs text-[#475569]">
                   Data diproses secara deterministik menggunakan Taksonomi O*NET v31.0, KBJI 2026 &amp; Layanan AI.
                 </span>
@@ -739,7 +739,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                 <button
                   type="submit"
                   disabled={isUpdating}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#0640E5] hover:bg-[#92400E] text-white px-8 py-3.5 text-sm font-bold transition-colors cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#0640E5] hover:bg-[#0369A1] text-white px-8 py-3.5 text-sm font-bold transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Bot className="h-4 w-4" />
                   <span>{isUpdating ? "Menganalisis Kecocokan..." : "Jalankan Analisis Karier Presisi"}</span>
@@ -806,7 +806,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                     </div>
                     <div className="flex items-center gap-2 bg-[#EFF6FF] dark:bg-[#0640E5]/20 px-3 py-1 rounded-xl border border-[#A7F3D0] dark:border-[#0640E5]/40">
                       <span className="text-xl font-black text-[#0640E5] dark:text-[#6EE7B7]">{result.modules.map.primaryCareer.fitPercentage}%</span>
-                      <span className="text-[10px] font-bold text-[#0F172A] dark:text-[#6EE7B7] uppercase">Kesesuaian</span>
+                      <span className="text-[10px] font-bold text-[#0B1220] dark:text-[#6EE7B7] uppercase">Kesesuaian</span>
                     </div>
                   </div>
 
@@ -824,7 +824,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                     {result.modules.map.primaryCareer.description}
                   </p>
 
-                  <div className="p-4 rounded-xl bg-[#EFF6FF]/70 dark:bg-[#0640E5]/20 border border-[#A7F3D0] dark:border-[#0640E5]/40 text-xs sm:text-sm text-[#0F172A] dark:text-slate-200 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#EFF6FF]/70 dark:bg-[#0640E5]/20 border border-[#A7F3D0] dark:border-[#0640E5]/40 text-xs sm:text-sm text-[#0B1220] dark:text-slate-200 leading-relaxed">
                     <strong>Analisis Keselarasan Profil: </strong>
                     {result.modules.map.primaryCareer.whyFit}
                   </div>
@@ -1165,7 +1165,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                   <Bot className="h-3.5 w-3.5" />
                   AI &amp; Human Mentoring Ecosystem
                 </div>
-                <h2 className="text-xl sm:text-2xl font-black text-[#0F172A]">
+                <h2 className="text-xl sm:text-2xl font-black text-[#0B1220]">
                   Pendampingan Karier AI &amp; Mentor Manusia
                 </h2>
               </div>
@@ -1175,7 +1175,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
               <div className="p-6 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] space-y-4">
                 <div className="flex items-center gap-2">
                   <Bot className="h-5 w-5 text-[#0640E5]" />
-                  <h3 className="font-black text-sm text-[#0F172A]">
+                  <h3 className="font-black text-sm text-[#0B1220]">
                     {result.mentoring.aiMentor.role}
                   </h3>
                 </div>

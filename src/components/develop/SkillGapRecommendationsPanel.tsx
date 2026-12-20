@@ -147,8 +147,8 @@ export default function SkillGapRecommendationsPanel({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#FDE68A] bg-[#FEF3C7]/60 p-4 dark:border-amber-900/60 dark:bg-amber-950/20 space-y-2.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#92400E] dark:text-amber-300">
+              <div className="rounded-2xl border border-[#BAE6FD] bg-[#E0F2FE]/60 p-4 dark:border-amber-900/60 dark:bg-amber-950/20 space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#0369A1] dark:text-amber-300">
                   <AlertCircle className="h-4 w-4 text-[#0640E5]" />
                   <span>
                     {isEn ? "Development Priorities (Gaps)" : "Prioritas Pengembangan (Gap)"} (
@@ -160,7 +160,7 @@ export default function SkillGapRecommendationsPanel({
                     gapAnalysis.gapRecommendations.map((g) => (
                       <span
                         key={g.competencyId}
-                        className="rounded-full bg-white dark:bg-stone-900 border border-[#FDE68A] dark:border-amber-800 px-3 py-1 text-[11px] font-semibold text-[#92400E] dark:text-amber-300"
+                        className="rounded-full bg-white dark:bg-stone-900 border border-[#BAE6FD] dark:border-amber-800 px-3 py-1 text-[11px] font-semibold text-[#0369A1] dark:text-amber-300"
                       >
                         • {g.competencyName} ({g.expectedLevel})
                       </span>
@@ -215,7 +215,7 @@ export default function SkillGapRecommendationsPanel({
                             type="button"
                             onClick={() => onQuickAddRecommendation(rec)}
                             disabled={addingCompetencyId === rec.competencyId}
-                            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-[#0640E5] disabled:opacity-50 transition-colors cursor-pointer dark:bg-white dark:text-[#0F172A]"
+                            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0B1220] px-4 py-2 text-xs font-bold text-white hover:bg-[#0640E5] disabled:opacity-50 transition-colors cursor-pointer dark:bg-white dark:text-[#0B1220]"
                           >
                             <Plus className="h-3.5 w-3.5" />
                             {addingCompetencyId === rec.competencyId
@@ -234,7 +234,7 @@ export default function SkillGapRecommendationsPanel({
                               href={lr.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="rounded-xl border border-[#E5E8EF] bg-white p-3.5 hover:border-[#0640E5] transition-colors dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between gap-2 group"
+                              className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 hover:border-[#0640E5] transition-colors dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between gap-2 group"
                             >
                               <div className="space-y-1">
                                 <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
@@ -290,7 +290,7 @@ export default function SkillGapRecommendationsPanel({
                 onClick={() => setResourceFilter(type)}
                 className={`rounded-full px-3 py-1 text-[11px] font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                   resourceFilter === type
-                    ? "border-[#0F172A] bg-[#0F172A] text-white dark:border-white dark:bg-white dark:text-[#0F172A]"
+                    ? "border-[#0B1220] bg-[#0B1220] text-white dark:border-white dark:bg-white dark:text-[#0B1220]"
                     : "border-stone-200 bg-white text-stone-600 hover:border-stone-950 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"
                 }`}
               >
@@ -307,7 +307,7 @@ export default function SkillGapRecommendationsPanel({
               href={lr.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-2xl border border-[#E5E8EF] bg-stone-50/50 p-4 hover:border-[#0640E5] transition-colors dark:border-stone-800 dark:bg-stone-950/50 flex flex-col justify-between gap-3 group"
+              className="rounded-2xl border border-[#E2E8F0] bg-stone-50/50 p-4 hover:border-[#0640E5] transition-colors dark:border-stone-800 dark:bg-stone-950/50 flex flex-col justify-between gap-3 group"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-[10px] font-mono">

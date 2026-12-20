@@ -50,7 +50,7 @@ export default function InstitutionPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-20 text-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#0640E5] mx-auto mb-3" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0640E5] mx-auto mb-3" />
         <p className="text-xs font-semibold tracking-tight text-stone-500">Memuat data analitik agregat institusi...</p>
       </div>
     );

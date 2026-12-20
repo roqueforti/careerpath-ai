@@ -133,7 +133,7 @@ export default function MentorDirectorySection({
                 onClick={() => onChangeCategory(cat)}
                 className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold border transition-colors cursor-pointer ${
                   categoryFilter === cat
-                    ? "border-[#0F172A] bg-[#0F172A] text-white dark:border-white dark:bg-white dark:text-[#0F172A]"
+                    ? "border-[#0B1220] bg-[#0B1220] text-white dark:border-white dark:bg-white dark:text-[#0B1220]"
                     : "border-stone-200 bg-white text-stone-600 hover:border-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300"
                 }`}
               >
@@ -196,7 +196,7 @@ export default function MentorDirectorySection({
                     type="button"
                     disabled={m.availabilityStatus === "CLOSED"}
                     onClick={() => setRequestTargetMentor(m)}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0F172A] dark:bg-white py-2 text-xs font-bold text-white dark:text-[#0F172A] hover:bg-[#0640E5] disabled:opacity-40 transition-colors cursor-pointer"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0B1220] dark:bg-white py-2 text-xs font-bold text-white dark:text-[#0B1220] hover:bg-[#0640E5] disabled:opacity-40 transition-colors cursor-pointer"
                   >
                     <UserCheck className="h-3.5 w-3.5" />
                     {isEn ? "Request Mentoring" : "Ajukan Bimbingan"}
@@ -262,7 +262,7 @@ export default function MentorDirectorySection({
 
       {/* Request Modal */}
       {requestTargetMentor && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 p-4" role="dialog" aria-modal="true" aria-label="Ajukan Bimbingan Mentor">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1220]/60 p-4" role="dialog" aria-modal="true" aria-label="Ajukan Bimbingan Mentor">
           <form
             onSubmit={handleSubmitRequest}
             className="w-full max-w-lg rounded-3xl bg-white dark:bg-stone-900 p-7 shadow-2xl border border-stone-200 dark:border-stone-800 space-y-4 text-xs"

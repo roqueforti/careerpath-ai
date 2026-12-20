@@ -23,11 +23,11 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "CareerPath AI-Assisted Mentoring | Platform Bimbingan Karier Siswa & Mahasiswa",
-    template: "%s | CareerPath AI-Assisted Mentoring",
+    default: "CareerPath | Platform Bimbingan Karier Terstruktur Siswa & Mahasiswa",
+    template: "%s | CareerPath",
   },
   description:
-    "Platform bimbingan karier terpadu untuk siswa SMP/MTs, SMA/SMK/MA, mahasiswa, hingga lulusan akhir. Temukan potensi, petakan karier O*NET & KBJI, susun IDP, bangun Skill Passport, dan ikuti AI-Assisted Mentoring.",
+    "Platform bimbingan karier berbasis O*NET, KBJI, Holland RIASEC, Individual Development Plan, Skill Passport, dan bimbingan mentor terintegrasi.",
   keywords: [
     "bimbingan karier",
     "career mentoring",
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     "AI Career Mentor",
   ],
   openGraph: {
-    title: "CareerPath AI-Assisted Mentoring",
+    title: "CareerPath | AI-Assisted Career Mentoring",
     description:
-      "Membantu siswa dan mahasiswa menemukan potensi, mengembangkan kompetensi, dan mempersiapkan masa depan karier secara terukur.",
+      "Petakan minat, tutup kesenjangan keahlian, verifikasi portofolio, dan capai kesiapan karier terukur.",
     type: "website",
     locale: "id_ID",
   },
@@ -60,7 +60,7 @@ export default async function RootLayout({
 
   return (
     <html lang="id" className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} h-full antialiased font-sans overflow-x-clip`}>
-      <body className="min-h-full w-full max-w-full overflow-x-clip flex flex-col bg-[#F5F7FA] text-[#0F172A] font-sans">
+      <body className="min-h-full w-full max-w-full overflow-x-clip flex flex-col bg-[#F4F6FB] text-[#0B1220] font-sans">
         <Suspense fallback={null}>
           <LanguageProvider>
             <AppShell>

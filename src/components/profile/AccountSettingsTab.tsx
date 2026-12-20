@@ -415,7 +415,7 @@ export default function AccountSettingsTab({
             <button
               type="submit"
               disabled={passwordSaving}
-              className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1F2937] px-4 py-2.5 text-xs font-bold text-white transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-[#0640E5] cursor-pointer"
+              className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B1220] hover:bg-[#1F2937] px-4 py-2.5 text-xs font-bold text-white transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-[#0640E5] cursor-pointer"
             >
               <Lock className="h-3.5 w-3.5" />
               <span>{passwordSaving ? "Memperbarui..." : "Perbarui Kata Sandi"}</span>

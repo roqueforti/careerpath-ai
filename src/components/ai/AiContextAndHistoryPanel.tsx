@@ -139,8 +139,8 @@ export default function AiContextAndHistoryPanel({
                 onClick={() => onSelectMode(m.id)}
                 className={`w-full text-left p-2.5 rounded-2xl border transition-colors flex items-start gap-2.5 cursor-pointer ${
                   active
-                    ? "border-[#0F172A] bg-[#0F172A] text-white dark:border-white dark:bg-white dark:text-[#0F172A]"
-                    : "border-[#E5E8EF] bg-stone-50/70 hover:border-[#0640E5] dark:border-stone-800 dark:bg-stone-950/60"
+                    ? "border-[#0B1220] bg-[#0B1220] text-white dark:border-white dark:bg-white dark:text-[#0B1220]"
+                    : "border-[#E2E8F0] bg-stone-50/70 hover:border-[#0640E5] dark:border-stone-800 dark:bg-stone-950/60"
                 }`}
               >
                 <Icon className={`h-4 w-4 shrink-0 mt-0.5 ${active ? "text-[#6EE7B7]" : "text-[#475569]"}`} />
@@ -223,7 +223,7 @@ export default function AiContextAndHistoryPanel({
                   className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs transition-colors ${
                     isSelected
                       ? "border-[#BFDBFE] bg-[#EFF6FF] dark:border-[#0640E5]/40 dark:bg-[#0640E5]/20"
-                      : "border-[#E5E8EF] bg-stone-50/50 hover:border-[#0640E5] dark:border-stone-800 dark:bg-stone-950/40"
+                      : "border-[#E2E8F0] bg-stone-50/50 hover:border-[#0640E5] dark:border-stone-800 dark:bg-stone-950/40"
                   }`}
                 >
                   <button
