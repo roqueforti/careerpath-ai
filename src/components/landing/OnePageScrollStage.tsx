@@ -22,15 +22,6 @@ import {
   usePinnedScrollProgress,
 } from "@/components/landing/ScrollChoreography";
 
-const CHAPTER_STOPS = [
-  { id: "home", target: 0.0, code: "01", labelId: "Pengantar", labelEn: "Intro" },
-  { id: "ch-orbit", target: 0.21, code: "02", labelId: "Orbit Misi", labelEn: "Mission" },
-  { id: "ch-pipeline", target: 0.4, code: "03", labelId: "5 Modul", labelEn: "Modules" },
-  { id: "ch-dial", target: 0.6, code: "04", labelId: "Dial L1-L4", labelEn: "Maturity" },
-  { id: "ch-ecosystem", target: 0.78, code: "05", labelId: "Ekosistem", labelEn: "Ecosystem" },
-  { id: "ch-closing", target: 0.94, code: "06", labelId: "Mulai", labelEn: "Start" },
-];
-
 const HERO_CARD_STAGES = [
   { code: "L1", roleId: "Eksplorasi Minat", roleEn: "Interest Discovery" },
   { code: "L2", roleId: "Perencanaan Jalur", roleEn: "Pathway Planning" },
@@ -187,18 +178,6 @@ export function OnePageScrollStage({
   const ch2Local = Math.min(1, Math.max(0, (progress - 0.165) / 0.185));
   const ch3Local = Math.min(1, Math.max(0, (progress - 0.35) / 0.19));
   const ch4Local = Math.min(1, Math.max(0, (progress - 0.54) / 0.195));
-
-  const scrollToChapter = (targetFraction: number) => {
-    const el = stageRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const topOnDoc = rect.top + window.scrollY;
-    const totalScrollable = Math.max(1, el.offsetHeight - window.innerHeight);
-    window.scrollTo({
-      top: topOnDoc + targetFraction * totalScrollable,
-      behavior: "smooth",
-    });
-  };
 
   const orbitRadius = 72;
   const orbitCircumference = 2 * Math.PI * orbitRadius;
@@ -389,7 +368,7 @@ export function OnePageScrollStage({
           {/* CHAPTER 01: Full-Bleed Hero (Studio Conservatory) */}
           <section
             aria-hidden={activeChapter !== 0}
-            className={`absolute inset-0 bg-[#081C54] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#081C54] pt-20 pb-12 flex items-center transition-opacity duration-300 ${
               activeChapter === 0
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
@@ -412,7 +391,7 @@ export function OnePageScrollStage({
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 grid grid-cols-12 gap-8 items-center">
+            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-8 items-center">
               <div className="hidden xl:flex col-span-2 flex-col justify-center gap-9 text-white/95">
                 <div>
                   <div className="text-2xl font-medium tracking-tight text-white">5</div>
@@ -499,7 +478,7 @@ export function OnePageScrollStage({
           {/* CHAPTER 02: Full-Bleed Orbit Misi (Unified Hero 3-Zone Composition) */}
           <section
             aria-hidden={activeChapter !== 1}
-            className={`absolute inset-0 bg-[#081C54] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#081C54] pt-20 pb-12 flex items-center transition-opacity duration-300 ${
               activeChapter === 1
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
@@ -521,7 +500,7 @@ export function OnePageScrollStage({
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 grid grid-cols-12 gap-8 items-center">
+            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-8 items-center">
               <div className="hidden xl:flex col-span-2 flex-col justify-center gap-9">
                 {orbitNodes.map((n) => {
                   const lit = ch2Local >= n.at;
@@ -642,7 +621,7 @@ export function OnePageScrollStage({
           {/* CHAPTER 03: Full-Bleed Workbench + Snapped Frosted Glass 5-Module Showcase */}
           <section
             aria-hidden={activeChapter !== 2}
-            className={`absolute inset-0 bg-[#081C54] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#081C54] pt-20 pb-12 flex items-center transition-opacity duration-300 ${
               activeChapter === 2
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
@@ -660,7 +639,7 @@ export function OnePageScrollStage({
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 space-y-6">
+            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 space-y-6">
               <div className="flex items-end justify-between gap-4">
                 <div className="space-y-3 max-w-xl">
                   <TelemetryEyebrow label="ARSITEKTUR PIPELINE · 01 → 05" />
@@ -791,7 +770,7 @@ export function OnePageScrollStage({
           {/* CHAPTER 04: Dial L1-L4 (Hero 3-Zone Split + Portrait Frosted Cobalt Dial Card) */}
           <section
             aria-hidden={activeChapter !== 3}
-            className={`absolute inset-0 bg-[#081C54] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#081C54] pt-20 pb-12 flex items-center transition-opacity duration-300 ${
               activeChapter === 3
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
@@ -809,7 +788,7 @@ export function OnePageScrollStage({
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 grid grid-cols-12 gap-8 items-center">
+            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-8 items-center">
               {/* Left Stage Selector Rail */}
               <div className="col-span-3 space-y-1.5">
                 {dialStages.map((st, idx) => {
@@ -944,7 +923,7 @@ export function OnePageScrollStage({
           {/* CHAPTER 05: Full-Bleed Mentor Atrium + Translucent Split Cards + FAQ */}
           <section
             aria-hidden={activeChapter !== 4}
-            className={`absolute inset-0 bg-[#081C54] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#081C54] pt-20 pb-12 flex items-center transition-opacity duration-300 ${
               activeChapter === 4
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
@@ -962,7 +941,7 @@ export function OnePageScrollStage({
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 space-y-5">
+            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 space-y-5">
               <div className="flex items-end justify-between gap-4">
                 <div className="space-y-2">
                   <TelemetryEyebrow label="EKOSISTEM KOLABORATIF · RBAC TERKENDALI" />
@@ -1081,7 +1060,7 @@ export function OnePageScrollStage({
           {/* CHAPTER 06: Closing Atmospheric Horizon + Full Footer + Giant Wordmark */}
           <section
             aria-hidden={activeChapter !== 5}
-            className={`absolute inset-0 bg-[#081C54] text-white pt-20 pb-24 flex flex-col justify-between transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#081C54] text-white pt-20 pb-12 flex flex-col justify-between transition-opacity duration-300 ${
               activeChapter === 5
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
@@ -1100,7 +1079,7 @@ export function OnePageScrollStage({
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 my-auto space-y-8">
+            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 my-auto space-y-8">
               <div className="grid grid-cols-12 gap-8 items-start border-b border-white/15 pb-9">
                 <div className="col-span-5 space-y-4">
                   <div className="inline-flex items-center gap-2.5">
@@ -1167,38 +1146,6 @@ export function OnePageScrollStage({
               </div>
             </div>
           </section>
-
-          {/* Bottom Interactive Frosted Chapter Dock */}
-          <div className="pointer-events-auto absolute bottom-3.5 inset-x-0 z-30 flex justify-center px-4">
-            <div className="rounded-full bg-[#081C54]/78 backdrop-blur-xl border border-white/20 shadow-[0_12px_36px_rgba(8,28,84,0.45)] px-2.5 py-1.5 flex items-center gap-1">
-              {CHAPTER_STOPS.map((stop, idx) => {
-                const active = activeChapter === idx;
-                return (
-                  <button
-                    key={stop.id}
-                    type="button"
-                    onClick={() => scrollToChapter(stop.target)}
-                    className={`px-3 py-1 rounded-full text-[11px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                      active
-                        ? "bg-[#EFF6FF] text-[#081C54] font-semibold"
-                        : "text-white/80 hover:text-white hover:bg-white/10"
-                    }`}
-                  >
-                    <span className={`font-mono text-[10px] ${active ? "text-[#0640E5]" : "text-[#93C5FD]"}`}>
-                      {stop.code}
-                    </span>
-                    <span>{t(stop.labelId, stop.labelEn)}</span>
-                  </button>
-                );
-              })}
-              <div className="ml-2 h-1.5 w-16 rounded-full bg-white/15 overflow-hidden">
-                <div
-                  className="h-full bg-[#EFF6FF] rounded-full"
-                  style={{ width: `${Math.round(progress * 100)}%` }}
-                />
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 

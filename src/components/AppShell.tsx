@@ -66,34 +66,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   >([]);
   const [unreadCount, setUnreadCount] = useState(0);
 
-  const [heroPassed, setHeroPassed] = useState(false);
-
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setPublicMobileMenuOpen(false);
     setMobileSidebarOpen(false);
   }
-
-  useEffect(() => {
-    if (pathname !== "/") return;
-    let rafId = 0;
-    const onScroll = () => {
-      rafId = 0;
-      setHeroPassed(window.scrollY > Math.max(360, window.innerHeight * 0.65));
-    };
-    const schedule = () => {
-      if (!rafId) rafId = requestAnimationFrame(onScroll);
-    };
-    schedule();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, [pathname]);
 
   useEffect(() => {
     async function fetchMe() {
@@ -251,7 +229,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   const isDarkLanding = pathname === "/";
-  const overHero = isDarkLanding && !heroPassed;
 
   if (isPublicPage) {
     return (
@@ -269,16 +246,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
         <header
           className={`${
-            isDarkLanding ? "fixed top-0 inset-x-0" : "sticky top-0"
-          } z-40 w-full max-w-full transition-colors duration-300 flutter-top-bar ${
-            overHero
-              ? "bg-gradient-to-b from-[#081C54]/72 via-[#081C54]/30 to-transparent text-white"
-              : isDarkLanding
-              ? "bg-[#081C54]/78 backdrop-blur-xl border-b border-white/12 text-white shadow-[0_6px_24px_rgba(8,28,84,0.35)]"
-              : "bg-white/92 backdrop-blur-md border-b border-[#E2E8F0] text-[#0B1220] shadow-[0_2px_16px_rgba(8,28,84,0.06)]"
-          }`}
+            isDarkLanding
+              ? "fixed top-0 inset-x-0 bg-transparent text-white"
+              : "sticky top-0 bg-white/92 backdrop-blur-md border-b border-[#E2E8F0] text-[#0B1220] shadow-[0_2px_16px_rgba(8,28,84,0.06)]"
+          } z-40 w-full max-w-full flutter-top-bar`}
         >
-          <div className="max-w-[1320px] mx-auto h-16 px-5 sm:px-8 flex items-center justify-between gap-4">
+          <div
+            className={`max-w-[1280px] mx-auto h-16 px-6 sm:px-10 flex items-center justify-between gap-4 ${
+              isDarkLanding ? "drop-shadow-[0_1px_10px_rgba(8,28,84,0.55)]" : ""
+            }`}
+          >
             <Link
               href="/#home"
               className="flex items-center gap-2.5 shrink-0"
