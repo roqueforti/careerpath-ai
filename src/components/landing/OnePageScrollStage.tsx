@@ -32,19 +32,34 @@ const CHAPTER_STOPS = [
 ];
 
 const HERO_CARD_STAGES = [
-  { code: "L1", label: "Explore", roleId: "Eksplorasi Minat", roleEn: "Interest Discovery" },
-  { code: "L2", label: "Plan", roleId: "Perencanaan Jalur", roleEn: "Pathway Planning" },
-  { code: "L3", label: "Develop", roleId: "Data Engineer", roleEn: "Data Engineer" },
-  { code: "L4", label: "Ready", roleId: "Siap Rekrutmen", roleEn: "Industry Ready" },
+  { code: "L1", roleId: "Eksplorasi Minat", roleEn: "Interest Discovery" },
+  { code: "L2", roleId: "Perencanaan Jalur", roleEn: "Pathway Planning" },
+  { code: "L3", roleId: "Data Engineer", roleEn: "Data Engineer" },
+  { code: "L4", roleId: "Siap Rekrutmen", roleEn: "Industry Ready" },
 ];
 
 const RIASEC_BARS = [10, 18, 12, 24, 16, 22, 13, 19, 11];
 
-function HeroShowcaseCard({
-  isIndonesian,
-}: {
-  isIndonesian: boolean;
-}) {
+function TelemetryEyebrow({ label }: { label: string }) {
+  return (
+    <div className="inline-flex items-center gap-3">
+      <div className="flex items-center gap-[3px] h-6" aria-hidden="true">
+        {RIASEC_BARS.map((h, i) => (
+          <span
+            key={i}
+            className="w-[2.5px] rounded-full bg-white/90"
+            style={{ height: `${h}px` }}
+          />
+        ))}
+      </div>
+      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#DBEAFE]">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+function HeroShowcaseCard({ isIndonesian }: { isIndonesian: boolean }) {
   const [stageIdx, setStageIdx] = useState(2);
   const currentStage = HERO_CARD_STAGES[stageIdx] ?? HERO_CARD_STAGES[2];
 
@@ -60,14 +75,8 @@ function HeroShowcaseCard({
           </p>
         </div>
 
-        {/* Crisp static crystalline Holland RIASEC emblem */}
         <div className="relative my-3 flex items-center justify-center w-full">
-          <svg
-            className="h-40 w-40 text-white"
-            viewBox="0 0 180 180"
-            fill="none"
-            aria-hidden="true"
-          >
+          <svg className="h-40 w-40 text-white" viewBox="0 0 180 180" fill="none" aria-hidden="true">
             <polygon
               points="90,14 156,52 156,128 90,166 24,128 24,52"
               stroke="currentColor"
@@ -117,9 +126,7 @@ function HeroShowcaseCard({
                 type="button"
                 onClick={() => setStageIdx(idx)}
                 className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold cursor-pointer transition-colors ${
-                  active
-                    ? "bg-white text-[#081C54]"
-                    : "text-[#DBEAFE]/80 hover:text-white bg-white/10"
+                  active ? "bg-white text-[#081C54]" : "text-[#DBEAFE]/80 hover:text-white bg-white/10"
                 }`}
               >
                 {st.code}
@@ -193,10 +200,9 @@ export function OnePageScrollStage({
     });
   };
 
-  const cobaltWavePct = Math.min(100, Math.max(0, (ch1Local - 0.62) / 0.38) * 100);
-  const orbitRadius = 176;
+  const orbitRadius = 72;
   const orbitCircumference = 2 * Math.PI * orbitRadius;
-  const orbitArc = orbitCircumference * Math.min(1, Math.max(0.08, ch2Local));
+  const orbitArc = orbitCircumference * Math.min(1, Math.max(0.16, ch2Local));
 
   const moduleCards = [
     {
@@ -364,10 +370,13 @@ export function OnePageScrollStage({
     { code: "03", label: t("Skill Passport & Match", "Passport & Match"), at: 0.72 },
   ];
 
+  const activeOrbitNode =
+    ch2Local >= 0.72 ? orbitNodes[2] : ch2Local >= 0.42 ? orbitNodes[1] : orbitNodes[0];
+
   return (
-    <div id="home" className="relative bg-white text-[#0B1220]">
+    <div id="home" className="relative bg-[#081C54] text-white">
       {/* ===================================================================== */}
-      {/* DESKTOP (lg+): TRUE 1-PAGE 100VH PINNED SCROLLYTELLING CANVAS (560vh) */}
+      {/* DESKTOP (lg+): UNIFIED ATMOSPHERIC 1-PAGE SCROLLYTELLING STAGE        */}
       {/* ===================================================================== */}
       <div ref={stageRef} className="hidden lg:block relative h-[560vh]">
         <div id="ch-orbit" className="absolute top-[21%] h-px w-px pointer-events-none" aria-hidden="true" />
@@ -377,7 +386,7 @@ export function OnePageScrollStage({
         <div id="ch-closing" className="absolute top-[94%] h-px w-px pointer-events-none" aria-hidden="true" />
 
         <div className="sticky top-0 h-screen w-full overflow-hidden">
-          {/* CHAPTER 01: Full-Bleed Editorial Hero (Left Rail + Headline + Portrait Cobalt Card) */}
+          {/* CHAPTER 01: Full-Bleed Hero (Studio Conservatory) */}
           <section
             aria-hidden={activeChapter !== 0}
             className={`absolute inset-0 bg-[#081C54] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
@@ -388,26 +397,22 @@ export function OnePageScrollStage({
           >
             <Image
               src="/hero-careerpath-bg.jpg"
-              alt={t(
-                "Pelajar CareerPath di ruang belajar modern",
-                "CareerPath student in modern twilight study lounge"
-              )}
+              alt={t("Pelajar CareerPath di ruang belajar modern", "CareerPath student in modern study studio")}
               fill
               priority
               sizes="100vw"
               className="object-cover object-center select-none"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#081C54]/82 via-[#081C54]/35 to-[#081C54]/42"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#081C54]/84 via-[#081C54]/38 to-[#081C54]/44"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#081C54]/45 via-transparent to-[#081C54]/65"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#081C54]/45 via-transparent to-[#081C54]/68"
               aria-hidden="true"
             />
 
             <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 grid grid-cols-12 gap-8 items-center">
-              {/* Left Vertical Editorial Stat Rail */}
               <div className="hidden xl:flex col-span-2 flex-col justify-center gap-9 text-white/95">
                 <div>
                   <div className="text-2xl font-medium tracking-tight text-white">5</div>
@@ -425,27 +430,13 @@ export function OnePageScrollStage({
                 </div>
               </div>
 
-              {/* Center-Left Display Headline + Pill CTAs */}
               <div
                 className="col-span-7 xl:col-span-6 space-y-6"
                 style={{
                   transform: `translateY(${Math.round(ch1Local * -20)}px)`,
                 }}
               >
-                <div className="inline-flex items-center gap-3">
-                  <div className="flex items-center gap-[3px] h-7" aria-hidden="true">
-                    {RIASEC_BARS.map((h, i) => (
-                      <span
-                        key={i}
-                        className="w-[2.5px] rounded-full bg-white/90"
-                        style={{ height: `${h}px` }}
-                      />
-                    ))}
-                  </div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#DBEAFE]">
-                    RIASEC · O*NET · SKILL PASSPORT
-                  </span>
-                </div>
+                <TelemetryEyebrow label="RIASEC · O*NET · SKILL PASSPORT" />
 
                 <h1 className="text-[3.35rem] xl:text-[4.15rem] font-medium tracking-[-0.03em] leading-[1.03] text-white">
                   <span className="block">{t("Bangun", "Shape your")}</span>
@@ -494,7 +485,6 @@ export function OnePageScrollStage({
                 </p>
               </div>
 
-              {/* Right Vertical Frosted Cobalt Card */}
               <div
                 className="col-span-5 xl:col-span-4 flex justify-end"
                 style={{
@@ -504,128 +494,186 @@ export function OnePageScrollStage({
                 <HeroShowcaseCard isIndonesian={language === "id"} />
               </div>
             </div>
-
-            {cobaltWavePct > 0 && (
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 text-[#0640E5]"
-                style={{ height: `${Math.min(100, cobaltWavePct)}%` }}
-                aria-hidden="true"
-              >
-                <svg
-                  className="w-full h-24 -mt-20 block"
-                  viewBox="0 0 1440 120"
-                  preserveAspectRatio="none"
-                  fill="currentColor"
-                >
-                  <path d="M0,74 C240,18 520,12 780,62 C1040,112 1260,88 1440,26 L1440,120 L0,120 Z" />
-                </svg>
-                <div className="w-full h-full bg-[#0640E5]" />
-              </div>
-            )}
           </section>
 
-          {/* CHAPTER 02: Pinned Royal Cobalt #0640E5 Radial Story Orbit */}
+          {/* CHAPTER 02: Full-Bleed Orbit Misi (Unified Hero 3-Zone Composition) */}
           <section
             aria-hidden={activeChapter !== 1}
-            className={`absolute inset-0 bg-[#0640E5] text-white pt-20 pb-24 flex items-center justify-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#081C54] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
               activeChapter === 1
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
             }`}
           >
-            <div className="relative z-10 max-w-3xl mx-auto px-8 flex flex-col items-center justify-center text-center">
-              <div className="relative flex items-center justify-center">
-                <svg
-                  className="h-[420px] w-[420px] xl:h-[450px] xl:w-[450px] -rotate-90"
-                  viewBox="0 0 400 400"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <circle
-                    cx="200"
-                    cy="200"
-                    r={orbitRadius + 16}
-                    stroke="#FFFFFF"
-                    strokeOpacity="0.08"
-                    strokeWidth="1"
-                    strokeDasharray="4 6"
-                  />
-                  <circle
-                    cx="200"
-                    cy="200"
-                    r={orbitRadius}
-                    stroke="#FFFFFF"
-                    strokeOpacity="0.18"
-                    strokeWidth="1.5"
-                  />
-                  <circle
-                    cx="200"
-                    cy="200"
-                    r={orbitRadius}
-                    stroke="#FFFFFF"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeDasharray={orbitCircumference}
-                    strokeDashoffset={orbitCircumference - orbitArc}
-                    style={{ transition: "stroke-dashoffset 60ms linear" }}
-                  />
-                </svg>
+            <Image
+              src="/stage-mentor-bg.jpg"
+              alt={t("Atrium bimbingan karier malam hari", "Evening career guidance atrium")}
+              fill
+              sizes="100vw"
+              className="object-cover object-center select-none"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#081C54]/92 via-[#0640E5]/52 to-[#081C54]/72"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#081C54]/50 via-transparent to-[#081C54]/75"
+              aria-hidden="true"
+            />
 
-                <div className="absolute inset-0 flex flex-col items-center justify-center px-10 space-y-5">
-                  <p className="text-xl xl:text-[1.45rem] font-medium leading-snug text-white max-w-[21rem] text-balance">
-                    {t(
-                      "Menyatukan asesmen minat, pemetaan O*NET, rencana IDP, dan validasi pembimbing agar kesiapan karier terukur nyata.",
-                      "Connecting interest testing, O*NET mapping, IDP sprints, and advisor review so career readiness becomes measurable."
-                    )}
-                  </p>
-                  <div className="flex flex-wrap items-center justify-center gap-2 max-w-xs">
-                    {orbitNodes.map((node) => {
-                      const lit = ch2Local >= node.at;
-                      return (
-                        <span
-                          key={node.code}
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold border transition-colors ${
-                            lit
-                              ? "bg-white text-[#0640E5] border-white"
-                              : "bg-white/10 text-[#DBEAFE] border-white/25"
-                          }`}
-                        >
-                          <span className="font-mono">{node.code}</span>
-                          <span>{node.label}</span>
+            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 grid grid-cols-12 gap-8 items-center">
+              <div className="hidden xl:flex col-span-2 flex-col justify-center gap-9">
+                {orbitNodes.map((n) => {
+                  const lit = ch2Local >= n.at;
+                  return (
+                    <div key={n.code}>
+                      <div className={`text-xl font-medium tracking-tight ${lit ? "text-white" : "text-white/45"}`}>
+                        {n.code}
+                      </div>
+                      <div className={`text-xs mt-0.5 ${lit ? "text-[#DBEAFE]" : "text-[#DBEAFE]/50"}`}>
+                        {n.label}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="col-span-7 xl:col-span-6 space-y-6">
+                <TelemetryEyebrow label={t("MISI SISTEM · ALUR TERHUBUNG", "SYSTEM MISSION · CONNECTED LOOP")} />
+
+                <h2 className="text-[2.75rem] xl:text-[3.5rem] font-medium tracking-[-0.03em] leading-[1.06] text-white">
+                  <span className="block">{t("Satu benang merah", "One continuous thread")}</span>
+                  <span className="block">{t("dari minat awal", "from early interest")}</span>
+                  <span className="block text-[#DBEAFE]">{t("hingga bukti sah", "to verified proof")}</span>
+                </h2>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {orbitNodes.map((node) => {
+                    const lit = ch2Local >= node.at;
+                    return (
+                      <span
+                        key={node.code}
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium border backdrop-blur-md transition-colors ${
+                          lit
+                            ? "bg-[#EFF6FF] text-[#081C54] border-white font-semibold"
+                            : "bg-white/10 text-[#DBEAFE] border-white/25"
+                        }`}
+                      >
+                        <span className="font-mono text-[11px]">{node.code}</span>
+                        <span>{node.label}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+
+                <p className="text-xs font-medium tracking-wide text-[#DBEAFE]/90 pt-1">
+                  {t("Terukur. Tervalidasi. Terhubung.", "Measured. Validated. Connected.")}
+                </p>
+              </div>
+
+              <div className="col-span-5 xl:col-span-4 flex justify-end">
+                <div className="flex flex-col items-center w-[276px] sm:w-[296px] select-none">
+                  <div className="relative w-full rounded-[24px] bg-[#0640E5]/82 backdrop-blur-xl border border-white/25 px-6 pt-6 pb-5 shadow-[0_24px_64px_rgba(8,28,84,0.48)] flex flex-col items-center justify-between min-h-[344px]">
+                    <div className="text-center space-y-0.5">
+                      <p className="text-[17px] font-medium leading-snug text-white">
+                        {t("Lingkar kesiapan.", "Readiness loop.")}
+                      </p>
+                      <p className="text-[17px] font-medium leading-snug text-[#DBEAFE]">
+                        {t("Bukti berkelanjutan", "Cumulative evidence")}
+                      </p>
+                    </div>
+
+                    <div className="relative my-3 flex items-center justify-center w-full">
+                      <svg className="h-44 w-44 -rotate-90" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                        <circle
+                          cx="90"
+                          cy="90"
+                          r={orbitRadius}
+                          stroke="#FFFFFF"
+                          strokeOpacity="0.2"
+                          strokeWidth="2"
+                        />
+                        <circle
+                          cx="90"
+                          cy="90"
+                          r={orbitRadius - 18}
+                          stroke="#DBEAFE"
+                          strokeOpacity="0.22"
+                          strokeWidth="1"
+                          strokeDasharray="4 4"
+                        />
+                        <circle
+                          cx="90"
+                          cy="90"
+                          r={orbitRadius}
+                          stroke="#FFFFFF"
+                          strokeWidth="3.5"
+                          strokeLinecap="round"
+                          strokeDasharray={orbitCircumference}
+                          strokeDashoffset={orbitCircumference - orbitArc}
+                          style={{ transition: "stroke-dashoffset 80ms linear" }}
+                        />
+                      </svg>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center">
+                        <span className="font-mono text-2xl font-semibold text-white">
+                          {activeOrbitNode.code}
                         </span>
-                      );
-                    })}
+                        <span className="text-[11px] text-[#DBEAFE] mt-0.5">
+                          {activeOrbitNode.label}
+                        </span>
+                      </div>
+                      <span className="absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-[#081C54] border border-white/25 px-3 py-1 text-[11px] font-semibold text-white shadow-lg">
+                        {Math.round(ch2Local * 100)}% Sync
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-center gap-2 text-[11px] text-[#DBEAFE]">
+                      <span>ASSESS → MAP → DEVELOP → MATCH</span>
+                    </div>
                   </div>
+                  <p className="mt-3 text-xs font-medium text-white/90 text-center">
+                    {t("Sinkronisasi data lintas modul", "Live cross-module sync")}
+                  </p>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* CHAPTER 03: Snapped 3-Card Showcase Grid for All 5 Modules (Zero Edge Clipping) */}
+          {/* CHAPTER 03: Full-Bleed Workbench + Snapped Frosted Glass 5-Module Showcase */}
           <section
             aria-hidden={activeChapter !== 2}
-            className={`absolute inset-0 bg-white pt-20 pb-24 flex items-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#081C54] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
               activeChapter === 2
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
             }`}
           >
-            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 space-y-7">
+            <Image
+              src="/stage-workbench-bg.jpg"
+              alt={t("Meja kerja studio malam CareerPath", "Evening architectural career studio")}
+              fill
+              sizes="100vw"
+              className="object-cover object-center select-none"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#081C54]/92 via-[#081C54]/76 to-[#081C54]/84"
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 space-y-6">
               <div className="flex items-end justify-between gap-4">
-                <div className="space-y-1.5 max-w-xl">
-                  <h2 className="text-3xl xl:text-4xl font-semibold text-[#0B1220] tracking-tight">
-                    {t("Bimbingan terstruktur. Akses lebih merata.", "Quality guidance. Greater access.")}
+                <div className="space-y-3 max-w-xl">
+                  <TelemetryEyebrow label="ARSITEKTUR PIPELINE · 01 → 05" />
+                  <h2 className="text-3xl xl:text-[2.65rem] font-medium text-white tracking-[-0.025em] leading-[1.08]">
+                    {t("Bimbingan terstruktur.", "Quality guidance.")}
+                    <span className="block text-[#DBEAFE]">
+                      {t("Akses lebih merata.", "Greater access.")}
+                    </span>
                   </h2>
-                  <p className="text-sm text-[#334155]">
-                    {t(
-                      "Lima modul berurutan yang mengalirkan rekaman bukti dari satu tahap ke tahap berikutnya.",
-                      "Five connected modules carrying verified records from stage to stage."
-                    )}
-                  </p>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-mono text-xs text-[#475569] mr-1">
+                  <span className="font-mono text-xs text-[#DBEAFE] mr-1">
                     0{activeModulePage + 1} / 03
                   </span>
                   <button
@@ -638,7 +686,7 @@ export function OnePageScrollStage({
                     }
                     disabled={activeModulePage === 0}
                     aria-label={t("Geser ke modul sebelumnya", "Previous modules")}
-                    className="h-9 w-9 rounded-[8px] border border-[#CBD5E1] bg-white hover:bg-[#F4F6FB] flex items-center justify-center text-[#0B1220] disabled:opacity-40 cursor-pointer"
+                    className="h-10 w-10 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center text-white disabled:opacity-35 cursor-pointer transition-colors"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -652,13 +700,13 @@ export function OnePageScrollStage({
                     }
                     disabled={activeModulePage >= 2}
                     aria-label={t("Geser ke modul berikutnya", "Next modules")}
-                    className="h-9 w-9 rounded-[8px] border border-[#CBD5E1] bg-white hover:bg-[#F4F6FB] flex items-center justify-center text-[#0B1220] disabled:opacity-40 cursor-pointer"
+                    className="h-10 w-10 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center text-white disabled:opacity-35 cursor-pointer transition-colors"
                   >
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                   <Link
                     href={guardProtectedHref("/assessments", isAuthenticated)}
-                    className="ml-1 h-9 px-4 rounded-[8px] bg-[#0640E5] hover:bg-[#0535C2] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                    className="ml-1 h-10 px-5 rounded-full bg-[#EFF6FF] hover:bg-white text-[#081C54] text-xs font-semibold inline-flex items-center gap-1.5 shadow-md transition-colors"
                   >
                     {!isAuthenticated && <Lock className="h-3 w-3" aria-hidden="true" />}
                     <span>{t("Jelajahi modul", "Explore modules")}</span>
@@ -673,211 +721,273 @@ export function OnePageScrollStage({
                     transform: `translateX(calc(-${activeModulePage} * ((100% + 20px) / 3)))`,
                   }}
                 >
-                  {moduleCards.map((card, i) => (
-                    <Link
-                      key={card.step}
-                      href={guardProtectedHref(card.href, isAuthenticated)}
-                      className="w-[calc((100%-40px)/3)] shrink-0 group rounded-xl border border-[#E2E8F0] bg-[#F4F6FB] hover:bg-white hover:border-[#0640E5] p-6 flex flex-col justify-between gap-6 transition-colors"
-                    >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`rounded-[6px] px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
-                              i === activeModulePage
-                                ? "bg-[#0640E5] text-white"
-                                : "bg-white text-[#1E40AF] border border-[#BFDBFE]"
-                            }`}
-                          >
-                            {card.step}
-                          </span>
-                          <span className="font-mono text-[11px] text-[#475569]">{card.metric}</span>
+                  {moduleCards.map((card, i) => {
+                    const highlighted = i === activeModulePage;
+                    return (
+                      <Link
+                        key={card.step}
+                        href={guardProtectedHref(card.href, isAuthenticated)}
+                        className={`w-[calc((100%-40px)/3)] shrink-0 group rounded-[22px] backdrop-blur-xl border p-6 flex flex-col justify-between gap-5 transition-colors ${
+                          highlighted
+                            ? "bg-[#0640E5]/82 border-white/30 shadow-[0_18px_45px_rgba(8,28,84,0.45)]"
+                            : "bg-[#081C54]/68 hover:bg-[#0640E5]/70 border-white/20"
+                        }`}
+                      >
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`rounded-full px-3 py-0.5 font-mono text-[11px] font-semibold ${
+                                highlighted
+                                  ? "bg-[#EFF6FF] text-[#081C54]"
+                                  : "bg-white/12 text-white border border-white/20"
+                              }`}
+                            >
+                              {card.step}
+                            </span>
+                            <span className="font-mono text-[11px] text-[#DBEAFE]">{card.metric}</span>
+                          </div>
+                          <h3 className="text-base font-semibold text-white">{card.title}</h3>
+                          <p className="text-xs text-[#DBEAFE]/90 leading-relaxed">{card.desc}</p>
                         </div>
-                        <h3 className="text-base font-semibold text-[#0B1220] group-hover:text-[#0640E5]">
-                          {card.title}
-                        </h3>
-                        <p className="text-xs text-[#334155] leading-relaxed">{card.desc}</p>
-                      </div>
-                      <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-semibold text-[#0640E5]">
-                        <span>{t("Buka modul", "Open workspace")}</span>
-                        <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                      </div>
-                    </Link>
-                  ))}
+                        <div className="pt-3 border-t border-white/15 flex items-center justify-between text-xs font-semibold text-white">
+                          <span>{t("Buka modul", "Open workspace")}</span>
+                          <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                        </div>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="grid grid-cols-4 divide-x divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#F4F6FB] py-4">
+              <div className="grid grid-cols-4 divide-x divide-white/15 rounded-[20px] border border-white/18 bg-[#081C54]/65 backdrop-blur-xl py-4">
                 <div className="px-6">
-                  <div className="text-2xl font-semibold text-[#0B1220] tabular-nums">
+                  <div className="text-2xl font-medium text-white tabular-nums">
                     {stats.occupationsCount.toLocaleString("id-ID")}+
                   </div>
-                  <div className="text-xs text-[#475569] mt-0.5">{t("Okupasi O*NET & KBJI", "O*NET & KBJI roles")}</div>
+                  <div className="text-xs text-[#DBEAFE]/80 mt-0.5">{t("Okupasi O*NET & KBJI", "O*NET & KBJI roles")}</div>
                 </div>
                 <div className="px-6">
-                  <div className="text-2xl font-semibold text-[#0640E5] tabular-nums">
+                  <div className="text-2xl font-medium text-[#EFF6FF] tabular-nums">
                     {stats.competenciesCount.toLocaleString("id-ID")}+
                   </div>
-                  <div className="text-xs text-[#475569] mt-0.5">{t("Unit kompetensi baku", "Competency standards")}</div>
+                  <div className="text-xs text-[#DBEAFE]/80 mt-0.5">{t("Unit kompetensi baku", "Competency standards")}</div>
                 </div>
                 <div className="px-6">
-                  <div className="text-2xl font-semibold text-[#081C54] tabular-nums">
+                  <div className="text-2xl font-medium text-white tabular-nums">
                     {stats.assessmentsCount.toLocaleString("id-ID")}+
                   </div>
-                  <div className="text-xs text-[#475569] mt-0.5">{t("Instrumen asesmen aktif", "Assessment instruments")}</div>
+                  <div className="text-xs text-[#DBEAFE]/80 mt-0.5">{t("Instrumen asesmen aktif", "Assessment instruments")}</div>
                 </div>
                 <div className="px-6">
-                  <div className="text-2xl font-semibold text-[#047857] tabular-nums">
+                  <div className="text-2xl font-medium text-[#93C5FD] tabular-nums">
                     {stats.opportunitiesCount.toLocaleString("id-ID")}+
                   </div>
-                  <div className="text-xs text-[#475569] mt-0.5">{t("Peluang industri & beasiswa", "Active opportunities")}</div>
+                  <div className="text-xs text-[#DBEAFE]/80 mt-0.5">{t("Peluang industri & beasiswa", "Active opportunities")}</div>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* CHAPTER 04: Rotating Dial Wheel L1-L4 + Expandable Occupations Preview */}
+          {/* CHAPTER 04: Dial L1-L4 (Hero 3-Zone Split + Portrait Frosted Cobalt Dial Card) */}
           <section
             aria-hidden={activeChapter !== 3}
-            className={`absolute inset-0 bg-[#F4F6FB] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#081C54] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
               activeChapter === 3
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
             }`}
           >
-            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 space-y-6">
-              <div className="flex items-end justify-between gap-4 border-b border-[#E2E8F0] pb-4">
-                <div>
-                  <h2 className="text-2xl xl:text-3xl font-semibold text-[#0B1220] tracking-tight">
-                    {t("Dial Kematangan L1-L4 & Okupasi Terstandar", "L1-L4 Maturity Dial & Standardized Occupations")}
-                  </h2>
-                  <p className="text-xs text-[#475569] mt-1 font-mono">
-                    Score = (Assess × 20) + (Target × 20) + (IDP% × 0.3) + Evidence
-                  </p>
+            <Image
+              src="/stage-workbench-bg.jpg"
+              alt={t("Ruang evaluasi kesiapan karier", "Career maturity evaluation space")}
+              fill
+              sizes="100vw"
+              className="object-cover object-right select-none"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#081C54]/92 via-[#081C54]/80 to-[#081C54]/65"
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 grid grid-cols-12 gap-8 items-center">
+              {/* Left Stage Selector Rail */}
+              <div className="col-span-3 space-y-1.5">
+                {dialStages.map((st, idx) => {
+                  const active = idx === activeDialIndex;
+                  return (
+                    <button
+                      key={st.step}
+                      type="button"
+                      onClick={() => setManualDialIdx({ idx, anchor: ch4Local })}
+                      className={`w-full text-left px-4 py-2.5 rounded-xl flex items-center justify-between gap-2 cursor-pointer border text-xs transition-colors ${
+                        active
+                          ? "bg-[#0640E5]/85 border-white/30 text-white font-semibold backdrop-blur-md shadow-md"
+                          : "bg-white/5 border-transparent text-[#DBEAFE]/80 hover:bg-white/10 hover:text-white"
+                      }`}
+                    >
+                      <span>
+                        <span className="font-mono mr-2 text-[#93C5FD]">{st.step}</span>
+                        {st.code}
+                      </span>
+                      <span className="font-mono text-[10px] opacity-85">{st.label}</span>
+                    </button>
+                  );
+                })}
+                <div className="pt-2">
+                  <Link
+                    href={guardProtectedHref("/career-map", isAuthenticated)}
+                    className="w-full h-10 px-4 rounded-full bg-[#EFF6FF] hover:bg-white text-[#081C54] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    {!isAuthenticated && <Lock className="h-3 w-3" aria-hidden="true" />}
+                    <span>{t("Buka peta okupasi", "Browse career map")}</span>
+                  </Link>
                 </div>
-                <Link
-                  href={guardProtectedHref("/career-map", isAuthenticated)}
-                  className="h-9 px-4 rounded-[8px] bg-[#0640E5] hover:bg-[#0535C2] text-white text-xs font-semibold inline-flex items-center gap-1.5"
-                >
-                  {!isAuthenticated && <Lock className="h-3 w-3" aria-hidden="true" />}
-                  <span>{t("Buka peta okupasi", "Browse career map")}</span>
-                </Link>
               </div>
 
-              <div className="grid grid-cols-12 gap-6 items-center">
-                <div className="col-span-3 space-y-1">
-                  {dialStages.map((st, idx) => {
-                    const active = idx === activeDialIndex;
-                    return (
-                      <button
-                        key={st.step}
-                        type="button"
-                        onClick={() => setManualDialIdx({ idx, anchor: ch4Local })}
-                        className={`w-full text-left px-3.5 py-2.5 rounded-[8px] flex items-center justify-between gap-2 cursor-pointer border-l-[3px] text-xs ${
-                          active
-                            ? "bg-white border-l-[#0640E5] text-[#0640E5] font-semibold shadow-2xs"
-                            : "border-l-transparent text-[#475569] hover:bg-white/70 hover:text-[#0B1220]"
-                        }`}
-                      >
-                        <span>
-                          <span className="font-mono mr-2 text-[#1E40AF]">{st.step}</span>
-                          {st.code}
-                        </span>
-                        <span className="font-mono text-[10px] text-[#475569]">{st.label}</span>
-                      </button>
-                    );
-                  })}
+              {/* Center Detail Dossier + Featured Occupations */}
+              <div className="col-span-5 space-y-4">
+                <div className="space-y-2">
+                  <TelemetryEyebrow label="SCORE = (ASSESS×20)+(TARGET×20)+(IDP%×0.3)+PROOF" />
+                  <h2 className="text-2xl xl:text-3xl font-medium text-white tracking-[-0.025em] leading-tight">
+                    {t("Dial Kematangan L1–L4 terstandar", "Standardized L1–L4 Maturity Dial")}
+                  </h2>
                 </div>
 
-                <div className="col-span-4 flex justify-center">
-                  <RotatingDialReticle
-                    progress={useManualDial ? manualDialIdx.idx / 4 : ch4Local}
-                    activeIndex={activeDialIndex}
-                    centerValue={activeDial.value}
-                    centerLabel={activeDial.code}
-                  />
-                </div>
-
-                <div className="col-span-5 space-y-3">
-                  <div
-                    key={activeDial.step}
-                    className="animate-stageSwitch rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-2.5"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-[#0640E5]">
-                        {activeDial.step} · {activeDial.code}
-                      </span>
-                      <span className="rounded-[6px] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 text-[11px] font-semibold text-[#1E40AF]">
-                        {activeDial.gate}
-                      </span>
-                    </div>
-                    <h3 className="text-base font-semibold text-[#0B1220]">{activeDial.title}</h3>
-                    <p className="text-xs text-[#334155] leading-relaxed">{activeDial.desc}</p>
+                <div
+                  key={activeDial.step}
+                  className="animate-stageSwitch rounded-[22px] border border-white/20 bg-white/10 backdrop-blur-xl p-5 space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-semibold text-[#93C5FD]">
+                      {activeDial.step} · {activeDial.code}
+                    </span>
+                    <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#081C54]">
+                      {activeDial.gate}
+                    </span>
                   </div>
+                  <h3 className="text-base font-semibold text-white">{activeDial.title}</h3>
+                  <p className="text-xs text-[#DBEAFE]/90 leading-relaxed">{activeDial.desc}</p>
+                </div>
 
-                  {featuredOccupations.length > 0 && (
-                    <div className="rounded-xl border border-[#E2E8F0] bg-white divide-y divide-[#E2E8F0] overflow-hidden">
-                      {featuredOccupations.slice(0, 3).map((occ) => {
-                        const open = expandedOccSlug === occ.slug;
-                        return (
-                          <div key={occ.id}>
-                            <button
-                              type="button"
-                              onClick={() => setExpandedOccSlug(open ? null : occ.slug)}
-                              className="w-full px-4 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-[#EFF6FF]/60 cursor-pointer"
-                            >
-                              <div className="min-w-0">
-                                <span className="font-mono text-[10px] text-[#0640E5] mr-2">
-                                  {occ.onetCode || occ.category}
-                                </span>
-                                <span className="text-xs font-semibold text-[#0B1220]">{occ.title}</span>
-                              </div>
-                              {open ? (
-                                <Minus className="h-3.5 w-3.5 text-[#0640E5] shrink-0" />
-                              ) : (
-                                <Plus className="h-3.5 w-3.5 text-[#475569] shrink-0" />
-                              )}
-                            </button>
-                            {open && (
-                              <div className="px-4 pb-3 pt-1 bg-[#EFF6FF]/40 flex items-center justify-between gap-3">
-                                <span className="text-[11px] text-[#334155] line-clamp-1">{occ.description}</span>
-                                <Link
-                                  href={guardProtectedHref(`/career-map/${occ.slug}`, isAuthenticated)}
-                                  className="shrink-0 text-[11px] font-semibold text-[#0640E5] hover:underline"
-                                >
-                                  {t("Detail", "Inspect")}
-                                </Link>
-                              </div>
+                {featuredOccupations.length > 0 && (
+                  <div className="rounded-[20px] border border-white/18 bg-[#081C54]/72 backdrop-blur-xl divide-y divide-white/12 overflow-hidden">
+                    {featuredOccupations.slice(0, 3).map((occ) => {
+                      const open = expandedOccSlug === occ.slug;
+                      return (
+                        <div key={occ.id}>
+                          <button
+                            type="button"
+                            onClick={() => setExpandedOccSlug(open ? null : occ.slug)}
+                            className="w-full px-4 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-white/8 cursor-pointer"
+                          >
+                            <div className="min-w-0">
+                              <span className="font-mono text-[10px] text-[#93C5FD] mr-2">
+                                {occ.onetCode || occ.category}
+                              </span>
+                              <span className="text-xs font-semibold text-white">{occ.title}</span>
+                            </div>
+                            {open ? (
+                              <Minus className="h-3.5 w-3.5 text-[#EFF6FF] shrink-0" />
+                            ) : (
+                              <Plus className="h-3.5 w-3.5 text-[#DBEAFE] shrink-0" />
                             )}
-                          </div>
-                        );
-                      })}
+                          </button>
+                          {open && (
+                            <div className="px-4 pb-3 pt-1 bg-white/5 flex items-center justify-between gap-3">
+                              <span className="text-[11px] text-[#DBEAFE]/90 line-clamp-1">{occ.description}</span>
+                              <Link
+                                href={guardProtectedHref(`/career-map/${occ.slug}`, isAuthenticated)}
+                                className="shrink-0 text-[11px] font-semibold text-[#EFF6FF] hover:underline"
+                              >
+                                {t("Detail", "Inspect")}
+                              </Link>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Right Floating Frosted Cobalt Dial Showcase Card */}
+              <div className="col-span-4 flex justify-end">
+                <div className="flex flex-col items-center w-[276px] sm:w-[296px] select-none">
+                  <div className="relative w-full rounded-[24px] bg-[#0640E5]/82 backdrop-blur-xl border border-white/25 px-5 pt-5 pb-5 shadow-[0_24px_64px_rgba(8,28,84,0.48)] flex flex-col items-center justify-between min-h-[344px]">
+                    <div className="text-center space-y-0.5">
+                      <p className="text-[17px] font-medium leading-snug text-white">
+                        {t("Kematangan L1–L4.", "L1–L4 Maturity.")}
+                      </p>
+                      <p className="text-[17px] font-medium leading-snug text-[#DBEAFE]">
+                        {t("Berbasis bukti", "Evidence verified")}
+                      </p>
                     </div>
-                  )}
+
+                    <div className="relative my-1 flex items-center justify-center w-full">
+                      <RotatingDialReticle
+                        variant="cobalt"
+                        progress={useManualDial ? manualDialIdx.idx / 4 : ch4Local}
+                        activeIndex={activeDialIndex}
+                        centerValue={activeDial.value}
+                        centerLabel={activeDial.code}
+                      />
+                    </div>
+                  </div>
+                  <p className="mt-3 text-xs font-medium text-white/90 text-center">
+                    {t("Skoring deterministik tanpa simulasi", "Deterministic real-record scoring")}
+                  </p>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* CHAPTER 05: Two-Tone Split Ecosystem + Interactive FAQ */}
+          {/* CHAPTER 05: Full-Bleed Mentor Atrium + Translucent Split Cards + FAQ */}
           <section
             aria-hidden={activeChapter !== 4}
-            className={`absolute inset-0 bg-white pt-20 pb-24 flex items-center transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-[#081C54] pt-20 pb-24 flex items-center transition-opacity duration-300 ${
               activeChapter === 4
                 ? "opacity-100 pointer-events-auto z-10"
                 : "opacity-0 pointer-events-none z-0"
             }`}
           >
-            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 space-y-6">
-              <div className="grid grid-cols-2 rounded-2xl overflow-hidden border border-[#E2E8F0]">
-                <div className="bg-[#F4F6FB] p-7 flex flex-col justify-between gap-5 border-r border-[#E2E8F0]">
+            <Image
+              src="/stage-mentor-bg.jpg"
+              alt={t("Ekosistem mentoring dosen dan guru BK", "Academic mentoring and advising space")}
+              fill
+              sizes="100vw"
+              className="object-cover object-center select-none"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#081C54]/92 via-[#081C54]/74 to-[#081C54]/84"
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 space-y-5">
+              <div className="flex items-end justify-between gap-4">
+                <div className="space-y-2">
+                  <TelemetryEyebrow label="EKOSISTEM KOLABORATIF · RBAC TERKENDALI" />
+                  <h2 className="text-3xl font-medium text-white tracking-[-0.025em]">
+                    {t("Satu ruang aman untuk pelajar & pembimbing", "One guarded workspace for learners & advisors")}
+                  </h2>
+                </div>
+                <p className="hidden xl:block text-xs text-[#DBEAFE] max-w-xs text-right">
+                  {t(
+                    "Semua akses mentoring dan artefak dibatasi kepemilikan akun serta peran RBAC.",
+                    "Every artifact and mentoring record stays strictly scoped by owner & advisor RBAC."
+                  )}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-5">
+                <div className="rounded-[24px] bg-white/10 backdrop-blur-xl border border-white/22 p-6 flex flex-col justify-between gap-5">
                   <div className="space-y-2">
-                    <span className="inline-flex rounded-[6px] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1E40AF]">
+                    <span className="inline-flex rounded-full bg-white/15 border border-white/25 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#EFF6FF]">
                       {t("Siswa & Mahasiswa", "Learners")}
                     </span>
-                    <h2 className="text-2xl font-semibold text-[#0B1220]">
+                    <h3 className="text-2xl font-medium text-white">
                       {t("AI Career Mentor & IDP", "AI Career Mentor & IDP")}
-                    </h2>
-                    <p className="text-xs text-[#334155] leading-relaxed max-w-md">
+                    </h3>
+                    <p className="text-xs text-[#DBEAFE] leading-relaxed max-w-md">
                       {t(
                         "Latihan wawancara, ulasan CV terarah, dan penyusunan rencana aksi mingguan berbasis hasil asesmen RIASEC Anda.",
                         "Interview practice, targeted CV feedback, and weekly action plans grounded in your RIASEC scores."
@@ -887,28 +997,28 @@ export function OnePageScrollStage({
                   <div className="flex items-center gap-3">
                     <Link
                       href={guardProtectedHref("/ai-mentor", isAuthenticated)}
-                      className="h-9 px-4 rounded-[8px] bg-[#0640E5] hover:bg-[#0535C2] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                      className="h-10 px-5 rounded-full bg-[#EFF6FF] hover:bg-white text-[#081C54] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                     >
                       {!isAuthenticated && <Lock className="h-3 w-3" aria-hidden="true" />}
                       <span>{t("Buka AI Mentor", "Open AI Mentor")}</span>
                     </Link>
                     <Link
                       href={guardProtectedHref("/development-plans", isAuthenticated)}
-                      className="text-xs font-semibold text-[#0640E5] hover:underline"
+                      className="text-xs font-semibold text-white/90 hover:text-white hover:underline"
                     >
                       {t("Kelola IDP", "Manage IDP")}
                     </Link>
                   </div>
                 </div>
 
-                <div className="bg-[#081C54] p-7 text-white flex flex-col justify-between gap-5">
+                <div className="rounded-[24px] bg-[#0640E5]/80 backdrop-blur-xl border border-white/25 p-6 text-white flex flex-col justify-between gap-5 shadow-[0_20px_56px_rgba(8,28,84,0.45)]">
                   <div className="space-y-2">
-                    <span className="inline-flex rounded-[6px] bg-white/15 border border-white/25 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#DBEAFE]">
+                    <span className="inline-flex rounded-full bg-[#081C54]/70 border border-white/25 px-3 py-0.5 font-mono text-[11px] font-semibold text-white">
                       RBAC Guarded
                     </span>
-                    <h2 className="text-2xl font-semibold text-white">
+                    <h3 className="text-2xl font-medium text-white">
                       {t("Untuk Pembimbing & Institusi", "For Advisors & Institutions")}
-                    </h2>
+                    </h3>
                     <p className="text-xs text-[#DBEAFE] leading-relaxed max-w-md">
                       {t(
                         "Validasi artefak Skill Passport, bimbingan asinkron guru BK/dosen, dan analitik sebaran kesiapan lintas angkatan.",
@@ -919,14 +1029,14 @@ export function OnePageScrollStage({
                   <div className="flex items-center gap-3">
                     <Link
                       href={guardProtectedHref("/mentoring", isAuthenticated)}
-                      className="h-9 px-4 rounded-[8px] bg-white hover:bg-[#EFF6FF] text-[#081C54] text-xs font-semibold inline-flex items-center gap-1.5"
+                      className="h-10 px-5 rounded-full bg-white hover:bg-[#EFF6FF] text-[#081C54] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                     >
                       {!isAuthenticated && <Lock className="h-3 w-3 text-[#0640E5]" aria-hidden="true" />}
                       <span>{t("Portal Mentoring", "Mentoring Portal")}</span>
                     </Link>
                     <Link
                       href={guardProtectedHref("/institution", isAuthenticated)}
-                      className="text-xs font-semibold text-[#DBEAFE] hover:underline"
+                      className="text-xs font-semibold text-[#DBEAFE] hover:text-white hover:underline"
                     >
                       {t("Analitik institusi", "Institution analytics")}
                     </Link>
@@ -934,7 +1044,7 @@ export function OnePageScrollStage({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#E2E8F0] bg-white divide-y divide-[#E2E8F0] overflow-hidden">
+              <div className="rounded-[20px] border border-white/18 bg-[#081C54]/74 backdrop-blur-xl divide-y divide-white/12 overflow-hidden">
                 {faqs.map((item, idx) => {
                   const open = openFaqIdx === idx;
                   return (
@@ -943,21 +1053,21 @@ export function OnePageScrollStage({
                         type="button"
                         onClick={() => setOpenFaqIdx(open ? null : idx)}
                         aria-expanded={open}
-                        className="w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left hover:bg-[#F4F6FB] cursor-pointer"
+                        className="w-full px-5 py-3 flex items-center justify-between gap-4 text-left hover:bg-white/6 cursor-pointer"
                       >
-                        <span className="text-xs sm:text-sm font-semibold text-[#0B1220]">{item.q}</span>
+                        <span className="text-xs sm:text-sm font-medium text-white">{item.q}</span>
                         <span
-                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] border ${
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
                             open
-                              ? "bg-[#0640E5] border-[#0640E5] text-white"
-                              : "bg-white border-[#CBD5E1] text-[#0B1220]"
+                              ? "bg-[#EFF6FF] border-white text-[#081C54]"
+                              : "bg-white/10 border-white/25 text-white"
                           }`}
                         >
                           {open ? <Minus className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
                         </span>
                       </button>
                       {open && (
-                        <div className="px-5 pb-3.5 text-xs text-[#334155] leading-relaxed">
+                        <div className="px-5 pb-3.5 text-xs text-[#DBEAFE]/90 leading-relaxed">
                           {item.a}
                         </div>
                       )}
@@ -968,7 +1078,7 @@ export function OnePageScrollStage({
             </div>
           </section>
 
-          {/* CHAPTER 06: Closing Horizon + Full Footer + Giant Wordmark */}
+          {/* CHAPTER 06: Closing Atmospheric Horizon + Full Footer + Giant Wordmark */}
           <section
             aria-hidden={activeChapter !== 5}
             className={`absolute inset-0 bg-[#081C54] text-white pt-20 pb-24 flex flex-col justify-between transition-opacity duration-300 ${
@@ -977,16 +1087,29 @@ export function OnePageScrollStage({
                 : "opacity-0 pointer-events-none z-0"
             }`}
           >
-            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 my-auto space-y-9">
-              <div className="grid grid-cols-12 gap-8 items-start border-b border-[#0640E5] pb-9">
+            <Image
+              src="/hero-careerpath-bg.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-bottom opacity-25 select-none"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081C54] via-[#081C54]/85 to-[#081C54]/92"
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 max-w-[1320px] mx-auto w-full px-8 my-auto space-y-8">
+              <div className="grid grid-cols-12 gap-8 items-start border-b border-white/15 pb-9">
                 <div className="col-span-5 space-y-4">
                   <div className="inline-flex items-center gap-2.5">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0640E5] text-white">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0640E5] border border-white/20 text-white">
                       <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                     </div>
                     <span className="text-base font-semibold text-white">CareerPath</span>
                   </div>
-                  <h2 className="text-3xl font-semibold tracking-tight text-white leading-tight">
+                  <h2 className="text-3xl xl:text-4xl font-medium tracking-[-0.025em] text-white leading-[1.08]">
                     {t(
                       "Mulai susun portofolio karier terukur hari ini",
                       "Start building a verifiable career dossier today"
@@ -1001,14 +1124,14 @@ export function OnePageScrollStage({
                   <div className="flex items-center gap-3 pt-1">
                     <Link
                       href={isAuthenticated ? "/dashboard" : "/register"}
-                      className="h-10 px-5 rounded-[8px] bg-[#0640E5] hover:bg-[#1D4ED8] text-white text-xs font-semibold inline-flex items-center"
+                      className="h-11 px-6 rounded-full bg-[#EFF6FF] hover:bg-white text-[#081C54] text-xs font-semibold inline-flex items-center transition-colors"
                     >
                       {isAuthenticated
                         ? t("Lanjut ke dashboard", "Go to dashboard")
                         : t("Daftar gratis", "Register free")}
                     </Link>
                     {!isAuthenticated && (
-                      <Link href="/login" className="text-xs font-semibold text-[#DBEAFE] hover:underline">
+                      <Link href="/login" className="text-xs font-medium text-[#DBEAFE] hover:text-white hover:underline">
                         {t("Masuk akun", "Sign in")}
                       </Link>
                     )}
@@ -1017,7 +1140,7 @@ export function OnePageScrollStage({
 
                 <div className="col-span-3 space-y-2.5">
                   <h3 className="text-xs font-semibold text-white">{t("5 Modul Inti", "5 Core Modules")}</h3>
-                  <ul className="space-y-2 text-xs text-[#DBEAFE]">
+                  <ul className="space-y-2 text-xs text-[#DBEAFE]/90">
                     <li><Link href="/assessments" className="hover:text-white">01 ASSESS</Link></li>
                     <li><Link href="/career-map" className="hover:text-white">02 MAP</Link></li>
                     <li><Link href="/development-plans" className="hover:text-white">03 DEVELOP</Link></li>
@@ -1028,7 +1151,7 @@ export function OnePageScrollStage({
 
                 <div className="col-span-4 space-y-2.5">
                   <h3 className="text-xs font-semibold text-white">{t("Tata Kelola & Legal", "Governance & Legal")}</h3>
-                  <ul className="space-y-2 text-xs text-[#DBEAFE]">
+                  <ul className="space-y-2 text-xs text-[#DBEAFE]/90">
                     <li><Link href="/architecture" className="hover:text-white">{t("Arsitektur sistem", "System architecture")}</Link></li>
                     <li><Link href="/privacy" className="hover:text-white">{t("Kebijakan privasi", "Privacy policy")}</Link></li>
                     <li><Link href="/terms" className="hover:text-white">{t("Syarat dan ketentuan", "Terms and conditions")}</Link></li>
@@ -1038,16 +1161,16 @@ export function OnePageScrollStage({
               </div>
 
               <div className="overflow-hidden select-none" aria-hidden="true">
-                <div className="text-[8.5vw] font-semibold tracking-[-0.04em] leading-[0.86] text-[#93C5FD]/15">
+                <div className="text-[8.5vw] font-semibold tracking-[-0.04em] leading-[0.86] text-white/10">
                   CAREERPATH
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Bottom Interactive Chapter Dock + Scroll Progress Rail */}
+          {/* Bottom Interactive Frosted Chapter Dock */}
           <div className="pointer-events-auto absolute bottom-3.5 inset-x-0 z-30 flex justify-center px-4">
-            <div className="rounded-xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] shadow-[0_8px_24px_rgba(8,28,84,0.12)] px-2.5 py-1.5 flex items-center gap-1">
+            <div className="rounded-full bg-[#081C54]/78 backdrop-blur-xl border border-white/20 shadow-[0_12px_36px_rgba(8,28,84,0.45)] px-2.5 py-1.5 flex items-center gap-1">
               {CHAPTER_STOPS.map((stop, idx) => {
                 const active = activeChapter === idx;
                 return (
@@ -1055,22 +1178,22 @@ export function OnePageScrollStage({
                     key={stop.id}
                     type="button"
                     onClick={() => scrollToChapter(stop.target)}
-                    className={`px-2.5 py-1 rounded-[7px] text-[11px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    className={`px-3 py-1 rounded-full text-[11px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                       active
-                        ? "bg-[#0640E5] text-white"
-                        : "text-[#475569] hover:text-[#0B1220] hover:bg-[#F4F6FB]"
+                        ? "bg-[#EFF6FF] text-[#081C54] font-semibold"
+                        : "text-white/80 hover:text-white hover:bg-white/10"
                     }`}
                   >
-                    <span className={`font-mono text-[10px] ${active ? "text-[#DBEAFE]" : "text-[#475569]"}`}>
+                    <span className={`font-mono text-[10px] ${active ? "text-[#0640E5]" : "text-[#93C5FD]"}`}>
                       {stop.code}
                     </span>
                     <span>{t(stop.labelId, stop.labelEn)}</span>
                   </button>
                 );
               })}
-              <div className="ml-2 h-1.5 w-16 rounded-full bg-[#EAEEF6] overflow-hidden">
+              <div className="ml-2 h-1.5 w-16 rounded-full bg-white/15 overflow-hidden">
                 <div
-                  className="h-full bg-[#0640E5] rounded-full"
+                  className="h-full bg-[#EFF6FF] rounded-full"
                   style={{ width: `${Math.round(progress * 100)}%` }}
                 />
               </div>
@@ -1080,10 +1203,10 @@ export function OnePageScrollStage({
       </div>
 
       {/* ===================================================================== */}
-      {/* MOBILE (< lg): CLEAN VERTICAL FLOW MATCHING EDITORIAL HERO + STAGES  */}
+      {/* MOBILE (< lg): UNIFIED ATMOSPHERIC DARK-SAPPHIRE & FROSTED GLASS FLOW */}
       {/* ===================================================================== */}
-      <div className="lg:hidden">
-        <section className="relative bg-[#081C54] text-white px-5 pt-24 pb-12 space-y-7 overflow-hidden">
+      <div className="lg:hidden bg-[#081C54] text-white">
+        <section className="relative px-5 pt-24 pb-12 space-y-7 overflow-hidden">
           <Image
             src="/hero-careerpath-bg.jpg"
             alt={t("Pelajar CareerPath di ruang belajar modern", "CareerPath student in study studio")}
@@ -1114,10 +1237,7 @@ export function OnePageScrollStage({
             </div>
 
             <h1 className="text-[2.15rem] font-medium tracking-[-0.025em] text-white leading-[1.06]">
-              {t(
-                "Bangun kesiapan karier lebih terukur",
-                "Shape your verified career path"
-              )}
+              {t("Bangun kesiapan karier lebih terukur", "Shape your verified career path")}
             </h1>
 
             <div className="flex flex-wrap gap-3">
@@ -1146,72 +1266,92 @@ export function OnePageScrollStage({
           </div>
         </section>
 
-        <section className="bg-[#0640E5] text-white px-5 py-12 text-center space-y-4">
-          <p className="text-base font-medium leading-relaxed text-balance">
-            {t(
-              "Menyatukan asesmen minat, pemetaan O*NET, rencana IDP, dan validasi pembimbing agar kesiapan karier terukur nyata.",
-              "Connecting assessments, O*NET mapping, IDP sprints, and advisor review so readiness becomes measurable."
-            )}
-          </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {orbitNodes.map((n) => (
-              <span key={n.code} className="rounded-full bg-white text-[#0640E5] px-3 py-1 text-[11px] font-semibold">
-                {n.code} {n.label}
-              </span>
-            ))}
+        <section className="relative px-5 py-12 text-center space-y-4 overflow-hidden border-t border-white/10">
+          <Image
+            src="/stage-mentor-bg.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center opacity-35 select-none"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 space-y-4">
+            <p className="text-base font-medium leading-relaxed text-balance">
+              {t(
+                "Menyatukan asesmen minat, pemetaan O*NET, rencana IDP, dan validasi pembimbing agar kesiapan karier terukur nyata.",
+                "Connecting assessments, O*NET mapping, IDP sprints, and advisor review so readiness becomes measurable."
+              )}
+            </p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {orbitNodes.map((n) => (
+                <span key={n.code} className="rounded-full bg-[#EFF6FF] text-[#081C54] px-3 py-1 text-[11px] font-semibold">
+                  {n.code} {n.label}
+                </span>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="bg-white px-5 py-10 space-y-4">
-          <h2 className="text-xl font-semibold text-[#0B1220]">{t("5 Modul Inti", "5 Core Modules")}</h2>
-          <div className="space-y-3">
-            {moduleCards.map((c) => (
-              <Link
-                key={c.step}
-                href={guardProtectedHref(c.href, isAuthenticated)}
-                className="block rounded-xl border border-[#E2E8F0] bg-[#F4F6FB] p-4 space-y-1.5"
-              >
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#0640E5]">
-                  <span>{c.step}</span>
-                  <span>{c.metric}</span>
-                </div>
-                <div className="text-sm font-semibold text-[#0B1220]">{c.title}</div>
-                <p className="text-xs text-[#475569]">{c.desc}</p>
-              </Link>
-            ))}
+        <section className="relative px-5 py-10 space-y-4 overflow-hidden border-t border-white/10">
+          <Image
+            src="/stage-workbench-bg.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center opacity-25 select-none"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 space-y-4">
+            <h2 className="text-xl font-medium text-white">{t("5 Modul Inti", "5 Core Modules")}</h2>
+            <div className="space-y-3">
+              {moduleCards.map((c) => (
+                <Link
+                  key={c.step}
+                  href={guardProtectedHref(c.href, isAuthenticated)}
+                  className="block rounded-[18px] border border-white/20 bg-white/10 backdrop-blur-md p-4 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#93C5FD]">
+                    <span>{c.step}</span>
+                    <span>{c.metric}</span>
+                  </div>
+                  <div className="text-sm font-semibold text-white">{c.title}</div>
+                  <p className="text-xs text-[#DBEAFE]/90">{c.desc}</p>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="bg-[#F4F6FB] px-5 py-10 space-y-4 border-y border-[#E2E8F0]">
-          <h2 className="text-lg font-semibold text-[#0B1220]">{t("Tahap Kematangan L1–L4", "L1–L4 Maturity Stages")}</h2>
+        <section className="px-5 py-10 space-y-4 border-t border-white/10 bg-[#081C54]">
+          <h2 className="text-lg font-medium text-white">{t("Tahap Kematangan L1–L4", "L1–L4 Maturity Stages")}</h2>
           <div className="flex gap-1.5 overflow-x-auto pb-1">
             {dialStages.map((st, idx) => (
               <button
                 key={st.step}
                 type="button"
                 onClick={() => setMobileDialIdx(idx)}
-                className={`px-3 py-1.5 rounded-[8px] text-xs font-semibold whitespace-nowrap cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer ${
                   idx === mobileDialIdx
-                    ? "bg-[#0640E5] text-white"
-                    : "bg-white border border-[#E2E8F0] text-[#334155]"
+                    ? "bg-[#EFF6FF] text-[#081C54]"
+                    : "bg-white/10 border border-white/20 text-[#DBEAFE]"
                 }`}
               >
                 {st.code}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 space-y-2">
-            <div className="flex items-center justify-between text-xs font-mono text-[#0640E5]">
+          <div className="rounded-[18px] border border-white/20 bg-[#0640E5]/70 backdrop-blur-md p-4 space-y-2">
+            <div className="flex items-center justify-between text-xs font-mono text-[#DBEAFE]">
               <span>{dialStages[mobileDialIdx]?.code}</span>
               <span>{dialStages[mobileDialIdx]?.gate}</span>
             </div>
-            <div className="text-sm font-semibold text-[#0B1220]">{dialStages[mobileDialIdx]?.title}</div>
-            <p className="text-xs text-[#334155] leading-relaxed">{dialStages[mobileDialIdx]?.desc}</p>
+            <div className="text-sm font-semibold text-white">{dialStages[mobileDialIdx]?.title}</div>
+            <p className="text-xs text-[#DBEAFE]/90 leading-relaxed">{dialStages[mobileDialIdx]?.desc}</p>
           </div>
         </section>
 
-        <section className="bg-[#081C54] text-white px-5 py-10 pb-24 space-y-4">
-          <h2 className="text-xl font-semibold">{t("Mulai portofolio terukur", "Start your career dossier")}</h2>
+        <section className="bg-[#081C54] border-t border-white/10 text-white px-5 py-10 pb-24 space-y-4">
+          <h2 className="text-xl font-medium">{t("Mulai portofolio terukur", "Start your career dossier")}</h2>
           <p className="text-xs text-[#DBEAFE]">
             {t(
               "Akses asesmen, peta profesi O*NET, IDP, Skill Passport, dan bimbingan mentor.",
@@ -1219,7 +1359,7 @@ export function OnePageScrollStage({
             )}
           </p>
           <div className="flex gap-3">
-            <Link href={isAuthenticated ? "/dashboard" : "/register"} className="h-9 px-4 rounded-full bg-[#0640E5] text-white text-xs font-semibold inline-flex items-center">
+            <Link href={isAuthenticated ? "/dashboard" : "/register"} className="h-9 px-5 rounded-full bg-[#EFF6FF] text-[#081C54] text-xs font-semibold inline-flex items-center">
               {isAuthenticated ? t("Dashboard", "Dashboard") : t("Daftar gratis", "Register free")}
             </Link>
             {!isAuthenticated && (

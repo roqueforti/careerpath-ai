@@ -250,11 +250,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
   }
 
-  const overHero = pathname === "/" && !heroPassed;
+  const isDarkLanding = pathname === "/";
+  const overHero = isDarkLanding && !heroPassed;
 
   if (isPublicPage) {
     return (
-      <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-white text-[#0B1220] font-sans antialiased">
+      <div
+        className={`min-h-screen w-full max-w-full overflow-x-clip flex flex-col font-sans antialiased ${
+          isDarkLanding ? "bg-[#081C54] text-white" : "bg-white text-[#0B1220]"
+        }`}
+      >
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[8px] focus:bg-[#0B1220] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
@@ -264,10 +269,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
         <header
           className={`${
-            pathname === "/" ? "fixed top-0 inset-x-0" : "sticky top-0"
+            isDarkLanding ? "fixed top-0 inset-x-0" : "sticky top-0"
           } z-40 w-full max-w-full transition-colors duration-300 flutter-top-bar ${
             overHero
-              ? "bg-gradient-to-b from-[#081C54]/70 via-[#081C54]/30 to-transparent text-white"
+              ? "bg-gradient-to-b from-[#081C54]/72 via-[#081C54]/30 to-transparent text-white"
+              : isDarkLanding
+              ? "bg-[#081C54]/78 backdrop-blur-xl border-b border-white/12 text-white shadow-[0_6px_24px_rgba(8,28,84,0.35)]"
               : "bg-white/92 backdrop-blur-md border-b border-[#E2E8F0] text-[#0B1220] shadow-[0_2px_16px_rgba(8,28,84,0.06)]"
           }`}
         >
@@ -278,7 +285,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             >
               <div
                 className={`flex h-8 w-8 items-center justify-center rounded-lg shrink-0 transition-colors ${
-                  overHero
+                  isDarkLanding
                     ? "bg-white/15 border border-white/25 text-white backdrop-blur-md"
                     : "bg-[#0640E5] text-white"
                 }`}
@@ -287,7 +294,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               </div>
               <span
                 className={`text-sm sm:text-base font-semibold tracking-tight ${
-                  overHero ? "text-white" : "text-[#0B1220]"
+                  isDarkLanding ? "text-white" : "text-[#0B1220]"
                 }`}
               >
                 CareerPath
@@ -296,37 +303,37 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
             <nav
               className={`hidden lg:flex items-center gap-7 text-xs font-medium ${
-                overHero ? "text-white/90" : "text-[#334155]"
+                isDarkLanding ? "text-white/90" : "text-[#334155]"
               }`}
               aria-label={t("Navigasi Utama", "Primary Navigation")}
             >
               <Link
                 href="/#ch-orbit"
-                className={`py-1 transition-colors ${overHero ? "hover:text-white" : "hover:text-[#0640E5]"}`}
+                className={`py-1 transition-colors ${isDarkLanding ? "hover:text-white" : "hover:text-[#0640E5]"}`}
               >
                 {t("Misi", "Mission")}
               </Link>
               <Link
                 href="/#ch-pipeline"
-                className={`py-1 transition-colors ${overHero ? "hover:text-white" : "hover:text-[#0640E5]"}`}
+                className={`py-1 transition-colors ${isDarkLanding ? "hover:text-white" : "hover:text-[#0640E5]"}`}
               >
                 {t("Modul", "Modules")}
               </Link>
               <Link
                 href="/#ch-dial"
-                className={`py-1 transition-colors ${overHero ? "hover:text-white" : "hover:text-[#0640E5]"}`}
+                className={`py-1 transition-colors ${isDarkLanding ? "hover:text-white" : "hover:text-[#0640E5]"}`}
               >
                 {t("Tahap L1-L4", "Maturity")}
               </Link>
               <Link
                 href={guardProtectedHref("/career-map", Boolean(currentUser))}
                 className={`py-1 inline-flex items-center gap-1.5 transition-colors ${
-                  overHero ? "hover:text-white" : "hover:text-[#0640E5]"
+                  isDarkLanding ? "hover:text-white" : "hover:text-[#0640E5]"
                 }`}
               >
                 {!currentUser && (
                   <Lock
-                    className={`h-3 w-3 ${overHero ? "text-[#DBEAFE]" : "text-[#475569]"}`}
+                    className={`h-3 w-3 ${isDarkLanding ? "text-[#DBEAFE]" : "text-[#475569]"}`}
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
@@ -335,7 +342,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
               <Link
                 href="/#ch-ecosystem"
-                className={`py-1 transition-colors ${overHero ? "hover:text-white" : "hover:text-[#0640E5]"}`}
+                className={`py-1 transition-colors ${isDarkLanding ? "hover:text-white" : "hover:text-[#0640E5]"}`}
               >
                 {t("Ekosistem", "Ecosystem")}
               </Link>
@@ -344,7 +351,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-2.5 shrink-0">
               <div
                 className={`flex items-center p-0.5 rounded-full border shrink-0 ${
-                  overHero
+                  isDarkLanding
                     ? "bg-white/10 border-white/20 backdrop-blur-md"
                     : "bg-[#EAEEF6] border-[#E2E8F0]"
                 }`}
@@ -354,10 +361,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   onClick={() => setLanguage("id")}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer ${
                     language === "id"
-                      ? overHero
+                      ? isDarkLanding
                         ? "bg-white text-[#081C54]"
                         : "bg-white text-[#0B1220] shadow-2xs"
-                      : overHero
+                      : isDarkLanding
                       ? "text-white/80 hover:text-white"
                       : "text-[#475569] hover:text-[#0B1220]"
                   }`}
@@ -371,10 +378,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   onClick={() => setLanguage("en")}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer ${
                     language === "en"
-                      ? overHero
+                      ? isDarkLanding
                         ? "bg-white text-[#081C54]"
                         : "bg-white text-[#0B1220] shadow-2xs"
-                      : overHero
+                      : isDarkLanding
                       ? "text-white/80 hover:text-white"
                       : "text-[#475569] hover:text-[#0B1220]"
                   }`}
@@ -398,7 +405,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                         : "/dashboard"
                     }
                     className={`h-9 flex items-center gap-1.5 px-4 rounded-full text-xs font-semibold transition-colors ${
-                      overHero
+                      isDarkLanding
                         ? "bg-[#EFF6FF] hover:bg-white text-[#081C54]"
                         : "bg-[#0640E5] hover:bg-[#0535C2] text-white"
                     }`}
@@ -410,7 +417,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     type="button"
                     onClick={handleLogout}
                     className={`p-2 rounded-full cursor-pointer transition-colors ${
-                      overHero
+                      isDarkLanding
                         ? "text-white/80 hover:text-white hover:bg-white/15"
                         : "text-[#475569] hover:text-[#0B1220] hover:bg-[#EAEEF6]"
                     }`}
@@ -425,7 +432,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   <Link
                     href="/login"
                     className={`text-xs font-medium transition-colors ${
-                      overHero ? "text-white/90 hover:text-white" : "text-[#334155] hover:text-[#0640E5]"
+                      isDarkLanding ? "text-white/90 hover:text-white" : "text-[#334155] hover:text-[#0640E5]"
                     }`}
                   >
                     {t("Masuk", "Sign in")}
@@ -433,8 +440,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   <Link
                     href="/register"
                     className={`h-9 px-4 rounded-full text-xs font-semibold flex items-center transition-colors ${
-                      overHero
-                        ? "bg-[#081C54]/75 hover:bg-[#0640E5] border border-white/25 backdrop-blur-md text-white"
+                      isDarkLanding
+                        ? "bg-[#0640E5]/85 hover:bg-[#0640E5] border border-white/25 backdrop-blur-md text-white"
                         : "bg-[#0640E5] hover:bg-[#0535C2] text-white"
                     }`}
                   >
@@ -447,7 +454,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setPublicMobileMenuOpen(true)}
                 className={`lg:hidden w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer shrink-0 ${
-                  overHero
+                  isDarkLanding
                     ? "bg-white/10 border-white/25 text-white hover:bg-white/20 backdrop-blur-md"
                     : "bg-[#F4F6FB] border-[#E2E8F0] text-[#0B1220] hover:bg-[#EAEEF6]"
                 }`}
