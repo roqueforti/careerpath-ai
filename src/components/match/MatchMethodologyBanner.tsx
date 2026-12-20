@@ -39,11 +39,11 @@ export default function MatchMethodologyBanner({
     <div className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-2xs dark:border-stone-800 dark:bg-stone-900">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ECF5F0] text-[#115E3F] dark:bg-[#115E3F]/20">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#0640E5] dark:bg-[#0640E5]/20">
             <Calculator className="h-4 w-4" />
           </div>
           <div>
-            <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#115E3F]">
+            <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0640E5]">
               {isEn ? "DOCUMENTED MATCHING METHODOLOGY" : "METODOLOGI PERHITUNGAN KECOCOKAN"}
             </p>
             <p className="text-xs font-bold text-stone-950 dark:text-white font-mono mt-0.5">

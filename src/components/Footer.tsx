@@ -2,29 +2,36 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Compass, FileText, Mail, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { ClosingElevationMotif } from "@/components/landing/CareerMotifs";
 
 export default function Footer() {
+  const pathname = usePathname();
   const { t } = useLanguage();
 
+  // Root "/" uses Chapter 06 inside the 1-Page Scrollytelling viewport so it never duplicates a footer.
+  if (pathname === "/") {
+    return null;
+  }
+
   return (
-    <footer className="relative overflow-hidden mt-auto bg-[#0B462E] text-white border-t border-[#115E3F] font-sans pb-20 lg:pb-0">
+    <footer className="relative overflow-hidden mt-auto bg-[#0A256E] text-white border-t border-[#0640E5] font-sans pb-20 lg:pb-0">
       <ClosingElevationMotif />
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 pt-14 pb-8 sm:px-8 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/#home" className="inline-flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FEF3C7] text-[#0B462E]">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FEF3C7] text-[#0A256E]">
                 <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </div>
               <span className="text-base font-semibold tracking-tight text-white">
                 CareerPath
               </span>
             </Link>
-            <p className="text-xs text-[#D1FAE5] leading-relaxed max-w-sm">
+            <p className="text-xs text-[#DBEAFE] leading-relaxed max-w-sm">
               {t(
                 "Platform bimbingan karier terstruktur untuk siswa dan mahasiswa: asesmen minat RIASEC, pemetaan O*NET dan KBJI, rencana IDP, Skill Passport, dan tinjauan mentor.",
                 "Structured career guidance for secondary and university students: RIASEC assessments, O*NET and KBJI mapping, IDP plans, Skill Passports, and mentor review."
@@ -50,30 +57,20 @@ export default function Footer() {
             <h3 className="text-xs font-semibold text-[#FEF3C7]">
               {t("Navigasi", "Navigation")}
             </h3>
-            <ul className="space-y-2 text-xs text-[#D1FAE5]">
+            <ul className="space-y-2 text-xs text-[#DBEAFE]">
               <li>
-                <Link href="/#home" className="hover:text-white">
+                <Link href="/" className="hover:text-white">
                   {t("Beranda", "Home")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/#about" className="hover:text-white">
-                  {t("Misi & Orbit", "Mission & Orbit")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/#pipeline" className="hover:text-white">
-                  {t("Alur modul", "Module workflow")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/#maturity" className="hover:text-white">
-                  {t("Dial L1-L4", "L1-L4 Dial")}
                 </Link>
               </li>
               <li>
                 <Link href="/architecture" className="hover:text-white">
                   {t("Arsitektur sistem", "System architecture")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/dashboard" className="hover:text-white">
+                  Dashboard
                 </Link>
               </li>
             </ul>
@@ -83,7 +80,7 @@ export default function Footer() {
             <h3 className="text-xs font-semibold text-[#FEF3C7]">
               {t("Modul utama", "Core modules")}
             </h3>
-            <ul className="space-y-2 text-xs text-[#D1FAE5]">
+            <ul className="space-y-2 text-xs text-[#DBEAFE]">
               <li>
                 <Link href="/assessments" className="hover:text-white">
                   {t("Asesmen minat dan potensi", "Interest and competency assessments")}
@@ -116,7 +113,7 @@ export default function Footer() {
             <h3 className="text-xs font-semibold text-[#FEF3C7]">
               {t("Kontak dan legal", "Contact and legal")}
             </h3>
-            <ul className="space-y-2 text-xs text-[#D1FAE5]">
+            <ul className="space-y-2 text-xs text-[#DBEAFE]">
               <li>
                 <a
                   href="mailto:kontak@careerpath.id"
@@ -142,7 +139,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-[#115E3F] pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A7F3D0]">
+        <div className="border-t border-[#0640E5] pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#DBEAFE]">
           <span>
             {t(
               "Kepemilikan data terlindungi kontrol akses berbasis peran (RBAC).",
@@ -152,7 +149,6 @@ export default function Footer() {
           <span>&copy; {new Date().getFullYear()} CareerPath AI-Assisted Mentoring</span>
         </div>
 
-        {/* Oversized Editorial Floor Wordmark (inspired by closing horizon frame) */}
         <div className="pt-2 overflow-hidden select-none" aria-hidden="true">
           <div className="text-[13vw] sm:text-[9vw] font-semibold tracking-[-0.04em] leading-[0.86] text-[#FEF3C7]/15 text-center sm:text-left">
             CAREERPATH

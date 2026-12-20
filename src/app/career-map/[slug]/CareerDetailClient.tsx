@@ -203,7 +203,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
   if (loading) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-20 text-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#115E3F] mx-auto mb-3" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E5E8EF] border-t-[#0640E5] mx-auto mb-3" />
         <p className="text-xs font-semibold tracking-tight text-stone-500">
           {isEn
             ? "Loading profession profile & skill gap analysis..."
@@ -221,7 +221,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
         </p>
         <Link
           href="/career-map"
-          className="mt-3 inline-block text-xs font-bold text-[#111827] hover:text-[#115E3F] underline"
+          className="mt-3 inline-block text-xs font-bold text-[#0F172A] hover:text-[#0640E5] underline"
         >
           {isEn ? "Back to Career Map" : "Kembali ke Peta Karier"}
         </Link>
@@ -243,9 +243,9 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
         {!isGuest && (
           <Link
             href="/development-plans"
-            className="inline-flex items-center gap-2 rounded-full border border-[#E5E8EF] bg-white px-4 py-1.5 text-xs font-bold text-[#111827] hover:border-[#115E3F] hover:text-[#115E3F] transition-colors dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E5E8EF] bg-white px-4 py-1.5 text-xs font-bold text-[#0F172A] hover:border-[#0640E5] hover:text-[#0640E5] transition-colors dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200"
           >
-            <Briefcase className="h-3.5 w-3.5 text-[#115E3F]" />
+            <Briefcase className="h-3.5 w-3.5 text-[#0640E5]" />
             {isEn ? "Open IDP Builder (DEVELOP)" : "Susun IDP di Modul DEVELOP"}
           </Link>
         )}
@@ -340,7 +340,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
               className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold shadow-xs transition-colors cursor-pointer ${
                 isTarget
                   ? "bg-emerald-600 text-white hover:bg-emerald-700"
-                  : "bg-[#115E3F] text-white hover:bg-[#0E4D34]"
+                  : "bg-[#0640E5] text-white hover:bg-[#1E40AF]"
               }`}
             >
               {isTarget ? (
@@ -362,8 +362,8 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
         {recMatch?.factors?.breakdown && (
           <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-5 dark:border-stone-800 dark:bg-stone-950/50 space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <span className="text-xs font-black text-[#111827] inline-flex items-center gap-2">
-                <Compass className="h-4 w-4 text-[#115E3F]" />
+              <span className="text-xs font-black text-[#0F172A] inline-flex items-center gap-2">
+                <Compass className="h-4 w-4 text-[#0640E5]" />
                 {isEn
                   ? `Your Personalized Fit Score: ${recMatch.matchScore}%`
                   : `Skor Kecocokan Personal Anda: ${recMatch.matchScore}%`}
@@ -389,7 +389,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
                     <span className="text-stone-950 dark:text-white">{b.val}%</span>
                   </div>
                   <div className="h-1.5 rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
-                    <div className="h-full rounded-full bg-[#115E3F]" style={{ width: `${b.val}%` }} />
+                    <div className="h-full rounded-full bg-[#0640E5]" style={{ width: `${b.val}%` }} />
                   </div>
                 </div>
               ))}
@@ -403,14 +403,14 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-7 sm:p-8 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-6">
           <div className="flex items-center justify-between border-b border-stone-100 pb-4 dark:border-stone-800">
             <div className="flex items-center gap-2.5">
-              <Compass className="h-4 w-4 text-[#115E3F]" />
-              <h2 className="text-base font-black tracking-tight text-[#111827]">
+              <Compass className="h-4 w-4 text-[#0640E5]" />
+              <h2 className="text-base font-black tracking-tight text-[#0F172A]">
                 {isEn
                   ? "Competency Readiness & Skill Gap Analysis"
                   : "Analisis Kesiapan & Kesenjangan Keterampilan (Skill Gap)"}
               </h2>
             </div>
-            <span className="text-sm font-black text-[#115E3F]">
+            <span className="text-sm font-black text-[#0640E5]">
               {skillGap.completionPercentage}% {isEn ? "Ready" : "Kesiapan"}
             </span>
           </div>
@@ -418,11 +418,11 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
           <div className="space-y-1.5">
             <div className="h-2.5 w-full rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#115E3F] transition-[width] duration-500"
+                className="h-full rounded-full bg-[#0640E5] transition-[width] duration-500"
                 style={{ width: `${skillGap.completionPercentage}%` }}
               />
             </div>
-            <div className="flex justify-between text-[11px] text-[#4B5565] font-semibold">
+            <div className="flex justify-between text-[11px] text-[#475569] font-semibold">
               <span>
                 {skillGap.acquiredSkills.length}{" "}
                 {isEn ? "Competencies Verified" : "Kompetensi Dikuasai"}
@@ -456,7 +456,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
                     </div>
                   ))
                 ) : (
-                  <p className="text-xs text-[#4B5565] italic">
+                  <p className="text-xs text-[#475569] italic">
                     {isEn
                       ? "No verified competencies for this profession yet."
                       : "Belum ada verifikasi kompetensi untuk profesi ini."}
@@ -500,7 +500,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-7 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-3">
           <div className="flex items-center gap-2">
-            <GraduationCap className="h-4 w-4 text-[#115E3F]" />
+            <GraduationCap className="h-4 w-4 text-[#0640E5]" />
             <h3 className="text-base font-black tracking-tight text-stone-950 dark:text-white">
               {isEn ? "Relevant Study & Education Pathways" : "Jalur Pendidikan & Studi yang Relevan"}
             </h3>
@@ -531,7 +531,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
               ? `Prerequisite Competency Standards (${occ.competencies.length})`
               : `Matriks Standar Kompetensi Prasyarat (${occ.competencies.length})`}
           </h3>
-          <span className="text-xs text-[#4B5565]">O*NET / SKKNI Standards</span>
+          <span className="text-xs text-[#475569]">O*NET / SKKNI Standards</span>
         </div>
 
         <div className="overflow-x-auto">
@@ -549,7 +549,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
                 <tr key={comp.id} className="hover:bg-stone-50/50 dark:hover:bg-stone-800/40">
                   <td className="p-3.5 font-bold text-stone-950 dark:text-white">{comp.name}</td>
                   <td className="p-3.5 text-stone-500">{comp.category}</td>
-                  <td className="p-3.5 font-bold text-[#115E3F]">{comp.expectedLevel}</td>
+                  <td className="p-3.5 font-bold text-[#0640E5]">{comp.expectedLevel}</td>
                   <td className="p-3.5">
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold border ${

@@ -7,19 +7,23 @@
 
 :root {
   --background: #F5F7FA;
-  --foreground: #111827;
+  --foreground: #0F172A;
   --surface: #FFFFFF;
   --surface-raised: #ECEFF4;
-  --primary: #115E3F;
-  --primary-hover: #0D4A31;
-  --primary-ink: #0E4D34;
-  --primary-tint: #ECF5F0;
-  --secondary: #4B5565;
-  --muted: #5B6472;
+  --primary: #0640E5;
+  --primary-hover: #1D4ED8;
+  --primary-deep: #0A256E;
+  --primary-ink: #1E40AF;
+  --primary-tint: #EFF6FF;
+  --secondary: #334155;
+  --muted: #475569;
   --border-hairline: #E5E8EF;
   --border-control: #CBD5E1;
-  --accent-amber: #B45309;
-  --accent-amber-ink: #78350F;
+  --growth: #047857;
+  --growth-tint: #ECFDF5;
+  --accent-amber: #C2410C;
+  --accent-amber-hover: #9A3412;
+  --accent-amber-ink: #92400E;
   --accent-amber-tint: #FEF3C7;
 }
 
@@ -93,7 +97,7 @@ h1, h2 {
 @keyframes stageSwitch {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -115,7 +119,7 @@ h1, h2 {
 }
 
 .animate-stageSwitch {
-  animation: stageSwitch 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: stageSwitch 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-slideInLeft {
@@ -144,7 +148,7 @@ a[href]:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #115E3F;
+  outline: 2px solid #0640E5;
   outline-offset: 2px;
 }
 

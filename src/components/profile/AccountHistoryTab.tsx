@@ -57,7 +57,7 @@ export default function AccountHistoryTab() {
   if (loading) {
     return (
       <div className="rounded-2xl border border-stone-200 bg-white p-10 text-center dark:border-stone-800 dark:bg-stone-900">
-        <div className="inline-flex h-8 w-8 animate-spin rounded-full border-2 border-[#115E3F] border-t-transparent" />
+        <div className="inline-flex h-8 w-8 animate-spin rounded-full border-2 border-[#0640E5] border-t-transparent" />
         <p className="mt-3 text-xs font-semibold text-stone-600 dark:text-stone-300">
           Memuat riwayat lintas modul CareerPath...
         </p>
@@ -80,12 +80,12 @@ export default function AccountHistoryTab() {
       <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-stone-800">
           <div className="flex items-center gap-2">
-            <Target className="h-4 w-4 text-[#115E3F] shrink-0" />
+            <Target className="h-4 w-4 text-[#0640E5] shrink-0" />
             <h3 className="text-sm font-bold text-stone-950 dark:text-white">
               Riwayat Asesmen ({history.assessments.length})
             </h3>
           </div>
-          <Link href="/assessments" className="text-xs font-bold text-[#115E3F] hover:underline inline-flex items-center gap-1">
+          <Link href="/assessments" className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1">
             <span>Buka ASSESS</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
@@ -101,7 +101,7 @@ export default function AccountHistoryTab() {
                 <div className="min-w-0">
                   <Link
                     href={`/assessment-results/${item.attemptId}`}
-                    className="font-bold text-stone-900 hover:text-[#115E3F] dark:text-stone-100 block truncate"
+                    className="font-bold text-stone-900 hover:text-[#0640E5] dark:text-stone-100 block truncate"
                   >
                     {item.assessmentTitle}
                   </Link>
@@ -123,12 +123,12 @@ export default function AccountHistoryTab() {
       <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-stone-800">
           <div className="flex items-center gap-2">
-            <Map className="h-4 w-4 text-[#115E3F] shrink-0" />
+            <Map className="h-4 w-4 text-[#0640E5] shrink-0" />
             <h3 className="text-sm font-bold text-stone-950 dark:text-white">
               Riwayat Peta &amp; Rekomendasi Karier ({history.careerRecommendations.length})
             </h3>
           </div>
-          <Link href="/career-map" className="text-xs font-bold text-[#115E3F] hover:underline inline-flex items-center gap-1">
+          <Link href="/career-map" className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1">
             <span>Buka MAP</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
@@ -144,7 +144,7 @@ export default function AccountHistoryTab() {
                 <div className="min-w-0">
                   <Link
                     href={`/career-map/${rec.slug}`}
-                    className="font-bold text-stone-900 hover:text-[#115E3F] dark:text-stone-100 block truncate"
+                    className="font-bold text-stone-900 hover:text-[#0640E5] dark:text-stone-100 block truncate"
                   >
                     {rec.title}
                   </Link>
@@ -153,7 +153,7 @@ export default function AccountHistoryTab() {
                     {rec.isTarget ? " · Target Utama" : rec.isSaved ? " · Tersimpan" : ""}
                   </p>
                 </div>
-                <span className="text-xs font-black text-[#115E3F] shrink-0">
+                <span className="text-xs font-black text-[#0640E5] shrink-0">
                   {rec.matchScore}% Fit
                 </span>
               </li>
@@ -166,12 +166,12 @@ export default function AccountHistoryTab() {
       <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-stone-800">
           <div className="flex items-center gap-2">
-            <GraduationCap className="h-4 w-4 text-[#115E3F] shrink-0" />
+            <GraduationCap className="h-4 w-4 text-[#0640E5] shrink-0" />
             <h3 className="text-sm font-bold text-stone-950 dark:text-white">
               Riwayat Rencana Aksi IDP ({history.idps.length})
             </h3>
           </div>
-          <Link href="/development-plans" className="text-xs font-bold text-[#115E3F] hover:underline inline-flex items-center gap-1">
+          <Link href="/development-plans" className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1">
             <span>Buka DEVELOP</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
@@ -205,12 +205,12 @@ export default function AccountHistoryTab() {
       <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-stone-800">
           <div className="flex items-center gap-2">
-            <FileCheck className="h-4 w-4 text-[#115E3F] shrink-0" />
+            <FileCheck className="h-4 w-4 text-[#0640E5] shrink-0" />
             <h3 className="text-sm font-bold text-stone-950 dark:text-white">
               Riwayat Portofolio &amp; Bukti ({history.portfolio.length})
             </h3>
           </div>
-          <Link href="/portfolio" className="text-xs font-bold text-[#115E3F] hover:underline inline-flex items-center gap-1">
+          <Link href="/portfolio" className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1">
             <span>Buka PROVE</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
@@ -244,12 +244,12 @@ export default function AccountHistoryTab() {
       <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-stone-800">
           <div className="flex items-center gap-2">
-            <MessageSquare className="h-4 w-4 text-[#115E3F] shrink-0" />
+            <MessageSquare className="h-4 w-4 text-[#0640E5] shrink-0" />
             <h3 className="text-sm font-bold text-stone-950 dark:text-white">
               Riwayat Mentoring ({history.mentoring.length})
             </h3>
           </div>
-          <Link href="/mentoring" className="text-xs font-bold text-[#115E3F] hover:underline inline-flex items-center gap-1">
+          <Link href="/mentoring" className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1">
             <span>Buka Portal</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
@@ -284,12 +284,12 @@ export default function AccountHistoryTab() {
       <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4 dark:border-stone-800 dark:bg-stone-900">
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-stone-800">
           <div className="flex items-center gap-2">
-            <Briefcase className="h-4 w-4 text-[#115E3F] shrink-0" />
+            <Briefcase className="h-4 w-4 text-[#0640E5] shrink-0" />
             <h3 className="text-sm font-bold text-stone-950 dark:text-white">
               Riwayat Peluang Tersimpan ({history.opportunities.length})
             </h3>
           </div>
-          <Link href="/opportunities" className="text-xs font-bold text-[#115E3F] hover:underline inline-flex items-center gap-1">
+          <Link href="/opportunities" className="text-xs font-bold text-[#0640E5] hover:underline inline-flex items-center gap-1">
             <span>Buka MATCH</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
@@ -305,7 +305,7 @@ export default function AccountHistoryTab() {
                 <div className="min-w-0">
                   <Link
                     href={`/opportunities/${opp.opportunityId}`}
-                    className="font-bold text-stone-900 hover:text-[#115E3F] dark:text-stone-100 block truncate"
+                    className="font-bold text-stone-900 hover:text-[#0640E5] dark:text-stone-100 block truncate"
                   >
                     {opp.title}
                   </Link>

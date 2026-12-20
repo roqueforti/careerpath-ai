@@ -52,7 +52,6 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Ensure database schema and seed data are ready
   try {
     await seedDatabase();
   } catch (err) {
@@ -61,7 +60,7 @@ export default async function RootLayout({
 
   return (
     <html lang="id" className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} h-full antialiased font-sans overflow-x-clip`}>
-      <body className="min-h-full w-full max-w-full overflow-x-clip flex flex-col bg-[#F5F7FA] text-[#111827] font-sans">
+      <body className="min-h-full w-full max-w-full overflow-x-clip flex flex-col bg-[#F5F7FA] text-[#0F172A] font-sans">
         <Suspense fallback={null}>
           <LanguageProvider>
             <AppShell>

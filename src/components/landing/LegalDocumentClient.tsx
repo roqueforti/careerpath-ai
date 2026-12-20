@@ -32,28 +32,28 @@ export function LegalDocumentClient({
   const { t } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] dark:bg-[#111827] py-10 sm:py-16">
+    <div className="min-h-screen bg-[#F5F7FA] py-10 sm:py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-[#E5E8EF] dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-1.5 text-xs font-bold text-[#111827] dark:text-zinc-200 hover:border-[#115E3F] transition-colors"
+            className="inline-flex items-center gap-2 rounded-[8px] border border-[#E5E8EF] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] hover:border-[#0640E5] hover:text-[#0640E5]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{t("Kembali ke Beranda", "Back to Home")}</span>
           </Link>
         </div>
 
-        <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-10 shadow-xs space-y-6">
-          <div className="space-y-3 border-b border-zinc-100 dark:border-zinc-800 pb-6">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#ECF5F0] dark:bg-[#115E3F]/20 px-3 py-1 text-xs font-bold text-[#115E3F] dark:text-[#6EE7B7]">
-              <ShieldCheck className="h-3.5 w-3.5" />
+        <div className="rounded-2xl border border-[#E5E8EF] bg-white p-6 sm:p-10 shadow-2xs space-y-6">
+          <div className="space-y-3 border-b border-[#E5E8EF] pb-6">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] border border-[#F59E0B]/40 px-3 py-1 text-xs font-semibold text-[#92400E]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#C2410C]" />
               <span>{t(badgeId, badgeEn)}</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
+            <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-[#0F172A]">
               {t(titleId, titleEn)}
             </h1>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <p className="text-sm text-[#334155] leading-relaxed">
               {t(subtitleId, subtitleEn)}
             </p>
           </div>
@@ -61,24 +61,24 @@ export function LegalDocumentClient({
           <div className="space-y-6">
             {sections.map((section, idx) => (
               <section key={idx} className="space-y-2">
-                <h2 className="text-base sm:text-lg font-black text-zinc-950 dark:text-white">
+                <h2 className="text-base sm:text-lg font-semibold text-[#0F172A]">
                   {idx + 1}. {t(section.headingId, section.headingEn)}
                 </h2>
-                <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                <p className="text-sm text-[#334155] leading-relaxed">
                   {t(section.bodyId, section.bodyEn)}
                 </p>
               </section>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
+          <div className="pt-4 border-t border-[#E5E8EF] flex flex-wrap items-center justify-between gap-3 text-xs text-[#475569]">
             <span>{t("Kontak Tata Kelola Data: kontak@careerpath.id", "Data Governance Contact: kontak@careerpath.id")}</span>
-            <div className="flex items-center gap-3 font-bold">
-              <Link href="/register" className="text-[#115E3F] hover:underline">
+            <div className="flex items-center gap-3 font-semibold">
+              <Link href="/register" className="text-[#C2410C] hover:underline">
                 {t("Daftar Akun", "Create Account")}
               </Link>
-              <Link href="/login" className="text-zinc-700 dark:text-zinc-300 hover:underline">
-                {t("Masuk", "Login")}
+              <Link href="/login" className="text-[#0640E5] hover:underline">
+                {t("Masuk", "Sign In")}
               </Link>
             </div>
           </div>

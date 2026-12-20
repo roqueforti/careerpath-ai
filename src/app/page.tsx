@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { getPublicLandingData } from "@/lib/services/public-content.service";
 import { getCurrentUser } from "@/lib/auth/session";
-import { HeroAndAboutSection } from "@/components/landing/HeroAndAboutSection";
-import { JourneyAndFeaturesSection } from "@/components/landing/JourneyAndFeaturesSection";
-import { MentoringEcosystemCtaSection } from "@/components/landing/MentoringEcosystemCtaSection";
+import { OnePageScrollStage } from "@/components/landing/OnePageScrollStage";
 
 export const dynamic = "force-dynamic";
 
@@ -21,13 +19,12 @@ export default async function HomePage() {
   const isAuthenticated = Boolean(currentUser);
 
   return (
-    <div className="min-h-screen bg-white text-[#111827] font-sans selection:bg-[#115E3F] selection:text-white">
-      <HeroAndAboutSection stats={landingData.stats} isAuthenticated={isAuthenticated} />
-      <JourneyAndFeaturesSection
+    <div className="min-h-screen bg-white text-[#0F172A] font-sans selection:bg-[#0640E5] selection:text-white">
+      <OnePageScrollStage
+        stats={landingData.stats}
         featuredOccupations={landingData.featuredOccupations}
         isAuthenticated={isAuthenticated}
       />
-      <MentoringEcosystemCtaSection isAuthenticated={isAuthenticated} />
     </div>
   );
 }
