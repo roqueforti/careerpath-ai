@@ -62,7 +62,7 @@ async function migrateAndSeedPostgres() {
   try {
     const connCheck = await pool.query("SELECT current_user, current_database(), version();");
     console.log("Connected successfully to PostgreSQL!");
-    console.log(`User: ${connCheck.rows[0].current_user} | Database: ${connCheck.rows[0].current_database()}`);
+    console.log(`User: ${connCheck.rows[0].current_user} | Database: ${connCheck.rows[0].current_database}`);
 
     // Read supabase-schema.sql
     const sqlPath = path.join(__dirname, "..", "supabase-schema.sql");

@@ -8,19 +8,31 @@ async function importOnetAndKbji() {
   console.log("   UNTUK EKOSISTEM BIMBINGAN KARIER CAREERPATH AI & PT PAL       ");
   console.log("=================================================================");
 
-  let dbUrl = "postgresql://postgres@127.0.0.1:5432/careerpath_ai_db";
-  const envPath = path.join(__dirname, "..", ".env.local");
-  if (fs.existsSync(envPath)) {
-    const lines = fs.readFileSync(envPath, "utf-8").split("\n");
-    for (const line of lines) {
-      const trimmed = line.trim();
-      if (trimmed.startsWith("DATABASE_URL=")) {
-        dbUrl = trimmed.split("=")[1].replace(/^["']|["']$/g, "").trim();
+  let dbUrl =
+    (process.argv[2] &&
+      (process.argv[2].startsWith("postgres://") ||
+        process.argv[2].startsWith("postgresql://"))
+      ? process.argv[2]
+      : process.env.DATABASE_URL) ||
+    "postgresql://postgres@127.0.0.1:5432/careerpath_ai_db";
+  if (!process.argv[2] && !process.env.DATABASE_URL) {
+    const envPath = path.join(__dirname, "..", ".env.local");
+    if (fs.existsSync(envPath)) {
+      const lines = fs.readFileSync(envPath, "utf-8").split("\n");
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (trimmed.startsWith("DATABASE_URL=")) {
+          dbUrl = trimmed.split("=")[1].replace(/^["']|["']$/g, "").trim();
+        }
       }
     }
   }
 
-  const pool = new Pool({ connectionString: dbUrl });
+  const isRemote = !dbUrl.includes("127.0.0.1") && !dbUrl.includes("localhost");
+  const pool = new Pool({
+    connectionString: dbUrl,
+    ssl: isRemote ? { rejectUnauthorized: false } : undefined,
+  });
 
   try {
     const connCheck = await pool.query("SELECT current_database(), current_user, version();");
@@ -612,18 +624,20 @@ async function importOnetAndKbji() {
     }
     console.log(`✓ Berhasil mengimpor peluang karier riil di PT PAL Indonesia.`);
 
-    // 6. Audit Log Entry
+    // 6. Audit Log Entry (use existing system/seed user if available; avoid hardcoded non-existent FK)
+    const existingUserRes = await pool.query("SELECT id FROM users LIMIT 1;");
+    const actorUserId = existingUserRes.rows[0]?.id || null;
     const auditId = `audit-enrich-${Date.now()}`;
     await pool.query(
       `INSERT INTO audit_logs (id, user_id, action, resource, resource_id, details_json, ip_address)
-       VALUES ($1, 'user-hilman-polinema', 'MASTER_DATA_ENRICHMENT', 'OCCUPATIONS_ONET_KBJI', 'ALL', $2, '127.0.0.1');`,
+       VALUES ($1, $2, 'MASTER_DATA_ENRICHMENT', 'OCCUPATIONS_ONET_KBJI', 'ALL', $3, '127.0.0.1');`,
       [
         auditId,
+        actorUserId,
         JSON.stringify({
           source: "O*NET v31.0 & KBJI 2026 & SKKNI",
           total_occupations_added: occupationsData.length,
           total_competencies_added: competenciesData.length,
-          partner_organization: "PT PAL Indonesia",
         }),
       ]
     );
