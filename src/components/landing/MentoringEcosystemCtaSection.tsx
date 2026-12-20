@@ -5,6 +5,11 @@ import Link from "next/link";
 import { Lock } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
+import {
+  ClosingElevationMotif,
+  InstitutionArchitecturalMotif,
+  MentoringWaveMotif,
+} from "@/components/landing/CareerMotifs";
 
 export function MentoringEcosystemCtaSection({
   isAuthenticated = false,
@@ -54,8 +59,9 @@ export function MentoringEcosystemCtaSection({
 
   return (
     <>
-      <section id="mentoring" className="bg-white py-14 sm:py-20 border-b border-[#E5E8EF] scroll-mt-16">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+      <section id="mentoring" className="relative overflow-hidden bg-white py-14 sm:py-20 border-b border-[#E5E8EF] scroll-mt-16">
+        <MentoringWaveMotif />
+        <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
@@ -133,7 +139,7 @@ export function MentoringEcosystemCtaSection({
                   <span className="font-semibold text-[#111827]">
                     {t("Jejak handoff AI ke pembimbing", "AI-to-advisor handoff record")}
                   </span>
-                  <span className="rounded-[6px] bg-[#ECF5F0] border border-[#A7F3D0] px-2 py-0.5 font-mono text-[11px] text-[#0E4D34]">
+                  <span className="rounded-[6px] bg-[#FEF3C7] border border-[#F59E0B]/40 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#92400E]">
                     RBAC Guarded
                   </span>
                 </div>
@@ -179,6 +185,30 @@ export function MentoringEcosystemCtaSection({
 
       <section id="ecosystem" className="bg-[#F5F7FA] py-14 sm:py-20 scroll-mt-16">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
+          <div className="relative overflow-hidden rounded-xl bg-[#ECF5F0] border border-[#A7F3D0] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <InstitutionArchitecturalMotif />
+            <div className="relative z-10 max-w-2xl space-y-1.5">
+              <h2 className="text-xl sm:text-2xl font-semibold text-[#0F172A] tracking-tight">
+                {t(
+                  "Portal Analitik untuk Sekolah, Madrasah & Perguruan Tinggi",
+                  "Analytics Portal for Schools & University Career Centers"
+                )}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                {t(
+                  "Pantau distribusi kematangan L1-L4 lintas angkatan, progres IDP, serta penugasan pembimbing BK dan dosen dalam satu tempat.",
+                  "Track cross-cohort L1-L4 readiness, IDP progress, and counselor or faculty assignments in one portal."
+                )}
+              </p>
+            </div>
+            <Link
+              href={guardProtectedHref("/institution", isAuthenticated)}
+              className="relative z-10 shrink-0 h-10 inline-flex items-center justify-center gap-2 rounded-[8px] bg-white hover:bg-[#FEF3C7] border border-[#115E3F]/30 px-4 text-xs font-semibold text-[#0E4D34]"
+            >
+              {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#C2410C]" strokeWidth={1.5} aria-hidden="true" />}
+              <span>{t("Buka portal institusi", "Open institution portal")}</span>
+            </Link>
+          </div>
           <div className="space-y-4">
             <h2 className="text-xl sm:text-2xl font-semibold text-[#111827] tracking-tight">
               {t("Peran pengguna dalam ekosistem", "User roles across the ecosystem")}
@@ -217,12 +247,13 @@ export function MentoringEcosystemCtaSection({
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#111827] p-8 sm:p-10 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="max-w-2xl space-y-2">
+          <div className="relative overflow-hidden rounded-2xl bg-[#0B462E] p-8 sm:p-10 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <ClosingElevationMotif />
+            <div className="relative z-10 max-w-2xl space-y-2">
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
                 {t("Mulai susun portofolio karier terukur hari ini", "Start building a verifiable career dossier today")}
               </h2>
-              <p className="text-xs sm:text-sm text-[#D1D5DB] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#D1FAE5] leading-relaxed">
                 {t(
                   "Buat akun untuk menyelesaikan asesmen RIASEC, menelusuri katalog O*NET dan KBJI, menyusun IDP, dan mengunggah bukti karya.",
                   "Create an account to complete RIASEC assessments, explore O*NET and KBJI pathways, plan an IDP, and verify portfolio evidence."
@@ -230,11 +261,11 @@ export function MentoringEcosystemCtaSection({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 shrink-0">
+            <div className="relative z-10 flex flex-wrap items-center gap-4 shrink-0">
               {isAuthenticated ? (
                 <Link
                   href="/dashboard"
-                  className="h-10 px-5 rounded-[8px] bg-[#115E3F] hover:bg-[#0D4A31] text-white text-xs font-semibold inline-flex items-center"
+                  className="h-10 px-5 rounded-[8px] bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold inline-flex items-center shadow-xs"
                 >
                   {t("Lanjut ke dashboard", "Go to dashboard")}
                 </Link>
@@ -242,13 +273,13 @@ export function MentoringEcosystemCtaSection({
                 <>
                   <Link
                     href="/register"
-                    className="h-10 px-5 rounded-[8px] bg-[#115E3F] hover:bg-[#0D4A31] text-white text-xs font-semibold inline-flex items-center"
+                    className="h-10 px-5 rounded-[8px] bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold inline-flex items-center shadow-xs"
                   >
                     {t("Daftar gratis", "Register free")}
                   </Link>
                   <Link
                     href="/login"
-                    className="text-xs font-medium text-[#E5E8EF] hover:text-white py-2"
+                    className="text-xs font-semibold text-[#FEF3C7] hover:text-white py-2"
                   >
                     {t("Masuk akun", "Sign in")}
                   </Link>

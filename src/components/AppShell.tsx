@@ -369,7 +369,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   </Link>
                   <Link
                     href="/register"
-                    className="h-9 px-4 rounded-[8px] bg-[#115E3F] hover:bg-[#0D4A31] text-white text-xs font-semibold flex items-center cursor-pointer"
+                    className="h-9 px-4 rounded-[8px] bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold flex items-center cursor-pointer shadow-xs"
                   >
                     {t("Daftar gratis", "Create account")}
                   </Link>

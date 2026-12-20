@@ -7,6 +7,11 @@ import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
 import CareerExplorerGraph from "@/components/CareerExplorerGraph";
 import type { PublicOccupationPreview } from "@/lib/services/public-content.service";
+import {
+  FiveStageCycleMotif,
+  MapCoordinateMotif,
+  MaturityStepsMotif,
+} from "@/components/landing/CareerMotifs";
 
 type ModuleKey = "assess" | "map" | "develop" | "prove" | "match";
 type StageCode = "L1" | "L2" | "L3" | "L4";
@@ -146,8 +151,9 @@ export function JourneyAndFeaturesSection({
 
   return (
     <>
-      <section id="pipeline" className="bg-[#F5F7FA] py-14 sm:py-20 border-b border-[#E5E8EF] scroll-mt-16">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-8">
+      <section id="pipeline" className="relative overflow-hidden bg-[#F5F7FA] py-14 sm:py-20 border-b border-[#E5E8EF] scroll-mt-16">
+        <FiveStageCycleMotif />
+        <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 space-y-8">
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-semibold text-[#111827] tracking-tight">
               {t("Lima tahap berurutan dari asesmen hingga peluang", "Five sequential modules from assessment to matching")}
@@ -173,21 +179,21 @@ export function JourneyAndFeaturesSection({
                     onClick={() => setActiveModule(mod.key)}
                     className={`w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer border-l-[3px] ${
                       selected
-                        ? "bg-[#ECF5F0] border-l-[#115E3F]"
+                        ? "bg-[#ECF5F0] border-l-[#C2410C]"
                         : "bg-white border-l-transparent hover:bg-[#F5F7FA]"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="font-mono text-xs text-[#5B6472] tabular-nums shrink-0">{mod.step}</span>
+                      <span className={`font-mono text-xs tabular-nums shrink-0 font-semibold ${selected ? "text-[#92400E]" : "text-[#5B6472]"}`}>{mod.step}</span>
                       <div className="min-w-0">
-                        <div className={`text-sm font-semibold ${selected ? "text-[#0E4D34]" : "text-[#111827]"}`}>
+                        <div className={`text-sm font-semibold ${selected ? "text-[#0E4D34]" : "text-[#0F172A]"}`}>
                           {mod.name}
                         </div>
-                        <div className="text-xs text-[#4B5565] truncate">{mod.label}</div>
+                        <div className="text-xs text-[#334155] truncate">{mod.label}</div>
                       </div>
                     </div>
                     <ArrowRight
-                      className={`h-4 w-4 shrink-0 ${selected ? "text-[#115E3F]" : "text-[#94A3B8]"}`}
+                      className={`h-4 w-4 shrink-0 ${selected ? "text-[#C2410C]" : "text-[#94A3B8]"}`}
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
@@ -201,9 +207,9 @@ export function JourneyAndFeaturesSection({
               className="lg:col-span-8 animate-stageSwitch rounded-xl bg-white border border-[#E5E8EF] p-6 sm:p-8 space-y-6"
             >
               <div className="space-y-2 border-b border-[#E5E8EF] pb-5">
-                <div className="font-mono text-xs text-[#5B6472]">
+                <span className="inline-flex items-center rounded-[6px] bg-[#FEF3C7] border border-[#F59E0B]/40 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#92400E]">
                   {currentModule.step} / {currentModule.name}
-                </div>
+                </span>
                 <h3 className="text-xl sm:text-2xl font-semibold text-[#111827] tracking-tight">
                   {currentModule.label}
                 </h3>
@@ -215,8 +221,8 @@ export function JourneyAndFeaturesSection({
               <ul className="divide-y divide-[#E5E8EF] text-sm text-[#111827]">
                 {currentModule.bullets.map((bullet) => (
                   <li key={bullet} className="py-3 flex items-start gap-3">
-                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#115E3F] shrink-0" aria-hidden="true" />
-                    <span className="leading-relaxed text-[#4B5565]">{bullet}</span>
+                    <span className="mt-1.5 h-2 w-2 rounded-full bg-[#D97706] shrink-0" aria-hidden="true" />
+                    <span className="leading-relaxed text-[#334155]">{bullet}</span>
                   </li>
                 ))}
               </ul>
@@ -237,8 +243,9 @@ export function JourneyAndFeaturesSection({
         </div>
       </section>
 
-      <section id="map" className="bg-white py-14 sm:py-20 border-b border-[#E5E8EF] scroll-mt-16">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-8">
+      <section id="map" className="relative overflow-hidden bg-white py-14 sm:py-20 border-b border-[#E5E8EF] scroll-mt-16">
+        <MapCoordinateMotif />
+        <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 space-y-8">
           <div className="space-y-2 max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-semibold text-[#111827] tracking-tight">
               {t("Peta okupasi dan referensi jalur studi", "Interactive occupation and study reference map")}
@@ -291,8 +298,9 @@ export function JourneyAndFeaturesSection({
         </div>
       </section>
 
-      <section id="maturity" className="bg-[#F5F7FA] py-14 sm:py-20 border-b border-[#E5E8EF] scroll-mt-16">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-8">
+      <section id="maturity" className="relative overflow-hidden bg-[#F5F7FA] py-14 sm:py-20 border-b border-[#E5E8EF] scroll-mt-16">
+        <MaturityStepsMotif />
+        <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-2 max-w-xl">
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#111827] tracking-tight">
@@ -319,22 +327,26 @@ export function JourneyAndFeaturesSection({
                   key={stage.code}
                   type="button"
                   onClick={() => setSelectedStage(stage.code)}
-                  className={`text-left p-5 flex flex-col justify-between gap-4 cursor-pointer border-t-2 ${
+                  className={`text-left p-5 flex flex-col justify-between gap-4 cursor-pointer border-t-[3px] ${
                     selected
-                      ? "bg-[#ECF5F0] border-t-[#115E3F]"
+                      ? "bg-[#ECF5F0] border-t-[#C2410C]"
                       : "bg-white border-t-transparent hover:bg-[#F5F7FA]"
                   }`}
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className={`font-semibold ${selected ? "text-[#0E4D34]" : "text-[#111827]"}`}>
+                      <span className={`font-semibold ${selected ? "text-[#0E4D34]" : "text-[#0F172A]"}`}>
                         {stage.code} {stage.stage}
                       </span>
                       <span className="font-mono text-[11px] text-[#5B6472]">{stage.audience}</span>
                     </div>
-                    <p className="text-xs text-[#4B5565] leading-relaxed">{stage.focus}</p>
+                    <p className="text-xs text-[#334155] leading-relaxed">{stage.focus}</p>
                   </div>
-                  <div className="font-mono text-[11px] text-[#5B6472]">{stage.threshold}</div>
+                  <div className={`inline-flex w-fit rounded-[6px] px-2 py-0.5 font-mono text-[11px] ${
+                    selected
+                      ? "bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40 font-semibold"
+                      : "text-[#5B6472]"
+                  }`}>{stage.threshold}</div>
                 </button>
               );
             })}
