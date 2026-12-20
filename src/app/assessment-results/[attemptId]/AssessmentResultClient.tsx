@@ -58,7 +58,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
   if (loading) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-20 text-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E4E7EC] border-t-[#0F7680] mx-auto mb-3" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#1D4ED8] mx-auto mb-3" />
         <p className="text-xs font-semibold tracking-tight text-stone-500">
           Menyusun laporan hasil asesmen...
         </p>
@@ -76,7 +76,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
         <div className="flex items-center justify-center gap-3">
           <Link
             href="/assessments"
-            className="rounded-full bg-[#0F7680] hover:bg-[#0A5A62] px-5 py-2.5 text-xs font-bold text-white"
+            className="rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] px-5 py-2.5 text-xs font-bold text-white"
           >
             Kembali ke Katalog Asesmen
           </Link>
@@ -105,18 +105,18 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
         </Link>
         <Link
           href="/dashboard"
-          className="text-xs font-bold text-[#5E677B] hover:text-[#0F7680] transition-colors"
+          className="text-xs font-bold text-[#475569] hover:text-[#1D4ED8] transition-colors"
         >
           Lihat Dampak di Dashboard →
         </Link>
       </div>
 
       {/* Top Header Card */}
-      <div className="rounded-[24px] border border-[#163554] bg-[#0A2540] p-7 sm:p-9 text-white">
+      <div className="rounded-[24px] border border-[#1E293B] bg-[#0F172A] p-7 sm:p-9 text-white">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div className="space-y-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-bold text-[#DEF3F5]">
-              <Award className="h-3.5 w-3.5 text-[#5EEAD4]" /> Hasil Asesmen Terverifikasi (
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-bold text-[#EFF6FF]">
+              <Award className="h-3.5 w-3.5 text-[#93C5FD]" /> Hasil Asesmen Terverifikasi (
               {result.assessmentType})
             </span>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight">{result.summary}</h1>
@@ -129,7 +129,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
           <div className="flex shrink-0">
             <Link
               href="/career-map"
-              className="inline-flex items-center gap-2 rounded-full bg-[#F26D0F] px-6 py-3 text-xs font-bold text-[#0A2540] hover:bg-[#FF852F] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#C2410C] px-6 py-3 text-xs font-bold text-white hover:bg-[#9A3412] transition-colors"
             >
               Buka Rekomendasi MAP <ArrowRight className="h-4 w-4" />
             </Link>
@@ -141,12 +141,12 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
       <div className="rounded-[28px] border border-stone-200/90 bg-white p-7 sm:p-8 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-5">
         <div className="flex items-center justify-between border-b border-stone-100 pb-4 dark:border-stone-800">
           <div className="flex items-center gap-2">
-            <BarChart3 className="h-4 w-4 text-[#0F7680]" />
+            <BarChart3 className="h-4 w-4 text-[#1D4ED8]" />
             <h2 className="text-base font-black tracking-tight text-stone-950 dark:text-white">
               Distribusi Skor Dimensi Asesmen
             </h2>
           </div>
-          <span className="text-xs text-[#4A5568]">Skoring Deterministik Server</span>
+          <span className="text-xs text-[#475569]">Skoring Deterministik Server</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -171,12 +171,12 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-stone-900 dark:text-white">{dim}</span>
                     {isPrimary && (
-                      <span className="rounded-full bg-[#0F7680] px-2 py-0.5 text-[9px] font-bold text-white">
+                      <span className="rounded-full bg-[#1D4ED8] px-2 py-0.5 text-[9px] font-bold text-white">
                         PRIMER
                       </span>
                     )}
                     {isSecondary && (
-                      <span className="rounded-full bg-[#0A2540] px-2 py-0.5 text-[9px] font-bold text-white dark:bg-stone-700">
+                      <span className="rounded-full bg-[#0F172A] px-2 py-0.5 text-[9px] font-bold text-white dark:bg-stone-700">
                         SEKUNDER
                       </span>
                     )}
@@ -190,9 +190,9 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
                   <div
                     className={`h-full rounded-full transition-[width] duration-500 ${
                       isPrimary
-                        ? "bg-[#0F7680]"
+                        ? "bg-[#1D4ED8]"
                         : isSecondary
-                        ? "bg-[#0A2540] dark:bg-stone-400"
+                        ? "bg-[#0F172A] dark:bg-stone-400"
                         : "bg-stone-300 dark:bg-stone-600"
                     }`}
                     style={{ width: `${percent}%` }}
@@ -208,7 +208,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-7 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <div className="flex items-center gap-2 mb-3">
-            <Compass className="h-4 w-4 text-[#0F7680]" />
+            <Compass className="h-4 w-4 text-[#1D4ED8]" />
             <h3 className="text-base font-black tracking-tight text-stone-950 dark:text-white">
               Interpretasi Hasil Asesmen
             </h3>
@@ -221,8 +221,8 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
         <div className="rounded-[28px] border border-stone-200/90 bg-white p-7 shadow-xs dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <TargetIcon className="h-4 w-4 text-[#0C7790]" />
-              <h3 className="text-base font-black tracking-tight text-[#182230]">
+              <TargetIcon className="h-4 w-4 text-[#1D4ED8]" />
+              <h3 className="text-base font-black tracking-tight text-[#0F172A]">
                 Rekomendasi Langkah Aksi
               </h3>
             </div>
@@ -234,7 +234,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
           <div className="mt-6 pt-5 border-t border-stone-100 dark:border-stone-800 flex flex-col sm:flex-row gap-2.5">
             <Link
               href="/career-map"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#0F7680] px-5 py-3 text-xs font-bold text-white hover:bg-[#0A5A62] transition-colors"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-3 text-xs font-bold text-white hover:bg-[#1E40AF] transition-colors"
             >
               Lanjutkan ke MAP <ArrowRight className="h-4 w-4" />
             </Link>

@@ -55,25 +55,25 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F9FC] py-10 sm:py-16 px-4 text-[#182230]">
+    <div className="min-h-screen bg-[#F8FAFC] py-10 sm:py-16 px-4 text-[#0F172A]">
       <div className="mx-auto max-w-lg space-y-6">
         <Link
           href="/login"
-          className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold text-[#182230] hover:border-[#0C7790] transition-colors"
+          className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:border-[#1D4ED8] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{t("Kembali ke Login", "Back to Login")}</span>
         </Link>
 
-        <div className="rounded-2xl border border-[#D8E4EE] bg-white p-7 sm:p-9 space-y-6">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-7 sm:p-9 space-y-6">
           <div className="space-y-2">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F6FA] text-[#085A6E]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1E40AF]">
               <KeyRound className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h1 className="text-2xl font-extrabold text-[#182230] tracking-tight">
+            <h1 className="text-2xl font-extrabold text-[#0F172A] tracking-tight">
               {t("Lupa Kata Sandi?", "Forgot Password?")}
             </h1>
-            <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
               {t(
                 "Masukkan alamat email akun CareerPath Anda. Kami akan menyiapkan tautan aman satu kali pakai untuk mengatur ulang kata sandi.",
                 "Enter your CareerPath account email address. We will prepare a secure one-time link to reset your password."
@@ -101,7 +101,7 @@ export default function ForgotPasswordPage() {
                   </p>
                   <Link
                     href={devResetUrl}
-                    className="inline-flex items-center gap-1 font-bold text-[#085A6E] hover:underline break-all"
+                    className="inline-flex items-center gap-1 font-bold text-[#1E40AF] hover:underline break-all"
                   >
                     <span>Buka Tautan Reset Kata Sandi</span>
                     <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -113,11 +113,11 @@ export default function ForgotPasswordPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="forgot-email" className="block text-xs font-bold text-[#182230] mb-1.5">
+              <label htmlFor="forgot-email" className="block text-xs font-bold text-[#0F172A] mb-1.5">
                 {t("Alamat Email Terdaftar", "Registered Email Address")}
               </label>
               <div className="relative">
-                <Mail className="absolute left-4 top-3.5 h-4 w-4 text-[#4A5568]" aria-hidden="true" />
+                <Mail className="absolute left-4 top-3.5 h-4 w-4 text-[#475569]" aria-hidden="true" />
                 <input
                   id="forgot-email"
                   type="email"
@@ -125,7 +125,7 @@ export default function ForgotPasswordPage() {
                   placeholder="nama@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 pl-11 pr-4 text-xs text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790] focus:bg-white transition-colors"
+                  className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F8FAFC] py-2.5 pl-11 pr-4 text-xs text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white transition-colors"
                 />
               </div>
             </div>
@@ -133,7 +133,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#AE4200] py-3 text-xs font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C2410C] hover:bg-[#9A3412] py-3 text-xs font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
             >
               <span>
                 {loading

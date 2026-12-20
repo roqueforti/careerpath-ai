@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Briefcase,
   Search,
@@ -192,16 +191,16 @@ export default function OpportunitiesPage() {
   const isAdmin = userRole === "PLATFORM_ADMIN" || userRole === "INSTITUTION_ADMIN";
 
   return (
-    <div className="min-h-screen bg-[#F5F9FC] text-[#182230] selection:bg-[#0C7790] selection:text-white pb-16 font-sans">
-      <div className="border-b border-[#E2E8F0] bg-white text-[#182230] overflow-x-auto px-4 sm:px-6 lg:px-8 py-2.5">
-        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-5 text-xs font-semibold text-[#4A5568] items-center">
-          <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#E8F6FA] px-2.5 py-0.5 text-[11px] font-bold text-[#085A6E] border border-[#B8E3EE]">
-            <Radio className="h-3.5 w-3.5 text-[#0C7790]" />
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] selection:bg-[#1D4ED8] selection:text-white pb-16 font-sans">
+      <div className="border-b border-[#E2E8F0] bg-white text-[#0F172A] overflow-x-auto px-4 sm:px-6 lg:px-8 py-2.5">
+        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-5 text-xs font-semibold text-[#475569] items-center">
+          <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1E40AF] border border-[#BFDBFE]">
+            <Radio className="h-3.5 w-3.5 text-[#1D4ED8]" />
             MODUL 05 · MATCH
           </span>
           <span>Magang · Beasiswa · Karier</span>
           <span className="text-[#CBD5E1]">|</span>
-          <span className="text-[#085A6E] font-bold">Peluang Terbuka: {opportunities.length}</span>
+          <span className="text-[#1E40AF] font-bold">Peluang Terbuka: {opportunities.length}</span>
           <span className="text-[#CBD5E1]">|</span>
           <span>Tersimpan: {savedCount}</span>
         </div>
@@ -213,10 +212,10 @@ export default function OpportunitiesPage() {
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider bg-[#082442] text-white px-2.5 py-1 rounded-[8px]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider bg-[#0F172A] text-white px-2.5 py-1 rounded-[8px]">
                     MATCH ENGINE · 2026
                   </span>
-                  <span className="text-[11px] font-bold text-[#085A6E] bg-[#E8F6FA] border border-[#B8E3EE] px-2.5 py-1 rounded-[8px]">
+                  <span className="text-[11px] font-bold text-[#1E40AF] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-1 rounded-[8px]">
                     COMPETENCY &amp; PROVE MATCHING
                   </span>
                 </div>
@@ -225,7 +224,7 @@ export default function OpportunitiesPage() {
                   <button
                     type="button"
                     onClick={() => setShowCreateModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-4 py-1.5 text-xs font-bold text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#C2410C] hover:bg-[#92400E] px-4 py-1.5 text-xs font-bold text-white cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     {isEn ? "Publish Opportunity" : "Tambah Peluang"}
@@ -234,13 +233,13 @@ export default function OpportunitiesPage() {
               </div>
 
               <div>
-                <h1 className="text-5xl sm:text-6xl font-black tracking-tighter text-[#182230] leading-[0.94]">
+                <h1 className="text-5xl sm:text-6xl font-black tracking-tighter text-[#0F172A] leading-[0.94]">
                   RADAR ON <br />
-                  <span className="text-[#0C7790]">
+                  <span className="text-[#1D4ED8]">
                     OPPORTUNITY.
                   </span>
                 </h1>
-                <p className="mt-4 text-sm text-[#4A5568] max-w-xl leading-relaxed">
+                <p className="mt-4 text-sm text-[#475569] max-w-xl leading-relaxed">
                   {isEn
                     ? "Discover internships, scholarships, training, and employment matched objectively against your Career Profile, Skill Passport evidence, and academic qualifications."
                     : "Temukan peluang magang, beasiswa, pelatihan, dan karier kerja yang dicocokkan secara transparan terhadap profil karier, Paspor Kompetensi PROVE, dan jenjang pendidikanmu."}
@@ -248,7 +247,7 @@ export default function OpportunitiesPage() {
               </div>
 
               <div className="space-y-2 pt-1">
-                <span className="text-[11px] uppercase font-bold text-[#4A5568] tracking-wider block">
+                <span className="text-[11px] uppercase font-bold text-[#475569] tracking-wider block">
                   {isEn ? "OPPORTUNITY CATEGORY" : "KATEGORI PELUANG"}
                 </span>
                 <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap">
@@ -259,8 +258,8 @@ export default function OpportunitiesPage() {
                       onClick={() => setTypeFilter(t.val)}
                       className={`shrink-0 text-xs px-3.5 py-1.5 rounded-[10px] transition-colors cursor-pointer font-bold border ${
                         typeFilter === t.val
-                          ? "bg-[#C94D00] text-white border-[#C94D00]"
-                          : "bg-white text-[#182230] border-[#CBD5E1] hover:border-[#0C7790]"
+                          ? "bg-[#C2410C] text-white border-[#C2410C]"
+                          : "bg-white text-[#0F172A] border-[#CBD5E1] hover:border-[#1D4ED8]"
                       }`}
                     >
                       {t.label}
@@ -273,8 +272,8 @@ export default function OpportunitiesPage() {
                       onClick={() => setSavedOnly(!savedOnly)}
                       className={`shrink-0 inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-[10px] transition-colors cursor-pointer font-bold border ${
                         savedOnly
-                          ? "bg-[#0C7790] text-white border-[#0C7790]"
-                          : "bg-white text-[#182230] border-[#CBD5E1] hover:border-[#0C7790]"
+                          ? "bg-[#1D4ED8] text-white border-[#1D4ED8]"
+                          : "bg-white text-[#0F172A] border-[#CBD5E1] hover:border-[#1D4ED8]"
                       }`}
                     >
                       <Bookmark className={`h-3 w-3 ${savedOnly ? "fill-white" : ""}`} />
@@ -293,8 +292,8 @@ export default function OpportunitiesPage() {
                       onClick={() => setEduFilter(e)}
                       className={`shrink-0 text-[11px] px-3 py-1.5 rounded-[10px] transition-colors cursor-pointer font-bold border ${
                         eduFilter === e
-                          ? "bg-[#0C7790] text-white border-[#0C7790]"
-                          : "bg-white text-[#4A5568] border-[#E2E8F0] hover:border-[#0C7790]"
+                          ? "bg-[#1D4ED8] text-white border-[#1D4ED8]"
+                          : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#1D4ED8]"
                       }`}
                     >
                       {e === "SEMUA" ? (isEn ? "ALL LEVELS" : "SEMUA JENJANG") : e}
@@ -305,7 +304,7 @@ export default function OpportunitiesPage() {
                     aria-label={isEn ? "Filter work mode" : "Filter mode kerja"}
                     value={workTypeFilter}
                     onChange={(e) => setWorkTypeFilter(e.target.value)}
-                    className="rounded-[10px] border border-[#CBD5E1] bg-white px-3 py-1.5 text-[11px] font-bold text-[#182230] cursor-pointer"
+                    className="rounded-[10px] border border-[#CBD5E1] bg-white px-3 py-1.5 text-[11px] font-bold text-[#0F172A] cursor-pointer"
                   >
                     <option value="ALL">{isEn ? "All Modes" : "Semua Mode"}</option>
                     <option value="REMOTE">REMOTE</option>
@@ -318,7 +317,7 @@ export default function OpportunitiesPage() {
                       aria-label={isEn ? "Sort opportunities" : "Urutkan peluang"}
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as "MATCH" | "DEADLINE")}
-                      className="rounded-[10px] border border-[#CBD5E1] bg-white px-3 py-1.5 text-[11px] font-bold text-[#182230] cursor-pointer"
+                      className="rounded-[10px] border border-[#CBD5E1] bg-white px-3 py-1.5 text-[11px] font-bold text-[#0F172A] cursor-pointer"
                     >
                       <option value="MATCH">{isEn ? "Sort: Match Score" : "Urut: Kecocokan"}</option>
                       <option value="DEADLINE">{isEn ? "Sort: Deadline" : "Urut: Tenggat"}</option>
@@ -327,7 +326,7 @@ export default function OpportunitiesPage() {
                 </div>
 
                 <div className="relative">
-                  <Search className="absolute left-3.5 top-3 h-3.5 w-3.5 text-[#4A5568]" />
+                  <Search className="absolute left-3.5 top-3 h-3.5 w-3.5 text-[#475569]" />
                   <input
                     type="text"
                     aria-label={isEn ? "Search opportunities" : "Cari peluang"}
@@ -338,7 +337,7 @@ export default function OpportunitiesPage() {
                     }
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-white pl-9 pr-4 py-2.5 text-xs font-medium text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790]"
+                    className="w-full rounded-[10px] border border-[#CBD5E1] bg-white pl-9 pr-4 py-2.5 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8]"
                   />
                 </div>
               </div>
@@ -346,54 +345,51 @@ export default function OpportunitiesPage() {
           </div>
 
           <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-            <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-md group">
-              <Image
-                src="/collaborative_mentoring_sofa.jpg"
-                alt="Students reviewing matched internships and scholarships"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#082442]/80 via-[#082442]/20 to-transparent" />
-
-              <div className="absolute top-4 left-4 bg-white px-3.5 py-1.5 rounded-[10px] border border-[#E2E8F0] text-[#182230] text-[11px] font-bold flex items-center gap-2 shadow-xs">
-                <span className="h-2 w-2 rounded-full bg-[#0C7790]" />
-                {isAuthenticated ? "PERSONALIZED MATCHING ACTIVE" : "PUBLIC CATALOG VIEW"}
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 space-y-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E40AF]">
+                  OPPORTUNITIES IN RADAR
+                </span>
+                <span className="rounded-md bg-[#ECFDF5] border border-[#A7F3D0] px-2.5 py-0.5 text-[11px] font-bold text-[#047857]">
+                  {isAuthenticated ? "PERSONALIZED MATCHING ACTIVE" : "PUBLIC CATALOG VIEW"}
+                </span>
               </div>
 
-              <div className="absolute bottom-4 left-4 right-4 bg-white p-4 rounded-xl border border-[#E2E8F0] shadow-lg flex items-center justify-between">
+              <div className="flex items-center justify-between gap-4">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[#4A5568] tracking-wider">
-                    OPPORTUNITIES IN RADAR
-                  </span>
-                  <div className="text-2xl font-black text-[#182230] flex items-baseline gap-2">
+                  <div className="text-2xl font-black text-[#0F172A] flex items-baseline gap-2 tabular-nums">
                     {sortedOpportunities.length} ITEMS
-                    <span className="text-xs font-bold text-[#085A6E]">VERIFIED</span>
+                    <span className="text-xs font-bold text-[#1D4ED8]">VERIFIED</span>
                   </div>
+                  <p className="text-[11px] text-[#475569] mt-0.5">
+                    {isEn
+                      ? "Deterministic scoring connected to PROVE Skill Passport."
+                      : "Skoring kesesuaian terhubung langsung ke Skill Passport PROVE."}
+                  </p>
                 </div>
                 <Link
                   href="/portfolio"
-                  className="rounded-[10px] bg-[#082442] px-3.5 py-1.5 text-[11px] font-bold text-white hover:bg-[#0C7790] transition-colors"
+                  className="shrink-0 rounded-[10px] bg-[#1D4ED8] px-3.5 py-2 text-[11px] font-bold text-white hover:bg-[#1E40AF] transition-colors"
                 >
                   PROVE Passport
                 </Link>
               </div>
-            </div>
 
-            <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="rounded-2xl border border-stone-200/80 bg-white p-3 dark:border-stone-800 dark:bg-stone-900">
-                <span className="font-mono text-[10px] text-[#4A5568] block uppercase">OPEN</span>
-                <span className="text-xl font-black text-stone-950 dark:text-white">
-                  {opportunities.length}
-                </span>
-              </div>
-              <div className="rounded-2xl border border-stone-200/80 bg-white p-3 dark:border-stone-800 dark:bg-stone-900">
-                <span className="font-mono text-[10px] text-emerald-600 block uppercase">ELIGIBLE</span>
-                <span className="text-xl font-black text-emerald-600">{eligibleCount}</span>
-              </div>
-              <div className="rounded-2xl border border-stone-200/80 bg-white p-3 dark:border-stone-800 dark:bg-stone-900">
-                <span className="font-mono text-[10px] text-[#0F7680] block uppercase">SAVED</span>
-                <span className="text-xl font-black text-[#0F7680]">{savedCount}</span>
+              <div className="grid grid-cols-3 gap-3 text-center pt-1">
+                <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                  <span className="font-mono text-[10px] text-[#475569] block uppercase">OPEN</span>
+                  <span className="text-xl font-black text-[#0F172A] tabular-nums">
+                    {opportunities.length}
+                  </span>
+                </div>
+                <div className="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-3">
+                  <span className="font-mono text-[10px] text-[#047857] block uppercase">ELIGIBLE</span>
+                  <span className="text-xl font-black text-[#047857] tabular-nums">{eligibleCount}</span>
+                </div>
+                <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-3">
+                  <span className="font-mono text-[10px] text-[#1D4ED8] block uppercase">SAVED</span>
+                  <span className="text-xl font-black text-[#1D4ED8] tabular-nums">{savedCount}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -406,7 +402,7 @@ export default function OpportunitiesPage() {
         <section className="space-y-4">
           <div className="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 bg-[#0F7680] rounded-full" />
+              <span className="h-2.5 w-2.5 bg-[#1D4ED8] rounded-full" />
               <h2 className="text-sm font-black font-mono uppercase tracking-widest text-stone-950 dark:text-white">
                 TALENT OPPORTUNITY LEDGER ({sortedOpportunities.length})
               </h2>
@@ -418,7 +414,7 @@ export default function OpportunitiesPage() {
 
           {loading ? (
             <div className="py-20 text-center">
-              <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#0F7680] border-t-transparent mx-auto mb-3" />
+              <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#1D4ED8] border-t-transparent mx-auto mb-3" />
               <span className="font-mono text-xs uppercase tracking-widest text-stone-500 font-bold">
                 {isEn ? "Calculating Compatibility..." : "Mengalkulasi Kecocokan Peluang..."}
               </span>
@@ -430,22 +426,22 @@ export default function OpportunitiesPage() {
                   key={opp.id}
                   className="rounded-3xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 sm:p-7 shadow-2xs hover:shadow-md transition-colors relative overflow-hidden group"
                 >
-                  <div className="absolute left-0 top-0 bottom-0 w-2 bg-stone-200 dark:bg-stone-700 group-hover:bg-[#0F7680] transition-colors" />
+                  <div className="absolute left-0 top-0 bottom-0 w-2 bg-stone-200 dark:bg-stone-700 group-hover:bg-[#1D4ED8] transition-colors" />
 
                   <div className="pl-3 sm:pl-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                     <div className="space-y-3 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[10px] font-black uppercase text-[#4A5568]">
+                        <span className="font-mono text-[10px] font-black uppercase text-[#475569]">
                           MATCH // #{String(idx + 1).padStart(2, "0")}
                         </span>
                         <span
                           className={`font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
                             opp.type === "INTERNSHIP"
-                              ? "bg-[#0A2540] text-white border-[#0A2540]"
+                              ? "bg-[#0F172A] text-white border-[#0F172A]"
                               : opp.type === "SCHOLARSHIP"
                                 ? "bg-amber-100 text-amber-900 border-amber-300"
                                 : opp.type === "TRAINING"
-                                  ? "bg-[#E0EEFA] text-[#0F7680] border-[#B0D8F9]"
+                                  ? "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]"
                                   : "bg-emerald-100 text-emerald-900 border-emerald-300"
                           }`}
                         >
@@ -475,11 +471,11 @@ export default function OpportunitiesPage() {
                       <div>
                         <Link
                           href={`/opportunities/${opp.id}`}
-                          className="text-xl sm:text-2xl font-black tracking-tight text-stone-950 dark:text-white group-hover:text-[#0F7680] transition-colors"
+                          className="text-xl sm:text-2xl font-black tracking-tight text-stone-950 dark:text-white group-hover:text-[#1D4ED8] transition-colors"
                         >
                           {opp.title}
                         </Link>
-                        <p className="text-xs font-bold text-[#0F7680] uppercase tracking-wider font-mono mt-0.5">
+                        <p className="text-xs font-bold text-[#1D4ED8] uppercase tracking-wider font-mono mt-0.5">
                           {opp.organization}
                         </p>
                       </div>
@@ -518,10 +514,10 @@ export default function OpportunitiesPage() {
 
                       <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-stone-500 pt-1">
                         <span className="flex items-center gap-1">
-                          <MapPin className="h-3.5 w-3.5 text-[#4A5568]" /> {opp.location}
+                          <MapPin className="h-3.5 w-3.5 text-[#475569]" /> {opp.location}
                         </span>
                         {opp.deadline && (
-                          <span className="flex items-center gap-1 text-[#C94E00] dark:text-[#FF9E5E] font-bold">
+                          <span className="flex items-center gap-1 text-[#C2410C] dark:text-[#FDBA74] font-bold">
                             <Calendar className="h-3.5 w-3.5" />
                             {isEn ? "DEADLINE:" : "TENGGAT:"} {opp.deadline} ({opp.availabilityStatus})
                           </span>
@@ -538,17 +534,17 @@ export default function OpportunitiesPage() {
                           title={opp.isSaved ? "Hapus dari Simpanan" : "Simpan Peluang"}
                           className={`h-10 w-10 flex items-center justify-center rounded-full border transition-colors cursor-pointer ${
                             opp.isSaved
-                              ? "bg-[#E0EEFA] border-[#B0D8F9] text-[#0F7680]"
-                              : "bg-white border-stone-200 text-[#4A5568] hover:text-stone-900 hover:border-stone-900 dark:bg-stone-800 dark:border-stone-700"
+                              ? "bg-[#EFF6FF] border-[#BFDBFE] text-[#1D4ED8]"
+                              : "bg-white border-stone-200 text-[#475569] hover:text-stone-900 hover:border-stone-900 dark:bg-stone-800 dark:border-stone-700"
                           }`}
                         >
-                          <Bookmark className={`h-4 w-4 ${opp.isSaved ? "fill-[#0F7680]" : ""}`} />
+                          <Bookmark className={`h-4 w-4 ${opp.isSaved ? "fill-[#1D4ED8]" : ""}`} />
                         </button>
 
                         <button
                           type="button"
                           onClick={() => handleOpenDiagnosis(opp)}
-                          className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#C2410C] hover:bg-[#92400E] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors cursor-pointer"
                         >
                           <Bot className="h-3.5 w-3.5" />
                           {isEn ? "Analyze Fit" : "Audit Kelayakan"}
@@ -566,7 +562,7 @@ export default function OpportunitiesPage() {
                           href={opp.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full border border-[#0A2540] bg-[#0A2540] dark:bg-white px-4 py-2 font-mono text-xs font-bold text-white dark:text-[#0A2540] hover:bg-[#0F7680] hover:border-[#0F7680]"
+                          className="inline-flex items-center gap-1 rounded-full border border-[#0F172A] bg-[#0F172A] dark:bg-white px-4 py-2 font-mono text-xs font-bold text-white dark:text-[#0F172A] hover:bg-[#1D4ED8] hover:border-[#1D4ED8]"
                         >
                           {isEn ? "Apply" : "Daftar"} <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
@@ -578,7 +574,7 @@ export default function OpportunitiesPage() {
             </div>
           ) : (
             <div className="rounded-3xl border-2 border-dashed border-stone-300 dark:border-stone-700 p-12 sm:p-16 text-center bg-white dark:bg-stone-900 space-y-4">
-              <Briefcase className="h-12 w-12 text-[#4A5568] mx-auto mb-2" />
+              <Briefcase className="h-12 w-12 text-[#475569] mx-auto mb-2" />
               <h3 className="text-xl font-black text-stone-950 dark:text-white">
                 {isEn ? "NO OPPORTUNITIES MATCH THIS FILTER" : "TIDAK ADA PELUANG DENGAN FILTER INI"}
               </h3>
@@ -591,7 +587,7 @@ export default function OpportunitiesPage() {
                   setSavedOnly(false);
                   setSearch("");
                 }}
-                className="rounded-full bg-[#0A2540] px-5 py-2 font-mono text-xs font-bold text-white hover:bg-[#0F7680] cursor-pointer"
+                className="rounded-full bg-[#0F172A] px-5 py-2 font-mono text-xs font-bold text-white hover:bg-[#1D4ED8] cursor-pointer"
               >
                 RESET FILTER
               </button>
@@ -602,11 +598,11 @@ export default function OpportunitiesPage() {
 
       {/* Audit Modal */}
       {diagModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#082442]/60 p-4" role="dialog" aria-modal="true" aria-label="Audit Kelayakan Peluang">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 p-4" role="dialog" aria-modal="true" aria-label="Audit Kelayakan Peluang">
           <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto overscroll-contain rounded-3xl bg-white dark:bg-stone-900 p-7 sm:p-8 shadow-2xl border border-stone-200 dark:border-stone-800 space-y-5">
             <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3">
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#0F7680]" />
+                <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
                 <h3 className="font-mono text-sm font-black uppercase tracking-wider text-stone-950 dark:text-white">
                   MATCH AUDIT // {activeOpp?.organization}
                 </h3>
@@ -614,7 +610,7 @@ export default function OpportunitiesPage() {
               <button
                 type="button"
                 onClick={() => setDiagModalOpen(false)}
-                className="font-mono text-xs text-[#4A5568] hover:text-stone-900 cursor-pointer"
+                className="font-mono text-xs text-[#475569] hover:text-stone-900 cursor-pointer"
               >
                 TUTUP
               </button>
@@ -622,7 +618,7 @@ export default function OpportunitiesPage() {
 
             {diagLoading ? (
               <div className="p-12 text-center space-y-3">
-                <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#0F7680] border-t-transparent mx-auto" />
+                <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#1D4ED8] border-t-transparent mx-auto" />
                 <p className="font-mono text-xs text-stone-500 font-bold uppercase tracking-wider">
                   {isEn ? "Evaluating requirements & PROVE passport..." : "Menganalisis prasyarat & Paspor PROVE..."}
                 </p>
@@ -718,7 +714,7 @@ export default function OpportunitiesPage() {
                 <Link
                   href={`/opportunities/${activeOpp.id}`}
                   onClick={() => setDiagModalOpen(false)}
-                  className="rounded-full bg-[#0F7680] px-5 py-2 font-mono text-xs font-bold text-white"
+                  className="rounded-full bg-[#1D4ED8] px-5 py-2 font-mono text-xs font-bold text-white"
                 >
                   {isEn ? "Open Full Detail" : "Buka Detail Lengkap"}
                 </Link>

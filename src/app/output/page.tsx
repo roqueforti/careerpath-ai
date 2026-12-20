@@ -26,17 +26,17 @@ export default function OutputPage() {
 
   if (hasResult === null) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F6F7F9] dark:bg-[#09090b]">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E4E7EC] border-t-[#0F7680]" />
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0F172A]">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#1D4ED8]" />
       </div>
     );
   }
 
   if (!hasResult) {
     return (
-      <div className="min-h-screen bg-[#F6F7F9] dark:bg-[#09090b] text-[#24262D] dark:text-zinc-100 font-sans flex items-center justify-center p-4">
-        <div className="max-w-md w-full rounded-[24px] border border-[#E4E7EC] bg-white p-8 text-center space-y-5">
-          <div className="h-14 w-14 rounded-2xl bg-[#E0EEFA] text-[#0F7680] flex items-center justify-center mx-auto">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-zinc-100 font-sans flex items-center justify-center p-4">
+        <div className="max-w-md w-full rounded-[24px] border border-[#E2E8F0] bg-white p-8 text-center space-y-5">
+          <div className="h-14 w-14 rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mx-auto">
             <Compass className="h-7 w-7" />
           </div>
           <div className="space-y-2">
@@ -48,7 +48,7 @@ export default function OutputPage() {
           <div className="pt-2 flex flex-col gap-2">
             <Link
               href="/input"
-              className="w-full py-3 rounded-xl bg-[#0F7680] hover:bg-[#0A5A62] text-white font-bold text-xs transition-colors flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold text-xs transition-colors flex items-center justify-center gap-2"
             >
               <Target className="h-4 w-4" />
               <span>Mulai Asesmen Minat & Skill</span>
@@ -67,7 +67,7 @@ export default function OutputPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] dark:bg-[#09090b] text-[#24262D] dark:text-zinc-100 font-sans pb-12 selection:bg-[#0F7680] selection:text-white">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-zinc-100 font-sans pb-12 selection:bg-[#1D4ED8] selection:text-white">
       <CareerSimulator initialTab="overview" />
     </div>
   );

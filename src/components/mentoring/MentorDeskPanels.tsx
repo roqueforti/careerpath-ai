@@ -117,7 +117,7 @@ export function MentorProfileSettingsCard({
     <section className="rounded-3xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 shadow-2xs space-y-4">
       <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase text-[#0F7680]">MENTOR PROFILE</span>
+          <span className="font-mono text-[10px] font-bold uppercase text-[#1D4ED8]">MENTOR PROFILE</span>
           <h3 className="text-base font-black text-stone-950 dark:text-white">{profile.headline}</h3>
         </div>
         <button
@@ -201,7 +201,7 @@ export function MentorProfileSettingsCard({
             <button
               type="submit"
               disabled={saving}
-              className="rounded-full bg-[#0F7680] px-5 py-2 font-bold text-white hover:bg-[#0A5A62] cursor-pointer"
+              className="rounded-full bg-[#1D4ED8] px-5 py-2 font-bold text-white hover:bg-[#1E40AF] cursor-pointer"
             >
               {saving ? "Menyimpan..." : "Simpan Profil Mentor"}
             </button>
@@ -265,7 +265,7 @@ export function IncomingRequestsQueue({
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="font-mono text-[10px] font-bold text-[#0F7680] uppercase">
+                <span className="font-mono text-[10px] font-bold text-[#1D4ED8] uppercase">
                   {r.preferredMode} · {r.menteeEducationLevel || "STUDENT"}
                 </span>
                 <h3 className="text-sm font-black text-stone-950 dark:text-white">
@@ -409,11 +409,11 @@ export function MenteeReviewModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#082442]/70 p-4" role="dialog" aria-modal="true" aria-label="Detail Profil Mentee">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/70 p-4" role="dialog" aria-modal="true" aria-label="Detail Profil Mentee">
       <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-[28px] bg-white dark:bg-stone-950 p-6 sm:p-8 shadow-2xl border border-stone-200 dark:border-stone-800 space-y-6 text-xs">
         <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-4">
           <div>
-            <span className="font-mono text-[10px] font-bold uppercase text-[#0F7680] flex items-center gap-1.5">
+            <span className="font-mono text-[10px] font-bold uppercase text-[#1D4ED8] flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5" /> AUTHORIZED MENTEE DOSSIER
             </span>
             <h2 className="text-xl font-black text-stone-950 dark:text-white mt-0.5">
@@ -438,20 +438,20 @@ export function MenteeReviewModal({
             {/* Profile & Assessment Privacy Summary */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="rounded-2xl bg-stone-50 dark:bg-stone-900 p-4 border border-stone-200/80 dark:border-stone-800 space-y-1.5">
-                <p className="font-mono text-[10px] font-bold uppercase text-[#4A5568]">ACADEMIC & CAREER STAGE</p>
+                <p className="font-mono text-[10px] font-bold uppercase text-[#475569]">ACADEMIC & CAREER STAGE</p>
                 <p className="font-bold text-stone-950 dark:text-white">
                   {detail.educationLevel} · Stage {detail.careerStage} · {detail.careerMaturity} ({detail.careerMaturityScore}%)
                 </p>
-                <p className="text-stone-600 dark:text-[#4A5568]">
+                <p className="text-stone-600 dark:text-[#475569]">
                   {detail.schoolName || "Institusi tidak dicantumkan"}{detail.studyProgram ? ` · ${detail.studyProgram}` : ""}
                 </p>
-                <p className="text-[#0F7680] font-bold">
+                <p className="text-[#1D4ED8] font-bold">
                   Target Karier: {detail.targetCareerTitle || "Belum dipilih"}
                 </p>
               </div>
 
               <div className="rounded-2xl bg-stone-50 dark:bg-stone-900 p-4 border border-stone-200/80 dark:border-stone-800 space-y-1.5">
-                <p className="font-mono text-[10px] font-bold uppercase text-[#4A5568]">
+                <p className="font-mono text-[10px] font-bold uppercase text-[#475569]">
                   ASSESSMENT SUMMARIES (NON-SENSITIVE)
                 </p>
                 {detail.assessmentSummaries.length > 0 ? (
@@ -462,7 +462,7 @@ export function MenteeReviewModal({
                     </p>
                   ))
                 ) : (
-                  <p className="text-[#4A5568] italic">Belum ada ringkasan asesmen.</p>
+                  <p className="text-[#475569] italic">Belum ada ringkasan asesmen.</p>
                 )}
               </div>
             </div>
@@ -472,16 +472,16 @@ export function MenteeReviewModal({
               <div className="rounded-2xl border border-stone-200 dark:border-stone-800 p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-mono text-[10px] font-bold uppercase text-[#4A5568]">ACTIVE IDP</p>
+                    <p className="font-mono text-[10px] font-bold uppercase text-[#475569]">ACTIVE IDP</p>
                     <h3 className="text-sm font-black text-stone-950 dark:text-white">{detail.activeIdp.title}</h3>
                   </div>
-                  <span className="font-black text-[#0F7680] text-sm">{detail.activeIdp.progressPercentage}%</span>
+                  <span className="font-black text-[#1D4ED8] text-sm">{detail.activeIdp.progressPercentage}%</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {detail.activeIdp.activities.map((a) => (
                     <div key={a.id} className="rounded-xl bg-stone-50 dark:bg-stone-900 p-3 border border-stone-200/70 dark:border-stone-800">
-                      <span className="font-mono text-[9px] font-bold text-[#0F7680]">{a.status}</span>
+                      <span className="font-mono text-[9px] font-bold text-[#1D4ED8]">{a.status}</span>
                       <p className="font-bold text-stone-900 dark:text-white">{a.title}</p>
                     </div>
                   ))}
@@ -511,7 +511,7 @@ export function MenteeReviewModal({
                     />
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1 rounded-xl bg-[#0F7680] px-4 py-2 font-bold text-white hover:bg-[#0A5A62] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-xl bg-[#1D4ED8] px-4 py-2 font-bold text-white hover:bg-[#1E40AF] cursor-pointer"
                     >
                       <Star className="h-3.5 w-3.5" /> Kirim
                     </button>
@@ -526,7 +526,7 @@ export function MenteeReviewModal({
                 {isEn ? "PROVE PORTFOLIO EVIDENCE REVIEW" : "VALIDASI BUKTI KARYA PROVE"} ({detail.evidenceList.length})
               </h3>
               {detail.evidenceList.length === 0 ? (
-                <p className="text-[#4A5568] italic">Belum ada bukti portofolio yang diajukan.</p>
+                <p className="text-[#475569] italic">Belum ada bukti portofolio yang diajukan.</p>
               ) : (
                 <div className="space-y-3">
                   {detail.evidenceList.map((ev) => (
@@ -540,7 +540,7 @@ export function MenteeReviewModal({
                             href={ev.fileUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="font-bold text-stone-950 dark:text-white hover:text-[#0F7680] inline-flex items-center gap-1"
+                            className="font-bold text-stone-950 dark:text-white hover:text-[#1D4ED8] inline-flex items-center gap-1"
                           >
                             {ev.title} <ExternalLink className="h-3 w-3" />
                           </a>

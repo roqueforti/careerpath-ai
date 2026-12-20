@@ -54,7 +54,7 @@ export default async function RootLayout({
 
   return (
     <html lang="id" className={`${plusJakartaSans.variable} h-full antialiased font-sans overflow-x-hidden`}>
-      <body className="min-h-full w-full max-w-full overflow-x-hidden flex flex-col bg-[#F6F7F9] text-[#24262D] font-sans">
+      <body className="min-h-full w-full max-w-full overflow-x-hidden flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans">
         <Suspense fallback={null}>
           <LanguageProvider>
             <AppShell>

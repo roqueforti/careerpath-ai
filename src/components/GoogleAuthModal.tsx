@@ -103,7 +103,7 @@ export default function GoogleAuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082442]/60 font-sans"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/60 font-sans"
       role="dialog"
       aria-modal="true"
       aria-label="Masuk dengan Google"
@@ -113,19 +113,19 @@ export default function GoogleAuthModal({
           type="button"
           aria-label="Tutup dialog login Google"
           onClick={onClose}
-          className="absolute top-5 right-5 flex h-8 w-8 items-center justify-center rounded-lg text-[#4A5568] hover:bg-[#F5F9FC] hover:text-[#182230] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 flex h-8 w-8 items-center justify-center rounded-lg text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
 
         <div className="flex flex-col items-center text-center space-y-2 mb-6">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5F9FC] border border-[#E2E8F0] shadow-2xs">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] shadow-2xs">
             <GoogleIcon className="h-6 w-6" />
           </div>
-          <h2 className="text-xl font-bold tracking-tight text-[#182230]">
+          <h2 className="text-xl font-bold tracking-tight text-[#0F172A]">
             Masuk dengan Google
           </h2>
-          <p className="text-xs text-[#4A5568] max-w-xs leading-relaxed">
+          <p className="text-xs text-[#475569] max-w-xs leading-relaxed">
             Gunakan akun Google Anda untuk autentikasi SSO terverifikasi ke platform CareerPath AI.
           </p>
         </div>
@@ -139,7 +139,7 @@ export default function GoogleAuthModal({
 
         <form onSubmit={handleGoogleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="google-modal-email" className="block text-xs font-bold text-[#182230] mb-1.5">
+            <label htmlFor="google-modal-email" className="block text-xs font-bold text-[#0F172A] mb-1.5">
               Alamat Email Google / Gmail
             </label>
             <input
@@ -152,12 +152,12 @@ export default function GoogleAuthModal({
               placeholder="nama.anda@gmail.com"
               value={googleEmail}
               onChange={(e) => setGoogleEmail(e.target.value)}
-              className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] px-4 py-3 text-xs text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790] focus:bg-white transition-colors shadow-2xs"
+              className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 text-xs text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white transition-colors shadow-2xs"
             />
           </div>
 
           <div>
-            <label htmlFor="google-modal-name" className="block text-xs font-bold text-[#182230] mb-1.5">
+            <label htmlFor="google-modal-name" className="block text-xs font-bold text-[#0F172A] mb-1.5">
               Nama Lengkap Profil
             </label>
             <input
@@ -166,7 +166,7 @@ export default function GoogleAuthModal({
               placeholder="Contoh: Budi Santoso"
               value={googleName}
               onChange={(e) => setGoogleName(e.target.value)}
-              className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] px-4 py-3 text-xs text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790] focus:bg-white transition-colors shadow-2xs"
+              className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 text-xs text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white transition-colors shadow-2xs"
             />
           </div>
 
@@ -174,14 +174,14 @@ export default function GoogleAuthModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-[10px] border border-[#CBD5E1] py-3 text-xs font-semibold text-[#4A5568] hover:text-[#182230] transition-colors cursor-pointer"
+              className="flex-1 rounded-[10px] border border-[#CBD5E1] py-3 text-xs font-semibold text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={loading || !googleEmail}
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] py-3 text-xs font-bold text-white shadow-xs disabled:opacity-50 cursor-pointer transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C2410C] hover:bg-[#92400E] py-3 text-xs font-bold text-white shadow-xs disabled:opacity-50 cursor-pointer transition-colors"
             >
               {loading ? "Menghubungkan…" : "Lanjutkan"}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -189,8 +189,8 @@ export default function GoogleAuthModal({
           </div>
         </form>
 
-        <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex items-center justify-center gap-1.5 text-[11px] text-[#4A5568]">
-          <CheckCircle2 className="h-3.5 w-3.5 text-[#0C7790] shrink-0" />
+        <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex items-center justify-center gap-1.5 text-[11px] text-[#475569]">
+          <CheckCircle2 className="h-3.5 w-3.5 text-[#1D4ED8] shrink-0" />
           <span>Sesi terenkripsi dan disimpan aman dalam session cookie HTTP-only</span>
         </div>
       </div>

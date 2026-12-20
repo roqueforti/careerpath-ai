@@ -178,15 +178,15 @@ export function JourneyAndFeaturesSection({
       <div id="prove" className="sr-only" />
       <div id="match" className="sr-only" />
 
-      <section id="features" className="relative overflow-hidden bg-[#F5F9FC] border-b border-[#D8E4EE] py-14 sm:py-18 scroll-mt-16">
+      <section id="features" className="relative overflow-hidden bg-[#F8FAFC] border-b border-[#E2E8F0] py-14 sm:py-18 scroll-mt-16">
         <FiveStageCycleMotif />
         <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <h2 className="text-2xl sm:text-4xl font-bold text-[#182230] tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-bold text-[#0F172A] tracking-tight">
                 {t("Lima tahap dalam satu siklus karier", "Five modules in one connected workflow")}
               </h2>
-              <p className="text-sm sm:text-base text-[#4A5568]">
+              <p className="text-sm sm:text-base text-[#475569]">
                 {t(
                   "Pilih setiap tahap untuk melihat cara data asesmen mengalir menjadi bukti kesiapan kerja.",
                   "Select each stage to inspect how assessment outputs flow into verified career readiness."
@@ -195,7 +195,7 @@ export function JourneyAndFeaturesSection({
             </div>
           </div>
 
-          <div className="border-b border-[#D8E4EE]">
+          <div className="border-b border-[#E2E8F0]">
             <div className="flex overflow-x-auto no-scrollbar gap-2 sm:grid sm:grid-cols-5 sm:gap-0">
               {modules.map((mod) => {
                 const selected = activeTab === mod.id;
@@ -207,11 +207,11 @@ export function JourneyAndFeaturesSection({
                     onClick={() => setActiveTab(mod.id)}
                     className={`whitespace-nowrap shrink-0 px-4 py-3 text-left sm:text-center text-xs sm:text-sm font-bold border-b-2 transition-colors cursor-pointer inline-flex items-center sm:justify-center gap-2 ${
                       selected
-                        ? "border-[#C94D00] text-[#085A6E] bg-white"
-                        : "border-transparent text-[#4A5568] hover:text-[#182230] hover:bg-white/60"
+                        ? "border-[#C2410C] text-[#1E40AF] bg-white"
+                        : "border-transparent text-[#475569] hover:text-[#0F172A] hover:bg-white/60"
                     }`}
                   >
-                    <Icon className={`h-3.5 w-3.5 ${selected ? "text-[#C94D00]" : "text-[#0C7790]"}`} aria-hidden="true" />
+                    <Icon className={`h-3.5 w-3.5 ${selected ? "text-[#C2410C]" : "text-[#1D4ED8]"}`} aria-hidden="true" />
                     <span>{mod.tabLabel}</span>
                   </button>
                 );
@@ -221,20 +221,20 @@ export function JourneyAndFeaturesSection({
 
           <div
             key={currentModule.id}
-            className="animate-stageSwitch relative overflow-hidden rounded-2xl border border-[#D8E4EE] bg-white p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+            className="animate-stageSwitch relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
           >
             <div className="lg:col-span-6 space-y-5">
               <div className="space-y-2">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#0C7790]">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#1D4ED8]">
                   {currentModule.tabLabel}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#182230] tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
                   {currentModule.title}
                 </h3>
-                <p className="text-sm text-[#4A5568] leading-relaxed">{currentModule.summary}</p>
+                <p className="text-sm text-[#475569] leading-relaxed">{currentModule.summary}</p>
               </div>
 
-              <ul className="divide-y divide-[#E5EEF5] border-y border-[#E5EEF5] text-sm text-[#182230]">
+              <ul className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0] text-sm text-[#0F172A]">
                 {currentModule.bullets.map((line) => (
                   <li key={line} className="py-3 leading-relaxed">
                     {line}
@@ -244,7 +244,7 @@ export function JourneyAndFeaturesSection({
 
               <Link
                 href={guardProtectedHref(currentModule.href, isAuthenticated)}
-                className="min-h-[44px] inline-flex items-center gap-2 rounded-[10px] bg-[#0C7790] hover:bg-[#096176] px-6 py-2.5 text-xs font-bold text-white transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-2 rounded-[10px] bg-[#1D4ED8] hover:bg-[#1E40AF] px-6 py-2.5 text-xs font-bold text-white transition-colors"
               >
                 {!isAuthenticated && <Lock className="h-3.5 w-3.5" />}
                 <span>{currentModule.cta}</span>
@@ -254,22 +254,22 @@ export function JourneyAndFeaturesSection({
             {/* Right Visual Specimen Tailored to Active Tab */}
             <div className="lg:col-span-6">
               {activeTab === "assess" && (
-                <div className="rounded-xl bg-[#F5F9FC] border border-[#D8E4EE] p-5 sm:p-6 space-y-4">
-                  <div className="flex items-center justify-between text-xs font-bold text-[#182230]">
+                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6 space-y-4">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#0F172A]">
                     <span>{t("Contoh Profil Dimensi RIASEC", "Sample RIASEC Dimension Profile")}</span>
-                    <span className="text-[#085A6E]">6 Dimensi Baku</span>
+                    <span className="text-[#1E40AF]">6 Dimensi Baku</span>
                   </div>
                   <div className="space-y-3">
                     {[
-                      { code: "I", name: "Investigative", width: "w-[88%]", color: "bg-[#0C7790]" },
-                      { code: "E", name: "Enterprising", width: "w-[74%]", color: "bg-[#1A4ED8]" },
-                      { code: "R", name: "Realistic", width: "w-[68%]", color: "bg-[#0C7790]" },
-                      { code: "S", name: "Social", width: "w-[55%]", color: "bg-[#C94D00]" },
+                      { code: "I", name: "Investigative", width: "w-[88%]", color: "bg-[#1D4ED8]" },
+                      { code: "E", name: "Enterprising", width: "w-[74%]", color: "bg-[#047857]" },
+                      { code: "R", name: "Realistic", width: "w-[68%]", color: "bg-[#1D4ED8]" },
+                      { code: "S", name: "Social", width: "w-[55%]", color: "bg-[#C2410C]" },
                     ].map((dim, idx) => (
                       <div key={dim.code} className="space-y-1.5">
-                        <div className="flex justify-between text-xs font-semibold text-[#182230]">
+                        <div className="flex justify-between text-xs font-semibold text-[#0F172A]">
                           <span>{dim.code} · {dim.name}</span>
-                          <span className="text-[#085A6E]">{t("Terukur", "Scored")}</span>
+                          <span className="text-[#1E40AF]">{t("Terukur", "Scored")}</span>
                         </div>
                         <AnimatedBarFill widthClass={dim.width} delayMs={idx * 90} barClass={dim.color} />
                       </div>
@@ -279,14 +279,14 @@ export function JourneyAndFeaturesSection({
               )}
 
               {activeTab === "map" && (
-                <div className="rounded-xl bg-[#F5F9FC] border border-[#D8E4EE] p-5 sm:p-6 space-y-3">
-                  <div className="flex items-center justify-between text-xs font-bold text-[#182230]">
+                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6 space-y-3">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#0F172A]">
                     <span>{t("Sampel Katalog Database", "Live Database Samples")}</span>
-                    <a href="#map" className="text-[#085A6E] hover:underline">
+                    <a href="#map" className="text-[#1E40AF] hover:underline">
                       {t("Lihat Grafik Interaktif", "Jump to Graph")}
                     </a>
                   </div>
-                  <div className="divide-y divide-[#D8E4EE]">
+                  <div className="divide-y divide-[#E2E8F0]">
                     {featuredOccupations.slice(0, 4).map((occ) => (
                       <Link
                         key={occ.id}
@@ -294,14 +294,14 @@ export function JourneyAndFeaturesSection({
                         className="py-3 flex items-center justify-between gap-3 group"
                       >
                         <div className="min-w-0">
-                          <div className="text-sm font-bold text-[#182230] group-hover:text-[#0C7790] truncate">
+                          <div className="text-sm font-bold text-[#0F172A] group-hover:text-[#1D4ED8] truncate">
                             {occ.title}
                           </div>
-                          <div className="text-xs text-[#4A5568] truncate">
+                          <div className="text-xs text-[#475569] truncate">
                             {occ.onetCode ? `O*NET ${occ.onetCode}` : occ.category}
                           </div>
                         </div>
-                        <span className="text-xs font-bold text-[#085A6E] shrink-0">
+                        <span className="text-xs font-bold text-[#1E40AF] shrink-0">
                           {occ.outlook.replace("_", " ")}
                         </span>
                       </Link>
@@ -311,70 +311,70 @@ export function JourneyAndFeaturesSection({
               )}
 
               {activeTab === "develop" && (
-                <div className="rounded-xl bg-[#F5F9FC] border border-[#D8E4EE] p-5 sm:p-6 space-y-3">
-                  <div className="text-xs font-bold text-[#182230]">
+                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6 space-y-3">
+                  <div className="text-xs font-bold text-[#0F172A]">
                     {t("Alur Tutup Celah Kompetensi", "Skill-Gap Closure Sequence")}
                   </div>
-                  <div className="divide-y divide-[#D8E4EE] text-xs sm:text-sm">
+                  <div className="divide-y divide-[#E2E8F0] text-xs sm:text-sm">
                     <div className="py-3 flex items-center justify-between gap-3">
-                      <span className="font-semibold text-[#182230]">1. Evaluasi Gap terhadap O*NET</span>
-                      <span className="font-bold text-[#085A6E]">MAP Input</span>
+                      <span className="font-semibold text-[#0F172A]">1. Evaluasi Gap terhadap O*NET</span>
+                      <span className="font-bold text-[#1E40AF]">MAP Input</span>
                     </div>
                     <div className="py-3 flex items-center justify-between gap-3">
-                      <span className="font-semibold text-[#182230]">2. Penyusunan Milestone &amp; Tenggat</span>
-                      <span className="font-bold text-[#9E3B00]">IDP Active</span>
+                      <span className="font-semibold text-[#0F172A]">2. Penyusunan Milestone &amp; Tenggat</span>
+                      <span className="font-bold text-[#92400E]">IDP Active</span>
                     </div>
                     <div className="py-3 flex items-center justify-between gap-3">
-                      <span className="font-semibold text-[#182230]">3. Tautan Bukti Karya ke PROVE</span>
-                      <span className="font-bold text-[#085A6E]">Verified Ready</span>
+                      <span className="font-semibold text-[#0F172A]">3. Tautan Bukti Karya ke PROVE</span>
+                      <span className="font-bold text-[#1E40AF]">Verified Ready</span>
                     </div>
                   </div>
                 </div>
               )}
 
               {activeTab === "prove" && (
-                <div className="rounded-xl bg-[#F5F9FC] border border-[#D8E4EE] p-5 sm:p-6 space-y-3">
-                  <div className="text-xs font-bold text-[#182230]">
+                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6 space-y-3">
+                  <div className="text-xs font-bold text-[#0F172A]">
                     {t("Struktur Digital Skill Passport", "Digital Skill Passport Structure")}
                   </div>
-                  <div className="divide-y divide-[#D8E4EE] text-xs sm:text-sm">
+                  <div className="divide-y divide-[#E2E8F0] text-xs sm:text-sm">
                     <div className="py-3 space-y-0.5">
-                      <div className="font-bold text-[#182230]">{t("Entri Proyek & Peran", "Project & Role Records")}</div>
-                      <div className="text-xs text-[#4A5568]">{t("Konteks proyek, tanggal pelaksanaan, dan tanggung jawab nyata.", "Project context, execution dates, and direct responsibilities.")}</div>
+                      <div className="font-bold text-[#0F172A]">{t("Entri Proyek & Peran", "Project & Role Records")}</div>
+                      <div className="text-xs text-[#475569]">{t("Konteks proyek, tanggal pelaksanaan, dan tanggung jawab nyata.", "Project context, execution dates, and direct responsibilities.")}</div>
                     </div>
                     <div className="py-3 space-y-0.5">
-                      <div className="font-bold text-[#182230]">{t("Lampiran Berkas Terlindungi", "Protected Artifact Storage")}</div>
-                      <div className="text-xs text-[#4A5568]">{t("Validasi tipe MIME, batas ukuran, serta hak akses pemilik akun.", "MIME & size validation with authenticated file access control.")}</div>
+                      <div className="font-bold text-[#0F172A]">{t("Lampiran Berkas Terlindungi", "Protected Artifact Storage")}</div>
+                      <div className="text-xs text-[#475569]">{t("Validasi tipe MIME, batas ukuran, serta hak akses pemilik akun.", "MIME & size validation with authenticated file access control.")}</div>
                     </div>
                     <div className="py-3 space-y-0.5">
-                      <div className="font-bold text-[#182230]">{t("Status Tinjauan Mentor", "Mentor Review Status")}</div>
-                      <div className="text-xs text-[#4A5568]">{t("Catatan validasi langsung memengaruhi kesiapan profil MATCH.", "Verification feedback directly elevates readiness in MATCH.")}</div>
+                      <div className="font-bold text-[#0F172A]">{t("Status Tinjauan Mentor", "Mentor Review Status")}</div>
+                      <div className="text-xs text-[#475569]">{t("Catatan validasi langsung memengaruhi kesiapan profil MATCH.", "Verification feedback directly elevates readiness in MATCH.")}</div>
                     </div>
                   </div>
                 </div>
               )}
 
               {activeTab === "match" && (
-                <div className="rounded-xl bg-[#F5F9FC] border border-[#D8E4EE] p-5 sm:p-6 space-y-4">
-                  <div className="text-xs font-bold text-[#182230]">
+                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6 space-y-4">
+                  <div className="text-xs font-bold text-[#0F172A]">
                     {t("Bobot Deterministik Pencocokan MATCH", "MATCH Deterministic Weight Breakdown")}
                   </div>
                   <div className="grid grid-cols-2 gap-4 pt-1">
-                    <div className="border-t-2 border-[#0C7790] pt-3">
-                      <div className="text-2xl font-extrabold text-[#0C7790] tabular-nums">45%</div>
-                      <div className="text-xs font-semibold text-[#182230]">{t("Bukti Kompetensi", "Skill Evidence")}</div>
+                    <div className="border-t-2 border-[#1D4ED8] pt-3">
+                      <div className="text-2xl font-extrabold text-[#1D4ED8] tabular-nums">45%</div>
+                      <div className="text-xs font-semibold text-[#0F172A]">{t("Bukti Kompetensi", "Skill Evidence")}</div>
                     </div>
-                    <div className="border-t-2 border-[#1A4ED8] pt-3">
-                      <div className="text-2xl font-extrabold text-[#1A4ED8] tabular-nums">25%</div>
-                      <div className="text-xs font-semibold text-[#182230]">{t("Kesesuaian Jenjang", "Education Fit")}</div>
+                    <div className="border-t-2 border-[#047857] pt-3">
+                      <div className="text-2xl font-extrabold text-[#047857] tabular-nums">25%</div>
+                      <div className="text-xs font-semibold text-[#0F172A]">{t("Kesesuaian Jenjang", "Education Fit")}</div>
                     </div>
-                    <div className="border-t-2 border-[#C94D00] pt-3">
-                      <div className="text-2xl font-extrabold text-[#C94D00] tabular-nums">20%</div>
-                      <div className="text-xs font-semibold text-[#182230]">{t("Target Karier MAP", "MAP Goal Fit")}</div>
+                    <div className="border-t-2 border-[#C2410C] pt-3">
+                      <div className="text-2xl font-extrabold text-[#C2410C] tabular-nums">20%</div>
+                      <div className="text-xs font-semibold text-[#0F172A]">{t("Target Karier MAP", "MAP Goal Fit")}</div>
                     </div>
-                    <div className="border-t-2 border-[#182230] pt-3">
-                      <div className="text-2xl font-extrabold text-[#182230] tabular-nums">10%</div>
-                      <div className="text-xs font-semibold text-[#182230]">{t("Kesiapan Portofolio", "Portfolio Proof")}</div>
+                    <div className="border-t-2 border-[#0F172A] pt-3">
+                      <div className="text-2xl font-extrabold text-[#0F172A] tabular-nums">10%</div>
+                      <div className="text-xs font-semibold text-[#0F172A]">{t("Kesiapan Portofolio", "Portfolio Proof")}</div>
                     </div>
                   </div>
                 </div>
@@ -384,13 +384,13 @@ export function JourneyAndFeaturesSection({
         </div>
       </section>
 
-      <section id="map" className="bg-white py-14 sm:py-18 border-b border-[#D8E4EE] scroll-mt-16">
+      <section id="map" className="bg-white py-14 sm:py-18 border-b border-[#E2E8F0] scroll-mt-16">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-2 max-w-2xl">
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#182230] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#0F172A] tracking-tight">
               {t("Peta Okupasi & Jalur Studi Interaktif", "Interactive Occupation & Study Pathway Map")}
             </h2>
-            <p className="text-sm sm:text-base text-[#4A5568]">
+            <p className="text-sm sm:text-base text-[#475569]">
               {t(
                 "Pratinjau cabang profesi terhubung ke standar O*NET, KBJI, dan tahapan sertifikasi.",
                 "Preview connected profession pathways mapped to O*NET, KBJI, and certification steps."
@@ -402,13 +402,13 @@ export function JourneyAndFeaturesSection({
 
           {featuredOccupations.length > 0 && (
             <div className="pt-4 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[#D8E4EE] pb-3">
-                <h3 className="text-base sm:text-lg font-bold text-[#182230]">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+                <h3 className="text-base sm:text-lg font-bold text-[#0F172A]">
                   {t("Okupasi Terdaftar di Basis Data", "Standardized Occupations in Database")}
                 </h3>
                 <Link
                   href={guardProtectedHref("/career-map", isAuthenticated)}
-                  className="text-xs font-bold text-[#085A6E] hover:underline inline-flex items-center gap-1.5"
+                  className="text-xs font-bold text-[#1E40AF] hover:underline inline-flex items-center gap-1.5"
                 >
                   {!isAuthenticated && <Lock className="h-3 w-3 shrink-0" />}
                   <span>{t("Lihat Semua Okupasi", "Browse All Occupations")}</span>
@@ -420,17 +420,17 @@ export function JourneyAndFeaturesSection({
                   <Link
                     key={occ.id}
                     href={guardProtectedHref(`/career-map/${occ.slug}`, isAuthenticated)}
-                    className="group space-y-1.5 border-t border-transparent hover:border-[#0C7790] pt-1 transition-colors"
+                    className="group space-y-1.5 border-t border-transparent hover:border-[#1D4ED8] pt-1 transition-colors"
                   >
-                    <div className="text-[11px] font-mono font-semibold text-[#085A6E]">
+                    <div className="text-[11px] font-mono font-semibold text-[#1E40AF]">
                       {occ.onetCode ? `O*NET ${occ.onetCode}` : occ.category}
                     </div>
-                    <div className="text-sm font-bold text-[#182230] group-hover:text-[#0C7790] transition-colors">
+                    <div className="text-sm font-bold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
                       {occ.title}
                     </div>
-                    <p className="text-xs text-[#4A5568] line-clamp-2">{occ.description}</p>
+                    <p className="text-xs text-[#475569] line-clamp-2">{occ.description}</p>
                     {occ.salaryRange && (
-                      <div className="text-xs font-semibold text-[#182230]">{occ.salaryRange}</div>
+                      <div className="text-xs font-semibold text-[#0F172A]">{occ.salaryRange}</div>
                     )}
                   </Link>
                 ))}
@@ -440,14 +440,14 @@ export function JourneyAndFeaturesSection({
         </div>
       </section>
 
-      <section id="career-journey" className="relative overflow-hidden bg-[#F5F9FC] py-14 sm:py-18 border-b border-[#D8E4EE] scroll-mt-16">
+      <section id="career-journey" className="relative overflow-hidden bg-[#F8FAFC] py-14 sm:py-18 border-b border-[#E2E8F0] scroll-mt-16">
         <MaturityStepsMotif />
         <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-2 max-w-2xl">
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#182230] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#0F172A] tracking-tight">
               {t("Tahapan Kematangan Karier L1-L4", "Career Maturity Stages L1-L4")}
             </h2>
-            <p className="text-sm sm:text-base text-[#4A5568]">
+            <p className="text-sm sm:text-base text-[#475569]">
               {t(
                 "Pilih level untuk melihat fokus pembinaan dan bukti progres yang dicatat sistem.",
                 "Select a stage to view focus areas and tracked evidence milestones."
@@ -455,7 +455,7 @@ export function JourneyAndFeaturesSection({
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#D8E4EE] bg-white overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#D8E4EE]">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0]">
             {journeyStages.map((item) => {
               const selected = selectedLevel === item.code;
               const StageIcon = stageIcons[item.code];
@@ -466,23 +466,23 @@ export function JourneyAndFeaturesSection({
                   onClick={() => setSelectedLevel(item.code)}
                   className={`text-left p-5 sm:p-6 transition-colors flex flex-col justify-between gap-4 cursor-pointer border-t-4 ${
                     selected
-                      ? "bg-[#E8F6FA] border-t-[#0C7790]"
-                      : "bg-white border-t-transparent hover:bg-[#F5F9FC]"
+                      ? "bg-[#EFF6FF] border-t-[#1D4ED8]"
+                      : "bg-white border-t-transparent hover:bg-[#F8FAFC]"
                   }`}
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 text-xs font-bold">
-                      <span className="inline-flex items-center gap-1.5 text-[#085A6E]">
-                        <StageIcon className="h-3.5 w-3.5 text-[#0C7790]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 text-[#1E40AF]">
+                        <StageIcon className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
                         <span>{item.code} · {item.stage}</span>
                       </span>
-                      <span className="text-[#4A5568]">{item.audience}</span>
+                      <span className="text-[#475569]">{item.audience}</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#182230] font-medium leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#0F172A] font-medium leading-relaxed">
                       {item.focus}
                     </p>
                   </div>
-                  <div className="text-xs font-bold text-[#085A6E]">
+                  <div className="text-xs font-bold text-[#1E40AF]">
                     {selected ? t("Aktif dipilih", "Selected") : t("Lihat indikator", "View indicator")}
                   </div>
                 </button>
@@ -492,20 +492,20 @@ export function JourneyAndFeaturesSection({
 
           <div
             key={activeStage.code}
-            className="animate-stageSwitch flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-4 border-[#C94D00] bg-white rounded-r-xl border border-l-4 border-[#D8E4EE] border-l-[#C94D00] p-5"
+            className="animate-stageSwitch flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-4 border-[#C2410C] bg-white rounded-r-xl border border-l-4 border-[#E2E8F0] border-l-[#C2410C] p-5"
           >
             <div className="space-y-1">
-              <div className="text-xs font-bold text-[#085A6E]">
+              <div className="text-xs font-bold text-[#1E40AF]">
                 {activeStage.code} · {activeStage.stage} ({activeStage.audience})
               </div>
-              <p className="text-sm font-semibold text-[#182230]">
+              <p className="text-sm font-semibold text-[#0F172A]">
                 {t("Bukti progres: ", "Progress evidence: ")}
-                <span className="font-normal text-[#4A5568]">{activeStage.evidence}</span>
+                <span className="font-normal text-[#475569]">{activeStage.evidence}</span>
               </p>
             </div>
             <Link
               href={guardProtectedHref(activeStage.actionHref, isAuthenticated)}
-              className="shrink-0 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#AE4200] px-5 py-2.5 text-xs font-bold text-white transition-colors"
+              className="shrink-0 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C2410C] hover:bg-[#9A3412] px-5 py-2.5 text-xs font-bold text-white transition-colors"
             >
               {!isAuthenticated && <Lock className="h-3.5 w-3.5" />}
               <span>{activeStage.actionLabel}</span>

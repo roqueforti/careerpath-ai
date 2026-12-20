@@ -6,25 +6,25 @@ import { Compass, Mail, ShieldCheck, FileText, ArrowUpRight } from "lucide-react
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 /**
- * Qwyse-structured anchor footer styled in Ruangguru Deep Navy (#0A2540)
- * with high-contrast Teal (#20A4B0) and Orange (#F26D0F / #C94E00) accents.
+ * Qwyse-structured anchor footer styled in Ruangguru Deep Navy (#0F172A)
+ * with high-contrast Teal (#38BDF8) and Orange (#C2410C / #C2410C) accents.
  */
 export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="mt-auto bg-[#082442] text-white border-t border-[#143D69] font-sans pb-20 lg:pb-0">
+    <footer className="mt-auto bg-[#0F172A] text-white border-t border-[#1E293B] font-sans pb-20 lg:pb-0">
       <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
           {/* Brand & About */}
           <div className="lg:col-span-4 space-y-3.5">
             <Link href="/#home" className="inline-flex items-center gap-2.5 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0C7790] text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1D4ED8] text-white">
                 <Compass className="h-5 w-5" />
               </div>
               <div>
                 <div className="text-lg font-extrabold tracking-tight text-white">
-                  Career<span className="text-[#5EEAD4]">Path.</span>
+                  Career<span className="text-[#93C5FD]">Path.</span>
                 </div>
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-300">
                   AI-Assisted Mentoring
@@ -39,7 +39,7 @@ export default function Footer() {
             </p>
             <Link
               href="/#about"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#5EEAD4] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#93C5FD] hover:underline"
             >
               <span>{t("Tentang CareerPath", "About CareerPath")}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -53,32 +53,32 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5 text-xs text-slate-200 font-medium">
               <li>
-                <Link href="/#home" className="hover:text-[#5EEAD4] transition-colors">
+                <Link href="/#home" className="hover:text-[#93C5FD] transition-colors">
                   {t("Beranda", "Home")}
                 </Link>
               </li>
               <li>
-                <Link href="/#about" className="hover:text-[#5EEAD4] transition-colors">
+                <Link href="/#about" className="hover:text-[#93C5FD] transition-colors">
                   {t("Tentang", "About")}
                 </Link>
               </li>
               <li>
-                <Link href="/#career-journey" className="hover:text-[#5EEAD4] transition-colors">
+                <Link href="/#career-journey" className="hover:text-[#93C5FD] transition-colors">
                   {t("Perjalanan Karier", "Career Journey")}
                 </Link>
               </li>
               <li>
-                <Link href="/#features" className="hover:text-[#5EEAD4] transition-colors">
+                <Link href="/#features" className="hover:text-[#93C5FD] transition-colors">
                   {t("Fitur Utama", "Features")}
                 </Link>
               </li>
               <li>
-                <Link href="/#ai-mentoring" className="hover:text-[#5EEAD4] transition-colors">
+                <Link href="/#ai-mentoring" className="hover:text-[#93C5FD] transition-colors">
                   AI Mentoring
                 </Link>
               </li>
               <li>
-                <Link href="/#ecosystem" className="hover:text-[#5EEAD4] transition-colors">
+                <Link href="/#ecosystem" className="hover:text-[#93C5FD] transition-colors">
                   {t("Ekosistem", "Ecosystem")}
                 </Link>
               </li>
@@ -92,27 +92,27 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5 text-xs text-slate-200 font-medium">
               <li>
-                <Link href="/assessments" className="hover:text-[#5EEAD4] transition-colors">
+                <Link href="/assessments" className="hover:text-[#93C5FD] transition-colors">
                   01 · ASSESS ({t("Asesmen Minat & Potensi", "Assessments")})
                 </Link>
               </li>
               <li>
-                <Link href="/career-map" className="hover:text-[#5EEAD4] transition-colors">
+                <Link href="/career-map" className="hover:text-[#93C5FD] transition-colors">
                   02 · MAP ({t("Peta Okupasi & Studi", "Career & Study Map")})
                 </Link>
               </li>
               <li>
-                <Link href="/development-plans" className="hover:text-[#5EEAD4] transition-colors">
+                <Link href="/development-plans" className="hover:text-[#93C5FD] transition-colors">
                   03 · DEVELOP ({t("Rencana Aksi IDP", "Development Plans")})
                 </Link>
               </li>
               <li>
-                <Link href="/portfolio" className="hover:text-[#5EEAD4] transition-colors">
+                <Link href="/portfolio" className="hover:text-[#93C5FD] transition-colors">
                   04 · PROVE (Skill Passport)
                 </Link>
               </li>
               <li>
-                <Link href="/opportunities" className="hover:text-[#5EEAD4] transition-colors">
+                <Link href="/opportunities" className="hover:text-[#93C5FD] transition-colors">
                   05 · MATCH ({t("Peluang Magang & Karier", "Opportunities")})
                 </Link>
               </li>
@@ -128,27 +128,27 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:kontak@careerpath.id"
-                  className="inline-flex items-center gap-2 hover:text-[#5EEAD4] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#93C5FD] transition-colors"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#20A4B0] shrink-0" />
+                  <Mail className="h-3.5 w-3.5 text-[#38BDF8] shrink-0" />
                   <span>kontak@careerpath.id</span>
                 </a>
               </li>
               <li>
                 <Link
                   href="/privacy"
-                  className="inline-flex items-center gap-2 hover:text-[#5EEAD4] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#93C5FD] transition-colors"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#20A4B0] shrink-0" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#38BDF8] shrink-0" />
                   <span>{t("Kebijakan Privasi", "Privacy Policy")}</span>
                 </Link>
               </li>
               <li>
                 <Link
                   href="/terms"
-                  className="inline-flex items-center gap-2 hover:text-[#5EEAD4] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#93C5FD] transition-colors"
                 >
-                  <FileText className="h-3.5 w-3.5 text-[#20A4B0] shrink-0" />
+                  <FileText className="h-3.5 w-3.5 text-[#38BDF8] shrink-0" />
                   <span>{t("Syarat dan Ketentuan", "Terms and Conditions")}</span>
                 </Link>
               </li>
@@ -161,7 +161,7 @@ export default function Footer() {
                 </Link>
                 <Link
                   href="/register"
-                  className="min-h-[38px] inline-flex items-center px-4 py-1.5 rounded-[10px] bg-[#C94D00] hover:bg-[#AE4200] text-white font-bold transition-colors"
+                  className="min-h-[38px] inline-flex items-center px-4 py-1.5 rounded-[10px] bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold transition-colors"
                 >
                   {t("Daftar Gratis", "Get Started Free")}
                 </Link>
@@ -171,7 +171,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Governance & Copyright Row */}
-        <div className="border-t border-[#163A5C] pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-300">
+        <div className="border-t border-[#1E293B] pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-300">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span className="font-semibold text-white">
               {t("Prinsip Tata Kelola:", "Governance Principles:")}

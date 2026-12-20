@@ -118,7 +118,7 @@ export default function CareerProfilePanel({
                 ? "Unlock Your Personal Career Profile & Fit Recommendations"
                 : "Buka Profil Karier & Rekomendasi Personal Anda"}
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 dark:text-[#4A5568] leading-relaxed">
+            <p className="text-xs sm:text-sm text-stone-600 dark:text-[#475569] leading-relaxed">
               {isEn
                 ? "Sign in to connect your RIASEC interest results, competency evidence, study background, saved career pathways, and target career goal."
                 : "Masuk ke akun Anda untuk menghubungkan hasil asesmen RIASEC, bukti kompetensi, latar belakang studi, daftar jalur tersimpan, dan target karier aktif."}
@@ -127,7 +127,7 @@ export default function CareerProfilePanel({
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 rounded-full bg-[#0F7680] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#0A5A62] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1E40AF] transition-colors"
             >
               {isEn ? "Sign In" : "Masuk Sekarang"} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -153,7 +153,7 @@ export default function CareerProfilePanel({
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-stone-100 pb-5 dark:border-stone-800">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0F7680] bg-[#E0EEFA] dark:bg-[#0F7680]/20 px-2.5 py-0.5 rounded-full border border-[#B0D8F9] dark:border-[#0F7680]/40">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1D4ED8] bg-[#EFF6FF] dark:bg-[#1D4ED8]/20 px-2.5 py-0.5 rounded-full border border-[#BFDBFE] dark:border-[#1D4ED8]/40">
               {isEn ? "PERSONAL CAREER PROFILE" : "PROFIL KARIER PERSONAL"}
             </span>
             <span className="rounded-full bg-stone-100 dark:bg-stone-800 px-2.5 py-0.5 text-[10px] font-bold text-stone-700 dark:text-stone-300">
@@ -166,7 +166,7 @@ export default function CareerProfilePanel({
           <h2 className="text-xl sm:text-2xl font-black tracking-tight text-stone-950 dark:text-white">
             {isEn ? `${profile.fullName}'s Career Synthesis` : `Sintesis Profil Karier: ${profile.fullName}`}
           </h2>
-          <p className="text-xs text-stone-500 dark:text-[#4A5568]">
+          <p className="text-xs text-stone-500 dark:text-[#475569]">
             {profile.schoolName || (isEn ? "Education institution not set" : "Institusi pendidikan belum diisi")}
             {profile.studyProgram ? ` · ${profile.studyProgram}` : ""}
             {profile.graduationYear ? ` (${profile.graduationYear})` : ""}
@@ -189,9 +189,9 @@ export default function CareerProfilePanel({
           <button
             type="button"
             onClick={onOpenGoalsTab}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E7EC] bg-[#F2F5FA] px-4 py-2 text-xs font-bold text-[#2C313A] hover:border-[#0F7680] hover:text-[#0F7680] dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-bold text-[#0F172A] hover:border-[#1D4ED8] hover:text-[#1D4ED8] dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 cursor-pointer"
           >
-            <BookmarkCheck className="h-3.5 w-3.5 text-[#0F7680]" />
+            <BookmarkCheck className="h-3.5 w-3.5 text-[#1D4ED8]" />
             {isEn ? `Saved (${profile.savedCareersCount})` : `Tersimpan (${profile.savedCareersCount})`}
           </button>
         </div>
@@ -204,10 +204,10 @@ export default function CareerProfilePanel({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-500">
-                <Compass className="h-3.5 w-3.5 text-[#0F7680]" />
+                <Compass className="h-3.5 w-3.5 text-[#1D4ED8]" />
                 {isEn ? "Interest Profile" : "Ringkasan Minat"}
               </span>
-              <span className="text-[10px] font-mono font-bold text-[#4A5568]">40% WEIGHT</span>
+              <span className="text-[10px] font-mono font-bold text-[#475569]">40% WEIGHT</span>
             </div>
             {assessments.riasec ? (
               <>
@@ -217,7 +217,7 @@ export default function CareerProfilePanel({
                     ? ` · ${assessments.riasec.secondaryDimension}`
                     : ""}
                 </p>
-                <p className="text-[11px] text-stone-600 dark:text-[#4A5568] line-clamp-2">
+                <p className="text-[11px] text-stone-600 dark:text-[#475569] line-clamp-2">
                   {assessments.riasec.summary}
                 </p>
               </>
@@ -235,7 +235,7 @@ export default function CareerProfilePanel({
                 ? `/assessments/results/${assessments.riasec.attemptId}`
                 : "/assessments"
             }
-            className="text-[11px] font-bold text-[#0F7680] hover:underline inline-flex items-center gap-1 pt-1"
+            className="text-[11px] font-bold text-[#1D4ED8] hover:underline inline-flex items-center gap-1 pt-1"
           >
             {assessments.riasec
               ? isEn ? "View RIASEC insights" : "Lihat hasil RIASEC"
@@ -248,11 +248,11 @@ export default function CareerProfilePanel({
         <div className="rounded-2xl border border-stone-200/80 bg-stone-50/60 p-4 dark:border-stone-800 dark:bg-stone-800/40 space-y-2.5 flex flex-col justify-between">
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#4A5568]">
-                <Bot className="h-3.5 w-3.5 text-[#0C7790]" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#475569]">
+                <Bot className="h-3.5 w-3.5 text-[#1D4ED8]" />
                 {isEn ? "Potential & Values" : "Ringkasan Potensi"}
               </span>
-              <span className="text-[10px] font-mono font-bold text-[#4A5568]">
+              <span className="text-[10px] font-mono font-bold text-[#475569]">
                 {assessments.completedCount}/3 ASSESS
               </span>
             </div>
@@ -263,7 +263,7 @@ export default function CareerProfilePanel({
                   ? assessments.competency.primaryDimension
                   : isEn ? "Ready for Potential Mapping" : "Siap Dipetakan"}
             </p>
-            <p className="text-[11px] text-stone-600 dark:text-[#4A5568] line-clamp-2">
+            <p className="text-[11px] text-stone-600 dark:text-[#475569] line-clamp-2">
               {assessments.workValues?.summary ||
                 assessments.competency?.summary ||
                 potentialSummary.experienceSummary ||
@@ -275,7 +275,7 @@ export default function CareerProfilePanel({
           </div>
           <Link
             href="/assessments"
-            className="text-[11px] font-bold text-[#0F7680] hover:underline inline-flex items-center gap-1 pt-1"
+            className="text-[11px] font-bold text-[#1D4ED8] hover:underline inline-flex items-center gap-1 pt-1"
           >
             {isEn ? "Manage assessments" : "Kelola asesmen potensi"} <ArrowRight className="h-3 w-3" />
           </Link>
@@ -286,10 +286,10 @@ export default function CareerProfilePanel({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-500">
-                <Award className="h-3.5 w-3.5 text-[#0F7680]" />
+                <Award className="h-3.5 w-3.5 text-[#1D4ED8]" />
                 {isEn ? "Competencies" : "Ringkasan Kompetensi"}
               </span>
-              <span className="text-[10px] font-mono font-bold text-[#4A5568]">30% WEIGHT</span>
+              <span className="text-[10px] font-mono font-bold text-[#475569]">30% WEIGHT</span>
             </div>
             <p className="text-sm font-black text-stone-950 dark:text-white">
               {potentialSummary.provenSkills.length}{" "}
@@ -317,7 +317,7 @@ export default function CareerProfilePanel({
           </div>
           <Link
             href="/portfolio"
-            className="text-[11px] font-bold text-[#0F7680] hover:underline inline-flex items-center gap-1 pt-1"
+            className="text-[11px] font-bold text-[#1D4ED8] hover:underline inline-flex items-center gap-1 pt-1"
           >
             {isEn ? "Verify in PROVE" : "Verifikasi bukti di PROVE"} <ArrowRight className="h-3 w-3" />
           </Link>
@@ -328,10 +328,10 @@ export default function CareerProfilePanel({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-500">
-                <GraduationCap className="h-3.5 w-3.5 text-[#0F7680]" />
+                <GraduationCap className="h-3.5 w-3.5 text-[#1D4ED8]" />
                 {isEn ? "Aspirations & Target" : "Aspirasi & Target"}
               </span>
-              <span className="text-[10px] font-mono font-bold text-[#4A5568]">20% ACAD</span>
+              <span className="text-[10px] font-mono font-bold text-[#475569]">20% ACAD</span>
             </div>
             <p className="text-sm font-black text-stone-950 dark:text-white line-clamp-1">
               {targetCareer
@@ -339,7 +339,7 @@ export default function CareerProfilePanel({
                 : aspirations.careerAspiration ||
                   (isEn ? "No Target Career Selected" : "Belum Ada Target Karier")}
             </p>
-            <p className="text-[11px] text-stone-600 dark:text-[#4A5568] line-clamp-2">
+            <p className="text-[11px] text-stone-600 dark:text-[#475569] line-clamp-2">
               {aspirations.studyGoal ||
                 aspirations.shortTermGoal ||
                 aspirations.preferredFields ||
@@ -352,13 +352,13 @@ export default function CareerProfilePanel({
           <div className="flex items-center justify-between gap-2 pt-1">
             <Link
               href="/profile"
-              className="text-[11px] font-bold text-[#2C313A] hover:text-[#0F7680] dark:text-stone-300 inline-flex items-center gap-1"
+              className="text-[11px] font-bold text-[#0F172A] hover:text-[#1D4ED8] dark:text-stone-300 inline-flex items-center gap-1"
             >
               {isEn ? "Edit aspirations" : "Ubah aspirasi"}
             </Link>
             <Link
               href="/development-plans"
-              className="text-[11px] font-bold text-[#0F7680] hover:underline inline-flex items-center gap-1"
+              className="text-[11px] font-bold text-[#1D4ED8] hover:underline inline-flex items-center gap-1"
             >
               <Briefcase className="h-3 w-3" />
               {activeIdp

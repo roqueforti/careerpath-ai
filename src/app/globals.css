@@ -8,22 +8,24 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #F5F9FC;
-  --foreground: #182230;
-  --primary: #0C7790;
-  --primary-hover: #096176;
-  --primary-deep: #085A6E;
-  --primary-light: #E8F6FA;
-  --secondary: #082442;
-  --accent: #C94D00;
-  --accent-hover: #AE4200;
-  --accent-ink: #9E3B00;
-  --accent-tint: #FFF4EA;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --primary: #1D4ED8;
+  --primary-hover: #1E40AF;
+  --primary-deep: #1E3A8A;
+  --primary-light: #EFF6FF;
+  --secondary: #0F172A;
+  --growth: #047857;
+  --growth-light: #ECFDF5;
+  --accent: #C2410C;
+  --accent-hover: #9A3412;
+  --accent-ink: #92400E;
+  --accent-tint: #FEF3C7;
   --card-bg: #FFFFFF;
-  --card-border: #D8E4EE;
+  --card-border: #E2E8F0;
   --control-border: #CBD5E1;
-  --muted: #4A5568;
-  --muted-light: #F5F9FC;
+  --muted: #475569;
+  --muted-light: #F8FAFC;
 }
 
 html {
@@ -60,7 +62,7 @@ h1, h2 {
 /* Polished Card Surface */
 .clean-card {
   background: #FFFFFF;
-  border: 1px solid #D8E4EE;
+  border: 1px solid #E2E8F0;
   border-radius: 16px;
   transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -76,32 +78,32 @@ h1, h2 {
   font-weight: 600;
   border: 1px solid #CBD5E1;
   background-color: #FFFFFF;
-  color: #182230;
+  color: #0F172A;
   transition: all 0.15s ease-in-out;
 }
 
 .pill-tab:hover {
-  border-color: #0C7790;
-  color: #085A6E;
-  background-color: #E8F6FA;
+  border-color: #1D4ED8;
+  color: #1E40AF;
+  background-color: #EFF6FF;
 }
 
-/* Ruangguru Hero Cobalt -> Azure -> Teal atmospheric backdrop */
+/* Luminous Solaris Cobalt daylight backdrop */
 .ruangguru-hero-bg {
-  background-color: #0C7790;
-  background-image: linear-gradient(112deg, #1A4ED8 0%, #116CC9 48%, #0C7790 100%);
+  background-color: #1D4ED8;
+  background-image: linear-gradient(120deg, #1E3A8A 0%, #1D4ED8 52%, #0284C7 100%);
 }
 
-/* Ruangguru Header Cyan-Teal gradient bar */
+/* Solaris Cobalt Header Bar */
 .ruangguru-topbar-bg {
-  background-color: #0C7790;
-  background-image: linear-gradient(90deg, #09687E 0%, #0C7790 55%, #0B6D84 100%);
+  background-color: #1E3A8A;
+  background-image: linear-gradient(90deg, #1E3A8A 0%, #1D4ED8 55%, #1E40AF 100%);
 }
 
 /* Flat architectural card container */
 .qwyse-flat-card {
   background: #FFFFFF;
-  border: 1px solid #D8E4EE;
+  border: 1px solid #E2E8F0;
   border-radius: 16px;
 }
 
@@ -114,11 +116,11 @@ h1, h2 {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
+  background: #E2E8F0;
   border-radius: 9999px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #3f3f46;
+  background: #334155;
 }
 
 /* Custom Keyframes for Editorial Modals & Tickers */
@@ -182,7 +184,7 @@ a[href]:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #0C7790;
+  outline: 2px solid #1D4ED8;
   outline-offset: 2px;
 }
 

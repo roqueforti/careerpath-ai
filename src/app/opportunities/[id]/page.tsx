@@ -122,7 +122,7 @@ export default function OpportunityDetailPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-24 text-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E4E7EC] border-t-[#0F7680] mx-auto mb-3" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#1D4ED8] mx-auto mb-3" />
         <p className="text-xs font-mono font-bold uppercase text-stone-500">
           {isEn ? "Analyzing Opportunity Requirements..." : "Memuat Detail Peluang & Analisis Kecocokan..."}
         </p>
@@ -146,7 +146,7 @@ export default function OpportunityDetailPage() {
   const diag = opp.diagnosis;
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] dark:bg-[#09090b] text-[#24262D] dark:text-stone-100 pb-16">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-stone-100 pb-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8 space-y-8">
         <div>
           <Link
@@ -163,7 +163,7 @@ export default function OpportunityDetailPage() {
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#0A2540] text-white px-3 py-1 font-mono text-[10px] font-bold">
+                <span className="rounded-full bg-[#0F172A] text-white px-3 py-1 font-mono text-[10px] font-bold">
                   {opp.type === "JOB" ? "EMPLOYMENT" : opp.type}
                 </span>
                 <span className="rounded-full border border-stone-200 bg-stone-50 px-3 py-1 font-mono text-[10px] font-bold text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300">
@@ -185,7 +185,7 @@ export default function OpportunityDetailPage() {
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-stone-950 dark:text-white">
                 {opp.title}
               </h1>
-              <p className="text-sm font-bold text-[#0F7680] uppercase tracking-wider font-mono">
+              <p className="text-sm font-bold text-[#1D4ED8] uppercase tracking-wider font-mono">
                 {opp.organization}
               </p>
 
@@ -194,7 +194,7 @@ export default function OpportunityDetailPage() {
                   <MapPin className="h-3.5 w-3.5" /> {opp.location}
                 </span>
                 {opp.deadline && (
-                  <span className="inline-flex items-center gap-1 text-[#C94E00] dark:text-[#FF9E5E] font-bold">
+                  <span className="inline-flex items-center gap-1 text-[#C2410C] dark:text-[#FDBA74] font-bold">
                     <Calendar className="h-3.5 w-3.5" />
                     {isEn ? "Deadline:" : "Tenggat:"} {opp.deadline}
                   </span>
@@ -210,11 +210,11 @@ export default function OpportunityDetailPage() {
                   disabled={savePending}
                   className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-bold cursor-pointer ${
                     opp.isSaved
-                      ? "border-[#B0D8F9] bg-[#E0EEFA] text-[#0F7680]"
-                      : "border-[#E4E7EC] bg-white text-stone-800 hover:border-[#0F7680] dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
+                      ? "border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]"
+                      : "border-[#E2E8F0] bg-white text-stone-800 hover:border-[#1D4ED8] dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
                   }`}
                 >
-                  <Bookmark className={`h-4 w-4 ${opp.isSaved ? "fill-[#0F7680] text-[#0F7680]" : ""}`} />
+                  <Bookmark className={`h-4 w-4 ${opp.isSaved ? "fill-[#1D4ED8] text-[#1D4ED8]" : ""}`} />
                   {opp.isSaved ? (isEn ? "Saved" : "Tersimpan") : isEn ? "Save" : "Simpan"}
                 </button>
               )}
@@ -223,7 +223,7 @@ export default function OpportunityDetailPage() {
                 href={opp.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0F7680] px-6 py-2.5 text-xs font-black uppercase tracking-wider text-white hover:bg-[#0A5A62]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-6 py-2.5 text-xs font-black uppercase tracking-wider text-white hover:bg-[#1E40AF]"
               >
                 {isEn ? "Apply on Official Portal" : "Daftar di Portal Resmi"}{" "}
                 <ArrowUpRight className="h-4 w-4" />
@@ -244,8 +244,8 @@ export default function OpportunityDetailPage() {
           <section className="rounded-[28px] border border-stone-200/90 bg-white p-7 sm:p-8 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-stone-100 pb-4 dark:border-stone-800">
               <div>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#085A6E] flex items-center gap-1.5">
-                  <Target className="h-3.5 w-3.5 text-[#0C7790]" />
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1E40AF] flex items-center gap-1.5">
+                  <Target className="h-3.5 w-3.5 text-[#1D4ED8]" />
                   {isEn ? "PERSONALIZED MATCHING DIAGNOSIS" : "ANALISIS KELAYAKAN & KECOCOKAN"}
                 </span>
                 <p className="text-xs text-stone-600 dark:text-stone-300 mt-1">
@@ -288,7 +288,7 @@ export default function OpportunityDetailPage() {
                     <span className="text-stone-950 dark:text-white">{b.val}%</span>
                   </div>
                   <div className="h-1.5 rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
-                    <div className="h-full rounded-full bg-[#0F7680]" style={{ width: `${b.val}%` }} />
+                    <div className="h-full rounded-full bg-[#1D4ED8]" style={{ width: `${b.val}%` }} />
                   </div>
                 </div>
               ))}
@@ -308,7 +308,7 @@ export default function OpportunityDetailPage() {
                     </li>
                   ))}
                   {diag.fulfilledRequirements.length === 0 && (
-                    <li className="italic text-[#4A5568]">
+                    <li className="italic text-[#475569]">
                       {isEn ? "No verified qualifications matched yet." : "Belum ada kualifikasi yang terverifikasi."}
                     </li>
                   )}
@@ -347,15 +347,15 @@ export default function OpportunityDetailPage() {
                     <Link
                       key={i}
                       href={act.href}
-                      className="rounded-xl border border-[#E4E7EC] bg-white p-3.5 hover:border-[#0F7680] transition-colors dark:border-stone-800 dark:bg-stone-900 flex items-center justify-between gap-2 group"
+                      className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 hover:border-[#1D4ED8] transition-colors dark:border-stone-800 dark:bg-stone-900 flex items-center justify-between gap-2 group"
                     >
                       <div>
-                        <p className="text-xs font-bold text-stone-950 dark:text-white group-hover:text-[#0F7680]">
+                        <p className="text-xs font-bold text-stone-950 dark:text-white group-hover:text-[#1D4ED8]">
                           {act.title}
                         </p>
                         <p className="text-[11px] text-stone-500">{act.reason}</p>
                       </div>
-                      <ArrowRight className="h-4 w-4 text-[#4A5568] group-hover:text-[#0F7680] shrink-0" />
+                      <ArrowRight className="h-4 w-4 text-[#475569] group-hover:text-[#1D4ED8] shrink-0" />
                     </Link>
                   ))}
                 </div>
@@ -375,7 +375,7 @@ export default function OpportunityDetailPage() {
             </p>
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 rounded-full bg-[#0F7680] px-5 py-2 text-xs font-bold text-white"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2 text-xs font-bold text-white"
             >
               {isEn ? "Sign In" : "Masuk Sekarang"}
             </Link>
@@ -399,7 +399,7 @@ export default function OpportunityDetailPage() {
 
           <section className="rounded-[28px] border border-stone-200/90 bg-white p-6 sm:p-7 dark:border-stone-800 dark:bg-stone-900 space-y-3">
             <h3 className="text-sm font-black uppercase tracking-wider text-stone-950 dark:text-white flex items-center gap-2">
-              <Award className="h-4 w-4 text-[#0F7680]" />
+              <Award className="h-4 w-4 text-[#1D4ED8]" />
               {isEn ? "Mapped Competency Standards" : "Standar Kompetensi Terkait"} ({opp.requiredCompetencies.length})
             </h3>
             {opp.requiredCompetencies.length > 0 ? (
@@ -418,7 +418,7 @@ export default function OpportunityDetailPage() {
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                         c.isMandatory
-                          ? "bg-[#E0EEFA] text-[#0F7680] border border-[#B0D8F9]"
+                          ? "bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]"
                           : "bg-stone-200 text-stone-700"
                       }`}
                     >

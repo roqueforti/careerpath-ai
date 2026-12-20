@@ -1,48 +1,46 @@
 # Design System Specification (`design.md`)
-## CareerPath AI-Assisted Mentoring — 60-30-10 Ruangguru Palette × Qwyse Editorial Structure
+## CareerPath AI-Assisted Mentoring — Solaris Cobalt & Emerald Bright (60-30-10)
 
-- **Design Read:** EdTech & National Career Guidance Platform for Indonesian students, mentors, and institutions, in a Ruangguru 60-30-10 Cyan-Teal/Neutral/Orange × Qwyse Editorial style.
-- **Dials:** `ENERGY 2 / RHYTHM 2 / MOTION 1` (balanced confidence, deliberate section rhythm, purposeful hover/state transitions without continuous wallpaper loops).
-- **Theme Policy (`R-21` / `R-34`):** Pure light-mode educational system matching Ruangguru and Qwyse readability across 100% of public and authenticated routes (zero mixed `.dark` classes without an active toggle).
+- **Design Read:** Bright, trustworthy, forward-looking Indonesian EdTech & National Career Guidance Platform, combining Solaris Cobalt clarity (`#1D4ED8`), Emerald growth (`#047857`), and Warm Sun-Amber action (`#C2410C` / `#FEF3C7`) on crisp `#FFFFFF`/`#F8FAFC` surfaces.
+- **Dials:** `ENERGY 2 / RHYTHM 2 / MOTION 1` (bright luminous confidence, clean white hierarchy, restrained compositor-friendly motion).
+- **Theme Policy (`R-21` / `R-34`):** Pure light-mode daylight system across 100% of public and authenticated routes (zero unused `.dark` overrides).
+- **Visual Principle (`unslop`):** Replace decorative stock-photo cards and floating overlay badges on internal modules and auth pages with live, code-rendered product data specimens; reserve photographic imagery strictly for real user avatars and one clean unbadged Hero visual.
 - **Business Logic Boundary:** Preserves every CareerPath AI workflow (`ASSESS -> MAP -> DEVELOP -> PROVE -> MATCH`, AI Career Mentor, Human Mentoring, L1-L4 Career Maturity, Onboarding, Account Management, and Login-Gated Landing Access).
 
 ---
 
-## 1. The 60-30-10 Color Rule (`R-25` & `R-29` WCAG AA Verified)
+## 1. The 60-30-10 Color Rule (`Solaris Cobalt & Emerald Bright` — WCAG AA Verified)
 
-### 60% — Dominant Neutral Canvas & Reading Surfaces
-- `--bg-canvas: #F5F9FC` (primary app canvas & alternating editorial band)
+### 60% — Bright Daylight Canvas & Reading Surfaces
+- `--bg-canvas: #F8FAFC` (primary app canvas & alternating bands)
 - `--bg-surface: #FFFFFF` (primary cards, forms, tables, workbench panels)
-- `--bg-callout-warm: #FFF7E6` (editorial statement callout, `1px solid #F3D7B0`)
-- `--ink-heading: #182230` (`16.03:1` on `#FFFFFF`)
-- `--ink-body: #4A5568` (`7.53:1` on `#FFFFFF`, `7.11:1` on `#F5F9FC`)
-- `--border-hairline: #D8E4EE` / `--border-control: #CBD5E1` (`1px` architectural separation)
+- `--bg-soft-blue: #EFF6FF` (luminous subtle daylight tint)
+- `--ink-heading: #0F172A` (`17.85:1` on `#FFFFFF`)
+- `--ink-body: #475569` (`7.58:1` on `#FFFFFF`)
+- `--border-hairline: #E2E8F0` / `--border-control: #CBD5E1` (`1px` architectural separation)
 
-### 30% — Secondary Brand Structure (Ruangguru Cyan-Teal & Deep Navy)
-- `--brand-teal: #0C7790` (hover `#096176`; `5.18:1` with `#FFFFFF` text)
-- `--brand-teal-deep: #085A6E` (`7.78:1` on `#FFFFFF`, `7.04:1` on `#E8F6FA`)
-- `--brand-aqua-surface: #E8F6FA` (active nav pills, institutional callouts, selected L1-L4 cards)
-- `--brand-navy: #082442` (`15.66:1` with `#FFFFFF` text; anchored footer & structural containers)
-- `--hero-gradient: linear-gradient(112deg, #1A4ED8 0%, #116CC9 48%, #0C7790 100%)` (hero & closing conversion band contrast hierarchy only; `#E8F6FA` = `4.68:1`, `#FFF3C4` = `4.65:1` on `#0C7790`)
+### 30% — Trusted Brand Structure (Solaris Cobalt, Deep Navy & Emerald Growth)
+- `--brand-primary: #1D4ED8` (hover `#1E40AF`; `6.70:1` with `#FFFFFF`, `6.16:1` on `#EFF6FF`)
+- `--brand-tint: #EFF6FF` / `#DBEAFE` (`#1E40AF` on `#DBEAFE` >= 6:1 AA)
+- `--brand-navy: #0F172A` (anchored footer & structural containers)
+- `--growth-emerald: #047857` (on `#ECFDF5`: `5.21:1` AA; Skill Passport / readiness verified indicators)
+- `--hero-gradient: linear-gradient(120deg, #1E3A8A 0%, #1D4ED8 52%, #0284C7 100%)` (luminous blue daylight gradient)
 
-### 10% — Deliberate Conversion Accent (Ruangguru Warm Orange)
-- `--accent-orange: #C94D00` (hover `#AE4200`; `4.62:1` with `#FFFFFF` text)
-- `--accent-orange-tint: #FFF4EA` paired strictly with `--accent-orange-ink: #9E3B00` (`6.29:1` AA)
-- **Usage Cap (`R-13`, `C-1`):** Reserved for primary conversion CTAs, active workbench tab indicators (`border-[#C94D00]`), and key progression milestones (`IDP Active`). Never scattered across secondary icons, cards, or decorative dots.
+### 10% — Radiant Future Accent (Warm Sun-Amber & Terracotta Conversion)
+- `--accent-primary: #C2410C` (hover `#9A3412`; `5.18:1` with `#FFFFFF` text)
+- `--accent-gold: #B45309` (`5.02:1` with `#FFFFFF` text)
+- `--accent-tint: #FEF3C7` paired strictly with `--accent-ink: #92400E` (`6.37:1` AA)
+- **Usage Cap (`R-13`, `C-1`):** Reserved for primary conversion CTAs, active workbench tab underlines (`border-[#C2410C]`), and high-signal milestone indicators.
 
 ---
 
-## 2. Structural & Interaction Rules (`R-03`, `R-05`, `R-11`, `R-32`, `R-39`)
+## 2. Structural & Interaction Rules (`R-03`, `R-05`, `R-11`, `R-32`, `R-39`, `unslop`)
 
-- **Container & Alignment:** Consistent `max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8` across public landing sections, header, footer, and internal workspaces.
+- **Container & Alignment:** Consistent `max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8` across public sections, header, footer, and internal workspaces.
 - **Border Radius Hierarchy (`R-11`):**
-  - Form inputs & `<select>` controls: `10px` (`rounded-[10px]`) — never `rounded-full` pills.
-  - Primary/secondary action buttons: `10px` (`rounded-[10px]`); explicit pill CTAs only for topbar/portal standalone actions (`rounded-full`).
-  - Feature cards & containers: `16px` (`rounded-2xl`), flat `1px solid #D8E4EE`, zero gratuitous box nesting.
-- **Accessibility & Focus (`R-32`, `R-39`):**
-  - All inputs, selects, buttons, and links keep visible `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C7790]` (never `focus:outline-none` without replacement).
-  - Password visibility toggles stay in Tab order (no `tabIndex={-1}`) and carry descriptive `aria-label` attributes.
-  - Every form field associates `<label htmlFor>` with its control `id`.
-  - Dialogs and mobile drawers close on `Escape` and return focus cleanly.
-- **Honest UI & Copy (`R-02`, `R-04`, `R-06`, `R-17`, `R-19`, `R-36`, `R-38`):**
-  - Zero em dashes (`—`), zero perpetual `animate-pulse`/`animate-ping` loops, zero fake terminal `//` monospace telemetry banners, zero generic `Sparkles` icons, and zero hardcoded fallback numbers or unverified uptime/SLA claims.
+  - Inputs & `<select>` controls: `10px` (`rounded-[10px]`).
+  - Action buttons: `10px` (`rounded-[10px]`); pill badges strictly small inline tags (`rounded-full`).
+  - Feature cards & panels: `16px` (`rounded-2xl`), crisp `1px solid #E2E8F0`.
+- **Accessibility & Motion (`web-design-guidelines`, `unslop`):**
+  - Visible `:focus-visible` `2px solid #1D4ED8; outline-offset: 2px` everywhere.
+  - Explicit property transitions only (zero `transition-all`), `overscroll-contain` on modals/drawers, `tabular-nums` on numbers, and `aria-live="polite"` on alerts/toasts.

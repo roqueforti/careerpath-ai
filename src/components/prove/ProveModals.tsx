@@ -134,7 +134,7 @@ export function PortfolioItemModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082442]/60 font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/60 font-sans">
       <form
         onSubmit={handleSubmit}
         className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-[28px] border border-stone-200 bg-white p-7 shadow-2xl dark:border-stone-800 dark:bg-stone-900 space-y-5"
@@ -148,7 +148,7 @@ export function PortfolioItemModal({
           <button
             type="button"
             onClick={onClose}
-            className="text-[#4A5568] hover:text-stone-950 dark:hover:text-white cursor-pointer"
+            className="text-[#475569] hover:text-stone-950 dark:hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -171,7 +171,7 @@ export function PortfolioItemModal({
               placeholder="Contoh: Aplikasi Analisis Prediksi Sentimen Pelanggan"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-xl border border-[#CBD5E1] bg-[#F5F9FC] px-4 py-2.5 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white"
+              className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0F172A] focus:border-[#1D4ED8] focus:bg-white"
             />
           </div>
 
@@ -183,7 +183,7 @@ export function PortfolioItemModal({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as EditablePortfolioItem["category"])}
-                className="w-full rounded-2xl border border-[#E4E7EC] bg-stone-50/80 px-4 py-2.5 text-xs text-stone-900 focus:border-[#0C7790] dark:border-stone-700 dark:bg-stone-800 dark:text-white cursor-pointer"
+                className="w-full rounded-2xl border border-[#E2E8F0] bg-stone-50/80 px-4 py-2.5 text-xs text-stone-900 focus:border-[#1D4ED8] dark:border-stone-700 dark:bg-stone-800 dark:text-white cursor-pointer"
               >
                 <option value="PROJECT">PROJECT: Proyek Mandiri / Tim</option>
                 <option value="CERTIFICATE">CERTIFICATE: Sertifikat & Lisensi</option>
@@ -202,7 +202,7 @@ export function PortfolioItemModal({
                 placeholder="Contoh: Lead Backend Engineer"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                className="w-full rounded-2xl border border-[#E4E7EC] bg-stone-50/80 px-4 py-2.5 text-xs text-stone-900 focus:border-[#0C7790] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+                className="w-full rounded-2xl border border-[#E2E8F0] bg-stone-50/80 px-4 py-2.5 text-xs text-stone-900 focus:border-[#1D4ED8] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               />
             </div>
           </div>
@@ -242,7 +242,7 @@ export function PortfolioItemModal({
               placeholder="Jelaskan permasalahan, metode yang digunakan, dan capaian terukur..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-2xl border border-[#E4E7EC] bg-stone-50/80 p-3 text-xs text-stone-900 focus:border-[#0C7790] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
+              className="w-full rounded-2xl border border-[#E2E8F0] bg-stone-50/80 p-3 text-xs text-stone-900 focus:border-[#1D4ED8] dark:border-stone-700 dark:bg-stone-800 dark:text-white"
             />
           </div>
 
@@ -277,12 +277,12 @@ export function PortfolioItemModal({
           {!isEdit && (
             <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4 dark:border-stone-800 dark:bg-stone-950/60 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0F7680]">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8]">
                   {isEn
                     ? "SUPPORTING EVIDENCE & COMPETENCY LINK"
                     : "UNGGAH BUKTI DOKUMEN & KAITKAN KOMPETENSI"}
                 </span>
-                <span className="text-[10px] text-[#4A5568]">PDF, PNG, JPG, WEBP, DOCX, MD (Max 5MB)</span>
+                <span className="text-[10px] text-[#475569]">PDF, PNG, JPG, WEBP, DOCX, MD (Max 5MB)</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -358,7 +358,7 @@ export function PortfolioItemModal({
               type="checkbox"
               checked={isPublic}
               onChange={(e) => setIsPublic(e.target.checked)}
-              className="rounded border-[#CFD3DB] text-[#0F7680]"
+              className="rounded border-[#CBD5E1] text-[#1D4ED8]"
             />
             {isEn
               ? "Include in Public Portfolio Preview (uncheck to keep private)"
@@ -377,7 +377,7 @@ export function PortfolioItemModal({
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#0F7680] px-6 py-2 text-xs font-bold text-white hover:bg-[#0A5A62] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4ED8] px-6 py-2 text-xs font-bold text-white hover:bg-[#1E40AF] disabled:opacity-50 cursor-pointer"
           >
             <Save className="h-3.5 w-3.5" />
             {submitting
@@ -476,19 +476,19 @@ export function AttachEvidenceModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082442]/60">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/60">
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-lg rounded-[28px] border border-stone-200 bg-white p-7 shadow-2xl dark:border-stone-800 dark:bg-stone-900 space-y-4 text-xs"
       >
         <div className="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
           <div className="flex items-center gap-2">
-            <UploadCloud className="h-4 w-4 text-[#0F7680]" />
+            <UploadCloud className="h-4 w-4 text-[#1D4ED8]" />
             <h3 className="text-sm font-black text-stone-950 dark:text-white">
               {isEn ? "Upload Supporting Evidence" : "Unggah Bukti Pendukung"}
             </h3>
           </div>
-          <button type="button" onClick={onClose} className="text-[#4A5568] hover:text-stone-950 cursor-pointer">
+          <button type="button" onClick={onClose} className="text-[#475569] hover:text-stone-950 cursor-pointer">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -509,7 +509,7 @@ export function AttachEvidenceModal({
             onClick={() => setMode("FILE")}
             className={`flex-1 rounded-full py-2 font-bold border cursor-pointer ${
               mode === "FILE"
-                ? "border-[#0A2540] bg-[#0A2540] text-white"
+                ? "border-[#0F172A] bg-[#0F172A] text-white"
                 : "border-stone-200 text-stone-600 dark:border-stone-700 dark:text-stone-300"
             }`}
           >
@@ -521,7 +521,7 @@ export function AttachEvidenceModal({
             onClick={() => setMode("URL")}
             className={`flex-1 rounded-full py-2 font-bold border cursor-pointer ${
               mode === "URL"
-                ? "border-[#0A2540] bg-[#0A2540] text-white"
+                ? "border-[#0F172A] bg-[#0F172A] text-white"
                 : "border-stone-200 text-stone-600 dark:border-stone-700 dark:text-stone-300"
             }`}
           >
@@ -609,7 +609,7 @@ export function AttachEvidenceModal({
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#0F7680] px-5 py-2 font-bold text-white hover:bg-[#0A5A62] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4ED8] px-5 py-2 font-bold text-white hover:bg-[#1E40AF] disabled:opacity-50 cursor-pointer"
           >
             <ShieldCheck className="h-3.5 w-3.5" />
             {submitting ? (isEn ? "Uploading..." : "Mengunggah...") : isEn ? "Save Evidence" : "Simpan Bukti"}

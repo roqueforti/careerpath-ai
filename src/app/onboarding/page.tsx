@@ -288,8 +288,8 @@ function OnboardingWizardContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F6F7F9] dark:bg-[#09090b]">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E4E7EC] border-t-[#0F7680]" />
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0F172A]">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#1D4ED8]" />
       </div>
     );
   }
@@ -314,12 +314,12 @@ function OnboardingWizardContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] dark:bg-[#09090b] py-8 sm:py-12 px-4">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A] py-8 sm:py-12 px-4">
       <div className="mx-auto max-w-4xl space-y-6">
         {/* Header Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E0EEFA] dark:bg-[#0F7680]/20 px-3 py-1 text-[11px] font-bold text-[#0F7680] dark:text-[#5EEAD4]">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] dark:bg-[#1D4ED8]/20 px-3 py-1 text-[11px] font-bold text-[#1D4ED8] dark:text-[#93C5FD]">
               <Compass className="h-3.5 w-3.5" />
               <span>{t("Onboarding Profil Karier", "Career Profile Onboarding")} · {step}/6</span>
             </div>
@@ -329,19 +329,19 @@ function OnboardingWizardContent() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="rounded-2xl border border-[#E4E7EC] dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2 text-right">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#4A5568]">
+            <div className="rounded-2xl border border-[#E2E8F0] dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2 text-right">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#475569]">
                 {t("Kelengkapan", "Completion")}
               </div>
               <div className="text-sm font-black text-zinc-950 dark:text-white">
                 {profileCompletion}%
               </div>
             </div>
-            <div className="rounded-2xl border border-[#B8E3E7] dark:border-[#0F7680]/40 bg-[#DEF3F5] dark:bg-[#0F7680]/20 px-4 py-2 text-right">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#0F7680] dark:text-[#5EEAD4]">
+            <div className="rounded-2xl border border-[#BFDBFE] dark:border-[#1D4ED8]/40 bg-[#EFF6FF] dark:bg-[#1D4ED8]/20 px-4 py-2 text-right">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-[#93C5FD]">
                 Career Stage
               </div>
-              <div className="text-sm font-black text-[#0A2540] dark:text-white">
+              <div className="text-sm font-black text-[#0F172A] dark:text-white">
                 {careerStage}
               </div>
             </div>
@@ -362,10 +362,10 @@ function OnboardingWizardContent() {
                 disabled={savingDraft || submitting}
                 className={`rounded-2xl border p-2.5 text-left transition-colors cursor-pointer ${
                   isActive
-                    ? "border-[#0F7680] bg-[#0F7680] text-white"
+                    ? "border-[#1D4ED8] bg-[#1D4ED8] text-white"
                     : isDone
                     ? "border-emerald-200 bg-emerald-50/70 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
-                    : "border-[#E4E7EC] bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 hover:border-[#0F7680]"
+                    : "border-[#E2E8F0] bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 hover:border-[#1D4ED8]"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -389,7 +389,7 @@ function OnboardingWizardContent() {
               </span>
             </div>
             <div className="flex items-center gap-3 shrink-0 font-bold">
-              <button type="button" onClick={handleResendVerify} className="text-[#0F7680] hover:underline cursor-pointer">
+              <button type="button" onClick={handleResendVerify} className="text-[#1D4ED8] hover:underline cursor-pointer">
                 {t("Kirim Ulang Link", "Resend Link")}
               </button>
               {devVerifyLink && (
@@ -432,7 +432,7 @@ function OnboardingWizardContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="onb-fullname" className="block text-xs font-bold text-[#182230] mb-1.5">
+                  <label htmlFor="onb-fullname" className="block text-xs font-bold text-[#0F172A] mb-1.5">
                     {t("Nama Lengkap *", "Full Name *")}
                   </label>
                   <input
@@ -442,12 +442,12 @@ function OnboardingWizardContent() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder={t("Nama lengkap Anda", "Your full name")}
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#0F172A] focus:border-[#1D4ED8] focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="onb-avatar" className="block text-xs font-bold text-[#182230] mb-1.5">
+                  <label htmlFor="onb-avatar" className="block text-xs font-bold text-[#0F172A] mb-1.5">
                     {t("URL Foto Profil (Opsional)", "Profile Picture URL (Optional)")}
                   </label>
                   <input
@@ -456,12 +456,12 @@ function OnboardingWizardContent() {
                     value={avatarUrl}
                     onChange={(e) => setAvatarUrl(e.target.value)}
                     placeholder="https://..."
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#0F172A] focus:border-[#1D4ED8] focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="onb-phone" className="block text-xs font-bold text-[#182230] mb-1.5">
+                  <label htmlFor="onb-phone" className="block text-xs font-bold text-[#0F172A] mb-1.5">
                     {t("Nomor Telepon / WhatsApp", "Phone Number")}
                   </label>
                   <input
@@ -470,12 +470,12 @@ function OnboardingWizardContent() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="0812xxxxxxxx"
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#0F172A] focus:border-[#1D4ED8] focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="onb-location" className="block text-xs font-bold text-[#182230] mb-1.5">
+                  <label htmlFor="onb-location" className="block text-xs font-bold text-[#0F172A] mb-1.5">
                     {t("Kota / Domisili", "City / Location")}
                   </label>
                   <input
@@ -484,13 +484,13 @@ function OnboardingWizardContent() {
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="Kota, Provinsi"
-                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-2.5 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
+                    className="w-full min-h-[44px] rounded-[10px] border border-[#CBD5E1] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#0F172A] focus:border-[#1D4ED8] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="onb-bio" className="block text-xs font-bold text-[#182230] mb-1.5">
+                <label htmlFor="onb-bio" className="block text-xs font-bold text-[#0F172A] mb-1.5">
                   {t("Ringkasan Diri / Latar Belakang Singkat", "Short Personal Bio")}
                 </label>
                 <textarea
@@ -499,7 +499,7 @@ function OnboardingWizardContent() {
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder={t("Ceritakan secara singkat latar belakang belajar dan ketertarikanmu...", "Briefly describe your learning background and motivation...")}
-                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] py-3 px-4 text-xs text-[#182230] focus:border-[#0C7790] focus:bg-white transition-colors"
+                  className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F8FAFC] py-3 px-4 text-xs text-[#0F172A] focus:border-[#1D4ED8] focus:bg-white transition-colors"
                 />
               </div>
             </div>
@@ -530,13 +530,13 @@ function OnboardingWizardContent() {
                       onClick={() => handleEducationChange(opt.value)}
                       className={`text-left rounded-2xl border p-3.5 transition-colors cursor-pointer ${
                         active
-                          ? "border-[#0F7680] bg-[#E0EEFA]/70 dark:bg-[#0F7680]/20 ring-1 ring-[#0F7680]"
+                          ? "border-[#1D4ED8] bg-[#EFF6FF]/70 dark:bg-[#1D4ED8]/20 ring-1 ring-[#1D4ED8]"
                           : "border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/50"
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-black text-zinc-950 dark:text-white">{opt.label}</span>
-                        <span className="text-[10px] font-mono font-bold text-[#0F7680]">{opt.stage}</span>
+                        <span className="text-[10px] font-mono font-bold text-[#1D4ED8]">{opt.stage}</span>
                       </div>
                     </button>
                   );
@@ -604,7 +604,7 @@ function OnboardingWizardContent() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold text-zinc-900 dark:text-white">
                     {t("Klasifikasi Career Stage Awal:", "Initial Career Stage Classification:")}{" "}
-                    <span className="text-[#0F7680]">{careerStage}</span>
+                    <span className="text-[#1D4ED8]">{careerStage}</span>
                   </span>
                   <label className="inline-flex items-center gap-2 text-[11px] font-semibold text-zinc-600 cursor-pointer">
                     <input
@@ -859,7 +859,7 @@ function OnboardingWizardContent() {
                 <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-black text-zinc-950 dark:text-white">1. {t("Data Pribadi", "Personal Information")}</span>
-                    <button type="button" onClick={() => setStep(1)} className="inline-flex items-center gap-1 font-bold text-[#0F7680] hover:underline cursor-pointer">
+                    <button type="button" onClick={() => setStep(1)} className="inline-flex items-center gap-1 font-bold text-[#1D4ED8] hover:underline cursor-pointer">
                       <Pencil className="h-3 w-3" /> Edit
                     </button>
                   </div>
@@ -872,11 +872,11 @@ function OnboardingWizardContent() {
                 <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-black text-zinc-950 dark:text-white">2. {t("Pendidikan & Stage", "Education & Stage")}</span>
-                    <button type="button" onClick={() => setStep(2)} className="inline-flex items-center gap-1 font-bold text-[#0F7680] hover:underline cursor-pointer">
+                    <button type="button" onClick={() => setStep(2)} className="inline-flex items-center gap-1 font-bold text-[#1D4ED8] hover:underline cursor-pointer">
                       <Pencil className="h-3 w-3" /> Edit
                     </button>
                   </div>
-                  <p><strong>{t("Jenjang:", "Level:")}</strong> {educationLevel} · <span className="text-[#0F7680] font-bold">Stage: {careerStage}</span></p>
+                  <p><strong>{t("Jenjang:", "Level:")}</strong> {educationLevel} · <span className="text-[#1D4ED8] font-bold">Stage: {careerStage}</span></p>
                   <p><strong>{t("Institusi:", "School/Univ:")}</strong> {schoolName || "-"}</p>
                   <p><strong>{t("Jurusan/Prodi:", "Major:")}</strong> {studyProgram || "-"} ({graduationYear || "-"})</p>
                 </div>
@@ -884,7 +884,7 @@ function OnboardingWizardContent() {
                 <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-black text-zinc-950 dark:text-white">3. {t("Minat Karier", "Career Interests")}</span>
-                    <button type="button" onClick={() => setStep(3)} className="inline-flex items-center gap-1 font-bold text-[#0F7680] hover:underline cursor-pointer">
+                    <button type="button" onClick={() => setStep(3)} className="inline-flex items-center gap-1 font-bold text-[#1D4ED8] hover:underline cursor-pointer">
                       <Pencil className="h-3 w-3" /> Edit
                     </button>
                   </div>
@@ -896,7 +896,7 @@ function OnboardingWizardContent() {
                 <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-black text-zinc-950 dark:text-white">4. {t("Tujuan Karier", "Career Goals")}</span>
-                    <button type="button" onClick={() => setStep(4)} className="inline-flex items-center gap-1 font-bold text-[#0F7680] hover:underline cursor-pointer">
+                    <button type="button" onClick={() => setStep(4)} className="inline-flex items-center gap-1 font-bold text-[#1D4ED8] hover:underline cursor-pointer">
                       <Pencil className="h-3 w-3" /> Edit
                     </button>
                   </div>
@@ -909,7 +909,7 @@ function OnboardingWizardContent() {
               <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 text-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-black text-zinc-950 dark:text-white">5. {t("Skill & Pengalaman", "Skills & Experience")}</span>
-                  <button type="button" onClick={() => setStep(5)} className="inline-flex items-center gap-1 font-bold text-[#0F7680] hover:underline cursor-pointer">
+                  <button type="button" onClick={() => setStep(5)} className="inline-flex items-center gap-1 font-bold text-[#1D4ED8] hover:underline cursor-pointer">
                     <Pencil className="h-3 w-3" /> Edit
                   </button>
                 </div>
@@ -941,7 +941,7 @@ function OnboardingWizardContent() {
                 disabled={savingDraft || submitting}
                 className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 dark:border-zinc-700 px-4 py-2.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 cursor-pointer"
               >
-                <Save className="h-3.5 w-3.5 text-[#0F7680]" />
+                <Save className="h-3.5 w-3.5 text-[#1D4ED8]" />
                 <span>{savingDraft ? t("Menyimpan...", "Saving...") : t("Simpan Draf", "Save Draft")}</span>
               </button>
             </div>
@@ -951,7 +951,7 @@ function OnboardingWizardContent() {
                 type="button"
                 onClick={() => saveDraftAndGo(step + 1)}
                 disabled={savingDraft}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0F7680] hover:bg-[#0A5A62] px-6 py-3 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] px-6 py-3 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer disabled:opacity-50"
               >
                 <span>{savingDraft ? t("Menyimpan...", "Saving...") : t("Simpan & Lanjut", "Save & Continue")}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -961,7 +961,7 @@ function OnboardingWizardContent() {
                 type="button"
                 onClick={handleFinalSubmit}
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-7 py-3.5 text-xs font-bold text-white shadow-md transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#C2410C] hover:bg-[#92400E] px-7 py-3.5 text-xs font-bold text-white shadow-md transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Check className="h-4 w-4" />
                 <span>

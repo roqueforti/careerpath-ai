@@ -60,9 +60,9 @@ function AuthErrorContent() {
   const info = errorMap[reason] || errorMap.unauthorized;
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-lg rounded-[24px] border border-[#E4E7EC] bg-white p-7 sm:p-10 space-y-6 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E0EEFA] text-[#0F7680]">
+    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4 sm:p-6">
+      <div className="w-full max-w-lg rounded-[24px] border border-[#E2E8F0] bg-white p-7 sm:p-10 space-y-6 text-center">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8]">
           {reason === "forbidden" ? (
             <ShieldAlert className="h-7 w-7" />
           ) : reason === "rate_limited" ? (
@@ -87,7 +87,7 @@ function AuthErrorContent() {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
           <Link
             href="/login"
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#0F7680] hover:bg-[#0C6068] px-6 py-2.5 text-xs font-bold text-white transition-colors"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#1D4ED8] hover:bg-[#1E40AF] px-6 py-2.5 text-xs font-bold text-white transition-colors"
           >
             <LogIn className="h-4 w-4" />
             <span>{t("Masuk ke Akun", "Go to Login")}</span>
