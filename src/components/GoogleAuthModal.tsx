@@ -108,7 +108,7 @@ export default function GoogleAuthModal({
       aria-modal="true"
       aria-label="Masuk dengan Google"
     >
-      <div className="relative w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 shadow-2xl">
+      <div className="relative w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 shadow-2xl overscroll-contain">
         <button
           type="button"
           aria-label="Tutup dialog login Google"
@@ -144,12 +144,15 @@ export default function GoogleAuthModal({
             </label>
             <input
               id="google-modal-email"
+              name="googleEmail"
               type="email"
+              autoComplete="email"
+              spellCheck={false}
               required
               placeholder="nama.anda@gmail.com"
               value={googleEmail}
               onChange={(e) => setGoogleEmail(e.target.value)}
-              className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] px-4 py-3 text-xs text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790] focus:bg-white transition-all shadow-2xs"
+              className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] px-4 py-3 text-xs text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790] focus:bg-white transition-colors shadow-2xs"
             />
           </div>
 
@@ -163,7 +166,7 @@ export default function GoogleAuthModal({
               placeholder="Contoh: Budi Santoso"
               value={googleName}
               onChange={(e) => setGoogleName(e.target.value)}
-              className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] px-4 py-3 text-xs text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790] focus:bg-white transition-all shadow-2xs"
+              className="w-full rounded-[10px] border border-[#CBD5E1] bg-[#F5F9FC] px-4 py-3 text-xs text-[#182230] placeholder:text-[#4A5568] focus:border-[#0C7790] focus:bg-white transition-colors shadow-2xs"
             />
           </div>
 
@@ -180,7 +183,7 @@ export default function GoogleAuthModal({
               disabled={loading || !googleEmail}
               className="flex-1 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] py-3 text-xs font-bold text-white shadow-xs disabled:opacity-50 cursor-pointer transition-colors"
             >
-              {loading ? "Menghubungkan..." : "Lanjutkan"}
+              {loading ? "Menghubungkan…" : "Lanjutkan"}
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>

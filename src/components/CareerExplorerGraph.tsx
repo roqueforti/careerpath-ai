@@ -275,7 +275,7 @@ export default function CareerExplorerGraph({
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 shrink-0">
           <button
             onClick={() => changeFilterOrAuth("all")}
-            className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
               filter === "all"
                 ? "bg-[#0C788E] text-white"
                 : "bg-white border border-[#C4D7E5] text-[#455064] hover:border-[#0C788E]"
@@ -285,7 +285,7 @@ export default function CareerExplorerGraph({
           </button>
           <button
             onClick={() => changeFilterOrAuth("job")}
-            className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
               filter === "job"
                 ? "bg-[#0C788E] text-white"
                 : "bg-white border border-[#C4D7E5] text-[#455064] hover:border-[#0C788E]"
@@ -295,7 +295,7 @@ export default function CareerExplorerGraph({
           </button>
           <button
             onClick={() => changeFilterOrAuth("education")}
-            className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
               filter === "education"
                 ? "bg-[#0C788E] text-white"
                 : "bg-white border border-[#C4D7E5] text-[#455064] hover:border-[#0C788E]"
@@ -305,7 +305,7 @@ export default function CareerExplorerGraph({
           </button>
           <button
             onClick={() => changeFilterOrAuth("featured")}
-            className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
               filter === "featured"
                 ? "bg-[#0C788E] text-white"
                 : "bg-white border border-[#C4D7E5] text-[#455064] hover:border-[#0C788E]"
@@ -389,7 +389,7 @@ export default function CareerExplorerGraph({
               <div
                 key={node.id}
                 onClick={() => openNodeOrAuth(node)}
-                className="p-4 rounded-2xl bg-white border border-[#E4E7EC] hover:border-[#0F7680] transition-all cursor-pointer space-y-2.5 active:scale-[0.99]"
+                className="p-4 rounded-2xl bg-white border border-[#E4E7EC] hover:border-[#0F7680] transition-colors cursor-pointer space-y-2.5 active:scale-[0.99]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -711,7 +711,7 @@ export default function CareerExplorerGraph({
             </div>
 
             {/* Destination 2: Full-Stack Web Developer */}
-            <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs space-y-2 hover:border-zinc-300 transition-all">
+            <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs space-y-2 hover:border-zinc-300 transition-colors">
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="font-bold text-sm text-zinc-950">
@@ -742,7 +742,7 @@ export default function CareerExplorerGraph({
             </div>
 
             {/* Destination 3: Cloud & DevOps Systems Engineer */}
-            <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs space-y-2 hover:border-zinc-300 transition-all">
+            <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs space-y-2 hover:border-zinc-300 transition-colors">
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="font-bold text-sm text-zinc-950">
@@ -773,7 +773,7 @@ export default function CareerExplorerGraph({
             </div>
 
             {/* Destination 4: Data & Systems Architect */}
-            <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs space-y-2 hover:border-zinc-300 transition-all">
+            <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs space-y-2 hover:border-zinc-300 transition-colors">
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="font-bold text-sm text-zinc-950">
@@ -809,7 +809,7 @@ export default function CareerExplorerGraph({
           aria-modal="true"
           aria-labelledby="career-node-modal-title"
         >
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-zinc-200 p-6 sm:p-8 shadow-2xl space-y-6 animate-scaleUp">
+          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-3xl bg-white border border-zinc-200 p-6 sm:p-8 shadow-2xl space-y-6 animate-scaleUp">
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-zinc-100 pb-4">
               <div>

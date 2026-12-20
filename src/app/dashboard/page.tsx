@@ -117,9 +117,9 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 text-center font-sans">
-        <div className="h-9 w-9 animate-spin rounded-full border-2 border-zinc-300 border-t-red-600 mx-auto mb-4" />
-        <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-          {t("Memuat Dashboard Karier Personal...", "Loading Personalized Career Dashboard...")}
+        <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#D8E4EE] border-t-[#0C7790] mx-auto mb-4" />
+        <p className="text-xs font-semibold text-[#4A5568]">
+          {t("Memuat Dashboard Karier Personal…", "Loading Personalized Career Dashboard…")}
         </p>
       </div>
     );
@@ -128,11 +128,11 @@ export default function DashboardPage() {
   if (error || !data) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center space-y-4">
-        <AlertCircle className="h-10 w-10 text-red-600 mx-auto" />
-        <h1 className="text-xl font-black text-zinc-950 dark:text-white">
+        <AlertCircle className="h-10 w-10 text-[#C94D00] mx-auto" aria-hidden="true" />
+        <h1 className="text-xl font-bold text-[#182230]">
           {t("Data Dashboard Belum Dapat Dimuat", "Unable to Load Dashboard")}
         </h1>
-        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="text-xs sm:text-sm text-[#4A5568]">
           {error || t("Silakan muat ulang atau masuk kembali.", "Please retry or sign in again.")}
         </p>
         <div className="flex items-center justify-center gap-3 pt-2">
@@ -294,6 +294,8 @@ export default function DashboardPage() {
                   <img
                     src={d.avatarUrl}
                     alt={d.studentName}
+                    width={80}
+                    height={80}
                     className="h-full w-full object-cover"
                   />
                 ) : (
@@ -341,7 +343,7 @@ export default function DashboardPage() {
                 className="inline-flex items-center gap-2 rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#182230] hover:bg-[#F5F9FC] transition-colors cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className={`h-3.5 w-3.5 text-[#0C7790] ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
-                <span>{refreshing ? t("Menyinkronkan...", "Syncing...") : t("Muat Ulang Data", "Refresh")}</span>
+                <span>{refreshing ? t("Menyinkronkan…", "Syncing…") : t("Muat Ulang Data", "Refresh")}</span>
               </button>
 
               <Link
@@ -363,23 +365,22 @@ export default function DashboardPage() {
         {/* 2. CAREER JOURNEY & 3. CAREER MATURITY (L1 - L4)          */}
         {/* ========================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* 2. Career Journey (6 cols) */}
-          <section className="lg:col-span-6 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-5">
+          <section className="lg:col-span-6 rounded-2xl border border-[#D8E4EE] bg-white p-6 sm:p-7 flex flex-col justify-between space-y-5">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F7680]">
+                <span className="text-xs font-bold text-[#085A6E]">
                   {t("Perjalanan Karier", "Career Journey")}
                 </span>
-                <span className="text-xs font-mono font-bold text-zinc-600 dark:text-zinc-300">
+                <span className="text-xs font-mono font-bold text-[#4A5568] tabular-nums">
                   {d.careerStage} ({journeyPercent}%)
                 </span>
               </div>
-              <h2 className="text-xl font-black text-zinc-950 dark:text-white tracking-tight">
+              <h2 className="text-xl font-bold text-[#182230] tracking-tight">
                 {t("Tahapan Karier Saat Ini", "Current Journey Stage")}
               </h2>
-              <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+              <div className="h-2 w-full rounded-full bg-[#E8F6FA] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-[#0F7680] transition-all duration-500"
+                  className="h-full rounded-full bg-[#0C7790] transition-[width] duration-500"
                   style={{ width: `${journeyPercent}%` }}
                 />
               </div>
@@ -392,57 +393,56 @@ export default function DashboardPage() {
                 return (
                   <div
                     key={stage.code}
-                    className={`rounded-2xl border p-4 space-y-1 transition-all ${
+                    className={`rounded-xl border p-4 space-y-1 transition-colors ${
                       isCurrent
-                        ? "border-[#0F7680] bg-[#E0EEFA] ring-1 ring-[#0F7680]"
+                        ? "border-[#0C7790] bg-[#E8F6FA] ring-1 ring-[#0C7790]"
                         : isPassed
-                        ? "border-emerald-200 bg-emerald-50/40 dark:border-emerald-900 dark:bg-emerald-950/20"
-                        : "border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/30"
+                        ? "border-[#B8E1ED] bg-[#F5F9FC]"
+                        : "border-[#D8E4EE] bg-[#F5F9FC]"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-black text-zinc-950 dark:text-white">
+                      <span className="text-xs font-bold text-[#182230]">
                         {stage.title}
                       </span>
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                           isCurrent
-                            ? "bg-[#0F7680] text-white"
+                            ? "bg-[#0C7790] text-white"
                             : isPassed
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300"
+                            ? "bg-[#E8F6FA] text-[#085A6E] border border-[#B8E1ED]"
+                            : "bg-white text-[#4A5568] border border-[#D8E4EE]"
                         }`}
                       >
                         {isCurrent ? t("Aktif", "Current") : stage.subtitle}
                       </span>
                     </div>
-                    <p className="text-[11px] text-zinc-600 dark:text-zinc-400">{stage.desc}</p>
+                    <p className="text-[11px] text-[#4A5568]">{stage.desc}</p>
                   </div>
                 );
               })}
             </div>
           </section>
 
-          {/* 3. Career Maturity L1–L4 Evidence-Based (6 cols) */}
-          <section className="lg:col-span-6 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-5">
+          <section className="lg:col-span-6 rounded-2xl border border-[#D8E4EE] bg-white p-6 sm:p-7 flex flex-col justify-between space-y-5">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F7680]">
+                <span className="text-xs font-bold text-[#085A6E]">
                   {t("Kematangan Karier (Berbasis Bukti Progres)", "Career Maturity (Evidence-Based)")}
                 </span>
-                <span className="text-sm font-black text-zinc-950 dark:text-white">
+                <span className="text-sm font-extrabold text-[#182230] tabular-nums">
                   {d.careerMaturityScore}/100
                 </span>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-xl font-black text-zinc-950 dark:text-white tracking-tight">
-                  {t("Indikator L1 – L4", "L1 – L4 Maturity Indicators")}
+                <h2 className="text-xl font-bold text-[#182230] tracking-tight">
+                  {t("Indikator L1–L4", "L1–L4 Maturity Indicators")}
                 </h2>
                 <MaturityBadge stage={d.careerMaturity} />
               </div>
-              <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+              <div className="h-2 w-full rounded-full bg-[#E8F6FA] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-emerald-600 transition-all duration-500"
+                  className="h-full rounded-full bg-[#0C7790] transition-[width] duration-500"
                   style={{ width: `${Math.min(100, d.careerMaturityScore)}%` }}
                 />
               </div>
@@ -454,17 +454,17 @@ export default function DashboardPage() {
                 return (
                   <div
                     key={lvl.tier}
-                    className={`rounded-2xl border p-3 space-y-1 ${
+                    className={`rounded-xl border p-3 space-y-1 ${
                       active
-                        ? "border-[#0A2540] bg-[#0A2540] text-white"
-                        : "border-[#E4E7EC] bg-[#F6F7F9] text-[#2C313A]"
+                        ? "border-[#082442] bg-[#082442] text-white"
+                        : "border-[#D8E4EE] bg-[#F5F9FC] text-[#182230]"
                     }`}
                   >
                     <div className="text-[11px] font-bold">{lvl.label}</div>
-                    <div className={`text-[10px] font-mono ${active ? "text-[#5EEAD4]" : "text-[#5E677B]"}`}>
+                    <div className={`text-[10px] font-mono tabular-nums ${active ? "text-[#FFF3C4]" : "text-[#085A6E]"}`}>
                       {lvl.range} pts
                     </div>
-                    <p className={`text-[10px] leading-snug ${active ? "text-zinc-300" : "text-zinc-500"}`}>
+                    <p className={`text-[10px] leading-snug ${active ? "text-slate-200" : "text-[#4A5568]"}`}>
                       {lvl.criteria}
                     </p>
                   </div>
@@ -472,29 +472,28 @@ export default function DashboardPage() {
               })}
             </div>
 
-            {/* Deterministic Score Breakdown */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800 text-[11px]">
-              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-2.5">
-                <div className="text-zinc-500">Asesmen</div>
-                <div className="font-black text-zinc-950 dark:text-white">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#D8E4EE] text-[11px]">
+              <div className="rounded-xl bg-[#F5F9FC] border border-[#E5EEF5] p-2.5">
+                <div className="text-[#4A5568]">Asesmen</div>
+                <div className="font-bold text-[#182230] tabular-nums">
                   {d.maturityBreakdown.assessmentPoints}/20
                 </div>
               </div>
-              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-2.5">
-                <div className="text-zinc-500">Target Karier</div>
-                <div className="font-black text-zinc-950 dark:text-white">
+              <div className="rounded-xl bg-[#F5F9FC] border border-[#E5EEF5] p-2.5">
+                <div className="text-[#4A5568]">Target Karier</div>
+                <div className="font-bold text-[#182230] tabular-nums">
                   {d.maturityBreakdown.targetCareerPoints}/20
                 </div>
               </div>
-              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-2.5">
-                <div className="text-zinc-500">Progres IDP</div>
-                <div className="font-black text-zinc-950 dark:text-white">
+              <div className="rounded-xl bg-[#F5F9FC] border border-[#E5EEF5] p-2.5">
+                <div className="text-[#4A5568]">Progres IDP</div>
+                <div className="font-bold text-[#182230] tabular-nums">
                   {d.maturityBreakdown.idpPoints}/30
                 </div>
               </div>
-              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-2.5">
-                <div className="text-zinc-500">Bukti Karya</div>
-                <div className="font-black text-zinc-950 dark:text-white">
+              <div className="rounded-xl bg-[#F5F9FC] border border-[#E5EEF5] p-2.5">
+                <div className="text-[#4A5568]">Bukti Karya</div>
+                <div className="font-bold text-[#182230] tabular-nums">
                   {d.maturityBreakdown.evidencePoints}/30
                 </div>
               </div>
@@ -502,92 +501,84 @@ export default function DashboardPage() {
           </section>
         </div>
 
-        {/* ========================================================= */}
-        {/* 4. PROGRESS OVERVIEW (ACTUAL DATABASE METRICS ONLY)       */}
-        {/* ========================================================= */}
         <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg sm:text-xl font-black text-zinc-950 dark:text-white tracking-tight">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg sm:text-xl font-bold text-[#182230] tracking-tight">
               {t("Ringkasan Progres Nyata", "Progress Overview")}
             </h2>
-            <span className="text-[11px] font-medium text-zinc-500">
+            <span className="text-xs font-medium text-[#4A5568]">
               {t("Seluruh angka dihitung dari catatan database pribadi Anda", "All metrics computed from your live database records")}
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {/* Assessment Completion */}
-            <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-2xs space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-zinc-500">
+            <div className="rounded-2xl border border-[#D8E4EE] bg-white p-5 space-y-2">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#4A5568]">
                 <span>{t("Asesmen Minat", "Assessments")}</span>
-                <Target className="h-4 w-4 text-[#0F7680]" />
+                <Target className="h-4 w-4 text-[#0C7790]" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-black text-zinc-950 dark:text-white">
+              <div className="text-2xl font-extrabold text-[#182230]">
                 {d.assessmentCompleted ? t("Selesai", "Completed") : t("Belum Ada", "Pending")}
               </div>
-              <p className="text-[11px] text-zinc-500 line-clamp-2">
+              <p className="text-[11px] text-[#4A5568] line-clamp-2">
                 {d.assessmentCompleted
                   ? `${d.assessmentCount} hasil · ${d.hollandSummary || "RIASEC"}`
                   : t("Belum ada percobaan asesmen tercatat.", "No assessment attempts recorded yet.")}
               </p>
             </div>
 
-            {/* Career Profile Completion */}
-            <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-2xs space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-zinc-500">
+            <div className="rounded-2xl border border-[#D8E4EE] bg-white p-5 space-y-2">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#4A5568]">
                 <span>{t("Kelengkapan Profil", "Career Profile")}</span>
-                <UserCheck className="h-4 w-4 text-[#0F7680]" />
+                <UserCheck className="h-4 w-4 text-[#0C7790]" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-black text-zinc-950 dark:text-white">
+              <div className="text-2xl font-extrabold text-[#182230] tabular-nums">
                 {d.profileCompletion}%
               </div>
-              <p className="text-[11px] text-zinc-500 line-clamp-2">
+              <p className="text-[11px] text-[#4A5568] line-clamp-2">
                 {d.targetCareerTitle
                   ? t(`Target: ${d.targetCareerTitle}`, `Target: ${d.targetCareerTitle}`)
                   : t("Target okupasi belum ditentukan.", "No target occupation set yet.")}
               </p>
             </div>
 
-            {/* IDP Progress */}
-            <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-2xs space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-zinc-500">
+            <div className="rounded-2xl border border-[#D8E4EE] bg-white p-5 space-y-2">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#4A5568]">
                 <span>{t("Progres IDP", "IDP Progress")}</span>
-                <TrendingUp className="h-4 w-4 text-[#0F7680]" />
+                <TrendingUp className="h-4 w-4 text-[#0C7790]" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-black text-zinc-950 dark:text-white">
+              <div className="text-2xl font-extrabold text-[#182230] tabular-nums">
                 {d.activeIdp ? `${d.activeIdp.progressPercentage}%` : "0%"}
               </div>
-              <p className="text-[11px] text-zinc-500 line-clamp-2">
+              <p className="text-[11px] text-[#4A5568] line-clamp-2">
                 {d.activeIdp
                   ? `${d.activeIdp.completedCount}/${d.activeIdp.activityCount} aktivitas · ${d.activeIdp.title}`
                   : t("Belum memiliki rencana pengembangan aktif.", "No active development plan yet.")}
               </p>
             </div>
 
-            {/* Portfolio Evidence */}
-            <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-2xs space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-zinc-500">
+            <div className="rounded-2xl border border-[#D8E4EE] bg-white p-5 space-y-2">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#4A5568]">
                 <span>{t("Bukti Portofolio", "Portfolio Evidence")}</span>
-                <FileCheck className="h-4 w-4 text-[#0F7680]" />
+                <FileCheck className="h-4 w-4 text-[#0C7790]" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-black text-zinc-950 dark:text-white">
+              <div className="text-2xl font-extrabold text-[#182230] tabular-nums">
                 {d.evidenceFilesCount} {t("Bukti", "Files")}
               </div>
-              <p className="text-[11px] text-zinc-500">
+              <p className="text-[11px] text-[#4A5568]">
                 {d.portfolioItemsCount} item karya · {d.validatedEvidenceCount} tervalidasi mentor
               </p>
             </div>
 
-            {/* Career Readiness */}
-            <div className="rounded-2xl border border-[#B0D8F9] bg-[#E0EEFA] p-5 space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-[#0F7680]">
+            <div className="rounded-2xl border border-[#B8E1ED] bg-[#E8F6FA] p-5 space-y-2">
+              <div className="flex items-center justify-between text-xs font-bold text-[#085A6E]">
                 <span>{t("Kesiapan Karier", "Career Readiness")}</span>
-                <Award className="h-4 w-4 text-[#0F7680]" />
+                <Award className="h-4 w-4 text-[#0C7790]" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-black text-zinc-950 dark:text-white">
+              <div className="text-2xl font-extrabold text-[#182230] tabular-nums">
                 {d.careerMaturityScore}/100
               </div>
-              <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+              <p className="text-[11px] text-[#4A5568]">
                 {d.skillGapCount > 0
                   ? `${d.skillGapCount} skill gap teridentifikasi`
                   : d.skillPassportCounts.mentorValidated > 0
@@ -598,23 +589,19 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {/* ========================================================= */}
-        {/* 5. RECOMMENDED ACTIVITIES & 7. NOTIFICATIONS              */}
-        {/* ========================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* 5. Recommended Activities (7 cols) */}
-          <section className="lg:col-span-7 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs space-y-5">
-            <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-4">
+          <section className="lg:col-span-7 rounded-2xl border border-[#D8E4EE] bg-white p-6 sm:p-7 space-y-5">
+            <div className="flex items-center justify-between border-b border-[#D8E4EE] pb-4">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F7680]">
+                <span className="text-xs font-bold text-[#085A6E]">
                   {t("Langkah Berikutnya yang Disarankan", "Recommended Next Steps")}
                 </span>
-                <h2 className="text-xl font-black text-zinc-950 dark:text-white mt-0.5">
+                <h2 className="text-xl font-bold text-[#182230] mt-0.5">
                   {t("Rekomendasi Aktivitas Personal", "Recommended Activities")}
                 </h2>
               </div>
-              <span className="text-[11px] font-mono font-bold text-zinc-500">
-                {d.recommendedActivities.length} AKSI
+              <span className="text-xs font-mono font-bold text-[#4A5568] tabular-nums">
+                {d.recommendedActivities.length} Aksi
               </span>
             </div>
 
@@ -623,62 +610,61 @@ export default function DashboardPage() {
                 {d.recommendedActivities.map((rec) => (
                   <div
                     key={rec.id}
-                    className="rounded-2xl border border-[#E4E7EC] bg-[#F6F7F9] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#0F7680] transition-colors"
+                    className="rounded-xl border border-[#D8E4EE] bg-[#F5F9FC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#0C7790] transition-colors"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#E0EEFA] text-[#0F7680]">
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#E8F6FA] text-[#085A6E] border border-[#B8E1ED]">
                           {rec.pillar}
                         </span>
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
                             rec.priority === "HIGH"
-                              ? "bg-amber-100 text-amber-800"
-                              : "bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200"
+                              ? "bg-[#FFF4EA] text-[#9E3B00] border border-[#F3D7B0]"
+                              : "bg-white text-[#4A5568] border border-[#D8E4EE]"
                           }`}
                         >
                           {rec.priority}
                         </span>
                       </div>
-                      <h3 className="text-sm font-black text-zinc-950 dark:text-white">
+                      <h3 className="text-sm font-bold text-[#182230]">
                         {rec.title}
                       </h3>
-                      <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                      <p className="text-xs text-[#4A5568] leading-relaxed">
                         {rec.description}
                       </p>
-                      <p className="text-[11px] text-zinc-500">{rec.reason}</p>
+                      <p className="text-[11px] text-[#4A5568]">{rec.reason}</p>
                     </div>
 
                     <Link
                       href={rec.href}
-                      className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-[8px] bg-[#0F7680] hover:bg-[#0C6068] px-4 py-2.5 text-xs font-bold text-white transition-colors"
+                      className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-[10px] bg-[#C94D00] hover:bg-[#AE4200] px-4 py-2.5 text-xs font-bold text-white transition-colors"
                     >
                       <span>{rec.ctaLabel}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 p-8 text-center text-xs text-zinc-500">
-                <CheckCircle2 className="h-7 w-7 text-emerald-600 mx-auto mb-2" />
-                {t("Seluruh tonggak utama karier saat ini sudah terpenuhi!", "All major milestones are currently complete!")}
+              <div className="rounded-xl border border-dashed border-[#CBD5E1] p-8 text-center text-xs text-[#4A5568]">
+                <CheckCircle2 className="h-7 w-7 text-[#0C7790] mx-auto mb-2" aria-hidden="true" />
+                {t("Seluruh tonggak utama karier saat ini sudah terpenuhi.", "All major milestones are currently complete.")}
               </div>
             )}
           </section>
 
-          {/* 7. Notifications (5 cols) */}
-          <section className="lg:col-span-5 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-5">
+          <section className="lg:col-span-5 rounded-2xl border border-[#D8E4EE] bg-white p-6 sm:p-7 flex flex-col justify-between space-y-5">
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-4">
+              <div className="flex items-center justify-between border-b border-[#D8E4EE] pb-4">
                 <div className="flex items-center gap-2">
-                  <Bell className="h-4 w-4 text-[#0F7680]" />
-                  <h2 className="text-lg font-black text-zinc-950 dark:text-white">
+                  <Bell className="h-4 w-4 text-[#0C7790]" aria-hidden="true" />
+                  <h2 className="text-lg font-bold text-[#182230]">
                     {t("Notifikasi Akun & Progres", "Notifications")}
                   </h2>
                 </div>
-                <span className="font-mono text-[11px] font-bold text-zinc-500">
-                  {d.pendingTasksCount} {t("TUGAS", "TASKS")}
+                <span className="font-mono text-xs font-bold text-[#4A5568] tabular-nums">
+                  {d.pendingTasksCount} {t("Tugas", "Tasks")}
                 </span>
               </div>
 
@@ -687,27 +673,27 @@ export default function DashboardPage() {
                   {d.recentNotifications.map((notif) => (
                     <div
                       key={notif.id}
-                      className={`rounded-2xl border p-3.5 space-y-1.5 transition-colors ${
+                      className={`rounded-xl border p-3.5 space-y-1.5 transition-colors ${
                         notif.isRead
-                          ? "border-[#E4E7EC] bg-[#F6F7F9]"
-                          : "border-[#B0D8F9] bg-[#E0EEFA]/60"
+                          ? "border-[#D8E4EE] bg-[#F5F9FC]"
+                          : "border-[#B8E1ED] bg-[#E8F6FA]"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-xs font-bold text-zinc-950 dark:text-white">
+                        <span className="text-xs font-bold text-[#182230]">
                           {notif.title}
                         </span>
                         {!notif.isRead && (
                           <button
                             type="button"
                             onClick={() => handleMarkNotificationRead(notif.id)}
-                            className="text-[10px] font-bold text-[#0F7680] hover:underline shrink-0 cursor-pointer"
+                            className="text-[11px] font-bold text-[#085A6E] hover:underline shrink-0 cursor-pointer"
                           >
                             {t("Tandai Baca", "Mark Read")}
                           </button>
                         )}
                       </div>
-                      <p className="text-[11px] text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                      <p className="text-[11px] text-[#4A5568] leading-relaxed">
                         {notif.message}
                       </p>
                       <div className="flex items-center justify-between text-[10px] text-[#4A5568] pt-0.5">
@@ -728,8 +714,8 @@ export default function DashboardPage() {
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 p-8 text-center text-xs text-zinc-500">
-                  <Bell className="h-6 w-6 text-zinc-300 mx-auto mb-2" />
+                <div className="rounded-xl border border-dashed border-[#CBD5E1] p-8 text-center text-xs text-[#4A5568]">
+                  <Bell className="h-6 w-6 text-[#4A5568] mx-auto mb-2" aria-hidden="true" />
                   {t(
                     "Belum ada notifikasi baru. Aktivitas validasi mentor dan tugas bimbingan akan muncul di sini.",
                     "No new notifications yet. Mentor reviews and task updates will appear here."
@@ -738,27 +724,24 @@ export default function DashboardPage() {
               )}
             </div>
 
-            <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800">
+            <div className="pt-4 border-t border-[#D8E4EE]">
               <Link
                 href="/mentoring"
-                className="flex items-center justify-between text-xs font-bold text-[#24262D] hover:text-[#0F7680] transition-colors"
+                className="flex items-center justify-between text-xs font-bold text-[#085A6E] hover:text-[#0C7790] transition-colors"
               >
                 <span>{t("Buka Portal Diskusi & Tugas Mentor", "Open Mentoring Portal")}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
           </section>
         </div>
 
-        {/* ========================================================= */}
-        {/* 6. QUICK ACCESS (ASSESS, MAP, DEVELOP, PROVE, MATCH, AI)  */}
-        {/* ========================================================= */}
         <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg sm:text-xl font-black text-zinc-950 dark:text-white tracking-tight">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg sm:text-xl font-bold text-[#182230] tracking-tight">
               {t("Akses Cepat Modul CareerPath", "Quick Access")}
             </h2>
-            <span className="text-xs text-zinc-500">
+            <span className="text-xs text-[#4A5568]">
               {t("5 Pilar Resmi + AI Career Mentor", "5 Official Modules + AI Career Mentor")}
             </span>
           </div>
@@ -770,19 +753,19 @@ export default function DashboardPage() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="rounded-2xl border border-[#E4E7EC] bg-white p-4 hover:border-[#0F7680] transition-colors group flex flex-col justify-between gap-3"
+                  className="rounded-2xl border border-[#D8E4EE] bg-white p-4 hover:border-[#0C7790] transition-colors group flex flex-col justify-between gap-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#F2F5FA] text-[#5E677B]">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#E8F6FA] text-[#085A6E]">
                       {item.code}
                     </span>
-                    <Icon className="h-4 w-4 text-[#0F7680] group-hover:scale-110 transition-transform" />
+                    <Icon className="h-4 w-4 text-[#0C7790]" aria-hidden="true" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-[#24262D] group-hover:text-[#0F7680] transition-colors">
+                    <div className="text-sm font-bold text-[#182230] group-hover:text-[#0C7790] transition-colors">
                       {item.name}
                     </div>
-                    <p className="text-[11px] text-zinc-500 mt-0.5 line-clamp-2">{item.desc}</p>
+                    <p className="text-[11px] text-[#4A5568] mt-0.5 line-clamp-2">{item.desc}</p>
                   </div>
                 </Link>
               );

@@ -278,7 +278,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
       <div className="sticky top-16 z-20 bg-white p-3.5 rounded-2xl border border-[#E2E8F0] shadow-xs space-y-2.5">
         <div className="h-2 w-full rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
           <div
-            className="h-full rounded-full bg-[#0F7680] transition-all duration-300"
+            className="h-full rounded-full bg-[#0C7790] transition-[width] duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -292,7 +292,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
                 key={q.id}
                 type="button"
                 onClick={() => handleGoToPage(targetPage)}
-                className={`h-6 w-6 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
+                className={`h-6 w-6 rounded-lg text-[10px] font-bold transition-colors cursor-pointer ${
                   isAnswered
                     ? "bg-emerald-600 text-white"
                     : isCurrentSlice
@@ -308,7 +308,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
           <button
             type="button"
             onClick={handleEnterReview}
-            className={`ml-auto inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold transition-all cursor-pointer ${
+            className={`ml-auto inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
               reviewMode
                 ? "bg-[#0A2540] text-white"
                 : "bg-stone-100 text-stone-800 hover:bg-stone-200"
@@ -343,7 +343,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
             return (
               <div
                 key={q.id}
-                className={`rounded-[28px] border p-6 sm:p-7 transition-all ${
+                className={`rounded-[28px] border p-6 sm:p-7 transition-colors ${
                   selected
                     ? "border-stone-950/40 bg-white shadow-xs dark:border-stone-700 dark:bg-stone-900"
                     : "border-stone-200/90 bg-white shadow-xs dark:border-stone-800 dark:bg-stone-900"
@@ -372,7 +372,7 @@ export default function AssessmentTakeClient({ id }: { id: string }) {
                             key={opt.value}
                             type="button"
                             onClick={() => handleSelectOption(q.id, opt.value, opt.score)}
-                            className={`flex flex-row sm:flex-col items-center justify-between sm:justify-center rounded-2xl px-4 py-2.5 sm:p-3 text-left sm:text-center text-xs font-medium border transition-all cursor-pointer ${
+                            className={`flex flex-row sm:flex-col items-center justify-between sm:justify-center rounded-2xl px-4 py-2.5 sm:p-3 text-left sm:text-center text-xs font-medium border transition-colors cursor-pointer ${
                               isSelected
                                 ? "border-[#0F7680] bg-[#0F7680] text-white font-bold"
                                 : "border-stone-200 bg-stone-50/70 text-stone-700 hover:border-stone-900 hover:bg-white dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"

@@ -142,7 +142,7 @@ export default function CareerCompareModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-[24px] border border-[#E4E7EC] bg-white p-6 sm:p-8 shadow-2xl dark:border-stone-800 dark:bg-stone-950 space-y-6">
+      <div className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-[24px] border border-[#E4E7EC] bg-white p-6 sm:p-8 shadow-2xl dark:border-stone-800 dark:bg-stone-950 space-y-6">
         <div className="flex items-start justify-between gap-4 border-b border-stone-100 pb-4 dark:border-stone-800">
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-[#0F7680]">

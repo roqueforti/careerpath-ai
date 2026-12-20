@@ -400,7 +400,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
           <div className="flex items-center gap-2 overflow-x-auto py-2.5 text-xs font-bold w-full max-w-full no-scrollbar">
             <button
               onClick={() => setActiveTab("assess")}
-              className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
+              className={`px-4 py-2 rounded-xl transition-colors flex items-center gap-2 cursor-pointer ${
                 activeTab === "assess"
                   ? "bg-[#0F7680] text-white font-black"
                   : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
@@ -414,7 +414,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
               <>
                 <button
                   onClick={() => setActiveTab("overview")}
-                  className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
+                  className={`px-4 py-2 rounded-xl transition-colors flex items-center gap-2 cursor-pointer ${
                     activeTab === "overview"
                       ? "bg-[#0F7680] text-white font-black"
                       : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
@@ -426,7 +426,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
 
                 <button
                   onClick={() => setActiveTab("idp")}
-                  className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
+                  className={`px-4 py-2 rounded-xl transition-colors flex items-center gap-2 cursor-pointer ${
                     activeTab === "idp"
                       ? "bg-[#0F7680] text-white font-black"
                       : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
@@ -438,7 +438,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
 
                 <button
                   onClick={() => setActiveTab("passport")}
-                  className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
+                  className={`px-4 py-2 rounded-xl transition-colors flex items-center gap-2 cursor-pointer ${
                     activeTab === "passport"
                       ? "bg-[#0F7680] text-white font-black"
                       : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
@@ -450,7 +450,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
 
                 <button
                   onClick={() => setActiveTab("match")}
-                  className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
+                  className={`px-4 py-2 rounded-xl transition-colors flex items-center gap-2 cursor-pointer ${
                     activeTab === "match"
                       ? "bg-[#0F7680] text-white font-black"
                       : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
@@ -462,7 +462,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
 
                 <button
                   onClick={() => setActiveTab("mentor")}
-                  className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
+                  className={`px-4 py-2 rounded-xl transition-colors flex items-center gap-2 cursor-pointer ${
                     activeTab === "mentor"
                       ? "bg-[#0C7790] text-white font-black"
                       : "bg-[#F5F9FC] hover:bg-[#E8F6FA] text-[#182230]"
@@ -478,7 +478,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
               <button
                 type="button"
                 onClick={handleResetForm}
-                className="ml-auto px-3 py-1.5 rounded-xl border border-zinc-200 text-zinc-500 hover:text-[#0F7680] hover:bg-[#E0EEFA] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                className="ml-auto px-3 py-1.5 rounded-xl border border-zinc-200 text-zinc-500 hover:text-[#0F7680] hover:bg-[#E0EEFA] text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
                 title="Mulai Ulang Asesmen Bersih"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -520,7 +520,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                 <button
                   type="button"
                   onClick={handleLoadSampleData}
-                  className="px-3.5 py-2 rounded-[10px] bg-[#E8F6FA] hover:bg-[#B8E3EE]/60 text-[#085A6E] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-[10px] bg-[#E8F6FA] hover:bg-[#B8E3EE]/60 text-[#085A6E] text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <Bot className="h-3.5 w-3.5 text-[#0C7790]" />
                   <span>Isi Sampel Vokasi</span>
@@ -586,7 +586,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                         key={interest}
                         type="button"
                         onClick={() => toggleInterest(interest)}
-                        className={`text-left p-3 rounded-xl border-2 text-xs font-medium transition-all flex items-center justify-between cursor-pointer ${
+                        className={`text-left p-3 rounded-xl border-2 text-xs font-medium transition-colors flex items-center justify-between cursor-pointer ${
                           isSelected
                             ? "bg-[#E0EEFA] dark:bg-[#0F7680]/20 border-[#0F7680] text-[#0A2540] dark:text-[#5EEAD4] font-bold"
                             : "bg-white dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-750 text-zinc-700 dark:text-zinc-300 hover:border-[#0F7680]"
@@ -627,7 +627,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                               key={skill}
                               type="button"
                               onClick={() => toggleSkill(skill)}
-                              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border ${
+                              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 border ${
                                 isSelected
                                   ? "bg-[#0F7680] text-white border-[#0A5A62]"
                                   : "bg-white hover:bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 hover:border-[#0F7680]"
@@ -685,7 +685,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                         key={trait.code}
                         type="button"
                         onClick={() => toggleTrait(trait.code)}
-                        className={`text-left p-3 rounded-xl border-2 text-xs leading-relaxed transition-all flex items-start justify-between cursor-pointer ${
+                        className={`text-left p-3 rounded-xl border-2 text-xs leading-relaxed transition-colors flex items-start justify-between cursor-pointer ${
                           isSelected
                             ? "bg-[#E0EEFA] dark:bg-[#0F7680]/20 border-[#0F7680] text-[#0A2540] dark:text-white font-medium"
                             : "bg-white dark:bg-zinc-800/40 border-zinc-200 dark:border-zinc-750 text-zinc-600 dark:text-zinc-300 hover:border-[#0F7680]"
@@ -739,7 +739,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                 <button
                   type="submit"
                   disabled={isUpdating}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] text-white px-8 py-3.5 text-sm font-bold transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] text-white px-8 py-3.5 text-sm font-bold transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Bot className="h-4 w-4" />
                   <span>{isUpdating ? "Menganalisis Kecocokan..." : "Jalankan Analisis Karier Presisi"}</span>
@@ -768,14 +768,14 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
               <div className="flex items-center gap-2">
                 <button
                   onClick={handleCopySummary}
-                  className="px-3.5 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>{copied ? "Tersalin!" : "Salin Ringkasan"}</span>
                 </button>
                 <button
                   onClick={() => setActiveTab("assess")}
-                  className="px-3.5 py-2 rounded-xl bg-[#0F7680] hover:bg-[#0A5A62] text-white text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-[#0F7680] hover:bg-[#0A5A62] text-white text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <Target className="h-3.5 w-3.5" />
                   <span>Edit Parameter</span>
@@ -1086,7 +1086,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
             <div className="pt-2">
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-all shadow-xs"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors shadow-xs"
               >
                 <FileCheck className="h-4 w-4" />
                 <span>Buka Manajemen Portofolio Lengkap</span>

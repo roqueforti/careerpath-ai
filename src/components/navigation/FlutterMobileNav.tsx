@@ -147,7 +147,7 @@ export function FlutterMobileBottomBar({
               className="flex flex-col items-center justify-center py-0.5 group flutter-press"
             >
               <div
-                className={`w-12 h-7 rounded-full flex items-center justify-center transition-all duration-200 ${
+                className={`w-12 h-7 rounded-full flex items-center justify-center transition-colors duration-150 ${
                   tab.active
                     ? "bg-[#0C7790] text-white"
                     : tab.highlight
@@ -286,9 +286,9 @@ export function FlutterMobileDrawer({
       aria-modal="true"
       aria-label={t("Menu Navigasi Mobile", "Mobile Navigation Menu")}
     >
-      <div className="fixed inset-0 bg-[#082442]/50 animate-fadeIn" onClick={onClose} />
+      <div className="fixed inset-0 bg-[#082442]/50 animate-fadeIn" aria-hidden="true" onClick={onClose} />
 
-      <div className="relative w-[84vw] max-w-[320px] h-full bg-white shadow-2xl flex flex-col justify-between rounded-r-2xl border-r border-[#D8E4EE] z-50 overflow-hidden animate-slideInLeft">
+      <div className="relative w-[84vw] max-w-[320px] h-full bg-white shadow-2xl flex flex-col justify-between rounded-r-2xl border-r border-[#D8E4EE] z-50 overflow-hidden overscroll-contain animate-slideInLeft">
         <div className="ruangguru-hero-bg p-5 text-white relative shrink-0">
           <button
             ref={closeButtonRef}

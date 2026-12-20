@@ -486,7 +486,7 @@ export default function AiMentorPage() {
                   e.preventDefault();
                   handleSendMessage();
                 }}
-                className="flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F5F9FC] p-2 pl-4 focus-within:border-[#0C7790] focus-within:bg-white transition-all"
+                className="flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F5F9FC] p-2 pl-4 focus-within:border-[#0C7790] focus-within:bg-white transition-colors"
               >
                 <input
                   type="text"
@@ -504,7 +504,7 @@ export default function AiMentorPage() {
                 <button
                   type="submit"
                   disabled={loading || !input.trim()}
-                  className="h-10 px-5 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] text-white text-xs font-bold uppercase tracking-wider disabled:opacity-40 transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="h-10 px-5 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] text-white text-xs font-bold uppercase tracking-wider disabled:opacity-40 transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
                   <span>{isEn ? "SEND" : "KIRIM"}</span>
                   <Send className="h-3.5 w-3.5" />

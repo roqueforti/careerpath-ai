@@ -185,36 +185,36 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         <div className="rounded-2xl border border-[#D8E4EE] bg-white p-4 sm:p-5">
           <div className="flex items-center justify-between text-[#4A5568] mb-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#4A5568]">Total Pengguna</span>
+            <span className="text-[11px] font-bold text-[#4A5568]">Total Pengguna</span>
             <Users className="h-4 w-4 text-[#0C7790]" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#182230]">
+          <div className="text-2xl sm:text-3xl font-extrabold text-[#182230] tabular-nums">
             {stats ? stats.totalUsers : "--"}
           </div>
           <div className="mt-1 text-[11px] text-[#4A5568]">
-            {stats ? `${stats.totalStudents} Siswa · ${stats.totalMentors} Mentor` : "Memuat metrik..."}
+            {stats ? `${stats.totalStudents} Siswa · ${stats.totalMentors} Mentor` : "Memuat metrik…"}
           </div>
         </div>
 
         <div className="rounded-2xl border border-[#D8E4EE] bg-white p-4 sm:p-5">
           <div className="flex items-center justify-between text-[#4A5568] mb-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#4A5568]">Katalog Profesi</span>
+            <span className="text-[11px] font-bold text-[#4A5568]">Katalog Profesi</span>
             <Compass className="h-4 w-4 text-[#0C7790]" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#182230]">
+          <div className="text-2xl sm:text-3xl font-extrabold text-[#182230] tabular-nums">
             {stats ? stats.totalOccupations : "--"}
           </div>
           <div className="mt-1 text-[11px] text-[#4A5568]">
-            {stats ? `${stats.totalCompetencies} Kompetensi O*NET` : "Memuat katalog..."}
+            {stats ? `${stats.totalCompetencies} Kompetensi O*NET` : "Memuat katalog…"}
           </div>
         </div>
 
         <div className="rounded-2xl border border-[#D8E4EE] bg-white p-4 sm:p-5">
           <div className="flex items-center justify-between text-[#4A5568] mb-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#4A5568]">Asesmen Aktif</span>
+            <span className="text-[11px] font-bold text-[#4A5568]">Asesmen Aktif</span>
             <BookOpen className="h-4 w-4 text-[#085A6E]" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#182230]">
+          <div className="text-2xl sm:text-3xl font-extrabold text-[#182230] tabular-nums">
             {stats ? stats.totalAssessments : "--"}
           </div>
           <div className="mt-1 text-[11px] text-[#4A5568]">Holland RIASEC</div>
@@ -222,10 +222,10 @@ export default function AdminDashboardPage() {
 
         <div className="rounded-2xl border border-[#D8E4EE] bg-white p-4 sm:p-5">
           <div className="flex items-center justify-between text-[#4A5568] mb-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#4A5568]">Peluang Loker</span>
+            <span className="text-[11px] font-bold text-[#4A5568]">Peluang Loker</span>
             <Briefcase className="h-4 w-4 text-[#0C7790]" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#182230]">
+          <div className="text-2xl sm:text-3xl font-extrabold text-[#182230] tabular-nums">
             {stats ? stats.totalOpportunities : "--"}
           </div>
           <div className="mt-1 text-[11px] text-[#4A5568]">Lowongan, Magang &amp; Beasiswa</div>
@@ -233,23 +233,23 @@ export default function AdminDashboardPage() {
 
         <div className="rounded-2xl border border-[#D8E4EE] bg-white p-4 sm:p-5">
           <div className="flex items-center justify-between text-[#4A5568] mb-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#4A5568]">IDP &amp; Bukti</span>
+            <span className="text-[11px] font-bold text-[#4A5568]">IDP &amp; Bukti</span>
             <FileCheck2 className="h-4 w-4 text-[#085A6E]" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#182230]">
+          <div className="text-2xl sm:text-3xl font-extrabold text-[#182230] tabular-nums">
             {stats ? stats.totalIdps : "--"}
           </div>
           <div className="mt-1 text-[11px] text-[#4A5568]">
-            {stats ? `${stats.totalEvidences} Evidence Aktif` : "Memuat bukti..."}
+            {stats ? `${stats.totalEvidences} Bukti Aktif` : "Memuat bukti…"}
           </div>
         </div>
 
         <div className="rounded-2xl border border-[#D8E4EE] bg-white p-4 sm:p-5">
           <div className="flex items-center justify-between text-[#4A5568] mb-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#4A5568]">Interaksi AI</span>
+            <span className="text-[11px] font-bold text-[#4A5568]">Interaksi AI</span>
             <Bot className="h-4 w-4 text-[#0C7790]" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#182230]">
+          <div className="text-2xl sm:text-3xl font-extrabold text-[#182230] tabular-nums">
             {stats ? stats.totalAiMessages : "--"}
           </div>
           <div className="mt-1 text-[11px] text-[#4A5568]">Pesan Sesi AI Mentor</div>
@@ -260,13 +260,13 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
           href="/career-map"
-          className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 hover:border-[#0C7790] hover:shadow-sm transition-all"
+          className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 hover:border-[#0C7790] hover:shadow-sm transition-colors"
         >
           <div className="flex items-center justify-between mb-2.5">
             <div className="rounded-xl bg-[#E8F6FA] p-2.5 text-[#085A6E]">
               <Compass className="h-4 w-4" />
             </div>
-            <ArrowRight className="h-4 w-4 text-[#4A5568] group-hover:text-[#0C7790] group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-[#4A5568] group-hover:text-[#0C7790] group-hover:translate-x-1 transition-colors" />
           </div>
           <h3 className="text-sm font-bold text-[#182230]">Katalog Profesi &amp; Jalur O*NET</h3>
           <p className="text-xs text-[#4A5568] mt-1 leading-relaxed">
@@ -276,13 +276,13 @@ export default function AdminDashboardPage() {
 
         <Link
           href="/assessments"
-          className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 hover:border-[#0C7790] hover:shadow-sm transition-all"
+          className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 hover:border-[#0C7790] hover:shadow-sm transition-colors"
         >
           <div className="flex items-center justify-between mb-2.5">
             <div className="rounded-xl bg-[#F5F9FC] p-2.5 text-[#0C7790] border border-[#E2E8F0]">
               <BookOpen className="h-4 w-4" />
             </div>
-            <ArrowRight className="h-4 w-4 text-[#4A5568] group-hover:text-[#0C7790] group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-[#4A5568] group-hover:text-[#0C7790] group-hover:translate-x-1 transition-colors" />
           </div>
           <h3 className="text-sm font-bold text-[#182230]">Definisi &amp; Instrumen Asesmen</h3>
           <p className="text-xs text-[#4A5568] mt-1 leading-relaxed">
@@ -292,13 +292,13 @@ export default function AdminDashboardPage() {
 
         <Link
           href="/opportunities"
-          className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 hover:border-[#0C7790] hover:shadow-sm transition-all"
+          className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 hover:border-[#0C7790] hover:shadow-sm transition-colors"
         >
           <div className="flex items-center justify-between mb-2.5">
             <div className="rounded-xl bg-[#E8F6FA] p-2.5 text-[#085A6E]">
               <Briefcase className="h-4 w-4" />
             </div>
-            <ArrowRight className="h-4 w-4 text-[#4A5568] group-hover:text-[#0C7790] group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-[#4A5568] group-hover:text-[#0C7790] group-hover:translate-x-1 transition-colors" />
           </div>
           <h3 className="text-sm font-bold text-[#182230]">Katalog Peluang Magang/Studi</h3>
           <p className="text-xs text-[#4A5568] mt-1 leading-relaxed">
@@ -308,13 +308,13 @@ export default function AdminDashboardPage() {
 
         <Link
           href="/institution"
-          className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 hover:border-[#0C7790] hover:shadow-sm transition-all"
+          className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 hover:border-[#0C7790] hover:shadow-sm transition-colors"
         >
           <div className="flex items-center justify-between mb-2.5">
             <div className="rounded-xl bg-[#F5F9FC] p-2.5 text-[#0C7790] border border-[#E2E8F0]">
               <Building2 className="h-4 w-4" />
             </div>
-            <ArrowRight className="h-4 w-4 text-[#4A5568] group-hover:text-[#0C7790] group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-[#4A5568] group-hover:text-[#0C7790] group-hover:translate-x-1 transition-colors" />
           </div>
           <h3 className="text-sm font-bold text-[#182230]">Institusi Pendidikan &amp; Mitra</h3>
           <p className="text-xs text-[#4A5568] mt-1 leading-relaxed">

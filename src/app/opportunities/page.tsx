@@ -257,7 +257,7 @@ export default function OpportunitiesPage() {
                       key={t.val}
                       type="button"
                       onClick={() => setTypeFilter(t.val)}
-                      className={`shrink-0 text-xs px-3.5 py-1.5 rounded-[10px] transition-all cursor-pointer font-bold border ${
+                      className={`shrink-0 text-xs px-3.5 py-1.5 rounded-[10px] transition-colors cursor-pointer font-bold border ${
                         typeFilter === t.val
                           ? "bg-[#C94D00] text-white border-[#C94D00]"
                           : "bg-white text-[#182230] border-[#CBD5E1] hover:border-[#0C7790]"
@@ -271,7 +271,7 @@ export default function OpportunitiesPage() {
                     <button
                       type="button"
                       onClick={() => setSavedOnly(!savedOnly)}
-                      className={`shrink-0 inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-[10px] transition-all cursor-pointer font-bold border ${
+                      className={`shrink-0 inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-[10px] transition-colors cursor-pointer font-bold border ${
                         savedOnly
                           ? "bg-[#0C7790] text-white border-[#0C7790]"
                           : "bg-white text-[#182230] border-[#CBD5E1] hover:border-[#0C7790]"
@@ -291,7 +291,7 @@ export default function OpportunitiesPage() {
                       key={e}
                       type="button"
                       onClick={() => setEduFilter(e)}
-                      className={`shrink-0 text-[11px] px-3 py-1.5 rounded-[10px] transition-all cursor-pointer font-bold border ${
+                      className={`shrink-0 text-[11px] px-3 py-1.5 rounded-[10px] transition-colors cursor-pointer font-bold border ${
                         eduFilter === e
                           ? "bg-[#0C7790] text-white border-[#0C7790]"
                           : "bg-white text-[#4A5568] border-[#E2E8F0] hover:border-[#0C7790]"
@@ -428,7 +428,7 @@ export default function OpportunitiesPage() {
               {sortedOpportunities.map((opp, idx) => (
                 <div
                   key={opp.id}
-                  className="rounded-3xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 sm:p-7 shadow-2xs hover:shadow-md transition-all relative overflow-hidden group"
+                  className="rounded-3xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 sm:p-7 shadow-2xs hover:shadow-md transition-colors relative overflow-hidden group"
                 >
                   <div className="absolute left-0 top-0 bottom-0 w-2 bg-stone-200 dark:bg-stone-700 group-hover:bg-[#0F7680] transition-colors" />
 
@@ -536,7 +536,7 @@ export default function OpportunitiesPage() {
                           type="button"
                           onClick={() => handleToggleSave(opp.id)}
                           title={opp.isSaved ? "Hapus dari Simpanan" : "Simpan Peluang"}
-                          className={`h-10 w-10 flex items-center justify-center rounded-full border transition-all cursor-pointer ${
+                          className={`h-10 w-10 flex items-center justify-center rounded-full border transition-colors cursor-pointer ${
                             opp.isSaved
                               ? "bg-[#E0EEFA] border-[#B0D8F9] text-[#0F7680]"
                               : "bg-white border-stone-200 text-[#4A5568] hover:text-stone-900 hover:border-stone-900 dark:bg-stone-800 dark:border-stone-700"
@@ -548,7 +548,7 @@ export default function OpportunitiesPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenDiagnosis(opp)}
-                          className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors cursor-pointer"
                         >
                           <Bot className="h-3.5 w-3.5" />
                           {isEn ? "Analyze Fit" : "Audit Kelayakan"}
@@ -603,7 +603,7 @@ export default function OpportunitiesPage() {
       {/* Audit Modal */}
       {diagModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#082442]/60 p-4" role="dialog" aria-modal="true" aria-label="Audit Kelayakan Peluang">
-          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-stone-900 p-7 sm:p-8 shadow-2xl border border-stone-200 dark:border-stone-800 space-y-5">
+          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto overscroll-contain rounded-3xl bg-white dark:bg-stone-900 p-7 sm:p-8 shadow-2xl border border-stone-200 dark:border-stone-800 space-y-5">
             <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#0F7680]" />

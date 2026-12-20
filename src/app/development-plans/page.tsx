@@ -450,7 +450,7 @@ export default function DevelopmentPlansPage() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 space-y-10">
         {toastMsg && (
-          <div className="rounded-xl border border-[#B8E3EE] bg-[#E8F6FA] px-5 py-3 text-xs font-semibold text-[#085A6E] flex items-center justify-between">
+          <div role="status" aria-live="polite" className="rounded-xl border border-[#B8E3EE] bg-[#E8F6FA] px-5 py-3 text-xs font-semibold text-[#085A6E] flex items-center justify-between">
             <span>{toastMsg}</span>
             <button type="button" onClick={() => setToastMsg(null)} className="underline cursor-pointer">
               {isEn ? "Close" : "Tutup"}
@@ -546,7 +546,7 @@ export default function DevelopmentPlansPage() {
                 type="button"
                 onClick={handleGenerateAiDraft}
                 disabled={aiDraftLoading}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-5 py-2.5 text-xs font-bold tracking-wide uppercase text-white transition-all cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-5 py-2.5 text-xs font-bold tracking-wide uppercase text-white transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Bot className="h-4 w-4" />
                 {aiDraftLoading
@@ -616,7 +616,7 @@ export default function DevelopmentPlansPage() {
 
                 <div className="w-32 bg-[#E8F6FA] rounded-full h-3 overflow-hidden border border-[#B8E3EE]">
                   <div
-                    className="h-full bg-[#0C7790] rounded-full transition-all duration-700"
+                    className="h-full bg-[#0C7790] rounded-full transition-[width] duration-700"
                     style={{ width: `${idp?.progressPercentage || 0}%` }}
                   />
                 </div>
@@ -647,7 +647,7 @@ export default function DevelopmentPlansPage() {
           <button
             type="button"
             onClick={() => setActiveTab("EXECUTION")}
-            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold border transition-all cursor-pointer ${
+            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold border transition-colors cursor-pointer ${
               activeTab === "EXECUTION"
                 ? "bg-[#0A2540] text-white border-[#0A2540] dark:bg-white dark:text-[#0A2540]"
                 : "bg-white text-stone-700 border-stone-200 hover:border-stone-950 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700"
@@ -660,7 +660,7 @@ export default function DevelopmentPlansPage() {
           <button
             type="button"
             onClick={() => setActiveTab("GAP_LEARNING")}
-            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold border transition-all cursor-pointer ${
+            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold border transition-colors cursor-pointer ${
               activeTab === "GAP_LEARNING"
                 ? "bg-[#0A2540] text-white border-[#0A2540] dark:bg-white dark:text-[#0A2540]"
                 : "bg-white text-stone-700 border-stone-200 hover:border-stone-950 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700"
@@ -675,7 +675,7 @@ export default function DevelopmentPlansPage() {
           <button
             type="button"
             onClick={() => setActiveTab("MONITORING")}
-            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold border transition-all cursor-pointer ${
+            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold border transition-colors cursor-pointer ${
               activeTab === "MONITORING"
                 ? "bg-[#0A2540] text-white border-[#0A2540] dark:bg-white dark:text-[#0A2540]"
                 : "bg-white text-stone-700 border-stone-200 hover:border-stone-950 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-700"
@@ -798,7 +798,7 @@ export default function DevelopmentPlansPage() {
                   return (
                     <div
                       key={act.id}
-                      className={`rounded-3xl border transition-all relative overflow-hidden bg-white dark:bg-stone-900 shadow-2xs ${
+                      className={`rounded-3xl border transition-colors relative overflow-hidden bg-white dark:bg-stone-900 shadow-2xs ${
                         isCompleted
                           ? "border-emerald-200 dark:border-emerald-900/60"
                           : isInProgress

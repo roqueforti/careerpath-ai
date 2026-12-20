@@ -137,7 +137,7 @@ export default function AiContextAndHistoryPanel({
                 key={m.id}
                 type="button"
                 onClick={() => onSelectMode(m.id)}
-                className={`w-full text-left p-2.5 rounded-2xl border transition-all flex items-start gap-2.5 cursor-pointer ${
+                className={`w-full text-left p-2.5 rounded-2xl border transition-colors flex items-start gap-2.5 cursor-pointer ${
                   active
                     ? "border-[#0A2540] bg-[#0A2540] text-white dark:border-white dark:bg-white dark:text-[#0A2540]"
                     : "border-[#E4E7EC] bg-stone-50/70 hover:border-[#0F7680] dark:border-stone-800 dark:bg-stone-950/60"

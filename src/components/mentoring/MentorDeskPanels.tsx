@@ -410,7 +410,7 @@ export function MenteeReviewModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#082442]/70 p-4" role="dialog" aria-modal="true" aria-label="Detail Profil Mentee">
-      <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[28px] bg-white dark:bg-stone-950 p-6 sm:p-8 shadow-2xl border border-stone-200 dark:border-stone-800 space-y-6 text-xs">
+      <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-[28px] bg-white dark:bg-stone-950 p-6 sm:p-8 shadow-2xl border border-stone-200 dark:border-stone-800 space-y-6 text-xs">
         <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-4">
           <div>
             <span className="font-mono text-[10px] font-bold uppercase text-[#0F7680] flex items-center gap-1.5">

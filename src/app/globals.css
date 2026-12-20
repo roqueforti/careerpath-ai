@@ -49,6 +49,14 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
 }
 
+h1, h2 {
+  text-wrap: balance;
+}
+
+[id] {
+  scroll-margin-top: 5rem;
+}
+
 /* Polished Card Surface */
 .clean-card {
   background: #FFFFFF;
@@ -151,9 +159,12 @@ h1, h2, h3, h4, h5, h6 {
   animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Smooth Transitions & Flutter Touch Ergonomics */
-button, a, input, select {
-  transition: all 0.15s ease-in-out;
+/* Explicit compositor-friendly transitions & touch ergonomics */
+button, a, input, select, textarea {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 

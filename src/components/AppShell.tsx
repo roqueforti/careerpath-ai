@@ -260,6 +260,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   if (isPublicPage) {
     return (
       <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#F5F9FC] text-[#182230] font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[10px] focus:bg-[#082442] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+        >
+          {t("Lewati ke konten utama", "Skip to main content")}
+        </a>
         <header className="sticky top-0 z-40 w-full max-w-full ruangguru-topbar-bg border-b border-white/20 px-4 sm:px-6 lg:px-8 flutter-top-bar">
           <div className="max-w-[1280px] mx-auto h-16 flex items-center justify-between gap-4">
             <Link href="/" className="flex items-center gap-2.5 group shrink-0">
@@ -320,7 +326,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setLanguage("id")}
-                  className={`px-2 py-1 rounded-[6px] transition-all text-[11px] font-bold cursor-pointer ${
+                  className={`px-2 py-1 rounded-[6px] transition-colors text-[11px] font-bold cursor-pointer ${
                     language === "id"
                       ? "bg-white text-[#085A6E]"
                       : "text-white hover:bg-white/15"
@@ -333,7 +339,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setLanguage("en")}
-                  className={`px-2 py-1 rounded-[6px] transition-all text-[11px] font-bold cursor-pointer ${
+                  className={`px-2 py-1 rounded-[6px] transition-colors text-[11px] font-bold cursor-pointer ${
                     language === "en"
                       ? "bg-white text-[#085A6E]"
                       : "text-white hover:bg-white/15"
@@ -404,7 +410,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 w-full max-w-full overflow-x-hidden">{children}</main>
+        <main id="main-content" className="flex-1 w-full max-w-full overflow-x-hidden">{children}</main>
 
         <FlutterMobileDrawer
           isOpen={publicMobileMenuOpen}
@@ -420,6 +426,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex bg-[#F5F9FC] text-[#182230] font-sans antialiased">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[10px] focus:bg-[#082442] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+      >
+        {t("Lewati ke konten utama", "Skip to main content")}
+      </a>
       {/* Persistent Desktop App Sidebar */}
       <aside className="hidden lg:flex fixed top-0 bottom-0 left-0 z-40 w-64 border-r border-[#D8E4EE] bg-white flex-col justify-between">
         <div className="flex flex-col flex-1 overflow-y-auto px-4 py-5 space-y-6">
@@ -608,7 +620,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setLanguage("id")}
-                className={`px-2 py-1 rounded-[6px] transition-all text-[11px] font-bold cursor-pointer ${
+                className={`px-2 py-1 rounded-[6px] transition-colors text-[11px] font-bold cursor-pointer ${
                   language === "id"
                     ? "bg-white text-[#085A6E]"
                     : "text-[#4A5568] hover:text-[#182230]"
@@ -621,7 +633,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setLanguage("en")}
-                className={`px-2 py-1 rounded-[6px] transition-all text-[11px] font-bold cursor-pointer ${
+                className={`px-2 py-1 rounded-[6px] transition-colors text-[11px] font-bold cursor-pointer ${
                   language === "en"
                     ? "bg-white text-[#085A6E]"
                     : "text-[#4A5568] hover:text-[#182230]"
@@ -732,7 +744,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     setUserMenuOpen(!userMenuOpen);
                     setNotificationsOpen(false);
                   }}
-                  className="flex items-center gap-2.5 p-1 sm:pr-3 rounded-full sm:rounded-2xl border border-[#D8E4EE] hover:border-[#0C7790] bg-white hover:bg-[#F5F9FC] transition-all cursor-pointer"
+                  className="flex items-center gap-2.5 p-1 sm:pr-3 rounded-full sm:rounded-2xl border border-[#D8E4EE] hover:border-[#0C7790] bg-white hover:bg-[#F5F9FC] transition-colors cursor-pointer"
                 >
                   <CuteStudentAvatar className="w-8 h-8" showBadge={true} />
                   <div className="flex flex-col text-left leading-tight hidden sm:block">
@@ -816,7 +828,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 w-full">{children}</main>
+        <main id="main-content" className="flex-1 w-full">{children}</main>
       </div>
 
       {mentorModalOpen && (
@@ -829,7 +841,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             if (e.key === "Escape") setMentorModalOpen(false);
           }}
         >
-          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#D8E4EE] p-6 sm:p-7 shadow-xl space-y-5 animate-scaleUp">
+          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#D8E4EE] p-6 sm:p-7 shadow-xl space-y-5 overscroll-contain animate-scaleUp">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <CuteMentorAvatar className="w-12 h-12" />

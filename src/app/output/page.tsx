@@ -48,7 +48,7 @@ export default function OutputPage() {
           <div className="pt-2 flex flex-col gap-2">
             <Link
               href="/input"
-              className="w-full py-3 rounded-xl bg-[#0F7680] hover:bg-[#0A5A62] text-white font-bold text-xs transition-all flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-[#0F7680] hover:bg-[#0A5A62] text-white font-bold text-xs transition-colors flex items-center justify-center gap-2"
             >
               <Target className="h-4 w-4" />
               <span>Mulai Asesmen Minat & Skill</span>

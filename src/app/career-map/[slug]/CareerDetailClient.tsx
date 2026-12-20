@@ -418,7 +418,7 @@ export default function CareerDetailClient({ slug }: { slug: string }) {
           <div className="space-y-1.5">
             <div className="h-2.5 w-full rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#0F7680] transition-all duration-500"
+                className="h-full rounded-full bg-[#0F7680] transition-[width] duration-500"
                 style={{ width: `${skillGap.completionPercentage}%` }}
               />
             </div>

@@ -159,7 +159,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
             return (
               <div
                 key={dim}
-                className={`rounded-2xl border p-4.5 transition-all ${
+                className={`rounded-2xl border p-4.5 transition-colors ${
                   isPrimary
                     ? "border-stone-950/30 bg-stone-50/80 dark:border-stone-700 dark:bg-stone-800/40"
                     : isSecondary
@@ -188,7 +188,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
 
                 <div className="h-2 w-full rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
                   <div
-                    className={`h-full rounded-full transition-all duration-500 ${
+                    className={`h-full rounded-full transition-[width] duration-500 ${
                       isPrimary
                         ? "bg-[#0F7680]"
                         : isSecondary

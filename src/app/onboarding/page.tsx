@@ -360,7 +360,7 @@ function OnboardingWizardContent() {
                 type="button"
                 onClick={() => saveDraftAndGo(s.num)}
                 disabled={savingDraft || submitting}
-                className={`rounded-2xl border p-2.5 text-left transition-all cursor-pointer ${
+                className={`rounded-2xl border p-2.5 text-left transition-colors cursor-pointer ${
                   isActive
                     ? "border-[#0F7680] bg-[#0F7680] text-white"
                     : isDone
@@ -528,7 +528,7 @@ function OnboardingWizardContent() {
                       key={opt.value}
                       type="button"
                       onClick={() => handleEducationChange(opt.value)}
-                      className={`text-left rounded-2xl border p-3.5 transition-all cursor-pointer ${
+                      className={`text-left rounded-2xl border p-3.5 transition-colors cursor-pointer ${
                         active
                           ? "border-[#0F7680] bg-[#E0EEFA]/70 dark:bg-[#0F7680]/20 ring-1 ring-[#0F7680]"
                           : "border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/50"
@@ -951,7 +951,7 @@ function OnboardingWizardContent() {
                 type="button"
                 onClick={() => saveDraftAndGo(step + 1)}
                 disabled={savingDraft}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0F7680] hover:bg-[#0A5A62] px-6 py-3 text-xs font-bold text-white shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0F7680] hover:bg-[#0A5A62] px-6 py-3 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer disabled:opacity-50"
               >
                 <span>{savingDraft ? t("Menyimpan...", "Saving...") : t("Simpan & Lanjut", "Save & Continue")}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -961,7 +961,7 @@ function OnboardingWizardContent() {
                 type="button"
                 onClick={handleFinalSubmit}
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-7 py-3.5 text-xs font-bold text-white shadow-md transition-all cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-7 py-3.5 text-xs font-bold text-white shadow-md transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Check className="h-4 w-4" />
                 <span>

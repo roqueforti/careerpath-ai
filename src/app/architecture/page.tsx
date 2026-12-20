@@ -157,7 +157,7 @@ export default function ArchitecturePage() {
                   key={s.num}
                   href={`#step-${s.num}`}
                   onClick={() => setActiveStep(s.num)}
-                  className={`px-3.5 py-2 rounded-xl transition-all flex items-center gap-2 shrink-0 ${
+                  className={`px-3.5 py-2 rounded-xl transition-colors flex items-center gap-2 shrink-0 ${
                     activeStep === s.num
                       ? "bg-[#0F7680] text-white font-black"
                       : "bg-white border border-zinc-200 text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50"
@@ -176,7 +176,7 @@ export default function ArchitecturePage() {
                   <button
                     type="button"
                     onClick={() => setLanguage("id")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
                       language === "id"
                         ? "bg-white text-[#0F7680] shadow-xs font-black"
                         : "text-zinc-600 hover:text-zinc-900"
@@ -188,7 +188,7 @@ export default function ArchitecturePage() {
                   <button
                     type="button"
                     onClick={() => setLanguage("en")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
                       language === "en"
                         ? "bg-white text-[#0F7680] shadow-xs font-black"
                         : "text-zinc-600 hover:text-zinc-900"
@@ -201,7 +201,7 @@ export default function ArchitecturePage() {
 
                 <button
                   onClick={() => window.print()}
-                  className="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-all flex items-center gap-1.5 shrink-0"
+                  className="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>{t("Cetak PDF", "Print PDF")}</span>
@@ -1016,14 +1016,14 @@ export default function ArchitecturePage() {
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="px-4 py-2.5 rounded-[10px] bg-white border border-[#CBD5E1] hover:border-[#0C7790] text-xs font-bold text-[#182230] transition-all flex items-center gap-2"
+              className="px-4 py-2.5 rounded-[10px] bg-white border border-[#CBD5E1] hover:border-[#0C7790] text-xs font-bold text-[#182230] transition-colors flex items-center gap-2"
             >
               <IconCoolCompass className="h-4 w-4 text-[#0C7790]" />
               <span>{t("Eksplorasi Peta Karier", "Explore Career Map")}</span>
             </Link>
             <Link
               href="/admin"
-              className="px-4 py-2.5 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] text-white text-xs font-bold transition-all flex items-center gap-2"
+              className="px-4 py-2.5 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] text-white text-xs font-bold transition-colors flex items-center gap-2"
             >
               <ShieldCheck className="h-4 w-4" />
               <span>{t("Pusat Kendali Admin", "Admin Control Center")}</span>

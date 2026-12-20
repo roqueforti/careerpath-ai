@@ -165,7 +165,11 @@ export default function RegisterPage() {
 
             <div className="rounded-2xl border border-[#D8E4EE] bg-white p-7 sm:p-9">
               {error && (
-                <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
+                <div
+                  role="alert"
+                  aria-live="polite"
+                  className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800"
+                >
                   <AlertCircle className="h-4 w-4 shrink-0 text-red-700 mt-0.5" aria-hidden="true" />
                   <div className="space-y-1">
                     <span>{error}</span>
@@ -205,7 +209,9 @@ export default function RegisterPage() {
                     <User className="absolute left-3.5 top-3.5 h-4 w-4 text-[#4A5568]" aria-hidden="true" />
                     <input
                       id="reg-fullname"
+                      name="fullName"
                       type="text"
+                      autoComplete="name"
                       required
                       placeholder="Nama lengkap Anda"
                       value={fullName}
@@ -224,7 +230,10 @@ export default function RegisterPage() {
                       <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-[#4A5568]" aria-hidden="true" />
                       <input
                         id="reg-email"
+                        name="email"
                         type="email"
+                        autoComplete="email"
+                        spellCheck={false}
                         required
                         placeholder="nama@email.com"
                         value={email}
@@ -242,7 +251,10 @@ export default function RegisterPage() {
                       <Phone className="absolute left-3.5 top-3.5 h-4 w-4 text-[#4A5568]" aria-hidden="true" />
                       <input
                         id="reg-phone"
+                        name="phone"
                         type="tel"
+                        autoComplete="tel"
+                        inputMode="tel"
                         placeholder="0812xxxxxxxx"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
@@ -261,7 +273,9 @@ export default function RegisterPage() {
                       <Lock className="absolute left-3.5 top-3.5 h-4 w-4 text-[#4A5568]" aria-hidden="true" />
                       <input
                         id="reg-password"
+                        name="password"
                         type={showPassword ? "text" : "password"}
+                        autoComplete="new-password"
                         required
                         placeholder="Minimal 8 karakter"
                         value={password}
@@ -287,7 +301,9 @@ export default function RegisterPage() {
                       <Lock className="absolute left-3.5 top-3.5 h-4 w-4 text-[#4A5568]" aria-hidden="true" />
                       <input
                         id="reg-confirm-password"
+                        name="confirmPassword"
                         type={showPassword ? "text" : "password"}
+                        autoComplete="new-password"
                         required
                         placeholder="Ulangi kata sandi"
                         value={confirmPassword}
@@ -360,7 +376,7 @@ export default function RegisterPage() {
                   disabled={loading}
                   className="w-full min-h-[46px] mt-2 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] py-3 text-xs font-bold text-white hover:bg-[#AE4200] transition-colors disabled:opacity-50 cursor-pointer"
                 >
-                  <span>{loading ? "Mendaftarkan Akun..." : "Daftar Akun Baru"}</span>
+                  <span>{loading ? "Mendaftarkan Akun…" : "Daftar Akun Baru"}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </form>

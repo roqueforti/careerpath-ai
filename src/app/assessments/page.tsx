@@ -208,7 +208,7 @@ export default function AssessmentsPage() {
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
+          <div role="alert" aria-live="polite" className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
             <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
             <span>{error}</span>
           </div>
@@ -230,7 +230,7 @@ export default function AssessmentsPage() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition-all cursor-pointer ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition-colors cursor-pointer ${
                     selectedCategory === cat.id
                       ? "bg-[#0F7680] border-[#0F7680] text-white"
                       : "bg-white dark:bg-stone-900 border-[#E4E7EC] dark:border-stone-700 text-[#2C313A] dark:text-stone-300 hover:border-[#0F7680]"
@@ -258,7 +258,7 @@ export default function AssessmentsPage() {
               {filteredAssessments.map((a, idx) => (
                 <div
                   key={a.id}
-                  className="rounded-[24px] border border-[#E4E7EC] bg-white p-6 sm:p-7 hover:border-[#0F7680] transition-all dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between space-y-6 group"
+                  className="rounded-[24px] border border-[#E4E7EC] bg-white p-6 sm:p-7 hover:border-[#0F7680] transition-colors dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between space-y-6 group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
@@ -298,7 +298,7 @@ export default function AssessmentsPage() {
                   <div className="pt-4 border-t border-stone-100 dark:border-stone-800">
                     <Link
                       href={`/assessments/${a.slug}`}
-                      className="inline-flex items-center justify-center gap-2 w-full rounded-full bg-[#0F7680] py-3 text-xs font-bold text-white hover:bg-[#0A5A62] active:scale-95 transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 w-full rounded-full bg-[#0F7680] py-3 text-xs font-bold text-white hover:bg-[#0A5A62] active:scale-95 transition-colors cursor-pointer"
                     >
                       <span>{t("Buka & Kerjakan Asesmen", "Start Assessment")}</span>
                       <ArrowRight className="h-3.5 w-3.5" />

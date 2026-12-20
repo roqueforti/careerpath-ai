@@ -154,7 +154,11 @@ function LoginFormContent() {
               )}
 
               {error && (
-                <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
+                <div
+                  role="alert"
+                  aria-live="polite"
+                  className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800"
+                >
                   <AlertCircle className="h-4 w-4 shrink-0 text-red-700 mt-0.5" aria-hidden="true" />
                   <span>{error}</span>
                 </div>
@@ -185,7 +189,10 @@ function LoginFormContent() {
                     <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-[#4A5568]" aria-hidden="true" />
                     <input
                       id="login-email"
+                      name="email"
                       type="email"
+                      autoComplete="email"
+                      spellCheck={false}
                       required
                       placeholder="nama@email.com"
                       value={email}
@@ -211,7 +218,9 @@ function LoginFormContent() {
                     <Lock className="absolute left-3.5 top-3.5 h-4 w-4 text-[#4A5568]" aria-hidden="true" />
                     <input
                       id="login-password"
+                      name="password"
                       type={showPassword ? "text" : "password"}
+                      autoComplete="current-password"
                       required
                       placeholder="Masukkan kata sandi"
                       value={password}
@@ -247,7 +256,7 @@ function LoginFormContent() {
                   disabled={loading}
                   className="w-full min-h-[46px] mt-2 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C94D00] py-3 text-xs font-bold text-white hover:bg-[#AE4200] transition-colors disabled:opacity-50 cursor-pointer"
                 >
-                  <span>{loading ? "Memproses Autentikasi..." : "Masuk ke Workspace"}</span>
+                  <span>{loading ? "Memproses Autentikasi…" : "Masuk ke Workspace"}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </form>

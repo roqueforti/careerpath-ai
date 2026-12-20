@@ -87,7 +87,7 @@ export default function CreateOpportunityModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082442]/60" role="dialog" aria-modal="true" aria-label="Publikasikan Peluang Baru">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] border border-stone-200 bg-white p-7 shadow-2xl dark:border-stone-800 dark:bg-stone-900 space-y-4 text-xs"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-[28px] border border-stone-200 bg-white p-7 shadow-2xl dark:border-stone-800 dark:bg-stone-900 space-y-4 text-xs"
       >
         <div className="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
           <h3 className="text-base font-black text-stone-950 dark:text-white">

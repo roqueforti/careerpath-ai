@@ -13,7 +13,7 @@ export function CuteStudentAvatar({
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full rounded-2xl shadow-sm hover:scale-105 transition-transform duration-200"
+        className="w-full h-full rounded-2xl shadow-sm"
       >
         <defs>
           <linearGradient id="avatarBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -129,7 +129,7 @@ export function CuteMentorAvatar({ className = "w-10 h-10" }: { className?: stri
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full rounded-2xl shadow-sm hover:scale-105 transition-transform duration-200"
+        className="w-full h-full rounded-2xl shadow-sm"
       >
         <defs>
           <linearGradient id="mentorBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">

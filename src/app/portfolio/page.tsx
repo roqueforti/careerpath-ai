@@ -339,7 +339,7 @@ export default function PortfolioPage() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 space-y-10">
         {statusBanner && (
-          <div className="rounded-xl border border-[#B8E3EE] bg-[#E8F6FA] px-5 py-3 text-xs font-semibold text-[#085A6E] flex items-center justify-between">
+          <div role="status" aria-live="polite" className="rounded-xl border border-[#B8E3EE] bg-[#E8F6FA] px-5 py-3 text-xs font-semibold text-[#085A6E] flex items-center justify-between">
             <span>{statusBanner}</span>
             <button type="button" onClick={() => setStatusBanner(null)} className="underline cursor-pointer">
               {isEn ? "Close" : "Tutup"}
@@ -378,7 +378,7 @@ export default function PortfolioPage() {
                   setEditingItem(null);
                   setItemModalOpen(true);
                 }}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-5 py-2.5 text-xs font-bold text-white transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#C94D00] hover:bg-[#9E3B00] px-5 py-2.5 text-xs font-bold text-white transition-colors cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{isEn ? "Add Entry & Evidence" : "Tambah Karya & Bukti"}</span>
@@ -759,7 +759,7 @@ export default function PortfolioPage() {
                 setEditingItem(null);
                 setItemModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0A2540] hover:bg-[#133554] text-white px-4 py-2 text-xs font-bold self-start transition-all cursor-pointer dark:bg-white dark:text-[#0A2540]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0A2540] hover:bg-[#133554] text-white px-4 py-2 text-xs font-bold self-start transition-colors cursor-pointer dark:bg-white dark:text-[#0A2540]"
             >
               <Plus className="h-3.5 w-3.5" /> {isEn ? "New Entry" : "Tambah Entri Baru"}
             </button>
@@ -770,7 +770,7 @@ export default function PortfolioPage() {
               {portfolio.items.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="rounded-[32px] border border-stone-200/90 bg-white p-7 sm:p-8 shadow-xs hover:border-stone-900 transition-all dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between space-y-5 group"
+                  className="rounded-[32px] border border-stone-200/90 bg-white p-7 sm:p-8 shadow-xs hover:border-stone-900 transition-colors dark:border-stone-800 dark:bg-stone-900 flex flex-col justify-between space-y-5 group"
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-2">

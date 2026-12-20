@@ -344,7 +344,7 @@ export default function CareerMapPage() {
 
       <div className="mx-auto max-w-[1720px] px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 space-y-10">
         {feedbackBanner && (
-          <div className="rounded-xl border border-[#B8E3EE] bg-[#E8F6FA] px-5 py-3 text-xs font-semibold text-[#085A6E] flex items-center justify-between gap-3">
+          <div role="status" aria-live="polite" className="rounded-xl border border-[#B8E3EE] bg-[#E8F6FA] px-5 py-3 text-xs font-semibold text-[#085A6E] flex items-center justify-between gap-3">
             <span>{feedbackBanner}</span>
             <button
               type="button"
@@ -417,7 +417,7 @@ export default function CareerMapPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("RECOMMENDED")}
-                  className={`shrink-0 inline-flex items-center gap-2 rounded-[10px] px-4 sm:px-5 py-2 text-xs font-bold transition-all border cursor-pointer ${
+                  className={`shrink-0 inline-flex items-center gap-2 rounded-[10px] px-4 sm:px-5 py-2 text-xs font-bold transition-colors border cursor-pointer ${
                     activeTab === "RECOMMENDED"
                       ? "bg-[#C94D00] text-white border-[#C94D00]"
                       : "bg-white text-[#182230] border-[#CBD5E1] hover:border-[#0C7790]"
@@ -432,7 +432,7 @@ export default function CareerMapPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("ALL")}
-                  className={`shrink-0 inline-flex items-center gap-2 rounded-[10px] px-4 sm:px-5 py-2 text-xs font-bold transition-all border cursor-pointer ${
+                  className={`shrink-0 inline-flex items-center gap-2 rounded-[10px] px-4 sm:px-5 py-2 text-xs font-bold transition-colors border cursor-pointer ${
                     activeTab === "ALL"
                       ? "bg-[#C94D00] text-white border-[#C94D00]"
                       : "bg-white text-[#182230] border-[#CBD5E1] hover:border-[#0C7790]"
@@ -447,7 +447,7 @@ export default function CareerMapPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("GOALS")}
-                  className={`shrink-0 inline-flex items-center gap-2 rounded-[10px] px-4 sm:px-5 py-2 text-xs font-bold transition-all border cursor-pointer ${
+                  className={`shrink-0 inline-flex items-center gap-2 rounded-[10px] px-4 sm:px-5 py-2 text-xs font-bold transition-colors border cursor-pointer ${
                     activeTab === "GOALS"
                       ? "bg-[#C94D00] text-white border-[#C94D00]"
                       : "bg-white text-[#182230] border-[#CBD5E1] hover:border-[#0C7790]"
@@ -599,7 +599,7 @@ export default function CareerMapPage() {
                   return (
                     <div
                       key={rec.id}
-                      className={`rounded-[32px] border p-7 sm:p-9 shadow-xs transition-all space-y-5 group ${
+                      className={`rounded-[32px] border p-7 sm:p-9 shadow-xs transition-colors space-y-5 group ${
                         isTarget
                           ? "border-emerald-300 bg-emerald-50/20 dark:border-emerald-900/70 dark:bg-stone-900"
                           : "border-stone-200/90 bg-white hover:border-stone-950 dark:border-stone-800 dark:bg-stone-900"
@@ -682,7 +682,7 @@ export default function CareerMapPage() {
                           <button
                             type="button"
                             onClick={() => handleSetTarget(rec.occupationId)}
-                            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
                               isTarget
                                 ? "bg-emerald-600 text-white hover:bg-emerald-700"
                                 : "bg-white border border-[#E4E7EC] text-[#2C313A] hover:border-[#0F7680] hover:text-[#0F7680] dark:bg-stone-800 dark:border-stone-700 dark:text-stone-200"
@@ -703,7 +703,7 @@ export default function CareerMapPage() {
 
                           <Link
                             href={`/career-map/${rec.slug}`}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#0F7680] px-4 py-2 text-xs font-bold text-white hover:bg-[#0A5A62] transition-all"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[#0F7680] px-4 py-2 text-xs font-bold text-white hover:bg-[#0A5A62] transition-colors"
                           >
                             {isEn ? "Details & Pathways" : "Detail & Skill Gap"}{" "}
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -833,7 +833,7 @@ export default function CareerMapPage() {
                 return (
                   <div
                     key={occ.id}
-                    className={`rounded-[28px] border p-7 shadow-xs transition-all flex flex-col justify-between space-y-4 group ${
+                    className={`rounded-[28px] border p-7 shadow-xs transition-colors flex flex-col justify-between space-y-4 group ${
                       isTarget
                         ? "border-emerald-300 bg-emerald-50/20 dark:border-emerald-900 dark:bg-stone-900"
                         : "border-stone-200/90 bg-white hover:border-stone-950 dark:border-stone-800 dark:bg-stone-900"
