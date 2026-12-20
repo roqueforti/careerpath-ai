@@ -1,6 +1,11 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/theme/app_theme.dart';
@@ -201,6 +206,13 @@ class _LoginScreenState extends State<LoginScreen> {
                                           )
                                         : Text(t('Masuk Sekarang', 'Sign In')),
                                   ),
+                                ),
+                                const SizedBox(height: 12),
+                                _GoogleAuthButton(
+                                  authRepo: widget.authRepo,
+                                  locale: widget.locale,
+                                  source: 'login',
+                                  onError: (msg) => setState(() => _error = msg),
                                 ),
                               ],
                             ),
@@ -465,6 +477,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                         : Text(t('Daftar & Lanjutkan Onboarding', 'Register & Continue')),
                                   ),
                                 ),
+                                const SizedBox(height: 12),
+                                _GoogleAuthButton(
+                                  authRepo: widget.authRepo,
+                                  locale: widget.locale,
+                                  source: 'register',
+                                  educationLevel: _educationLevel,
+                                  onError: (msg) => setState(() => _error = msg),
+                                ),
                               ],
                             ),
                           ),
@@ -644,6 +664,160 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _GoogleAuthButton extends StatefulWidget {
+  const _GoogleAuthButton({
+    required this.authRepo,
+    required this.locale,
+    required this.source,
+    required this.onError,
+    this.educationLevel = 'MAHASISWA',
+  });
+
+  final AuthRepository authRepo;
+  final LocaleController locale;
+  final String source;
+  final String educationLevel;
+  final ValueChanged<String> onError;
+
+  @override
+  State<_GoogleAuthButton> createState() => _GoogleAuthButtonState();
+}
+
+class _GoogleAuthButtonState extends State<_GoogleAuthButton> {
+  static const _eventChannel = EventChannel('id.careerpath.mobile/deep_link_events');
+  StreamSubscription<dynamic>? _sub;
+  bool _loading = false;
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _handleIncomingUri(String rawUri) async {
+    final uri = Uri.tryParse(rawUri);
+    if (uri == null || uri.scheme != 'careerpath' || uri.host != 'auth') return;
+
+    final err = uri.queryParameters['error'];
+    if (err != null && err.isNotEmpty) {
+      if (mounted) {
+        setState(() => _loading = false);
+        widget.onError(
+          err == 'google_cancelled'
+              ? widget.locale.t('Autentikasi Google dibatalkan.', 'Google Sign-In was cancelled.')
+              : widget.locale.t('Gagal masuk dengan Google ($err).', 'Google Sign-In failed ($err).'),
+        );
+      }
+      return;
+    }
+
+    final handoffCode = uri.queryParameters['code'];
+    if (handoffCode == null || handoffCode.isEmpty) return;
+
+    try {
+      await widget.authRepo.completeGoogleHandoff(handoffCode);
+    } on ApiException catch (e) {
+      if (mounted) widget.onError(e.message);
+    } catch (_) {
+      if (mounted) {
+        widget.onError(
+          widget.locale.t(
+            'Gagal memproses sesi Google dari tautan balik.',
+            'Failed to complete Google session handoff.',
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _startGoogleOAuth() async {
+    final t = widget.locale.t;
+    setState(() => _loading = true);
+
+    try {
+      final configured = await widget.authRepo.isGoogleLoginConfigured();
+      if (!configured) {
+        if (mounted) {
+          setState(() => _loading = false);
+          widget.onError(
+            t(
+              'Login Google belum aktif di server (GOOGLE_CLIENT_ID dan GOOGLE_CLIENT_SECRET belum disetel).',
+              'Google Sign-In is not configured on the server yet.',
+            ),
+          );
+        }
+        return;
+      }
+
+      await _sub?.cancel();
+      _sub = _eventChannel.receiveBroadcastStream().listen(
+        (event) {
+          if (event is String) _handleIncomingUri(event);
+        },
+        onError: (_) {},
+      );
+
+      final authUri = Uri.parse('${AppConfig.apiBaseUrl}/api/auth/google/start').replace(
+        queryParameters: {
+          'platform': 'mobile',
+          'source': widget.source,
+          'educationLevel': widget.educationLevel,
+        },
+      );
+
+      final opened = await launchUrl(authUri, mode: LaunchMode.externalApplication);
+      if (!opened && mounted) {
+        setState(() => _loading = false);
+        widget.onError(
+          t('Tidak dapat membuka browser untuk login Google.', 'Could not open browser for Google login.'),
+        );
+      }
+    } on ApiException catch (e) {
+      if (mounted) {
+        setState(() => _loading = false);
+        widget.onError(e.message);
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _loading = false);
+        widget.onError(
+          t('Gagal terhubung ke layanan Google Sign-In.', 'Unable to reach Google Sign-In service.'),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.locale.t;
+    final label = widget.source == 'register'
+        ? t('Daftar dengan Google', 'Sign up with Google')
+        : t('Masuk dengan Google', 'Sign in with Google');
+
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton.icon(
+        onPressed: _loading ? null : _startGoogleOAuth,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.white,
+          side: BorderSide(color: Colors.white.withValues(alpha: 0.24)),
+          backgroundColor: Colors.white.withValues(alpha: 0.06),
+        ),
+        icon: _loading
+            ? const SizedBox(
+                width: 16,
+                height: 16,
+                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+              )
+            : const Icon(Icons.g_mobiledata_rounded, size: 22),
+        label: Text(_loading ? t('Menghubungkan ke Google…', 'Connecting to Google…') : label),
       ),
     );
   }

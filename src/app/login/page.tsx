@@ -15,7 +15,7 @@ import {
   Mail,
   ShieldCheck,
 } from "lucide-react";
-import GoogleAuthModal, { GoogleIcon } from "@/components/GoogleAuthModal";
+import { GoogleSignInButton, mapGoogleOAuthErrorParam } from "@/components/GoogleAuthModal";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -29,8 +29,9 @@ function LoginFormContent() {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
-  const [showGoogleModal, setShowGoogleModal] = useState(false);
   const [error, setError] = useState<string | null>(() => {
+    const googleErr = mapGoogleOAuthErrorParam(errorParam);
+    if (googleErr) return googleErr;
     if (errorParam === "session_expired") {
       return "Sesi Anda telah berakhir. Silakan masuk kembali.";
     }
@@ -177,14 +178,12 @@ function LoginFormContent() {
               </div>
             )}
 
-            <button
-              type="button"
-              onClick={() => setShowGoogleModal(true)}
-              className="w-full h-11 inline-flex items-center justify-center gap-3 rounded-full border border-white/20 bg-white/8 px-4 text-xs font-semibold text-white hover:bg-white/15 hover:border-white/35 transition-colors cursor-pointer"
-            >
-              <GoogleIcon className="h-4 w-4" />
-              <span>Masuk dengan Google</span>
-            </button>
+            <GoogleSignInButton
+              source="login"
+              label="Masuk dengan Google"
+              nextPath={nextPath}
+              onError={(msg) => setError(msg)}
+            />
 
             <div className="relative flex items-center justify-center">
               <div className="w-full border-t border-white/12" />
@@ -276,8 +275,6 @@ function LoginFormContent() {
           </div>
         </div>
       </div>
-
-      <GoogleAuthModal isOpen={showGoogleModal} onClose={() => setShowGoogleModal(false)} />
     </div>
   );
 }

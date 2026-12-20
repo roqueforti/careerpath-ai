@@ -1,19 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
-import { X, ArrowRight, AlertCircle, CheckCircle2 } from "lucide-react";
-
-interface GoogleAuthModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  role?: "STUDENT" | "MENTOR" | "INSTITUTION_ADMIN";
-  educationLevel?: string;
-}
 
 export function GoogleIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24">
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
       <path
         fill="#4285F4"
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -34,166 +25,84 @@ export function GoogleIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-export default function GoogleAuthModal({
-  isOpen,
-  onClose,
-  role = "STUDENT",
+export function mapGoogleOAuthErrorParam(errorParam: string | null): string | null {
+  switch (errorParam) {
+    case "google_not_configured":
+      return "Login Google belum aktif di server. Pastikan GOOGLE_CLIENT_ID dan GOOGLE_CLIENT_SECRET sudah diisi pada environment aplikasi.";
+    case "google_cancelled":
+      return "Proses masuk dengan Google dibatalkan.";
+    case "google_state_invalid":
+      return "Sesi validasi OAuth kedaluwarsa atau tidak cocok. Silakan klik Masuk dengan Google lagi.";
+    case "google_token_exchange_failed":
+    case "google_missing_id_token":
+    case "google_token_unverified":
+      return "Google gagal memverifikasi identitas akun Anda. Periksa konfigurasi Redirect URI atau coba lagi.";
+    case "google_account_rejected":
+      return "Akun ini tidak diizinkan masuk melalui Google Sign-In.";
+    case "google_failed":
+      return "Terjadi gangguan saat memproses respons autentikasi Google.";
+    default:
+      return null;
+  }
+}
+
+interface GoogleSignInButtonProps {
+  source: "login" | "register";
+  label: string;
+  nextPath?: string | null;
+  educationLevel?: string;
+  onError: (message: string) => void;
+}
+
+export function GoogleSignInButton({
+  source,
+  label,
+  nextPath,
   educationLevel = "MAHASISWA",
-}: GoogleAuthModalProps) {
-  const router = useRouter();
-  const [googleEmail, setGoogleEmail] = useState("");
-  const [googleName, setGoogleName] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  onError,
+}: GoogleSignInButtonProps) {
+  const [redirecting, setRedirecting] = useState(false);
 
-  if (!isOpen) return null;
-
-  async function handleGoogleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!googleEmail || !googleEmail.includes("@")) {
-      setError("Silakan masukkan alamat email Google yang valid.");
-      return;
-    }
-
-    setLoading(true);
-    setError(null);
+  async function handleClick() {
+    if (redirecting) return;
+    setRedirecting(true);
 
     try {
-      const res = await fetch("/api/auth/google", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: googleEmail.trim().toLowerCase(),
-          fullName: googleName.trim() || googleEmail.split("@")[0],
-          role,
-          educationLevel,
-        }),
-      });
+      const statusRes = await fetch("/api/auth/google", { cache: "no-store" });
+      const statusJson = (await statusRes.json()) as { configured?: boolean };
 
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        setError(data.error || "Gagal melakukan autentikasi dengan akun Google.");
-        setLoading(false);
+      if (!statusRes.ok || !statusJson.configured) {
+        setRedirecting(false);
+        onError(
+          "Login Google belum dikonfigurasi pada server (GOOGLE_CLIENT_ID dan GOOGLE_CLIENT_SECRET belum disetel)."
+        );
         return;
       }
 
-      onClose();
-
-      if (data.redirectTo) {
-        router.push(data.redirectTo);
-      } else {
-        const userRole = data.user?.role;
-        if (userRole === "PLATFORM_ADMIN") {
-          router.push("/admin");
-        } else if (userRole === "INSTITUTION_ADMIN") {
-          router.push("/institution");
-        } else if (userRole === "MENTOR") {
-          router.push("/mentoring");
-        } else {
-          router.push("/dashboard");
-        }
+      const startUrl = new URL("/api/auth/google/start", window.location.origin);
+      startUrl.searchParams.set("source", source);
+      startUrl.searchParams.set("platform", "web");
+      startUrl.searchParams.set("educationLevel", educationLevel);
+      if (nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//")) {
+        startUrl.searchParams.set("next", nextPath);
       }
-      router.refresh();
-    } catch (err) {
-      console.error("Google Auth modal error:", err);
-      setError("Terjadi gangguan koneksi saat menghubungi layanan autentikasi Google.");
-      setLoading(false);
+
+      window.location.assign(startUrl.toString());
+    } catch {
+      setRedirecting(false);
+      onError("Gagal memeriksa kesiapan layanan Google OAuth. Periksa koneksi Anda.");
     }
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#09111F]/75 backdrop-blur-xs font-sans"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Masuk dengan Google"
+    <button
+      type="button"
+      onClick={handleClick}
+      disabled={redirecting}
+      className="w-full h-11 inline-flex items-center justify-center gap-3 rounded-full border border-white/20 bg-white/8 px-4 text-xs font-semibold text-white hover:bg-white/15 hover:border-white/35 disabled:opacity-60 transition-colors cursor-pointer"
     >
-      <div className="relative w-full max-w-md rounded-[24px] border border-white/18 bg-[#0F1B33] p-6 sm:p-7 text-white shadow-2xl overscroll-contain">
-        <button
-          type="button"
-          aria-label="Tutup dialog login Google"
-          onClick={onClose}
-          className="absolute top-5 right-5 flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
-        >
-          <X className="h-4 w-4" />
-        </button>
-
-        <div className="flex flex-col items-center text-center space-y-2 mb-6">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 border border-white/20 shadow-2xs">
-            <GoogleIcon className="h-6 w-6" />
-          </div>
-          <h2 className="text-xl font-bold tracking-tight text-white">
-            Masuk dengan Google
-          </h2>
-          <p className="text-xs text-white/75 max-w-xs leading-relaxed">
-            Gunakan akun Google Anda untuk autentikasi SSO terverifikasi ke platform CareerPath AI.
-          </p>
-        </div>
-
-        {error && (
-          <div className="mb-4 flex items-start gap-2 rounded-xl border border-red-400/35 bg-red-500/15 p-3 text-xs text-red-200">
-            <AlertCircle className="h-4 w-4 shrink-0 text-red-300 mt-0.5" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        <form onSubmit={handleGoogleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="google-modal-email" className="block text-xs font-semibold text-white/90 mb-1.5">
-              Alamat Email Google / Gmail
-            </label>
-            <input
-              id="google-modal-email"
-              name="googleEmail"
-              type="email"
-              autoComplete="email"
-              spellCheck={false}
-              required
-              placeholder="nama.anda@gmail.com"
-              value={googleEmail}
-              onChange={(e) => setGoogleEmail(e.target.value)}
-              className="w-full rounded-xl border border-white/18 bg-[#09111F]/70 px-4 py-3 text-xs text-white placeholder:text-white/45 focus:border-[#5B83F6] transition-colors"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="google-modal-name" className="block text-xs font-semibold text-white/90 mb-1.5">
-              Nama Lengkap Profil
-            </label>
-            <input
-              id="google-modal-name"
-              type="text"
-              placeholder="Contoh: Budi Santoso"
-              value={googleName}
-              onChange={(e) => setGoogleName(e.target.value)}
-              className="w-full rounded-xl border border-white/18 bg-[#09111F]/70 px-4 py-3 text-xs text-white placeholder:text-white/45 focus:border-[#5B83F6] transition-colors"
-            />
-          </div>
-
-          <div className="flex items-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex-1 rounded-full border border-white/20 py-3 text-xs font-semibold text-white/80 hover:text-white transition-colors cursor-pointer"
-            >
-              Batal
-            </button>
-            <button
-              type="submit"
-              disabled={loading || !googleEmail}
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white py-3 text-xs font-bold text-[#09111F] shadow-xs disabled:opacity-50 cursor-pointer transition-colors"
-            >
-              {loading ? "Menghubungkan…" : "Lanjutkan"}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </form>
-
-        <div className="mt-5 pt-4 border-t border-white/12 flex items-center justify-center gap-1.5 text-[11px] text-white/65">
-          <CheckCircle2 className="h-3.5 w-3.5 text-[#FDE68A] shrink-0" />
-          <span>Sesi terenkripsi dan disimpan aman dalam session cookie HTTP-only</span>
-        </div>
-      </div>
-    </div>
+      <GoogleIcon className="h-4 w-4" />
+      <span>{redirecting ? "Mengarahkan ke Google…" : label}</span>
+    </button>
   );
 }

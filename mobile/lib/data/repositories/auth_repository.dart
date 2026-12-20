@@ -85,6 +85,24 @@ class AuthRepository extends ChangeNotifier {
     }
   }
 
+  Future<void> _applyAuthResponse(
+    Map<String, dynamic> res, {
+    required String fallbackError,
+  }) async {
+    final token = res['token']?.toString();
+    final userRaw = res['user'];
+    if (userRaw is! Map<String, dynamic> || token == null || token.isEmpty) {
+      throw ApiException(statusCode: 500, message: fallbackError);
+    }
+
+    await _storage.writeToken(token);
+    _inMemoryToken = token;
+    _user = UserSession.fromJson(userRaw);
+    _status = AuthStatus.authenticated;
+    _bootstrapError = null;
+    notifyListeners();
+  }
+
   Future<void> login({
     required String email,
     required String password,
@@ -94,22 +112,10 @@ class AuthRepository extends ChangeNotifier {
       body: {'email': email.trim(), 'password': password},
       triggerAuthCallback: false,
     );
-
-    final token = res['token']?.toString();
-    final userRaw = res['user'];
-    if (userRaw is! Map<String, dynamic> || token == null || token.isEmpty) {
-      throw ApiException(
-        statusCode: 500,
-        message: 'Server tidak mengembalikan token sesi mobile yang valid.',
-      );
-    }
-
-    await _storage.writeToken(token);
-    _inMemoryToken = token;
-    _user = UserSession.fromJson(userRaw);
-    _status = AuthStatus.authenticated;
-    _bootstrapError = null;
-    notifyListeners();
+    await _applyAuthResponse(
+      res,
+      fallbackError: 'Server tidak mengembalikan token sesi mobile yang valid.',
+    );
   }
 
   Future<void> register({
@@ -131,22 +137,27 @@ class AuthRepository extends ChangeNotifier {
       },
       triggerAuthCallback: false,
     );
+    await _applyAuthResponse(
+      res,
+      fallbackError: 'Registrasi berhasil tetapi token sesi mobile tidak tersedia.',
+    );
+  }
 
-    final token = res['token']?.toString();
-    final userRaw = res['user'];
-    if (userRaw is! Map<String, dynamic> || token == null || token.isEmpty) {
-      throw ApiException(
-        statusCode: 500,
-        message: 'Registrasi berhasil tetapi token sesi mobile tidak tersedia.',
-      );
-    }
+  Future<bool> isGoogleLoginConfigured() async {
+    final res = await _apiClient.get('/api/auth/google', triggerAuthCallback: false);
+    return res['configured'] == true;
+  }
 
-    await _storage.writeToken(token);
-    _inMemoryToken = token;
-    _user = UserSession.fromJson(userRaw);
-    _status = AuthStatus.authenticated;
-    _bootstrapError = null;
-    notifyListeners();
+  Future<void> completeGoogleHandoff(String handoffCode) async {
+    final res = await _apiClient.post(
+      '/api/auth/google',
+      body: {'handoffCode': handoffCode},
+      triggerAuthCallback: false,
+    );
+    await _applyAuthResponse(
+      res,
+      fallbackError: 'Gagal menukar kode autentikasi Google menjadi sesi mobile.',
+    );
   }
 
   Future<String> requestPasswordReset(String email) async {

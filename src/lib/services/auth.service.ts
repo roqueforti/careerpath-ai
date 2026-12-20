@@ -927,7 +927,16 @@ export async function loginOrRegisterWithGoogle(data: {
       };
     }
 
-    if (data.avatarUrl && !row.avatar_url) {
+    if (data.isVerifiedToken) {
+      await db.execute({
+        sql: `UPDATE users
+              SET email_verified = 1,
+                  email_verified_at = COALESCE(email_verified_at, CURRENT_TIMESTAMP),
+                  avatar_url = COALESCE(avatar_url, ?)
+              WHERE id = ?;`,
+        args: [data.avatarUrl || null, String(row.id)],
+      });
+    } else if (data.avatarUrl && !row.avatar_url) {
       await db.execute({
         sql: `UPDATE users SET avatar_url = ? WHERE id = ?;`,
         args: [data.avatarUrl, String(row.id)],
@@ -968,6 +977,7 @@ export async function loginOrRegisterWithGoogle(data: {
   const salt = await bcrypt.genSalt(12);
   const passwordHash = await bcrypt.hash(`google-oauth-${crypto.randomUUID()}`, salt);
   const eduLevel = data.educationLevel || "MAHASISWA";
+  const stageResult = await classifyCareerStage({ educationLevel: eduLevel });
 
   await db.execute({
     sql: `INSERT INTO users (id, email, password_hash, full_name, role, avatar_url, email_verified, email_verified_at, token_version)
@@ -985,9 +995,9 @@ export async function loginOrRegisterWithGoogle(data: {
   });
 
   await db.execute({
-    sql: `INSERT INTO profiles (id, education_level, career_maturity, career_maturity_score, bio, onboarding_completed)
-          VALUES (?, ?, 'EXPLORE', 0, ?, 0);`,
-    args: [userId, eduLevel, "Akun terhubung melalui Google Sign-In."],
+    sql: `INSERT INTO profiles (id, education_level, career_stage, career_maturity, career_maturity_score, bio, onboarding_completed, onboarding_step, profile_completion)
+          VALUES (?, ?, ?, 'EXPLORE', 0, ?, 0, 1, 15);`,
+    args: [userId, eduLevel, stageResult.careerStage, "Akun terhubung melalui Google Sign-In."],
   });
 
   await db.execute({

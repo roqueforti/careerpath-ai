@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { useRouter } from "next/navigation";
+import React, { useState, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -18,10 +18,14 @@ import {
   ShieldCheck,
   User,
 } from "lucide-react";
-import GoogleAuthModal, { GoogleIcon } from "@/components/GoogleAuthModal";
+import { GoogleSignInButton, mapGoogleOAuthErrorParam } from "@/components/GoogleAuthModal";
 
-export default function RegisterPage() {
+function RegisterFormContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const errorParam = searchParams.get("error");
+  const nextPath = searchParams.get("next");
+
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,8 +39,7 @@ export default function RegisterPage() {
   const [consent, setConsent] = useState(true);
 
   const [loading, setLoading] = useState(false);
-  const [showGoogleModal, setShowGoogleModal] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(() => mapGoogleOAuthErrorParam(errorParam));
   const [isDuplicateEmail, setIsDuplicateEmail] = useState(false);
 
   async function handleRegister(e: React.FormEvent) {
@@ -197,14 +200,13 @@ export default function RegisterPage() {
               </div>
             )}
 
-            <button
-              type="button"
-              onClick={() => setShowGoogleModal(true)}
-              className="w-full h-11 inline-flex items-center justify-center gap-3 rounded-full border border-white/20 bg-white/8 px-4 text-xs font-semibold text-white hover:bg-white/15 hover:border-white/35 transition-colors cursor-pointer"
-            >
-              <GoogleIcon className="h-4 w-4" />
-              <span>Daftar dengan Google</span>
-            </button>
+            <GoogleSignInButton
+              source="register"
+              label="Daftar dengan Google"
+              nextPath={nextPath}
+              educationLevel={educationLevel}
+              onError={(msg) => setError(msg)}
+            />
 
             <div className="relative flex items-center justify-center">
               <div className="w-full border-t border-white/12" />
@@ -405,8 +407,14 @@ export default function RegisterPage() {
           </div>
         </div>
       </div>
-
-      <GoogleAuthModal isOpen={showGoogleModal} onClose={() => setShowGoogleModal(false)} />
     </div>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#09111F]" />}>
+      <RegisterFormContent />
+    </Suspense>
   );
 }
