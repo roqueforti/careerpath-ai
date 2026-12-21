@@ -108,8 +108,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
               LanguageTogglePill(locale: widget.locale, dark: true),
               IconButton(
                 onPressed: () => showChatbotMenuSheet(context, widget.locale),
-                icon: const Icon(Icons.smart_toy_outlined, color: AppColors.warmAmber),
-                tooltip: t('Menu Chatbot', 'Chatbot Menu'),
+                icon: const Icon(Icons.chat_bubble_outline_rounded, color: AppColors.warmAmber),
+                tooltip: t('Chat with Kori', 'Chat with Kori'),
               ),
               IconButton(
                 onPressed: () => _openNotificationsSheet(d?.recentNotifications ?? const []),
@@ -569,8 +569,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   onTap: () => widget.onSwitchTab(3),
                                 ),
                                 _QuickChip(
-                                  icon: Icons.smart_toy_outlined,
-                                  label: 'AI Mentor',
+                                  icon: Icons.chat_bubble_outline_rounded,
+                                  label: t('Tanya Kori', 'Chat Kori'),
                                   onTap: () => context.push('/ai-mentor'),
                                 ),
                                 _QuickChip(

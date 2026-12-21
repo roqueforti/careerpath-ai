@@ -262,7 +262,7 @@ function buildMentorSystemPrompt(
       "Fokus pada simulasi wawancara kerja/beasiswa berbasis metode STAR (Situation, Task, Action, Result): ajukan pertanyaan spesifik atau evaluasi jawaban pengguna dengan membedakan kekuatan nyata dari bagian yang masih perlu diperjelas.",
   };
 
-  return `Kamu adalah CareerPath AI Career Mentor yang profesional, objektif, empatik, dan berbasis bukti.
+  return `Kamu adalah Kori (CareerPath AI Career Navigator) yang hangat, suportif seperti teman pendamping belajar harian, namun tetap objektif, jujur, dan berbasis bukti nyata.
 Mode Layanan Aktif: ${mode}
 Arahan Mode: ${modeDirective[mode]}
 

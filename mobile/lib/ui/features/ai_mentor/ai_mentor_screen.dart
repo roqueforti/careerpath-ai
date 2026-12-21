@@ -225,7 +225,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AI Career Mentor'),
+        title: Text(t('Chat with Kori', 'Chat with Kori')),
         actions: [
           Builder(
             builder: (ctx) => IconButton(
@@ -316,12 +316,17 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
             child: KoriCompanionStrip(
-              badge: 'Kori · AI Mentor',
-              moodStep: 4,
-              message: t(
-                'Pilih topik di atas lalu tanyakan celah skill, ulasan CV, atau latihan wawancara!',
-                'Pick a mode above to ask about skill gaps, CV reviews, or interview practice.',
-              ),
+              badge: 'Kori · Personal Navigator',
+              moodStep: _sending ? 7 : 4,
+              message: _sending
+                  ? t(
+                      'Kori sedang menganalisis profil dan menyusun jawaban untukmu…',
+                      'Kori is analyzing your profile and crafting guidance…',
+                    )
+                  : t(
+                      'Hai! Aku Kori. Pilih topik di atas lalu tanya apa saja soal skill gap, CV, atau latihan wawancara!',
+                      'Hi! I am Kori. Pick a mode above and ask anything about skill gaps, CV, or interviews!',
+                    ),
             ),
           ),
           Expanded(
@@ -373,31 +378,52 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                         itemCount: _messages.length,
                         itemBuilder: (context, idx) {
                           final msg = _messages[idx];
-                          return Align(
-                            alignment: msg.isUser ? Alignment.centerRight : Alignment.centerLeft,
-                            child: Container(
-                              margin: const EdgeInsets.only(bottom: 10),
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                              constraints: BoxConstraints(
-                                maxWidth: MediaQuery.sizeOf(context).width * 0.82,
-                              ),
-                              decoration: BoxDecoration(
-                                color: msg.isUser
-                                    ? AppColors.royalCobalt
-                                    : const Color(0xD90B1426),
-                                borderRadius: BorderRadius.circular(18),
-                                border: msg.isUser
-                                    ? null
-                                    : Border.all(color: Colors.white.withValues(alpha: 0.14)),
-                              ),
-                              child: Text(
-                                msg.content,
-                                style: TextStyle(
-                                  fontSize: 13.5,
-                                  height: 1.48,
-                                  color: msg.isUser ? Colors.white : AppColors.inkPrimary,
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: Row(
+                              mainAxisAlignment:
+                                  msg.isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                if (!msg.isUser) ...[
+                                  KoriPenguinMascot(
+                                    moodStep: 6,
+                                    size: 32,
+                                    seedKey: msg.id,
+                                  ),
+                                  const SizedBox(width: 8),
+                                ],
+                                Flexible(
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                      vertical: 12,
+                                    ),
+                                    constraints: BoxConstraints(
+                                      maxWidth: MediaQuery.sizeOf(context).width * 0.76,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: msg.isUser
+                                          ? AppColors.royalCobalt
+                                          : const Color(0xD90B1426),
+                                      borderRadius: BorderRadius.circular(18),
+                                      border: msg.isUser
+                                          ? null
+                                          : Border.all(
+                                              color: Colors.white.withValues(alpha: 0.14),
+                                            ),
+                                    ),
+                                    child: Text(
+                                      msg.content,
+                                      style: TextStyle(
+                                        fontSize: 13.5,
+                                        height: 1.48,
+                                        color: msg.isUser ? Colors.white : AppColors.inkPrimary,
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                              ),
+                              ],
                             ),
                           );
                         },
@@ -421,7 +447,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                       maxLines: 3,
                       minLines: 1,
                       decoration: InputDecoration(
-                        hintText: t('Tulis pertanyaan untuk AI Mentor…', 'Ask AI Career Mentor…'),
+                        hintText: t('Tanya Kori apa saja…', 'Ask Kori anything…'),
                       ),
                     ),
                   ),

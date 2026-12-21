@@ -73,7 +73,7 @@ export function FlutterMobileBottomBar({
     },
     {
       href: guardProtectedHref("/ai-mentor", isAuthed),
-      label: "AI Mentor",
+      label: t("Tanya Kori", "Ask Kori"),
       icon: Bot,
       active: pathname === "/ai-mentor" || pathname === "/development-plans" || pathname === "/portfolio",
     },

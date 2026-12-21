@@ -473,7 +473,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         { name: t("Rencana Aksi (IDP)", "Action Plan (IDP)"), href: "/development-plans", icon: GraduationCap },
         { name: t("Skill Passport", "Skill Passport"), href: "/portfolio", icon: FileCheck },
         { name: t("Peluang Karier", "Opportunities"), href: "/opportunities", icon: Briefcase },
-        { name: "AI Career Mentor", href: "/ai-mentor", icon: Bot },
+        { name: t("Chat dengan Kori", "Chat with Kori"), href: "/ai-mentor", icon: Bot },
       ],
     },
     {
@@ -604,7 +604,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 {pathname === "/development-plans" && t("Rencana Aksi IDP", "IDP Workspace")}
                 {pathname === "/portfolio" && "Skill Passport"}
                 {pathname.startsWith("/opportunities") && t("Peluang Karier", "Opportunities")}
-                {pathname === "/ai-mentor" && "AI Career Mentor"}
+                {pathname === "/ai-mentor" && "Chat with Kori"}
                 {pathname === "/mentoring" && t("Portal Mentor", "Mentoring")}
                 {pathname === "/institution" && t("Analitik Institusi", "Institution Analytics")}
                 {pathname === "/profile" && t("Profil & Akun", "Profile & Account")}

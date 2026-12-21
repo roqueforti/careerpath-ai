@@ -113,7 +113,7 @@ Future<void> showChatbotMenuSheet(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          t('Menu Chatbot Karier', 'Career Chatbot Menu'),
+                          t('Chat with Kori', 'Chat with Kori'),
                           style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
@@ -123,8 +123,8 @@ Future<void> showChatbotMenuSheet(
                         const SizedBox(height: 2),
                         Text(
                           t(
-                            'Pilih topik diskusi AI berbasis data profilmu',
-                            'Choose a profile-grounded AI mentoring topic',
+                            'Kori siap membimbing arah karier, skill gap, & portofoliomu',
+                            'Kori is ready to guide your career, gaps, & Skill Passport',
                           ),
                           style: TextStyle(
                             fontSize: 12,
@@ -264,7 +264,7 @@ Future<void> showChatbotMenuSheet(
                         ),
                       ),
                       icon: const Icon(Icons.chat_bubble_outline_rounded, size: 17),
-                      label: Text(t('Buka Chat', 'Open Chat')),
+                      label: Text(t('Chat Kori', 'Chat Kori')),
                     ),
                   ),
                 ],
@@ -292,10 +292,10 @@ class ChatbotMenuButton extends StatelessWidget {
         onTap: () => showChatbotMenuSheet(context, locale),
         borderRadius: BorderRadius.circular(16),
         child: Ink(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          padding: const EdgeInsets.fromLTRB(8, 6, 14, 6),
           decoration: BoxDecoration(
             color: const Color(0xFF0640E5),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color: AppColors.skyAccent.withValues(alpha: 0.50),
               width: 1.1,
@@ -311,10 +311,14 @@ class ChatbotMenuButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.smart_toy_rounded, color: AppColors.warmAmber, size: 19),
+              const KoriPenguinMascot(
+                moodStep: 1,
+                size: 32,
+                seedKey: 'KoriChatFab',
+              ),
               const SizedBox(width: 8),
               Text(
-                t('Chatbot', 'Chatbot'),
+                t('Chat with Kori', 'Chat with Kori'),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 13,

@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   BarChart3,
-  Bot,
   ChevronRight,
   Compass,
   FileBadge2,
@@ -15,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { KoriPenguinSvg } from "@/components/KoriMascot";
 
 const CHATBOT_MODES = [
   {
@@ -92,22 +92,20 @@ export function ChatbotMenuFab() {
         >
           <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 bg-[#0F1B33]/80">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0640E5] text-[#FDE68A] border border-[#93C5FD]/35">
-                <Bot className="h-4 w-4" aria-hidden="true" />
-              </div>
+              <KoriPenguinSvg size={40} step={7} seedKey="KoriChatHeader" />
               <div>
                 <div className="text-xs font-bold text-white">
-                  {t("Menu Chatbot · Kori AI", "Chatbot Menu · Kori AI")}
+                  {t("Chat dengan Kori", "Chat with Kori")}
                 </div>
                 <div className="text-[10.5px] text-white/65">
-                  {t("Pilih mode pendampingan", "Pick an assistant mode")}
+                  {t("Pemandu karier & belajar harianmu", "Your daily career navigator")}
                 </div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label={t("Tutup menu chatbot", "Close chatbot menu")}
+              aria-label={t("Tutup menu chat Kori", "Close Kori chat menu")}
               className="p-1 rounded-lg text-white/60 hover:text-white hover:bg-white/10 cursor-pointer"
             >
               <X className="h-4 w-4" />
@@ -156,7 +154,7 @@ export function ChatbotMenuFab() {
               className="h-9 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-[11px] font-semibold text-white inline-flex items-center justify-center gap-1.5 transition-colors"
             >
               <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{t("Buka Chat", "Open Chat")}</span>
+              <span>{t("Chat dengan Kori", "Chat with Kori")}</span>
             </Link>
           </div>
         </div>
@@ -166,11 +164,11 @@ export function ChatbotMenuFab() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label={t("Buka Menu Chatbot", "Open Chatbot Menu")}
-        className="h-11 px-4 rounded-2xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/45 text-white text-xs font-bold inline-flex items-center gap-2 shadow-[0_10px_28px_rgba(6,64,229,0.42)] cursor-pointer transition-all"
+        aria-label={t("Chat dengan Kori", "Chat with Kori")}
+        className="h-12 pl-2 pr-4 rounded-2xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/45 text-white text-xs font-bold inline-flex items-center gap-2 shadow-[0_10px_28px_rgba(6,64,229,0.42)] cursor-pointer transition-all"
       >
-        <Bot className="h-4 w-4 text-[#FDE68A]" aria-hidden="true" />
-        <span>{t("Menu Chatbot", "Chatbot")}</span>
+        <KoriPenguinSvg size={32} step={1} seedKey="KoriChatFab" />
+        <span>{t("Chat with Kori", "Chat with Kori")}</span>
       </button>
     </div>
   );

@@ -16,7 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { KoriCompanionBanner } from "@/components/KoriMascot";
+import { KoriCompanionBanner, KoriPenguinSvg } from "@/components/KoriMascot";
 import AiContextAndHistoryPanel, {
   AiContextPrefs,
   AiMentorMode,
@@ -46,8 +46,8 @@ function buildWelcomeMessage(isEn: boolean): Message {
     id: "initial-welcome",
     senderRole: "ASSISTANT",
     content: isEn
-      ? `Hello! I am your CareerPath AI Career Mentor.\n\nSelect a capability mode on the left (Career Guidance, Skill Gap, Learning Plan, CV & Portfolio Review, or STAR Interview Simulation) and control which CareerPath records I can inspect.\n\nWhat career question would you like to explore today?`
-      : `Halo! Saya CareerPath AI Career Mentor.\n\nPilih mode pendampingan di panel kiri (Bimbingan Karier, Analisis Skill Gap, Rekomendasi Belajar, Review CV & Portofolio, atau Simulasi Wawancara STAR) dan atur izin konteks data yang ingin dibaca.\n\nTopik karier apa yang ingin kita diskusikan sekarang?`,
+      ? `Hi! I am Kori, your CareerPath navigator.\n\nPick a guidance mode on the left (Career Guidance, Skill Gap, Learning Plan, CV & Portfolio Review, or STAR Interview Simulation) and choose which CareerPath records I can inspect.\n\nWhat career step should we tackle together today?`
+      : `Hai! Aku Kori, pemandu kariermu di CareerPath.\n\nPilih mode pendampingan di panel kiri (Bimbingan Karier, Analisis Skill Gap, Rencana Belajar, Review CV & Portofolio, atau Simulasi Wawancara STAR) dan atur izin konteks data yang boleh kubaca.\n\nLangkah karier apa yang ingin kita bahas bareng hari ini?`,
   };
 }
 
@@ -304,7 +304,7 @@ export default function AiMentorPage() {
         <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-4 text-xs font-semibold text-white/75 items-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0640E5]/28 px-3 py-0.5 text-[11px] font-bold text-[#DBEAFE] border border-[#93C5FD]/30">
             <Cpu className="h-3.5 w-3.5 text-[#93C5FD]" />
-            AI Career Mentor · Context Engine
+            Chat with Kori · Context Engine
           </span>
           <span className="text-white/25">|</span>
           <span>Mode: <strong className="text-white">{activeMode}</strong></span>
@@ -324,12 +324,12 @@ export default function AiMentorPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
         <div className="mb-6">
           <KoriCompanionBanner
-            badge="Kori · AI Career Mentor"
-            step={4}
+            badge="Kori · Personal Career Navigator"
+            step={loading ? 7 : 4}
             message={
               isEn
-                ? "Pick a consulting mode on the left and control which profile records AI can reference."
-                : "Pilih mode konsultasi di panel kiri dan atur konteks profil mana saja yang boleh dibaca AI."
+                ? "I am right here with you! Pick a topic on the left or ask me anything based on your real CareerPath progress."
+                : "Aku selalu siap menemani progresmu! Pilih topik di panel kiri atau tanya langsung berdasarkan data CareerPath-mu."
             }
           />
         </div>
@@ -434,15 +434,19 @@ export default function AiMentorPage() {
                     key={m.id}
                     className={`flex items-start gap-3 ${isUser ? "flex-row-reverse" : "flex-row"}`}
                   >
-                    <div
-                      className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 font-mono text-xs font-bold ${
-                        isUser
-                          ? "bg-[#EFF6FF] text-[#09111F]"
-                          : "border border-[#93C5FD]/35 bg-[#0640E5]/35 text-[#DBEAFE]"
-                      }`}
-                    >
-                      {isUser ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
-                    </div>
+                    {isUser ? (
+                      <div className="h-9 w-9 rounded-xl flex items-center justify-center shrink-0 font-mono text-xs font-bold bg-[#EFF6FF] text-[#09111F]">
+                        <User className="h-4 w-4" />
+                      </div>
+                    ) : (
+                      <div className="shrink-0">
+                        <KoriPenguinSvg
+                          size={38}
+                          step={m.id === "initial-welcome" ? 1 : 6}
+                          seedKey={m.id}
+                        />
+                      </div>
+                    )}
 
                     <div
                       className={`max-w-[85%] sm:max-w-[78%] rounded-2xl p-5 space-y-2 relative ${
@@ -452,8 +456,8 @@ export default function AiMentorPage() {
                       }`}
                     >
                       <div className="flex items-center justify-between gap-4 font-mono text-[10px] pb-1 border-b border-white/12">
-                        <span className={`font-black uppercase tracking-wider ${isUser ? "text-[#DBEAFE]" : "text-[#93C5FD]"}`}>
-                          {isUser ? (isEn ? "YOU" : "ANDA") : "CAREERPATH AI MENTOR"}
+                        <span className={`font-black uppercase tracking-wider ${isUser ? "text-[#DBEAFE]" : "text-[#FDE68A]"}`}>
+                          {isUser ? (isEn ? "YOU" : "KAMU") : "KORI · NAVIGATOR"}
                         </span>
                         <div className="flex items-center gap-2">
                           {m.metadata?.mode && (
@@ -488,18 +492,18 @@ export default function AiMentorPage() {
 
               {loading && (
                 <div className="flex items-start gap-3">
-                  <div className="h-9 w-9 rounded-xl border border-[#93C5FD]/35 bg-[#0640E5]/35 text-[#DBEAFE] flex items-center justify-center shrink-0">
-                    <Bot className="h-4 w-4 animate-spin" />
+                  <div className="shrink-0">
+                    <KoriPenguinSvg size={40} step={7} seedKey="KoriThinking" />
                   </div>
                   <div className="bg-white/8 rounded-2xl p-5 border border-white/14 space-y-1 max-w-sm">
-                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#93C5FD] font-bold uppercase">
+                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#FDE68A] font-bold uppercase">
                       <span className="h-2 w-2 rounded-full bg-[#5B83F6]" />
-                      {isEn ? "ANALYZING AUTHORIZED CONTEXT..." : "MEMPROSES KONTEKS TEROTORISASI..."}
+                      {isEn ? "KORI IS THINKING..." : "KORI SEDANG MENYIAPKAN SARAN..."}
                     </div>
                     <p className="text-xs text-white/70">
                       {isEn
-                        ? "Synthesizing profile, assessments, IDP, and PROVE credentials..."
-                        : "Menghubungkan profil, hasil asesmen, IDP, dan Skill Passport PROVE..."}
+                        ? "Reading your profile, assessments, IDP, and PROVE credentials..."
+                        : "Membaca profil, hasil asesmen, IDP, dan Skill Passport PROVE milikmu..."}
                     </p>
                   </div>
                 </div>
@@ -518,11 +522,11 @@ export default function AiMentorPage() {
               >
                 <input
                   type="text"
-                  aria-label={isEn ? "Ask AI Career Mentor" : "Tanyakan ke AI Career Mentor"}
+                  aria-label={isEn ? "Chat with Kori" : "Tanyakan ke Kori"}
                   placeholder={
                     isEn
-                      ? "Ask about career decisions, skill gaps, learning plan, CV, or STAR interview..."
-                      : "Tanyakan keputusan karier, skill gap, rencana belajar, CV, atau latihan wawancara STAR..."
+                      ? "Ask Kori anything — career choices, skill gaps, study plan, CV, or interviews..."
+                      : "Tanya Kori apa saja — arah karier, skill gap, belajar, CV, atau simulasi wawancara..."
                   }
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
