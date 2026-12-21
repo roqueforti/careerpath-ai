@@ -234,6 +234,22 @@ select:disabled {
   48% { transform: translateY(-1px) scale(1.03, 0.97) rotate(3deg); }
   72% { transform: translateY(-5px) scale(0.97, 1.04) rotate(-2deg); }
 }
+@keyframes koriBodySpin {
+  0%, 100% { transform: translate(0px, 0px) scaleX(1); }
+  22% { transform: translate(3px, -4px) scaleX(0.32); }
+  48% { transform: translate(0px, -5px) scaleX(1); }
+  74% { transform: translate(-3px, -4px) scaleX(0.32); }
+}
+@keyframes koriBodyThink {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  28% { transform: translateY(-1px) rotate(7deg); }
+  58% { transform: translateY(1px) rotate(9deg); }
+  80% { transform: translateY(-1px) rotate(5deg); }
+}
+@keyframes koriBodyStretch {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  35%, 65% { transform: translateY(-4px) scale(0.95, 1.06); }
+}
 @keyframes koriWingWaveLeft {
   0%, 100% { transform: rotate(-130deg); }
   20% { transform: rotate(-38deg); }
@@ -253,6 +269,18 @@ select:disabled {
   50% { transform: rotate(102deg); }
   75% { transform: rotate(44deg); }
 }
+@keyframes koriWingStretchLeft {
+  0%, 100% { transform: rotate(-130deg); }
+  35%, 65% { transform: rotate(-72deg); }
+}
+@keyframes koriWingStretchRight {
+  0%, 100% { transform: rotate(130deg); }
+  35%, 65% { transform: rotate(72deg); }
+}
+@keyframes koriWingThinkLeft {
+  0%, 100% { transform: rotate(-130deg); }
+  25%, 75% { transform: rotate(-58deg); }
+}
 @keyframes koriFootTap {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
   25% { transform: translateY(-3px) rotate(-8deg); }
@@ -265,18 +293,24 @@ select:disabled {
 
 .kori-idle-float { animation: koriIdleFloat 3.4s ease-in-out infinite; }
 .kori-blink { transform-origin: 41px 29px; animation: koriEyeBlink 4.2s ease-in-out infinite; }
-.kori-body-wave { transform-origin: 41px 76px; animation: koriBodyWave 2.2s ease-in-out; }
-.kori-body-waddle { transform-origin: 41px 76px; animation: koriBodyWaddle 2.4s ease-in-out; }
-.kori-body-hop { transform-origin: 41px 76px; animation: koriBodyHop 2.2s ease-in-out; }
-.kori-body-peek { transform-origin: 41px 76px; animation: koriBodyPeek 2.5s ease-in-out; }
-.kori-body-cheer { transform-origin: 41px 76px; animation: koriBodyCheer 2.1s ease-in-out; }
-.kori-lwing-wave { transform-origin: 20px 44px; transform: rotate(-130deg); animation: koriWingWaveLeft 2.2s ease-in-out; }
-.kori-lwing-flap { transform-origin: 20px 44px; transform: rotate(-130deg); animation: koriWingFlapLeft 2.2s ease-in-out; }
+.kori-body-wave { transform-origin: 41px 76px; animation: koriBodyWave var(--kori-dur, 2.2s) ease-in-out; }
+.kori-body-waddle { transform-origin: 41px 76px; animation: koriBodyWaddle var(--kori-dur, 2.4s) ease-in-out; }
+.kori-body-hop { transform-origin: 41px 76px; animation: koriBodyHop var(--kori-dur, 2.2s) ease-in-out; }
+.kori-body-peek { transform-origin: 41px 76px; animation: koriBodyPeek var(--kori-dur, 2.5s) ease-in-out; }
+.kori-body-cheer { transform-origin: 41px 76px; animation: koriBodyCheer var(--kori-dur, 2.1s) ease-in-out; }
+.kori-body-spin { transform-origin: 41px 76px; animation: koriBodySpin var(--kori-dur, 2.3s) ease-in-out; }
+.kori-body-think { transform-origin: 41px 76px; animation: koriBodyThink var(--kori-dur, 2.6s) ease-in-out; }
+.kori-body-stretch { transform-origin: 41px 76px; animation: koriBodyStretch var(--kori-dur, 2.5s) ease-in-out; }
+.kori-lwing-wave { transform-origin: 20px 44px; transform: rotate(-130deg); animation: koriWingWaveLeft var(--kori-dur, 2.2s) ease-in-out; }
+.kori-lwing-flap { transform-origin: 20px 44px; transform: rotate(-130deg); animation: koriWingFlapLeft var(--kori-dur, 2.2s) ease-in-out; }
+.kori-lwing-stretch { transform-origin: 20px 44px; transform: rotate(-130deg); animation: koriWingStretchLeft var(--kori-dur, 2.4s) ease-in-out; }
+.kori-lwing-think { transform-origin: 20px 44px; transform: rotate(-130deg); animation: koriWingThinkLeft var(--kori-dur, 2.5s) ease-in-out; }
 .kori-rwing-rest { transform-origin: 62px 44px; transform: rotate(130deg); }
-.kori-rwing-flap { transform-origin: 62px 44px; transform: rotate(130deg); animation: koriWingFlapRight 2.2s ease-in-out; }
-.kori-lfoot-tap { transform-origin: 29px 79px; animation: koriFootTap 2.2s ease-in-out; }
-.kori-rfoot-tap { transform-origin: 53px 79px; animation: koriFootTap 2.2s ease-in-out 0.3s; }
-.kori-spark { transform-box: fill-box; transform-origin: center; animation: koriSparkTwinkle 2.1s ease-in-out; }
+.kori-rwing-flap { transform-origin: 62px 44px; transform: rotate(130deg); animation: koriWingFlapRight var(--kori-dur, 2.2s) ease-in-out; }
+.kori-rwing-stretch { transform-origin: 62px 44px; transform: rotate(130deg); animation: koriWingStretchRight var(--kori-dur, 2.4s) ease-in-out; }
+.kori-lfoot-tap { transform-origin: 29px 79px; animation: koriFootTap var(--kori-dur, 2.2s) ease-in-out; }
+.kori-rfoot-tap { transform-origin: 53px 79px; animation: koriFootTap var(--kori-dur, 2.2s) ease-in-out 0.3s; }
+.kori-spark { transform-box: fill-box; transform-origin: center; animation: koriSparkTwinkle var(--kori-dur, 2.1s) ease-in-out; }
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -293,9 +327,15 @@ select:disabled {
   .kori-body-hop,
   .kori-body-peek,
   .kori-body-cheer,
+  .kori-body-spin,
+  .kori-body-think,
+  .kori-body-stretch,
   .kori-lwing-wave,
   .kori-lwing-flap,
+  .kori-lwing-stretch,
+  .kori-lwing-think,
   .kori-rwing-flap,
+  .kori-rwing-stretch,
   .kori-lfoot-tap,
   .kori-rfoot-tap,
   .kori-spark {

@@ -858,34 +858,49 @@ enum KoriMotion {
   happyHop,
   curiousPeek,
   cheerSalute,
+  spinTwirl,
+  thinkerBob,
+  wingStretch,
 }
 
-KoriMotion _initialMotionForStep(int step) {
-  switch (step) {
-    case 1:
-      return KoriMotion.waveGreeting;
-    case 2:
-      return KoriMotion.curiousPeek;
-    case 3:
-      return KoriMotion.waddleDance;
-    case 4:
-      return KoriMotion.happyHop;
-    default:
-      return KoriMotion.cheerSalute;
+int _hashSeed(String? key) {
+  if (key == null || key.isEmpty) return 0;
+  var acc = 0;
+  for (final code in key.codeUnits) {
+    acc = (acc * 31 + code) & 0x7fffffff;
   }
+  return acc;
 }
 
-/// Shared animated Kori Penguin mascot with varied interactive & ambient choreography.
+KoriMotion _initialMotionForInstance(int step, String? seedKey, int instanceId) {
+  final base = switch (step) {
+    1 => 0,
+    2 => 3,
+    3 => 1,
+    4 => 2,
+    5 => 7,
+    6 => 4,
+    7 => 6,
+    8 => 5,
+    _ => 0,
+  };
+  final idx = (base + _hashSeed(seedKey) + instanceId * 3) % KoriMotion.values.length;
+  return KoriMotion.values[idx];
+}
+
+/// Shared animated Kori Penguin mascot with per-instance varied choreography.
 class KoriPenguinMascot extends StatefulWidget {
   const KoriPenguinMascot({
     super.key,
     this.moodStep = 3,
     this.size = 76,
+    this.seedKey,
     this.onTap,
   });
 
   final int moodStep;
   final double size;
+  final String? seedKey;
   final VoidCallback? onTap;
 
   @override
@@ -894,6 +909,9 @@ class KoriPenguinMascot extends StatefulWidget {
 
 class _KoriPenguinMascotState extends State<KoriPenguinMascot>
     with SingleTickerProviderStateMixin {
+  static int _nextInstanceSeed = 0;
+
+  late final int _instanceId;
   late final AnimationController _choreoCtrl;
   late KoriMotion _motion;
   Timer? _ambientTimer;
@@ -901,10 +919,13 @@ class _KoriPenguinMascotState extends State<KoriPenguinMascot>
   @override
   void initState() {
     super.initState();
-    _motion = _initialMotionForStep(widget.moodStep);
+    _instanceId = _nextInstanceSeed++;
+    _motion = _initialMotionForInstance(widget.moodStep, widget.seedKey, _instanceId);
+    // Stagger animation duration & cycle cadence per mounted Kori so siblings never sync.
+    final durationMs = 2250 + (_instanceId % 4) * 320;
     _choreoCtrl = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2600),
+      duration: Duration(milliseconds: durationMs),
     );
     _choreoCtrl.addStatusListener((status) {
       if (status == AnimationStatus.completed && mounted) {
@@ -916,7 +937,8 @@ class _KoriPenguinMascotState extends State<KoriPenguinMascot>
 
   void _scheduleAmbientCycle() {
     _ambientTimer?.cancel();
-    _ambientTimer = Timer(const Duration(milliseconds: 3800), () {
+    final pauseMs = 2900 + (_instanceId % 5) * 650;
+    _ambientTimer = Timer(Duration(milliseconds: pauseMs), () {
       if (!mounted) return;
       _playNextMotion(cycle: true);
     });
@@ -926,7 +948,8 @@ class _KoriPenguinMascotState extends State<KoriPenguinMascot>
     _ambientTimer?.cancel();
     setState(() {
       if (cycle) {
-        final nextIdx = (_motion.index + 1) % KoriMotion.values.length;
+        final stride = _instanceId.isEven ? 3 : 5; // coprime with 8
+        final nextIdx = (_motion.index + stride) % KoriMotion.values.length;
         _motion = KoriMotion.values[nextIdx];
       }
     });
@@ -936,9 +959,9 @@ class _KoriPenguinMascotState extends State<KoriPenguinMascot>
   @override
   void didUpdateWidget(covariant KoriPenguinMascot oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.moodStep != widget.moodStep) {
+    if (oldWidget.moodStep != widget.moodStep || oldWidget.seedKey != widget.seedKey) {
       _ambientTimer?.cancel();
-      _motion = _initialMotionForStep(widget.moodStep);
+      _motion = _initialMotionForInstance(widget.moodStep, widget.seedKey, _instanceId);
       _choreoCtrl.forward(from: 0);
     }
   }
@@ -968,6 +991,7 @@ class _KoriPenguinMascotState extends State<KoriPenguinMascot>
                 step: widget.moodStep,
                 motion: _motion,
                 progress: _choreoCtrl.value,
+                mirrorDir: _instanceId.isOdd ? -1.0 : 1.0,
               ),
             ),
           );
@@ -1018,11 +1042,13 @@ class _KoriPenguinPainter extends CustomPainter {
     required this.step,
     required this.motion,
     required this.progress,
+    this.mirrorDir = 1.0,
   });
 
   final int step;
   final KoriMotion motion;
   final double progress;
+  final double mirrorDir;
 
   _KoriPose _computePose() {
     final t = progress.clamp(0.0, 1.0);
@@ -1037,17 +1063,22 @@ class _KoriPenguinPainter extends CustomPainter {
     switch (motion) {
       case KoriMotion.waveGreeting:
         final wave = math.sin(t * math.pi * 6);
-        final sway = math.sin(t * math.pi * 3);
+        final sway = math.sin(t * math.pi * 3) * mirrorDir;
+        final waveRightInstead = mirrorDir < 0;
         return _KoriPose(
           offsetX: sway * 1.4 * env,
           offsetY: -math.sin(t * math.pi * 4).abs() * 3.0 * env,
           bodyTilt: sway * 0.075 * env,
           scaleX: 1.0 - 0.02 * env,
           scaleY: 1.0 + 0.025 * env,
-          leftWingAngle: -2.30 + env * (1.42 + wave * 0.45),
-          rightWingAngle: 2.30 - env * (0.18 + sway * 0.14),
-          leftFootLift: 0.0,
-          rightFootLift: math.max(0.0, math.sin(t * math.pi * 4)) * 2.4 * env,
+          leftWingAngle: waveRightInstead
+              ? -2.30 + env * (0.18 + sway * 0.14)
+              : -2.30 + env * (1.42 + wave * 0.45),
+          rightWingAngle: waveRightInstead
+              ? 2.30 - env * (1.42 + wave * 0.45)
+              : 2.30 - env * (0.18 + sway * 0.14),
+          leftFootLift: waveRightInstead ? math.max(0.0, math.sin(t * math.pi * 4)) * 2.4 * env : 0.0,
+          rightFootLift: waveRightInstead ? 0.0 : math.max(0.0, math.sin(t * math.pi * 4)) * 2.4 * env,
           footTilt: sway * 0.06 * env,
           tuftLag: -sway * 0.10 * env,
           blinkAmount: pulseBlink(0.55),
@@ -1057,7 +1088,7 @@ class _KoriPenguinPainter extends CustomPainter {
         );
 
       case KoriMotion.waddleDance:
-        final rock = math.sin(t * math.pi * 6);
+        final rock = math.sin(t * math.pi * 6) * mirrorDir;
         return _KoriPose(
           offsetX: rock * 3.2 * env,
           offsetY: -rock.abs() * 2.8 * env,
@@ -1085,7 +1116,7 @@ class _KoriPenguinPainter extends CustomPainter {
         return _KoriPose(
           offsetX: 0.0,
           offsetY: crouch * 2.0 - lift,
-          bodyTilt: math.sin(t * math.pi * 4) * 0.05 * env,
+          bodyTilt: math.sin(t * math.pi * 4) * 0.05 * mirrorDir * env,
           scaleX: 1.0 + crouch * 0.07 - airborne * 0.05 * env,
           scaleY: 1.0 - crouch * 0.08 + airborne * 0.06 * env,
           leftWingAngle: -2.28 + env * (0.35 + airborne * 1.45),
@@ -1101,7 +1132,7 @@ class _KoriPenguinPainter extends CustomPainter {
         );
 
       case KoriMotion.curiousPeek:
-        final peekCurve = math.sin(t * math.pi * 2);
+        final peekCurve = math.sin(t * math.pi * 2) * mirrorDir;
         final tilt = peekCurve * 0.17 * env;
         final doubleBlink = math.max(pulseBlink(0.32), pulseBlink(0.68));
         return _KoriPose(
@@ -1125,9 +1156,9 @@ class _KoriPenguinPainter extends CustomPainter {
       case KoriMotion.cheerSalute:
         final cheerPulse = math.sin(t * math.pi * 5).abs();
         return _KoriPose(
-          offsetX: math.sin(t * math.pi * 5) * 1.5 * env,
+          offsetX: math.sin(t * math.pi * 5) * 1.5 * mirrorDir * env,
           offsetY: -cheerPulse * 4.2 * env,
-          bodyTilt: math.sin(t * math.pi * 5) * 0.07 * env,
+          bodyTilt: math.sin(t * math.pi * 5) * 0.07 * mirrorDir * env,
           scaleX: 1.0 - cheerPulse * 0.03 * env,
           scaleY: 1.0 + cheerPulse * 0.04 * env,
           leftWingAngle: -2.25 + env * (1.35 + cheerPulse * 0.35),
@@ -1135,11 +1166,77 @@ class _KoriPenguinPainter extends CustomPainter {
           leftFootLift: cheerPulse * 2.2 * env,
           rightFootLift: cheerPulse * 2.2 * env,
           footTilt: math.sin(t * math.pi * 10) * 0.14 * env,
-          tuftLag: -math.sin(t * math.pi * 5) * 0.12 * env,
+          tuftLag: -math.sin(t * math.pi * 5) * 0.12 * mirrorDir * env,
           blinkAmount: 0.0,
           happyEyes: env > 0.20 || step == 6,
           sparkOpacity: env,
           chirpOpen: env * 0.85,
+        );
+
+      case KoriMotion.spinTwirl:
+        // Ice-skate slide & simulated 3D spin twirl with wings spread out.
+        final spinAngle = t * math.pi * 2;
+        final squeezeX = (0.35 + 0.65 * math.cos(spinAngle).abs()).clamp(0.35, 1.0);
+        final slideX = math.sin(t * math.pi * 2) * 4.2 * mirrorDir * env;
+        return _KoriPose(
+          offsetX: slideX,
+          offsetY: -env * 4.5,
+          bodyTilt: math.sin(t * math.pi * 2) * 0.10 * mirrorDir * env,
+          scaleX: squeezeX,
+          scaleY: 1.0 + (1.0 - squeezeX) * 0.08,
+          leftWingAngle: -2.25 + env * 0.88,
+          rightWingAngle: 2.25 - env * 0.88,
+          leftFootLift: env * 2.8,
+          rightFootLift: env * 1.4,
+          footTilt: -0.15 * mirrorDir * env,
+          tuftLag: -math.sin(t * math.pi * 4) * 0.22 * env,
+          blinkAmount: 0.0,
+          happyEyes: env > 0.15,
+          sparkOpacity: env * 0.9,
+          chirpOpen: env * 0.45,
+        );
+
+      case KoriMotion.thinkerBob:
+        // Thoughtful nod holding one wing near chin, then bright idea glint.
+        final nod = math.sin(t * math.pi * 3) * 0.8;
+        final raiseLeft = mirrorDir >= 0;
+        return _KoriPose(
+          offsetX: 1.6 * mirrorDir * env,
+          offsetY: nod * 1.8 * env,
+          bodyTilt: 0.11 * mirrorDir * env,
+          scaleX: 1.0,
+          scaleY: 1.0 + 0.02 * env,
+          leftWingAngle: raiseLeft ? -2.28 + env * 1.22 : -2.28,
+          rightWingAngle: raiseLeft ? 2.28 : 2.28 - env * 1.22,
+          leftFootLift: 0.0,
+          rightFootLift: 0.0,
+          footTilt: 0.05 * mirrorDir * env,
+          tuftLag: -0.14 * mirrorDir * env,
+          blinkAmount: pulseBlink(0.42),
+          happyEyes: t > 0.72 && t < 0.90,
+          sparkOpacity: t > 0.58 ? ((t - 0.58) / 0.22).clamp(0.0, 1.0) * env : 0.0,
+          chirpOpen: 0.0,
+        );
+
+      case KoriMotion.wingStretch:
+        // Wide wing stretch + gentle tiptoe lift & calm sway.
+        final stretch = math.sin(t * math.pi).clamp(0.0, 1.0);
+        return _KoriPose(
+          offsetX: math.sin(t * math.pi * 2) * 1.5 * mirrorDir * stretch,
+          offsetY: -stretch * 3.8,
+          bodyTilt: math.sin(t * math.pi * 2) * 0.06 * mirrorDir * stretch,
+          scaleX: 1.0 - stretch * 0.04,
+          scaleY: 1.0 + stretch * 0.06,
+          leftWingAngle: -2.30 + stretch * 0.92,
+          rightWingAngle: 2.30 - stretch * 0.92,
+          leftFootLift: stretch * 1.8,
+          rightFootLift: stretch * 1.8,
+          footTilt: -stretch * 0.12,
+          tuftLag: -math.sin(t * math.pi * 2) * 0.10 * stretch,
+          blinkAmount: pulseBlink(0.25),
+          happyEyes: stretch > 0.55,
+          sparkOpacity: stretch * 0.45,
+          chirpOpen: stretch * 0.3,
         );
     }
   }
@@ -1322,7 +1419,8 @@ class _KoriPenguinPainter extends CustomPainter {
   bool shouldRepaint(covariant _KoriPenguinPainter oldDelegate) =>
       oldDelegate.step != step ||
       oldDelegate.motion != motion ||
-      oldDelegate.progress != progress;
+      oldDelegate.progress != progress ||
+      oldDelegate.mirrorDir != mirrorDir;
 }
 
 /// Atmospheric full-area loading stage featuring Kori Penguin instead of plain blank spinners.
@@ -1370,7 +1468,7 @@ class KoriLoadingView extends StatelessWidget {
                       color: AppColors.royalCobalt.withValues(alpha: 0.16),
                     ),
                   ),
-                  KoriPenguinMascot(moodStep: moodStep, size: 88),
+                  KoriPenguinMascot(moodStep: 8, size: 88, seedKey: message),
                 ],
               ),
               const SizedBox(height: 16),
@@ -1438,7 +1536,11 @@ class KoriCompanionStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final row = Row(
       children: [
-        KoriPenguinMascot(moodStep: moodStep, size: seamless ? 54 : 50),
+        KoriPenguinMascot(
+          moodStep: moodStep,
+          size: seamless ? 54 : 50,
+          seedKey: badge,
+        ),
         const SizedBox(width: 10),
         Expanded(
           child: Column(

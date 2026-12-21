@@ -2,72 +2,117 @@
 
 import React, { useEffect, useState } from "react";
 
-type KoriMotionMode = "wave" | "waddle" | "hop" | "peek" | "cheer";
+type KoriMotionMode = "wave" | "waddle" | "hop" | "peek" | "cheer" | "spin" | "think" | "stretch";
 
-const MOTION_CYCLE: KoriMotionMode[] = ["wave", "peek", "waddle", "hop", "cheer"];
+const MOTION_CYCLE: KoriMotionMode[] = [
+  "wave",
+  "peek",
+  "waddle",
+  "hop",
+  "stretch",
+  "cheer",
+  "think",
+  "spin",
+];
 
-function initialMotionForStep(step: number): KoriMotionMode {
-  if (step === 1) return "wave";
-  if (step === 2) return "peek";
-  if (step === 3) return "waddle";
-  if (step === 4) return "hop";
-  return "cheer";
+let nextClientInstanceId = 0;
+
+function hashSeedKey(seedKey?: string): number {
+  if (!seedKey) return 0;
+  let acc = 0;
+  for (let i = 0; i < seedKey.length; i++) {
+    acc = (acc * 31 + seedKey.charCodeAt(i)) | 0;
+  }
+  return Math.abs(acc);
+}
+
+function initialMotionForContext(step: number, seedKey?: string, instanceOffset = 0): KoriMotionMode {
+  const base = step === 1 ? 0 : step === 2 ? 1 : step === 3 ? 2 : step === 4 ? 3 : step === 5 ? 4 : step === 7 ? 6 : step === 8 ? 7 : 5;
+  const idx = (base + hashSeedKey(seedKey) + instanceOffset * 3) % MOTION_CYCLE.length;
+  return MOTION_CYCLE[idx];
 }
 
 export function KoriPenguinSvg({
   step = 3,
   size = 82,
   waveKey = 0,
+  seedKey,
   onClick,
 }: {
   step?: number;
   size?: number;
   waveKey?: string | number;
+  seedKey?: string;
   onClick?: () => void;
 }) {
-  const [motionMode, setMotionMode] = useState<KoriMotionMode>(() => initialMotionForStep(step));
+  const [instanceIdx, setInstanceIdx] = useState<number>(0);
+  const [motionMode, setMotionMode] = useState<KoriMotionMode>(() =>
+    initialMotionForContext(step, seedKey, 0)
+  );
   const [playTick, setPlayTick] = useState(0);
   const height = Math.round(size * 1.1);
 
   useEffect(() => {
-    setMotionMode(initialMotionForStep(step));
+    const id = nextClientInstanceId++;
+    setInstanceIdx(id);
+    setMotionMode(initialMotionForContext(step, seedKey, id));
     setPlayTick((c) => c + 1);
-  }, [step, waveKey]);
+  }, [step, waveKey, seedKey]);
 
-  // Keep Kori naturally expressive with varied ambient gestures over time.
+  // Keep each mounted Kori on its own staggered cadence so siblings never synchronize.
   useEffect(() => {
+    const stride = instanceIdx % 2 === 0 ? 3 : 5;
+    const intervalMs = 4100 + (instanceIdx % 5) * 750;
     const timer = window.setInterval(() => {
       setMotionMode((prev) => {
-        const nextIdx = (MOTION_CYCLE.indexOf(prev) + 1) % MOTION_CYCLE.length;
+        const nextIdx = (MOTION_CYCLE.indexOf(prev) + stride) % MOTION_CYCLE.length;
         return MOTION_CYCLE[nextIdx];
       });
       setPlayTick((c) => c + 1);
-    }, 5200);
+    }, intervalMs);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [instanceIdx]);
 
   const bodyClass = `kori-body-${motionMode}`;
   const leftWingClass =
-    motionMode === "wave" || motionMode === "peek" ? "kori-lwing-wave" : "kori-lwing-flap";
+    motionMode === "wave" || motionMode === "peek"
+      ? "kori-lwing-wave"
+      : motionMode === "think"
+      ? "kori-lwing-think"
+      : motionMode === "stretch" || motionMode === "spin"
+      ? "kori-lwing-stretch"
+      : "kori-lwing-flap";
   const rightWingClass =
     motionMode === "waddle" || motionMode === "hop" || motionMode === "cheer"
       ? "kori-rwing-flap"
+      : motionMode === "stretch" || motionMode === "spin"
+      ? "kori-rwing-stretch"
       : "kori-rwing-rest";
-  const showHappyEyes = step === 6 || motionMode === "cheer" || motionMode === "hop";
-  const showSpark = motionMode === "hop" || motionMode === "cheer";
+  const showHappyEyes = step === 6 || motionMode === "cheer" || motionMode === "hop" || motionMode === "spin";
+  const showSpark = motionMode === "hop" || motionMode === "cheer" || motionMode === "think" || motionMode === "spin";
+  const mirrorFlip = instanceIdx % 2 === 1 ? -1 : 1;
+  const durSeconds = (2.05 + (instanceIdx % 4) * 0.28).toFixed(2);
+  const idleDelay = `-${((instanceIdx * 0.85) % 3.2).toFixed(2)}s`;
 
   return (
     <button
       type="button"
       onClick={() => {
         setMotionMode((prev) => {
-          const nextIdx = (MOTION_CYCLE.indexOf(prev) + 1) % MOTION_CYCLE.length;
+          const stride = instanceIdx % 2 === 0 ? 3 : 5;
+          const nextIdx = (MOTION_CYCLE.indexOf(prev) + stride) % MOTION_CYCLE.length;
           return MOTION_CYCLE[nextIdx];
         });
         setPlayTick((c) => c + 1);
         onClick?.();
       }}
       aria-label="Kori Penguin Mascot"
+      style={
+        {
+          animationDelay: idleDelay,
+          "--kori-dur": `${durSeconds}s`,
+        } as React.CSSProperties
+      }
       className="shrink-0 cursor-pointer focus:outline-none inline-flex items-center justify-center kori-idle-float"
     >
       <svg
@@ -77,6 +122,7 @@ export function KoriPenguinSvg({
         viewBox="0 0 82 90"
         fill="none"
         aria-hidden="true"
+        style={mirrorFlip < 0 ? { transform: "scaleX(-1)" } : undefined}
       >
         {showSpark && (
           <>
@@ -204,7 +250,7 @@ export function KoriLoadingView({
 
       <div className="relative z-10 w-full max-w-xs px-4 py-4 text-center space-y-4">
         <div className="relative mx-auto flex h-28 w-28 items-center justify-center rounded-full border border-[#93C5FD]/25 bg-[#0640E5]/15">
-          <KoriPenguinSvg step={6} size={82} />
+          <KoriPenguinSvg step={8} size={82} seedKey={title} />
         </div>
         <div className="space-y-1.5">
           <p className="text-sm font-bold text-white">{title}</p>
@@ -239,7 +285,7 @@ export function KoriCompanionBanner({
           : "flex items-center gap-3.5 rounded-2xl border border-[#93C5FD]/24 bg-[#0D182C]/88 px-4 py-3 text-white"
       }
     >
-      <KoriPenguinSvg step={step} size={seamless ? 56 : 52} />
+      <KoriPenguinSvg step={step} size={seamless ? 56 : 52} seedKey={badge} />
       <div className="min-w-0 flex-1 space-y-0.5">
         <div className="text-[11px] font-bold text-[#FDE68A] drop-shadow-[0_1px_4px_rgba(9,17,31,0.8)]">{badge}</div>
         {title && <div className="text-xs font-semibold text-white">{title}</div>}
