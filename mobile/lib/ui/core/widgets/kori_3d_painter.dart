@@ -272,12 +272,14 @@ class Kori3DPainter extends CustomPainter {
 
     final items = <_RenderItem>[];
 
-    // Helper for 3D volumetric shaded ellipsoid
-    void addShadedEllipsoid({
+    // Helper for 3D volumetric shaded ellipsoid / upright capsule (no width inflation!)
+    void addShadedVolume({
       required _Vec3 center,
       required _Vec3 normalAxis,
       required double rx,
       required double ry,
+      double? rz,
+      bool capsule = false,
       required Color baseColor,
       required Color highlightColor,
       required Color shadowColor,
@@ -290,9 +292,11 @@ class Kori3DPainter extends CustomPainter {
       final scr = project(wc);
       final pScale = radiusScale(wc);
 
-      // Apparent horizontal foreshortening from 3D viewing normal
-      final facing = wn.z.abs();
-      final visRx = rx * pScale * (0.55 + 0.45 * facing + 0.45 * (1 - wn.x.abs()));
+      // Apparent horizontal foreshortening: at facing = 1.0, exact rx; sideways, smooth rz!
+      final facing = wn.z.abs().clamp(0.0, 1.0);
+      final sideRadius = rz ?? (rx * 0.72);
+      final effectiveRx = sideRadius + (rx - sideRadius) * facing;
+      final visRx = effectiveRx * pScale;
       final visRy = ry * pScale;
 
       final rect = Rect.fromCenter(center: scr, width: visRx * 2, height: visRy * 2);
@@ -313,26 +317,42 @@ class Kori3DPainter extends CustomPainter {
               colors: [highlightColor, baseColor, shadowColor],
               stops: [0.0, 0.45 + specularBoost * 0.2, 1.0],
             ).createShader(rect);
-          c.drawOval(rect, paint);
-          if (rimColor != null) {
-            c.drawOval(
-              rect,
-              Paint()
-                ..color = rimColor
-                ..style = PaintingStyle.stroke
-                ..strokeWidth = (pScale * 0.032).clamp(0.8, 1.8),
-            );
+          if (capsule) {
+            final rrect = RRect.fromRectAndRadius(rect, Radius.circular(visRx));
+            c.drawRRect(rrect, paint);
+            if (rimColor != null) {
+              c.drawRRect(
+                rrect,
+                Paint()
+                  ..color = rimColor
+                  ..style = PaintingStyle.stroke
+                  ..strokeWidth = (pScale * 0.032).clamp(0.8, 1.8),
+              );
+            }
+          } else {
+            c.drawOval(rect, paint);
+            if (rimColor != null) {
+              c.drawOval(
+                rect,
+                Paint()
+                  ..color = rimColor
+                  ..style = PaintingStyle.stroke
+                  ..strokeWidth = (pScale * 0.032).clamp(0.8, 1.8),
+              );
+            }
           }
         },
       ));
     }
 
-    // 1. Main Plump 3D Torso & Head
-    addShadedEllipsoid(
+    // 1. Sleek Upright 3D Capsule Torso & Head (matches slim 48:66 penguin silhouette)
+    addShadedVolume(
       center: const _Vec3(0, 0.02, 0),
       normalAxis: const _Vec3(0, 0, 1),
-      rx: 0.63,
-      ry: 0.78,
+      rx: 0.50,
+      ry: 0.74,
+      rz: 0.42,
+      capsule: true,
       baseColor: const Color(0xFF0C1E46),
       highlightColor: const Color(0xFF214594),
       shadowColor: const Color(0xFF060E24),
@@ -340,11 +360,12 @@ class Kori3DPainter extends CustomPainter {
     );
 
     // 2. Belly Patch Dome
-    addShadedEllipsoid(
-      center: const _Vec3(0, -0.14, 0.44),
-      normalAxis: const _Vec3(0, -0.1, 1),
-      rx: 0.45,
-      ry: 0.50,
+    addShadedVolume(
+      center: const _Vec3(0, -0.15, 0.36),
+      normalAxis: const _Vec3(0, -0.08, 1),
+      rx: 0.37,
+      ry: 0.44,
+      rz: 0.18,
       baseColor: const Color(0xFFEFF6FF),
       highlightColor: const Color(0xFFFFFFFF),
       shadowColor: const Color(0xFFBFDBFE),
@@ -354,11 +375,12 @@ class Kori3DPainter extends CustomPainter {
 
     // 3. Twin Face Masks
     for (final side in [-1.0, 1.0]) {
-      addShadedEllipsoid(
-        center: _Vec3(side * 0.17, 0.30, 0.45),
-        normalAxis: _Vec3(side * 0.2, 0.1, 1),
-        rx: 0.24,
-        ry: 0.25,
+      addShadedVolume(
+        center: _Vec3(side * 0.155, 0.30, 0.37),
+        normalAxis: _Vec3(side * 0.18, 0.08, 1),
+        rx: 0.21,
+        ry: 0.22,
+        rz: 0.12,
         baseColor: const Color(0xFFEFF6FF),
         highlightColor: const Color(0xFFFFFFFF),
         shadowColor: const Color(0xFFDBEAFE),
@@ -367,11 +389,12 @@ class Kori3DPainter extends CustomPainter {
       );
 
       // Cheeks
-      addShadedEllipsoid(
-        center: _Vec3(side * 0.31, 0.18, 0.48),
-        normalAxis: _Vec3(side * 0.35, 0.0, 0.94),
-        rx: 0.095,
-        ry: 0.055,
+      addShadedVolume(
+        center: _Vec3(side * 0.28, 0.18, 0.39),
+        normalAxis: _Vec3(side * 0.32, 0.0, 0.94),
+        rx: 0.075,
+        ry: 0.045,
+        rz: 0.04,
         baseColor: const Color(0xFFFCA5A5).withValues(alpha: 0.55),
         highlightColor: const Color(0xFFFECACA).withValues(alpha: 0.72),
         shadowColor: const Color(0xFFF87171).withValues(alpha: 0.35),
@@ -381,7 +404,7 @@ class Kori3DPainter extends CustomPainter {
 
     // 4. Glossy 3D Eyes or Happy Crescent Eyes
     for (final side in [-1.0, 1.0]) {
-      final we = transformPoint(_Vec3(side * 0.175, 0.32, 0.57));
+      final we = transformPoint(_Vec3(side * 0.16, 0.32, 0.47));
       final pScale = radiusScale(we);
       final eyeCenter = project(we);
       final eyeNorm = transformDir(_Vec3(side * 0.18, 0.05, 1.0));
@@ -395,12 +418,12 @@ class Kori3DPainter extends CustomPainter {
                 ..color = const Color(0xFF060B16)
                 ..style = PaintingStyle.stroke
                 ..strokeCap = StrokeCap.round
-                ..strokeWidth = (pScale * 0.055).clamp(1.5, 3.0);
+                ..strokeWidth = (pScale * 0.052).clamp(1.5, 2.8);
               c.drawArc(
                 Rect.fromCenter(
                   center: eyeCenter,
-                  width: 0.16 * pScale * foreshorten,
-                  height: 0.11 * pScale,
+                  width: 0.145 * pScale * foreshorten,
+                  height: 0.10 * pScale,
                 ),
                 math.pi,
                 math.pi,
@@ -412,23 +435,23 @@ class Kori3DPainter extends CustomPainter {
                 ..color = const Color(0xFF060B16)
                 ..style = PaintingStyle.stroke
                 ..strokeCap = StrokeCap.round
-                ..strokeWidth = (pScale * 0.05).clamp(1.4, 2.8);
+                ..strokeWidth = (pScale * 0.048).clamp(1.4, 2.6);
               c.drawLine(
-                Offset(eyeCenter.dx - 0.075 * pScale * foreshorten, eyeCenter.dy),
-                Offset(eyeCenter.dx + 0.075 * pScale * foreshorten, eyeCenter.dy),
+                Offset(eyeCenter.dx - 0.068 * pScale * foreshorten, eyeCenter.dy),
+                Offset(eyeCenter.dx + 0.068 * pScale * foreshorten, eyeCenter.dy),
                 p,
               );
             } else {
               final openY = (1.0 - blinkAmount * 0.85).clamp(0.25, 1.0);
               final er = Rect.fromCenter(
                 center: eyeCenter,
-                width: 0.16 * pScale * foreshorten,
-                height: 0.16 * pScale * openY,
+                width: 0.145 * pScale * foreshorten,
+                height: 0.145 * pScale * openY,
               );
               c.drawOval(er, Paint()..color = const Color(0xFF060B16));
               c.drawCircle(
-                Offset(eyeCenter.dx - 0.025 * pScale * foreshorten, eyeCenter.dy - 0.03 * pScale * openY),
-                (0.027 * pScale).clamp(1.0, 2.6),
+                Offset(eyeCenter.dx - 0.022 * pScale * foreshorten, eyeCenter.dy - 0.026 * pScale * openY),
+                (0.025 * pScale).clamp(1.0, 2.4),
                 Paint()..color = const Color(0xFFEFF6FF),
               );
             }
@@ -459,38 +482,38 @@ class Kori3DPainter extends CustomPainter {
       ));
     }
 
-    final beakTip = _Vec3(0, 0.21 - chirp * 0.02, 0.84);
-    final beakTop = const _Vec3(0, 0.28, 0.56);
-    final beakLeft = const _Vec3(-0.125, 0.21, 0.55);
-    final beakRight = const _Vec3(0.125, 0.21, 0.55);
-    final beakBot = _Vec3(0, 0.14 - chirp * 0.04, 0.56);
+    final beakTip = _Vec3(0, 0.20 - chirp * 0.02, 0.72);
+    final beakTop = const _Vec3(0, 0.26, 0.45);
+    final beakLeft = const _Vec3(-0.105, 0.20, 0.44);
+    final beakRight = const _Vec3(0.105, 0.20, 0.44);
+    final beakBot = _Vec3(0, 0.14 - chirp * 0.04, 0.45);
     add3DTriangle(beakTop, beakLeft, beakTip, const Color(0xFFFBBF24));
     add3DTriangle(beakRight, beakTop, beakTip, const Color(0xFFF59E0B));
     add3DTriangle(beakLeft, beakBot, beakTip, const Color(0xFFD97706));
     add3DTriangle(beakBot, beakRight, beakTip, const Color(0xFFB45309));
 
     // 6. Back 3D Tail Wedge (visible when Kori rotates 90..270 degrees!)
-    final tailTip = const _Vec3(0, -0.58, -0.82);
-    final tailTop = const _Vec3(0, -0.44, -0.50);
-    final tailL = const _Vec3(-0.16, -0.60, -0.48);
-    final tailR = const _Vec3(0.16, -0.60, -0.48);
+    final tailTip = const _Vec3(0, -0.54, -0.72);
+    final tailTop = const _Vec3(0, -0.40, -0.40);
+    final tailL = const _Vec3(-0.14, -0.56, -0.38);
+    final tailR = const _Vec3(0.14, -0.56, -0.38);
     add3DTriangle(tailTop, tailTip, tailL, const Color(0xFF1D4ED8), bias: 0.0);
     add3DTriangle(tailTop, tailR, tailTip, const Color(0xFF1E40AF), bias: 0.0);
     add3DTriangle(tailL, tailTip, tailR, const Color(0xFF0C1E46), bias: 0.0);
 
     // 7. Head Feather Tuft Crest
-    final tuftBaseL = const _Vec3(-0.04, 0.77, 0.0);
-    final tuftBaseR = const _Vec3(0.05, 0.76, 0.03);
-    final tuftTip = _Vec3(0.11 + tuftLag * 0.35, 0.99, -0.04);
+    final tuftBaseL = const _Vec3(-0.04, 0.73, 0.0);
+    final tuftBaseR = const _Vec3(0.05, 0.72, 0.03);
+    final tuftTip = _Vec3(0.10 + tuftLag * 0.35, 0.94, -0.04);
     add3DTriangle(tuftBaseL, tuftBaseR, tuftTip, const Color(0xFF2563EB), bias: 0.02);
 
     // 8. 3D Navigator Diamond Chest Pin
-    final pinCenter = const _Vec3(0, -0.13, 0.59);
-    final pTop = pinCenter + const _Vec3(0, 0.13, 0);
-    final pBot = pinCenter + const _Vec3(0, -0.13, 0);
-    final pL = pinCenter + const _Vec3(-0.10, 0, 0);
-    final pR = pinCenter + const _Vec3(0.10, 0, 0);
-    final pApex = pinCenter + const _Vec3(0, 0, 0.06);
+    final pinCenter = const _Vec3(0, -0.14, 0.48);
+    final pTop = pinCenter + const _Vec3(0, 0.12, 0);
+    final pBot = pinCenter + const _Vec3(0, -0.12, 0);
+    final pL = pinCenter + const _Vec3(-0.09, 0, 0);
+    final pR = pinCenter + const _Vec3(0.09, 0, 0);
+    final pApex = pinCenter + const _Vec3(0, 0, 0.055);
     add3DTriangle(pTop, pL, pApex, const Color(0xFF3B82F6), bias: 0.08);
     add3DTriangle(pR, pTop, pApex, const Color(0xFF2563EB), bias: 0.08);
     add3DTriangle(pL, pBot, pApex, const Color(0xFF1D4ED8), bias: 0.08);
@@ -503,16 +526,16 @@ class Kori3DPainter extends CustomPainter {
         final sc = radiusScale(pinCorePos);
         c.drawCircle(
           project(pinCorePos),
-          (0.036 * sc).clamp(1.2, 4.0),
+          (0.034 * sc).clamp(1.2, 3.8),
           Paint()..color = const Color(0xFFFDE68A),
         );
       },
     ));
 
-    // 9. Articulated 3D Left & Right Wings
+    // 9. Articulated 3D Left & Right Wings (hug slim capsule torso)
     void addWing(double side, double angleZ, double angleX) {
-      final shoulder = _Vec3(side * 0.56, 0.08, 0.02);
-      final localTip = const _Vec3(0, -0.22, 0).rotateX(angleX).rotateZ(angleZ);
+      final shoulder = _Vec3(side * 0.47, 0.06, 0.02);
+      final localTip = const _Vec3(0, -0.21, 0).rotateX(angleX).rotateZ(angleZ);
       final wingCenter = shoulder + localTip;
       final wingAxis = const _Vec3(0, -1, 0).rotateX(angleX).rotateZ(angleZ);
       final wc = transformPoint(wingCenter);
@@ -530,8 +553,8 @@ class Kori3DPainter extends CustomPainter {
           c.rotate(screenAngle);
           final wr = Rect.fromCenter(
             center: Offset.zero,
-            width: 0.22 * sc,
-            height: 0.54 * sc * depthScale,
+            width: 0.20 * sc,
+            height: 0.50 * sc * depthScale,
           );
           c.drawOval(
             wr,
@@ -562,7 +585,7 @@ class Kori3DPainter extends CustomPainter {
       final side = entry.$1;
       final lift = entry.$2;
       final ft = entry.$3;
-      final fc = transformPoint(_Vec3(side * 0.23, -0.77 + lift, 0.22));
+      final fc = transformPoint(_Vec3(side * 0.20, -0.74 + lift, 0.19));
       final sc = radiusScale(fc);
       final scr = project(fc);
       items.add(_RenderItem(

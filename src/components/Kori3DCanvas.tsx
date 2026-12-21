@@ -195,61 +195,64 @@ export function Kori3DCanvas({
     bodyCenter.position.set(0, 0.82, 0);
     bodyPivot.add(bodyCenter);
 
-    // Plump Torso + Head
-    const torsoMesh = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.68, 32, 24)), indigoMat);
-    torsoMesh.scale.set(0.92, 1.16, 0.86);
+    // Plump Upright Capsule Torso + Head (sleek penguin proportions, not round)
+    const torsoMesh = new THREE.Mesh(
+      trackGeo(new THREE.CapsuleGeometry(0.46, 0.54, 18, 32)),
+      indigoMat
+    );
+    torsoMesh.scale.set(1.0, 1.0, 0.86);
     bodyCenter.add(torsoMesh);
 
     // Tail Wedge at back (-Z)
-    const tailMesh = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.2, 0.42, 18)), cobaltMat);
-    tailMesh.position.set(0, -0.54, -0.5);
+    const tailMesh = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.16, 0.36, 18)), cobaltMat);
+    tailMesh.position.set(0, -0.50, -0.39);
     tailMesh.rotation.x = -Math.PI * 0.62;
     bodyCenter.add(tailMesh);
 
     // Head Tuft Feather
     const tuftPivot = new THREE.Group();
-    tuftPivot.position.set(0, 0.78, 0.02);
-    const tuftMesh = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.11, 0.28, 16)), cobaltMat);
-    tuftMesh.position.set(0.05, 0.09, 0);
+    tuftPivot.position.set(0, 0.72, 0.02);
+    const tuftMesh = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.095, 0.25, 16)), cobaltMat);
+    tuftMesh.position.set(0.04, 0.08, 0);
     tuftMesh.rotation.z = -0.35;
     tuftPivot.add(tuftMesh);
     bodyCenter.add(tuftPivot);
 
     // Belly Patch
-    const bellyMesh = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.55, 28, 22)), bellyMat);
-    bellyMesh.scale.set(0.84, 0.96, 0.46);
-    bellyMesh.position.set(0, -0.15, 0.34);
+    const bellyMesh = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.44, 28, 22)), bellyMat);
+    bellyMesh.scale.set(0.78, 1.02, 0.38);
+    bellyMesh.position.set(0, -0.18, 0.29);
     bodyCenter.add(bellyMesh);
 
     // Twin Face Masks
-    const eyeMaskGeo = trackGeo(new THREE.SphereGeometry(0.28, 24, 18));
+    const eyeMaskGeo = trackGeo(new THREE.SphereGeometry(0.22, 24, 18));
     for (const side of [-1, 1]) {
       const mask = new THREE.Mesh(eyeMaskGeo, bellyMat);
-      mask.scale.set(0.9, 0.96, 0.42);
-      mask.position.set(side * 0.17, 0.32, 0.44);
+      mask.scale.set(0.88, 0.96, 0.38);
+      mask.position.set(side * 0.145, 0.30, 0.34);
       bodyCenter.add(mask);
     }
 
     // Rosy Cheeks
-    const cheekGeo = trackGeo(new THREE.SphereGeometry(0.085, 16, 12));
+    const cheekGeo = trackGeo(new THREE.SphereGeometry(0.068, 16, 12));
     for (const side of [-1, 1]) {
       const cheek = new THREE.Mesh(cheekGeo, blushMat);
       cheek.scale.set(1.15, 0.68, 0.42);
-      cheek.position.set(side * 0.31, 0.19, 0.47);
+      cheek.position.set(side * 0.26, 0.19, 0.36);
       bodyCenter.add(cheek);
     }
 
     // Glossy 3D Open Eyes + Catchlights
     const openEyesGroup = new THREE.Group();
-    const eyeBallGeo = trackGeo(new THREE.SphereGeometry(0.082, 20, 16));
-    const glintGeo = trackGeo(new THREE.SphereGeometry(0.025, 10, 8));
+    const eyeBallGeo = trackGeo(new THREE.SphereGeometry(0.072, 20, 16));
+    const glintGeo = trackGeo(new THREE.SphereGeometry(0.022, 10, 8));
     const eyeHolders: THREE.Group[] = [];
     for (const side of [-1, 1]) {
       const holder = new THREE.Group();
-      holder.position.set(side * 0.175, 0.34, 0.545);
+      holder.position.set(side * 0.15, 0.32, 0.415);
       const ball = new THREE.Mesh(eyeBallGeo, eyeMat);
       const glint = new THREE.Mesh(glintGeo, whiteGlossMat);
-      glint.position.set(-0.02, 0.028, 0.068);
+      glint.position.set(-0.018, 0.025, 0.06);
       holder.add(ball, glint);
       openEyesGroup.add(holder);
       eyeHolders.push(holder);
@@ -258,10 +261,10 @@ export function Kori3DCanvas({
 
     // Happy Crescent Eyes (^ ^)
     const happyEyesGroup = new THREE.Group();
-    const arcGeo = trackGeo(new THREE.TorusGeometry(0.075, 0.02, 10, 22, Math.PI));
+    const arcGeo = trackGeo(new THREE.TorusGeometry(0.068, 0.018, 10, 22, Math.PI));
     for (const side of [-1, 1]) {
       const arc = new THREE.Mesh(arcGeo, eyeMat);
-      arc.position.set(side * 0.175, 0.315, 0.56);
+      arc.position.set(side * 0.15, 0.30, 0.43);
       happyEyesGroup.add(arc);
     }
     happyEyesGroup.visible = false;
@@ -269,51 +272,51 @@ export function Kori3DCanvas({
 
     // 3D Cone Beak
     const beakGroup = new THREE.Group();
-    beakGroup.position.set(0, 0.22, 0.56);
-    const upperBeak = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.11, 0.24, 22)), beakMat);
+    beakGroup.position.set(0, 0.21, 0.43);
+    const upperBeak = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.095, 0.22, 22)), beakMat);
     upperBeak.rotation.x = Math.PI / 2;
     upperBeak.scale.set(1.2, 1.0, 0.72);
     upperBeak.position.set(0, 0.01, 0.08);
-    const lowerBeak = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.08, 0.17, 18)), beakMat);
+    const lowerBeak = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.07, 0.15, 18)), beakMat);
     lowerBeak.rotation.x = Math.PI / 2;
     lowerBeak.scale.set(1.1, 1.0, 0.55);
-    lowerBeak.position.set(0, -0.025, 0.055);
+    lowerBeak.position.set(0, -0.022, 0.055);
     beakGroup.add(upperBeak, lowerBeak);
     bodyCenter.add(beakGroup);
 
     // Navigator Diamond Chest Pin
     const pinGroup = new THREE.Group();
-    pinGroup.position.set(0, -0.14, 0.585);
-    const pinFrame = new THREE.Mesh(trackGeo(new THREE.OctahedronGeometry(0.115, 0)), cobaltMat);
+    pinGroup.position.set(0, -0.15, 0.455);
+    const pinFrame = new THREE.Mesh(trackGeo(new THREE.OctahedronGeometry(0.105, 0)), cobaltMat);
     pinFrame.scale.set(0.86, 1.15, 0.35);
-    const pinCore = new THREE.Mesh(trackGeo(new THREE.OctahedronGeometry(0.055, 0)), goldCrystalMat);
+    const pinCore = new THREE.Mesh(trackGeo(new THREE.OctahedronGeometry(0.05, 0)), goldCrystalMat);
     pinCore.scale.set(0.9, 1.1, 0.5);
-    pinCore.position.z = 0.025;
+    pinCore.position.z = 0.024;
     pinGroup.add(pinFrame, pinCore);
     bodyCenter.add(pinGroup);
 
     // Articulated 3D Left & Right Wings
-    const wingGeo = trackGeo(new THREE.SphereGeometry(0.17, 22, 16));
+    const wingGeo = trackGeo(new THREE.SphereGeometry(0.15, 22, 16));
     const leftWingPivot = new THREE.Group();
-    leftWingPivot.position.set(-0.56, 0.08, 0.02);
+    leftWingPivot.position.set(-0.46, 0.06, 0.02);
     const leftWingMesh = new THREE.Mesh(wingGeo, cobaltMat);
-    leftWingMesh.scale.set(0.62, 1.85, 0.42);
-    leftWingMesh.position.set(0, -0.22, 0);
+    leftWingMesh.scale.set(0.58, 1.85, 0.40);
+    leftWingMesh.position.set(0, -0.20, 0);
     leftWingPivot.add(leftWingMesh);
     bodyCenter.add(leftWingPivot);
 
     const rightWingPivot = new THREE.Group();
-    rightWingPivot.position.set(0.56, 0.08, 0.02);
+    rightWingPivot.position.set(0.46, 0.06, 0.02);
     const rightWingMesh = new THREE.Mesh(wingGeo, cobaltMat);
-    rightWingMesh.scale.set(0.62, 1.85, 0.42);
-    rightWingMesh.position.set(0, -0.22, 0);
+    rightWingMesh.scale.set(0.58, 1.85, 0.40);
+    rightWingMesh.position.set(0, -0.20, 0);
     rightWingPivot.add(rightWingMesh);
     bodyCenter.add(rightWingPivot);
 
     // Articulated 3D Feet
-    const footGeo = trackGeo(new THREE.SphereGeometry(0.14, 18, 12));
+    const footGeo = trackGeo(new THREE.SphereGeometry(0.125, 18, 12));
     const leftFootPivot = new THREE.Group();
-    leftFootPivot.position.set(-0.23, -0.78, 0.14);
+    leftFootPivot.position.set(-0.20, -0.75, 0.12);
     const leftFootMesh = new THREE.Mesh(footGeo, beakMat);
     leftFootMesh.scale.set(1.12, 0.46, 1.55);
     leftFootMesh.position.set(0, 0, 0.08);
@@ -321,7 +324,7 @@ export function Kori3DCanvas({
     bodyCenter.add(leftFootPivot);
 
     const rightFootPivot = new THREE.Group();
-    rightFootPivot.position.set(0.23, -0.78, 0.14);
+    rightFootPivot.position.set(0.20, -0.75, 0.12);
     const rightFootMesh = new THREE.Mesh(footGeo, beakMat);
     rightFootMesh.scale.set(1.12, 0.46, 1.55);
     rightFootMesh.position.set(0, 0, 0.08);
