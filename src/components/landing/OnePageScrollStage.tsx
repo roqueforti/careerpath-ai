@@ -513,7 +513,7 @@ export function OnePageScrollStage({
                   transform: `translateY(${Math.round(ch1Local * -22)}px)`,
                 }}
               >
-                <h1 className="text-[3.75rem] xl:text-[4.65rem] font-medium tracking-[-0.035em] leading-[0.99] text-white">
+                <h1 className="text-[3.75rem] xl:text-[4.65rem] font-medium tracking-[-0.035em] leading-[1.1] text-white overflow-visible">
                   <span className="block kutub-word-reveal" style={{ animationDelay: "40ms" }}>
                     {t("Bangun", "Shape your")}
                   </span>
@@ -1269,7 +1269,7 @@ export function OnePageScrollStage({
           />
 
           <div className="relative z-10 space-y-5">
-            <h1 className="text-[2.45rem] font-medium tracking-[-0.03em] text-white leading-[1.02]">
+            <h1 className="text-[2.45rem] font-medium tracking-[-0.03em] text-white leading-[1.12]">
               {t("Bangun kesiapan karier yang nyata", "Shape your verified career path")}
             </h1>
 
