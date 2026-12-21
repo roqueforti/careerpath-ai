@@ -346,7 +346,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('2. Profil Pendidikan'), findsOneWidget);
-      expect(find.textContaining('PLAN'), findsOneWidget);
+      expect(find.text('Kori · Navigator'), findsOneWidget);
+      expect(find.text('Tahap karier terklasifikasi: PLAN'), findsOneWidget);
     });
   });
 }

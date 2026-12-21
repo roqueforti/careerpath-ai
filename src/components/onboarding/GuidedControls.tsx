@@ -1,0 +1,316 @@
+"use client";
+
+import React, { useState } from "react";
+import { Plus, X } from "lucide-react";
+
+const CUSTOM_OPTION_VALUE = "__CUSTOM__";
+
+export function OnboardingMascotGuide({
+  step,
+  careerStage,
+  isIndonesian,
+}: {
+  step: number;
+  careerStage: string;
+  isIndonesian: boolean;
+}) {
+  const [showTip, setShowTip] = useState(false);
+
+  const guidanceByStep: Record<number, { title: string; message: string; tip: string }> = {
+    1: {
+      title: isIndonesian ? "Hai! Aku Kori, pemandu kariermu." : "Hi! I am Kori, your career guide.",
+      message: isIndonesian
+        ? "Mulai dengan nama lengkap dan pilih kota domisili dari dropdown agar rekomendasi peluang magang serta kampus relevan dengan daerahmu."
+        : "Start with your full name and select your city so internship and campus suggestions stay relevant.",
+      tip: isIndonesian
+        ? "Nomor HP dan ringkasan diri boleh singkat saja. Kamu selalu bisa memperbaruinya di halaman Profil nanti."
+        : "Phone and summary are flexible. You can update them anytime from your Profile.",
+    },
+    2: {
+      title: isIndonesian ? "Sekarang atur jalur pendidikanmu." : "Now set your education track.",
+      message: isIndonesian
+        ? `Jenjang sekolah atau kuliah menentukan Career Stage awal (${careerStage}) secara objektif tanpa bergantung pada usia.`
+        : `Your school or university level classifies your starting Career Stage (${careerStage}) without relying on age.`,
+      tip: isIndonesian
+        ? "Pilih jurusan dan perkiraan tahun lulus langsung dari dropdown agar lebih cepat."
+        : "Pick your study program and expected graduation year directly from the dropdowns.",
+    },
+    3: {
+      title: isIndonesian ? "Ceritakan bidang yang bikin kamu penasaran." : "Pick the fields that spark your curiosity.",
+      message: isIndonesian
+        ? "Cukup pilih bidang minat dan profesi awal dari daftar yang tersedia. Nanti di modul ASSESS, minatmu juga akan diuji secara psikometrik."
+        : "Select your interests and initial fields from the curated options. You can refine everything in ASSESS later.",
+      tip: isIndonesian
+        ? 'Jika pilihanmu belum ada di daftar, pilih "Lainnya (Tulis Sendiri)" di paling bawah.'
+        : 'If your niche is not listed, select "Other (Write Custom)" at the bottom of any dropdown.',
+    },
+    4: {
+      title: isIndonesian ? "Tentukan arah tujuan jangka pendekmu." : "Set your short and long-term direction.",
+      message: isIndonesian
+        ? "Pilihan tujuan di langkah ini akan dipakai modul DEVELOP untuk menyusun target belajar mingguan (IDP) yang terukur."
+        : "Your selected goals guide the DEVELOP module when shaping weekly IDP study milestones.",
+      tip: isIndonesian
+        ? "Pilih target 3 sampai 6 bulan terdekat yang paling realistis untuk fase belajarmu saat ini."
+        : "Pick the 3 to 6 month milestone that fits your current learning stage best.",
+    },
+    5: {
+      title: isIndonesian ? "Tandai keahlian atau pengalaman awalmu." : "Highlight skills or early experience.",
+      message: isIndonesian
+        ? "Klik chip skill yang sudah kamu kuasai. Jika belum punya proyek atau sertifikat resmi, cukup pilih opsi pemula saja."
+        : "Tap the skill chips you practice. No projects or formal certificates yet? Simply choose the starter option.",
+      tip: isIndonesian
+        ? "Organisasi sekolah, UKM kampus, maupun proyek tugas kelas tetap bernilai sebagai dasar portofoliomu."
+        : "School clubs, campus orgs, and coursework projects count cleanly toward your baseline.",
+    },
+    6: {
+      title: isIndonesian ? "Sedikit lagi selesai!" : "Almost ready to launch!",
+      message: isIndonesian
+        ? "Periksa ringkasan profil di bawah. Jika semua sudah pas, klik Selesaikan untuk membuka Dashboard dan tes minat pertamamu."
+        : "Review your profile summary below. Once ready, submit to unlock your Dashboard and first assessment.",
+      tip: isIndonesian
+        ? "Di Dashboard nanti, langkah pertama yang paling disarankan adalah menyelesaikan asesmen Holland RIASEC."
+        : "Once in your Dashboard, your next recommended step is completing the Holland RIASEC assessment.",
+    },
+  };
+
+  const g = guidanceByStep[step] || guidanceByStep[1];
+
+  return (
+    <div className="flex flex-col sm:flex-row items-start gap-4">
+      <button
+        type="button"
+        onClick={() => setShowTip((v) => !v)}
+        aria-label="Kori Mascot Navigator"
+        className="shrink-0 cursor-pointer group focus:outline-none"
+      >
+        <svg
+          width="74"
+          height="82"
+          viewBox="0 0 74 82"
+          fill="none"
+          aria-hidden="true"
+          className="transition-transform duration-200 group-hover:-translate-y-0.5"
+        >
+          <line x1="37" y1="5" x2="37" y2="16" stroke="#93C5FD" strokeOpacity="0.7" strokeWidth="1.8" />
+          <circle cx="37" cy="6" r="4.5" fill="#FDE68A" />
+          <rect x="4" y="38" width="9" height="19" rx="4.5" fill="#1D4ED8" />
+          <rect x="11" y="15" width="52" height="58" rx="20" fill="#0B1F4D" stroke="#93C5FD" strokeOpacity="0.6" strokeWidth="1.6" />
+          <rect x="17" y="45" width="40" height="24" rx="10" fill="#1D4ED8" />
+          <rect x="15" y="21" width="44" height="25" rx="10" fill="#EFF6FF" />
+          {step === 6 ? (
+            <>
+              <path d="M22 33 C25 29, 29 29, 32 33" stroke="#09111F" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+              <path d="M42 33 C45 29, 49 29, 52 33" stroke="#09111F" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+            </>
+          ) : (
+            <>
+              <circle cx="27" cy="33" r="4.2" fill="#09111F" />
+              <circle cx="47" cy="33" r="4.2" fill="#09111F" />
+              <circle cx="28.3" cy="31.7" r="1.4" fill="#EFF6FF" />
+              <circle cx="48.3" cy="31.7" r="1.4" fill="#EFF6FF" />
+            </>
+          )}
+          <polygon points="34,37 40,37 37,42" fill="#FDE68A" />
+          <polygon points="37,51 43,57 37,63 31,57" fill="#FDE68A" />
+        </svg>
+      </button>
+
+      <div className="flex-1 rounded-2xl rounded-tl-md border border-[#93C5FD]/30 bg-[#0B1426]/85 p-4 space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center rounded-md bg-[#0640E5]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#93C5FD]">
+            Kori · Navigator
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowTip((v) => !v)}
+            className="text-[11px] font-semibold text-[#FDE68A] hover:underline cursor-pointer"
+          >
+            {showTip
+              ? isIndonesian
+                ? "Tutup tips"
+                : "Hide tip"
+              : isIndonesian
+                ? "Lihat tips"
+                : "Show tip"}
+          </button>
+        </div>
+
+        <h3 className="text-sm font-bold text-white">{g.title}</h3>
+        <p className="text-xs leading-relaxed text-white/80">{g.message}</p>
+
+        {showTip && (
+          <div className="rounded-xl border border-white/12 bg-[#09111F] p-3 text-xs leading-relaxed text-[#DBEAFE]">
+            {g.tip}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function DropdownWithCustom({
+  id,
+  label,
+  value,
+  options,
+  onChange,
+  selectPlaceholder,
+  customOptionLabel,
+  customPlaceholder,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  options: string[];
+  onChange: (next: string) => void;
+  selectPlaceholder: string;
+  customOptionLabel: string;
+  customPlaceholder: string;
+}) {
+  const [forceCustom, setForceCustom] = useState(false);
+  const isPreset = options.includes(value);
+  const isCustomMode = forceCustom || (value.trim().length > 0 && !isPreset);
+  const selectValue = isCustomMode ? CUSTOM_OPTION_VALUE : isPreset ? value : "";
+
+  return (
+    <div className="space-y-2">
+      <label htmlFor={id} className="block text-xs font-semibold text-white/85">
+        {label}
+      </label>
+      <select
+        id={id}
+        value={selectValue}
+        onChange={(e) => {
+          const val = e.target.value;
+          if (val === CUSTOM_OPTION_VALUE) {
+            setForceCustom(true);
+            if (options.includes(value)) onChange("");
+          } else {
+            setForceCustom(false);
+            onChange(val);
+          }
+        }}
+        className="w-full min-h-[44px] rounded-[10px] border border-white/18 bg-[#09111F]/80 py-2.5 px-3.5 text-xs text-white focus:border-[#5B83F6] focus:bg-[#09111F] cursor-pointer"
+      >
+        <option value="">-- {selectPlaceholder} --</option>
+        {options.map((opt) => (
+          <option key={opt} value={opt}>
+            {opt}
+          </option>
+        ))}
+        <option value={CUSTOM_OPTION_VALUE}>{customOptionLabel}</option>
+      </select>
+
+      {isCustomMode && (
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={customPlaceholder}
+          className="w-full min-h-[42px] rounded-[10px] border border-[#93C5FD]/35 bg-[#09111F]/90 py-2.5 px-3.5 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
+        />
+      )}
+    </div>
+  );
+}
+
+export function MultiSkillChips({
+  label,
+  value,
+  presets,
+  onChange,
+  customPlaceholder,
+}: {
+  label: string;
+  value: string;
+  presets: string[];
+  onChange: (next: string) => void;
+  customPlaceholder: string;
+}) {
+  const [draftSkill, setDraftSkill] = useState("");
+  const selected = value
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  function toggleSkill(skill: string) {
+    const exists = selected.some((s) => s.toLowerCase() === skill.toLowerCase());
+    const next = exists
+      ? selected.filter((s) => s.toLowerCase() !== skill.toLowerCase())
+      : [...selected, skill];
+    onChange(next.join(", "));
+  }
+
+  function addCustomSkill() {
+    const trimmed = draftSkill.trim();
+    if (!trimmed) return;
+    if (!selected.some((s) => s.toLowerCase() === trimmed.toLowerCase())) {
+      onChange([...selected, trimmed].join(", "));
+    }
+    setDraftSkill("");
+  }
+
+  const customOnly = selected.filter(
+    (s) => !presets.some((p) => p.toLowerCase() === s.toLowerCase())
+  );
+
+  return (
+    <div className="space-y-3">
+      <label className="block text-xs font-semibold text-white/85">{label}</label>
+      <div className="flex flex-wrap gap-2">
+        {presets.map((skill) => {
+          const active = selected.some((s) => s.toLowerCase() === skill.toLowerCase());
+          return (
+            <button
+              key={skill}
+              type="button"
+              onClick={() => toggleSkill(skill)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                active
+                  ? "bg-[#EFF6FF] text-[#09111F] border-white font-semibold"
+                  : "bg-white/5 text-white/80 border-white/16 hover:border-white/35"
+              }`}
+            >
+              {skill}
+            </button>
+          );
+        })}
+        {customOnly.map((skill) => (
+          <button
+            key={skill}
+            type="button"
+            onClick={() => toggleSkill(skill)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#0640E5]/45 border border-[#93C5FD]/50 px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
+          >
+            <span>{skill}</span>
+            <X className="h-3 w-3" aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+
+      <div className="flex items-center gap-2">
+        <input
+          type="text"
+          value={draftSkill}
+          onChange={(e) => setDraftSkill(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              addCustomSkill();
+            }
+          }}
+          placeholder={customPlaceholder}
+          className="flex-1 min-h-[42px] rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2 px-3.5 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
+        />
+        <button
+          type="button"
+          onClick={addCustomSkill}
+          className="h-[42px] px-4 rounded-[10px] border border-white/20 bg-white/10 hover:bg-white/18 text-xs font-semibold text-white inline-flex items-center gap-1 cursor-pointer"
+        >
+          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Tambah</span>
+        </button>
+      </div>
+    </div>
+  );
+}

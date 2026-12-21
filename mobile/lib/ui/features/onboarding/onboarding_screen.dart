@@ -6,6 +6,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../data/repositories/auth_repository.dart';
 import '../../../data/repositories/career_workspace_repository.dart';
 import '../../core/widgets/careerpath_widgets.dart';
+import 'onboarding_widgets.dart';
 
 /// 6-step persistent onboarding wizard synced directly with /api/auth/onboarding.
 class OnboardingScreen extends StatefulWidget {
@@ -32,27 +33,27 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final _nameCtrl = TextEditingController();
   final _phoneCtrl = TextEditingController();
-  final _locationCtrl = TextEditingController();
-  final _bioCtrl = TextEditingController();
+  String _location = '';
+  String _bio = '';
 
   String _educationLevel = 'MAHASISWA';
   final _schoolCtrl = TextEditingController();
-  final _programCtrl = TextEditingController();
-  final _gradYearCtrl = TextEditingController();
+  String _studyProgram = '';
+  int? _graduationYear;
 
-  final _interestsCtrl = TextEditingController();
-  final _fieldsCtrl = TextEditingController();
-  final _initialCareerCtrl = TextEditingController();
+  String _interests = '';
+  String _preferredFields = '';
+  String _initialCareerInterests = '';
 
-  final _studyGoalCtrl = TextEditingController();
-  final _aspirationCtrl = TextEditingController();
-  final _shortGoalCtrl = TextEditingController();
-  final _longGoalCtrl = TextEditingController();
+  String _studyGoal = '';
+  String _careerAspiration = '';
+  String _shortTermGoal = '';
+  String _longTermGoal = '';
 
-  final _skillsCtrl = TextEditingController();
-  final _projectsCtrl = TextEditingController();
-  final _experienceCtrl = TextEditingController();
-  final _certsCtrl = TextEditingController();
+  String _existingSkills = '';
+  String _projectsSummary = '';
+  String _experienceSummary = '';
+  String _certificationsSummary = '';
 
   @override
   void initState() {
@@ -64,22 +65,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void dispose() {
     _nameCtrl.dispose();
     _phoneCtrl.dispose();
-    _locationCtrl.dispose();
-    _bioCtrl.dispose();
     _schoolCtrl.dispose();
-    _programCtrl.dispose();
-    _gradYearCtrl.dispose();
-    _interestsCtrl.dispose();
-    _fieldsCtrl.dispose();
-    _initialCareerCtrl.dispose();
-    _studyGoalCtrl.dispose();
-    _aspirationCtrl.dispose();
-    _shortGoalCtrl.dispose();
-    _longGoalCtrl.dispose();
-    _skillsCtrl.dispose();
-    _projectsCtrl.dispose();
-    _experienceCtrl.dispose();
-    _certsCtrl.dispose();
     super.dispose();
   }
 
@@ -92,6 +78,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       case 'MA':
         return 'PLAN';
       case 'MAHASISWA_AKHIR':
+      case 'UMUM':
         return 'TRANSITION';
       default:
         return 'DEVELOP';
@@ -108,23 +95,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       final profile = await widget.workspaceRepo.fetchOnboardingDraft();
       _nameCtrl.text = profile.fullName;
       _phoneCtrl.text = profile.phone;
-      _locationCtrl.text = profile.location;
-      _bioCtrl.text = profile.bio;
+      _location = profile.location;
+      _bio = profile.bio;
       _educationLevel = profile.educationLevel.isEmpty ? 'MAHASISWA' : profile.educationLevel;
       _schoolCtrl.text = profile.schoolName;
-      _programCtrl.text = profile.studyProgram;
-      _gradYearCtrl.text = profile.graduationYear?.toString() ?? '';
-      _interestsCtrl.text = profile.interests;
-      _fieldsCtrl.text = profile.preferredFields;
-      _initialCareerCtrl.text = profile.initialCareerInterests;
-      _studyGoalCtrl.text = profile.studyGoal;
-      _aspirationCtrl.text = profile.careerAspiration;
-      _shortGoalCtrl.text = profile.shortTermGoal;
-      _longGoalCtrl.text = profile.longTermGoal;
-      _skillsCtrl.text = profile.existingSkills;
-      _projectsCtrl.text = profile.projectsSummary;
-      _experienceCtrl.text = profile.experienceSummary;
-      _certsCtrl.text = profile.certificationsSummary;
+      _studyProgram = profile.studyProgram;
+      _graduationYear = profile.graduationYear;
+      _interests = profile.interests;
+      _preferredFields = profile.preferredFields;
+      _initialCareerInterests = profile.initialCareerInterests;
+      _studyGoal = profile.studyGoal;
+      _careerAspiration = profile.careerAspiration;
+      _shortTermGoal = profile.shortTermGoal;
+      _longTermGoal = profile.longTermGoal;
+      _existingSkills = profile.existingSkills;
+      _projectsSummary = profile.projectsSummary;
+      _experienceSummary = profile.experienceSummary;
+      _certificationsSummary = profile.certificationsSummary;
       _step = profile.onboardingStep.clamp(1, 6);
     } on ApiException catch (e) {
       _error = e.message;
@@ -136,33 +123,42 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Map<String, dynamic> _buildPayload(int nextStep) {
-    final gradYear = int.tryParse(_gradYearCtrl.text.trim());
     return {
       'fullName': _nameCtrl.text.trim(),
       'phone': _phoneCtrl.text.trim(),
-      'location': _locationCtrl.text.trim(),
-      'bio': _bioCtrl.text.trim(),
+      'location': _location.trim(),
+      'bio': _bio.trim(),
       'educationLevel': _educationLevel,
       'schoolName': _schoolCtrl.text.trim(),
-      'studyProgram': _programCtrl.text.trim(),
-      'graduationYear': gradYear,
-      'interests': _interestsCtrl.text.trim(),
-      'preferredFields': _fieldsCtrl.text.trim(),
-      'initialCareerInterests': _initialCareerCtrl.text.trim(),
-      'studyGoal': _studyGoalCtrl.text.trim(),
-      'careerAspiration': _aspirationCtrl.text.trim(),
-      'shortTermGoal': _shortGoalCtrl.text.trim(),
-      'longTermGoal': _longGoalCtrl.text.trim(),
-      'existingSkills': _skillsCtrl.text.trim(),
-      'projectsSummary': _projectsCtrl.text.trim(),
-      'experienceSummary': _experienceCtrl.text.trim(),
-      'certificationsSummary': _certsCtrl.text.trim(),
+      'studyProgram': _studyProgram.trim(),
+      'graduationYear': _graduationYear,
+      'interests': _interests.trim(),
+      'preferredFields': _preferredFields.trim(),
+      'initialCareerInterests': _initialCareerInterests.trim(),
+      'studyGoal': _studyGoal.trim(),
+      'careerAspiration': _careerAspiration.trim(),
+      'shortTermGoal': _shortTermGoal.trim(),
+      'longTermGoal': _longTermGoal.trim(),
+      'existingSkills': _existingSkills.trim(),
+      'projectsSummary': _projectsSummary.trim(),
+      'experienceSummary': _experienceSummary.trim(),
+      'certificationsSummary': _certificationsSummary.trim(),
       'careerStage': _classifiedStage,
       'onboardingStep': nextStep,
     };
   }
 
   Future<void> _nextOrSubmit() async {
+    if (_step == 1 && _nameCtrl.text.trim().length < 2) {
+      setState(() {
+        _error = widget.locale.t(
+          'Nama lengkap minimal 2 karakter wajib diisi.',
+          'Full name (min. 2 characters) is required.',
+        );
+      });
+      return;
+    }
+
     setState(() {
       _saving = true;
       _error = null;
@@ -193,6 +189,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       listenable: widget.locale,
       builder: (context, _) {
         final t = widget.locale.t;
+        final customLabel = t('Lainnya (Tulis Sendiri)', 'Other (Write Custom)');
         final titles = [
           t('1. Informasi Pribadi', '1. Personal Info'),
           t('2. Profil Pendidikan', '2. Education'),
@@ -202,9 +199,179 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           t('6. Tinjauan & Kirim', '6. Review & Submit'),
         ];
 
+        final cities = [
+          'Jakarta',
+          'Bandung',
+          'Surabaya',
+          'Malang',
+          'Yogyakarta',
+          'Semarang',
+          'Medan',
+          'Makassar',
+          'Denpasar',
+        ];
+        final bioPresets = [
+          t(
+            'Pelajar aktif yang sedang mengeksplorasi minat & jurusan',
+            'Active student exploring interests and majors',
+          ),
+          t(
+            'Siswa SMA/SMK yang menyiapkan studi lanjut atau karier vokasi',
+            'High school student preparing for university or vocational track',
+          ),
+          t(
+            'Mahasiswa yang fokus membangun portofolio dan kesiapan magang',
+            'University student building portfolio and internship readiness',
+          ),
+          t(
+            'Fresh graduate / lulusan yang menyiapkan transisi kerja',
+            'Fresh graduate preparing for industry transition',
+          ),
+        ];
+        final programPresets = [
+          'IPA / Saintek',
+          'IPS / Soshum',
+          'Teknik Komputer & Jaringan (TKJ)',
+          'Rekayasa Perangkat Lunak (RPL)',
+          'Teknik Informatika / Ilmu Komputer',
+          'Sistem Informasi / Bisnis Digital',
+          'Desain Komunikasi Visual (DKV)',
+          'Manajemen / Bisnis / Akuntansi',
+          'Teknik Elektro / Mesin / Industri',
+          'Kedokteran / Keperawatan / Kesehatan',
+          'Pendidikan / Keguruan',
+          t('Umum / Belum Memilih Jurusan', 'General / Undecided'),
+        ];
+        final interestPresets = [
+          'Teknologi & Rekayasa Perangkat Lunak',
+          'Data, Kecerdasan Buatan & Analitik',
+          'Desain Produk, UI/UX & Kreatif Digital',
+          'Bisnis, Manajemen & Kewirausahaan',
+          'Keuangan, Perbankan & Akuntansi',
+          'Teknik Industri, Energi & Manufaktur',
+          'Kesehatan, Bioteknologi & Farmasi',
+          'Pendidikan, Psikologi & Layanan Sosial',
+          'Komunikasi, Media & Pemasaran Digital',
+        ];
+        final fieldPresets = [
+          'Software & Web Engineering',
+          'Data Analytics & Machine Learning',
+          'UI/UX Design & Product Management',
+          'Cybersecurity & Cloud Infrastructure',
+          'Digital Marketing & Business Growth',
+          'Finance, Auditing & Consulting',
+          'Industrial & Systems Engineering',
+          'Education, Research & Counseling',
+        ];
+        final explorationPresets = [
+          t(
+            'Membangun aplikasi, sistem digital, atau produk teknologi',
+            'Building applications, digital systems, or tech products',
+          ),
+          t(
+            'Menganalisis data, riset, dan pemecahan masalah kompleks',
+            'Analyzing data, research, and complex problem solving',
+          ),
+          t(
+            'Merancang visual, pengalaman pengguna, dan konten kreatif',
+            'Designing visuals, user experience, and creative content',
+          ),
+          t(
+            'Memimpin tim, mengelola bisnis, atau merancang strategi',
+            'Leading teams, managing business, or strategic planning',
+          ),
+          t(
+            'Membantu orang lain melalui edukasi, konseling, atau layanan',
+            'Helping people through education, counseling, or service',
+          ),
+        ];
+        final studyGoalPresets = [
+          t(
+            'Memahami fondasi bidang karier dan memilih jurusan yang tepat',
+            'Understand career foundations and select the right major',
+          ),
+          t(
+            'Menguasai keterampilan teknis utama melalui proyek terstruktur',
+            'Master core technical skills through structured projects',
+          ),
+          t(
+            'Mempersiapkan seleksi PTN, beasiswa, atau program unggulan',
+            'Prepare for university admission or scholarship programs',
+          ),
+          t(
+            'Memperdalam spesialisasi untuk tugas akhir dan sertifikasi profesi',
+            'Deepen specialization for final thesis and certifications',
+          ),
+        ];
+        final aspirationPresets = [
+          'Software / Full-Stack Product Engineer',
+          'Data Analyst / Data Scientist',
+          'UI/UX Designer / Product Manager',
+          'Business Analyst / Finance Specialist',
+          'Industrial / Systems Engineer',
+          'Educator / Career Counselor / Researcher',
+          'Digital Entrepreneur / Tech Founder',
+        ];
+        final shortGoalPresets = [
+          t(
+            'Menuntaskan asesmen RIASEC dan memilih 1 target profesi utama',
+            'Finish RIASEC assessment and pick 1 primary career target',
+          ),
+          t(
+            'Menyelesaikan rencana belajar IDP dan 1 hingga 2 proyek portofolio',
+            'Complete IDP milestones and 1 to 2 portfolio projects',
+          ),
+          t(
+            'Meraih sertifikasi keahlian dan mendaftar magang atau beasiswa',
+            'Earn skill certification and apply for internships or scholarships',
+          ),
+          t(
+            'Memperkuat nilai akademik serta aktif di organisasi atau lomba',
+            'Improve academic scores and join student clubs or competitions',
+          ),
+        ];
+        final longGoalPresets = [
+          t(
+            'Diterima magang atau bekerja di perusahaan teknologi dan industri',
+            'Secure internship or full-time engineering/industry role',
+          ),
+          t(
+            'Lolos program studi atau beasiswa universitas impian',
+            'Admitted to target university program or scholarship',
+          ),
+          t(
+            'Memiliki Skill Passport lengkap yang divalidasi pembimbing',
+            'Build advisor-verified Skill Passport ready for hiring',
+          ),
+          t(
+            'Membangun inovasi atau usaha digital mandiri yang berkelanjutan',
+            'Launch independent digital innovation or venture',
+          ),
+        ];
+        final projectPresets = [
+          t('Belum ada proyek (siap mulai dari modul DEVELOP)', 'No projects yet (ready to start in DEVELOP)'),
+          t('Proyek tugas sekolah atau kuliah berbasis tim', 'Team school or university coursework project'),
+          t('Proyek website, aplikasi, desain, atau riset mandiri', 'Independent website, app, design, or research project'),
+          t('Karya kompetisi, hackathon, atau karya ilmiah', 'Competition, hackathon, or scientific paper output'),
+        ];
+        final experiencePresets = [
+          t('Belum ada pengalaman formal (baru mulai membangun)', 'No formal experience yet (just getting started)'),
+          t('Aktif di OSIS, Himpunan Mahasiswa, atau UKM kampus', 'Active in student council or campus organizations'),
+          t('Pernah menjadi panitia acara atau mengikuti perlombaan', 'Event committee or competition participant'),
+          t('Pernah mengikuti magang, PKL, atau kerja lepas', 'Completed internship, vocational placement, or freelance'),
+        ];
+        final certPresets = [
+          t('Belum memiliki sertifikasi resmi', 'No official certifications yet'),
+          t('Sertifikasi Kompetensi Kejuruan / BNSP / LSP', 'Vocational / BNSP Competency Certification'),
+          t('Sertifikat Kursus Online (Dicoding, Coursera, Google)', 'Online Course Certificate (Dicoding, Coursera, Google)'),
+          t('Sertifikat Bootcamp, Pelatihan, atau Olimpiade', 'Bootcamp, Workshop, or Olympiad Certificate'),
+        ];
+
+        final gradYears = List<int>.generate(10, (i) => 2024 + i);
+
         return Scaffold(
           appBar: AppBar(
-            title: Text(t('Onboarding Profil', 'Profile Onboarding')),
+            title: Text('${t('Onboarding Profil', 'Profile Onboarding')} · $_step/6'),
             actions: [
               TextButton(
                 onPressed: _saving ? null : () => widget.authRepo.logout(),
@@ -227,10 +394,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            OnboardingMascotGuide(
+                              step: _step,
+                              careerStage: _classifiedStage,
+                              locale: widget.locale,
+                            ),
+                            const SizedBox(height: 18),
                             Text(
                               titles[_step - 1],
                               style: const TextStyle(
-                                fontSize: 20,
+                                fontSize: 19,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.inkPrimary,
                               ),
@@ -243,35 +416,49 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             if (_step == 1) ...[
                               TextField(
                                 controller: _nameCtrl,
-                                decoration: InputDecoration(labelText: t('Nama Lengkap', 'Full Name')),
+                                decoration: InputDecoration(labelText: t('Nama Lengkap *', 'Full Name *')),
                               ),
                               const SizedBox(height: 12),
                               TextField(
                                 controller: _phoneCtrl,
                                 keyboardType: TextInputType.phone,
-                                decoration: InputDecoration(labelText: t('Nomor Telepon', 'Phone Number')),
+                                decoration: InputDecoration(
+                                  labelText: t('Nomor Telepon / WhatsApp', 'Phone Number'),
+                                  hintText: '0812xxxxxxxx',
+                                ),
                               ),
                               const SizedBox(height: 12),
-                              TextField(
-                                controller: _locationCtrl,
-                                decoration: InputDecoration(labelText: t('Kota Domisili', 'City / Location')),
+                              DropdownWithCustomField(
+                                label: t('Kota Domisili', 'City / Location'),
+                                selectHint: t('Pilih kota Anda', 'Select your city'),
+                                value: _location,
+                                options: cities,
+                                customOptionLabel: customLabel,
+                                customHint: t('Tulis nama kota / kabupaten', 'Enter city / regency'),
+                                onChanged: (v) => setState(() => _location = v),
                               ),
                               const SizedBox(height: 12),
-                              TextField(
-                                controller: _bioCtrl,
-                                maxLines: 3,
-                                decoration: InputDecoration(labelText: t('Ringkasan Diri', 'Short Bio')),
+                              DropdownWithCustomField(
+                                label: t('Ringkasan Latar Belakang', 'Short Bio Summary'),
+                                selectHint: t('Pilih deskripsi diri yang paling sesuai', 'Pick closest summary'),
+                                value: _bio,
+                                options: bioPresets,
+                                customOptionLabel: customLabel,
+                                customHint: t('Tulis ringkasan singkat tentang dirimu', 'Write your short bio'),
+                                onChanged: (v) => setState(() => _bio = v),
                               ),
                             ] else if (_step == 2) ...[
                               DropdownButtonFormField<String>(
                                 initialValue: _educationLevel,
                                 decoration: InputDecoration(labelText: t('Jenjang Pendidikan', 'Education Level')),
                                 items: const [
-                                  DropdownMenuItem(value: 'SMP', child: Text('SMP / MTs')),
-                                  DropdownMenuItem(value: 'SMA', child: Text('SMA / MA')),
-                                  DropdownMenuItem(value: 'SMK', child: Text('SMK Vokasi')),
-                                  DropdownMenuItem(value: 'MAHASISWA', child: Text('Mahasiswa')),
-                                  DropdownMenuItem(value: 'MAHASISWA_AKHIR', child: Text('Mahasiswa Akhir')),
+                                  DropdownMenuItem(value: 'SMP', child: Text('SMP / MTs (EXPLORE)')),
+                                  DropdownMenuItem(value: 'SMA', child: Text('SMA (PLAN)')),
+                                  DropdownMenuItem(value: 'SMK', child: Text('SMK Vokasi (PLAN)')),
+                                  DropdownMenuItem(value: 'MA', child: Text('MA (PLAN)')),
+                                  DropdownMenuItem(value: 'MAHASISWA', child: Text('Mahasiswa (DEVELOP)')),
+                                  DropdownMenuItem(value: 'MAHASISWA_AKHIR', child: Text('Mahasiswa Akhir (TRANSITION)')),
+                                  DropdownMenuItem(value: 'UMUM', child: Text('Lulusan / Umum (TRANSITION)')),
                                 ],
                                 onChanged: (v) {
                                   if (v != null) setState(() => _educationLevel = v);
@@ -296,89 +483,150 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               const SizedBox(height: 12),
                               TextField(
                                 controller: _schoolCtrl,
-                                decoration: InputDecoration(labelText: t('Sekolah / Universitas', 'School / University')),
+                                decoration: InputDecoration(
+                                  labelText: t('Sekolah / Universitas', 'School / University'),
+                                  hintText: t('Contoh: Politeknik Negeri Malang / SMAN 1', 'e.g. State University / High School'),
+                                ),
                               ),
                               const SizedBox(height: 12),
-                              TextField(
-                                controller: _programCtrl,
-                                decoration: InputDecoration(labelText: t('Jurusan / Program Studi', 'Major / Program')),
+                              DropdownWithCustomField(
+                                label: t('Jurusan / Program Studi', 'Major / Study Program'),
+                                selectHint: t('Pilih jurusan atau peminatan', 'Select major or track'),
+                                value: _studyProgram,
+                                options: programPresets,
+                                customOptionLabel: customLabel,
+                                customHint: t('Tulis nama jurusan / prodi', 'Enter major name'),
+                                onChanged: (v) => setState(() => _studyProgram = v),
                               ),
                               const SizedBox(height: 12),
-                              TextField(
-                                controller: _gradYearCtrl,
-                                keyboardType: TextInputType.number,
-                                decoration: InputDecoration(labelText: t('Perkiraan Tahun Lulus', 'Graduation Year')),
+                              DropdownButtonFormField<int>(
+                                initialValue: gradYears.contains(_graduationYear) ? _graduationYear : null,
+                                decoration: InputDecoration(
+                                  labelText: t('Perkiraan Tahun Lulus', 'Expected Graduation Year'),
+                                  hintText: t('Pilih tahun lulus', 'Select year'),
+                                ),
+                                items: gradYears
+                                    .map((yr) => DropdownMenuItem<int>(value: yr, child: Text('$yr')))
+                                    .toList(),
+                                onChanged: (v) => setState(() => _graduationYear = v),
                               ),
                             ] else if (_step == 3) ...[
-                              TextField(
-                                controller: _interestsCtrl,
-                                maxLines: 2,
-                                decoration: InputDecoration(
-                                  labelText: t('Area Minat Utama', 'Primary Interest Areas'),
-                                  hintText: 'Contoh: Software Engineering, Data Analytics',
-                                ),
+                              DropdownWithCustomField(
+                                label: t('Area Minat Utama', 'Primary Interest Area'),
+                                selectHint: t('Pilih bidang minat utama', 'Select primary interest'),
+                                value: _interests,
+                                options: interestPresets,
+                                customOptionLabel: customLabel,
+                                customHint: t('Tulis area minatmu', 'Enter your interest area'),
+                                onChanged: (v) => setState(() => _interests = v),
                               ),
                               const SizedBox(height: 12),
-                              TextField(
-                                controller: _fieldsCtrl,
-                                maxLines: 2,
-                                decoration: InputDecoration(labelText: t('Bidang Profesi Pilihan', 'Preferred Fields')),
+                              DropdownWithCustomField(
+                                label: t('Bidang Profesi Pilihan', 'Preferred Career Field'),
+                                selectHint: t('Pilih bidang profesi yang diinginkan', 'Select preferred field'),
+                                value: _preferredFields,
+                                options: fieldPresets,
+                                customOptionLabel: customLabel,
+                                customHint: t('Tulis bidang profesi', 'Enter preferred field'),
+                                onChanged: (v) => setState(() => _preferredFields = v),
                               ),
                               const SizedBox(height: 12),
-                              TextField(
-                                controller: _initialCareerCtrl,
-                                maxLines: 2,
-                                decoration: InputDecoration(labelText: t('Minat Profesi Awal', 'Initial Career Ideas')),
+                              DropdownWithCustomField(
+                                label: t('Ketertarikan Karier Awal', 'Initial Career Focus'),
+                                selectHint: t('Pilih aktivitas kerja yang paling menarik', 'Pick what excites you most'),
+                                value: _initialCareerInterests,
+                                options: explorationPresets,
+                                customOptionLabel: customLabel,
+                                customHint: t('Tulis ide karier awalmu', 'Describe your initial career idea'),
+                                onChanged: (v) => setState(() => _initialCareerInterests = v),
                               ),
                             ] else if (_step == 4) ...[
-                              TextField(
-                                controller: _studyGoalCtrl,
-                                maxLines: 2,
-                                decoration: InputDecoration(labelText: t('Tujuan Studi / Pembelajaran', 'Study Goals')),
+                              DropdownWithCustomField(
+                                label: t('Tujuan Studi / Pembelajaran', 'Study Goal'),
+                                selectHint: t('Pilih fokus belajar utamamu', 'Select study goal'),
+                                value: _studyGoal,
+                                options: studyGoalPresets,
+                                customOptionLabel: customLabel,
+                                customHint: t('Tulis tujuan studimu', 'Enter study goal'),
+                                onChanged: (v) => setState(() => _studyGoal = v),
                               ),
                               const SizedBox(height: 12),
-                              TextField(
-                                controller: _aspirationCtrl,
-                                maxLines: 2,
-                                decoration: InputDecoration(labelText: t('Aspirasi Karier Utama', 'Career Aspiration')),
+                              DropdownWithCustomField(
+                                label: t('Aspirasi Karier Utama', 'Career Aspiration'),
+                                selectHint: t('Pilih peran karier jangka panjang', 'Select career aspiration'),
+                                value: _careerAspiration,
+                                options: aspirationPresets,
+                                customOptionLabel: customLabel,
+                                customHint: t('Tulis aspirasi kariermu', 'Enter career aspiration'),
+                                onChanged: (v) => setState(() => _careerAspiration = v),
                               ),
                               const SizedBox(height: 12),
-                              TextField(
-                                controller: _shortGoalCtrl,
-                                maxLines: 2,
-                                decoration: InputDecoration(labelText: t('Target Jangka Pendek (3-6 Bulan)', 'Short-Term Goal')),
+                              DropdownWithCustomField(
+                                label: t('Target Jangka Pendek (3–6 Bulan)', 'Short-Term Goal (3–6 Months)'),
+                                selectHint: t('Pilih target terdekatmu', 'Select short-term target'),
+                                value: _shortTermGoal,
+                                options: shortGoalPresets,
+                                customOptionLabel: customLabel,
+                                customHint: t('Tulis target 3–6 bulanmu', 'Enter short-term goal'),
+                                onChanged: (v) => setState(() => _shortTermGoal = v),
                               ),
                               const SizedBox(height: 12),
-                              TextField(
-                                controller: _longGoalCtrl,
-                                maxLines: 2,
-                                decoration: InputDecoration(labelText: t('Target Jangka Panjang', 'Long-Term Goal')),
+                              DropdownWithCustomField(
+                                label: t('Target Jangka Panjang (1–3 Tahun)', 'Long-Term Goal (1–3 Years)'),
+                                selectHint: t('Pilih visi 1–3 tahun ke depan', 'Select long-term goal'),
+                                value: _longTermGoal,
+                                options: longGoalPresets,
+                                customOptionLabel: customLabel,
+                                customHint: t('Tulis target jangka panjangmu', 'Enter long-term goal'),
+                                onChanged: (v) => setState(() => _longTermGoal = v),
                               ),
                             ] else if (_step == 5) ...[
-                              TextField(
-                                controller: _skillsCtrl,
-                                maxLines: 2,
-                                decoration: InputDecoration(
-                                  labelText: t('Keahlian Saat Ini (pisahkan koma)', 'Existing Skills'),
-                                ),
+                              SkillPresetChips(
+                                label: t('Pilih Keahlian yang Sudah Dimiliki', 'Select Existing Skills'),
+                                value: _existingSkills,
+                                presets: const [
+                                  'Python',
+                                  'JavaScript / TypeScript',
+                                  'SQL & Database',
+                                  'UI/UX & Figma',
+                                  'Analisis Data / Excel',
+                                  'Desain Grafis / Video',
+                                  'Public Speaking',
+                                  'Kepemimpinan Tim',
+                                  'Manajemen Proyek',
+                                ],
+                                customHint: t('Tambah keahlian lain lalu tekan +', 'Add another skill and tap +'),
+                                onChanged: (v) => setState(() => _existingSkills = v),
+                              ),
+                              const SizedBox(height: 14),
+                              DropdownWithCustomField(
+                                label: t('Ringkasan Proyek', 'Projects Summary'),
+                                selectHint: t('Pilih riwayat proyek saat ini', 'Select project status'),
+                                value: _projectsSummary,
+                                options: projectPresets,
+                                customOptionLabel: customLabel,
+                                customHint: t('Ceritakan proyek yang pernah dibuat', 'Describe your projects'),
+                                onChanged: (v) => setState(() => _projectsSummary = v),
                               ),
                               const SizedBox(height: 12),
-                              TextField(
-                                controller: _projectsCtrl,
-                                maxLines: 2,
-                                decoration: InputDecoration(labelText: t('Ringkasan Proyek', 'Projects Summary')),
+                              DropdownWithCustomField(
+                                label: t('Pengalaman / Organisasi', 'Experiences & Orgs'),
+                                selectHint: t('Pilih pengalaman utamamu', 'Select main experience'),
+                                value: _experienceSummary,
+                                options: experiencePresets,
+                                customOptionLabel: customLabel,
+                                customHint: t('Tulis pengalaman organisasi / magang', 'Describe your experience'),
+                                onChanged: (v) => setState(() => _experienceSummary = v),
                               ),
                               const SizedBox(height: 12),
-                              TextField(
-                                controller: _experienceCtrl,
-                                maxLines: 2,
-                                decoration: InputDecoration(labelText: t('Pengalaman / Organisasi', 'Experiences')),
-                              ),
-                              const SizedBox(height: 12),
-                              TextField(
-                                controller: _certsCtrl,
-                                maxLines: 2,
-                                decoration: InputDecoration(labelText: t('Sertifikasi (jika ada)', 'Certifications')),
+                              DropdownWithCustomField(
+                                label: t('Sertifikasi (Jika Ada)', 'Certifications (Optional)'),
+                                selectHint: t('Pilih jenis sertifikasi atau belum ada', 'Select certification status'),
+                                value: _certificationsSummary,
+                                options: certPresets,
+                                customOptionLabel: customLabel,
+                                customHint: t('Tulis nama sertifikasi', 'Enter certification title'),
+                                onChanged: (v) => setState(() => _certificationsSummary = v),
                               ),
                             ] else ...[
                               Card(
@@ -387,18 +635,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        _nameCtrl.text.trim(),
-                                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(
+                                            child: Text(
+                                              _nameCtrl.text.trim().isEmpty ? '-' : _nameCtrl.text.trim(),
+                                              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                                            ),
+                                          ),
+                                          TextButton(
+                                            onPressed: () => setState(() => _step = 1),
+                                            child: Text(t('Ubah', 'Edit')),
+                                          ),
+                                        ],
                                       ),
-                                      const SizedBox(height: 4),
-                                      Text('$_educationLevel · $_classifiedStage'),
-                                      if (_schoolCtrl.text.trim().isNotEmpty)
-                                        Text('${_schoolCtrl.text.trim()} · ${_programCtrl.text.trim()}'),
+                                      Text('$_educationLevel · $_classifiedStage · ${_location.isEmpty ? '-' : _location}'),
+                                      if (_schoolCtrl.text.trim().isNotEmpty || _studyProgram.isNotEmpty)
+                                        Text('${_schoolCtrl.text.trim()} · $_studyProgram (${_graduationYear ?? '-'})'),
                                       const Divider(height: 20),
-                                      Text('${t('Minat', 'Interests')}: ${_interestsCtrl.text}'),
-                                      Text('${t('Aspirasi', 'Aspiration')}: ${_aspirationCtrl.text}'),
-                                      Text('${t('Keahlian', 'Skills')}: ${_skillsCtrl.text}'),
+                                      Text('${t('Minat', 'Interests')}: ${_interests.isEmpty ? '-' : _interests}'),
+                                      Text('${t('Bidang', 'Field')}: ${_preferredFields.isEmpty ? '-' : _preferredFields}'),
+                                      Text('${t('Aspirasi', 'Aspiration')}: ${_careerAspiration.isEmpty ? '-' : _careerAspiration}'),
+                                      Text('${t('Keahlian', 'Skills')}: ${_existingSkills.isEmpty ? '-' : _existingSkills}'),
                                     ],
                                   ),
                                 ),

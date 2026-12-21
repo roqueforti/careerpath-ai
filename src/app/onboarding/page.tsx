@@ -20,6 +20,11 @@ import {
   Check,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import {
+  DropdownWithCustom,
+  MultiSkillChips,
+  OnboardingMascotGuide,
+} from "@/components/onboarding/GuidedControls";
 
 type EduLevel =
   | "SMP"
@@ -51,7 +56,7 @@ const DEFAULT_STAGE_MAP: Record<EduLevel, CareerStage> = {
 function OnboardingWizardContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const verifyPending = searchParams.get("verifyPending") === "1";
 
   const [loading, setLoading] = useState(true);
@@ -313,6 +318,176 @@ function OnboardingWizardContent() {
     { value: "UMUM", label: t("Lulusan / Umum", "Graduate / General"), stage: "TRANSITION" },
   ];
 
+  const customOptionLabel = t("Lainnya (Tulis Sendiri)", "Other (Write Custom)");
+  const cities = [
+    "Jakarta",
+    "Bandung",
+    "Surabaya",
+    "Malang",
+    "Yogyakarta",
+    "Semarang",
+    "Medan",
+    "Makassar",
+    "Denpasar",
+  ];
+  const bioPresets = [
+    t(
+      "Pelajar aktif yang sedang mengeksplorasi minat & jurusan",
+      "Active student exploring interests and majors"
+    ),
+    t(
+      "Siswa SMA/SMK yang menyiapkan studi lanjut atau karier vokasi",
+      "High school student preparing for university or vocational track"
+    ),
+    t(
+      "Mahasiswa yang fokus membangun portofolio dan kesiapan magang",
+      "University student building portfolio and internship readiness"
+    ),
+    t(
+      "Fresh graduate / lulusan yang menyiapkan transisi kerja",
+      "Fresh graduate preparing for industry transition"
+    ),
+  ];
+  const programPresets = [
+    "IPA / Saintek",
+    "IPS / Soshum",
+    "Teknik Komputer & Jaringan (TKJ)",
+    "Rekayasa Perangkat Lunak (RPL)",
+    "Teknik Informatika / Ilmu Komputer",
+    "Sistem Informasi / Bisnis Digital",
+    "Desain Komunikasi Visual (DKV)",
+    "Manajemen / Bisnis / Akuntansi",
+    "Teknik Elektro / Mesin / Industri",
+    "Kedokteran / Keperawatan / Kesehatan",
+    "Pendidikan / Keguruan",
+    t("Umum / Belum Memilih Jurusan", "General / Undecided"),
+  ];
+  const gradYears = Array.from({ length: 10 }, (_, idx) => String(2024 + idx));
+  const interestPresets = [
+    "Teknologi & Rekayasa Perangkat Lunak",
+    "Data, Kecerdasan Buatan & Analitik",
+    "Desain Produk, UI/UX & Kreatif Digital",
+    "Bisnis, Manajemen & Kewirausahaan",
+    "Keuangan, Perbankan & Akuntansi",
+    "Teknik Industri, Energi & Manufaktur",
+    "Kesehatan, Bioteknologi & Farmasi",
+    "Pendidikan, Psikologi & Layanan Sosial",
+    "Komunikasi, Media & Pemasaran Digital",
+  ];
+  const fieldPresets = [
+    "Software & Web Engineering",
+    "Data Analytics & Machine Learning",
+    "UI/UX Design & Product Management",
+    "Cybersecurity & Cloud Infrastructure",
+    "Digital Marketing & Business Growth",
+    "Finance, Auditing & Consulting",
+    "Industrial & Systems Engineering",
+    "Education, Research & Counseling",
+  ];
+  const explorationPresets = [
+    t(
+      "Membangun aplikasi, sistem digital, atau produk teknologi",
+      "Building applications, digital systems, or tech products"
+    ),
+    t(
+      "Menganalisis data, riset, dan pemecahan masalah kompleks",
+      "Analyzing data, research, and complex problem solving"
+    ),
+    t(
+      "Merancang visual, pengalaman pengguna, dan konten kreatif",
+      "Designing visuals, user experience, and creative content"
+    ),
+    t(
+      "Memimpin tim, mengelola bisnis, atau merancang strategi",
+      "Leading teams, managing business, or strategic planning"
+    ),
+    t(
+      "Membantu orang lain melalui edukasi, konseling, atau layanan",
+      "Helping people through education, counseling, or service"
+    ),
+  ];
+  const studyGoalPresets = [
+    t(
+      "Memahami fondasi bidang karier dan memilih jurusan yang tepat",
+      "Understand career foundations and select the right major"
+    ),
+    t(
+      "Menguasai keterampilan teknis utama melalui proyek terstruktur",
+      "Master core technical skills through structured projects"
+    ),
+    t(
+      "Mempersiapkan seleksi PTN, beasiswa, atau program unggulan",
+      "Prepare for university admission or scholarship programs"
+    ),
+    t(
+      "Memperdalam spesialisasi untuk tugas akhir dan sertifikasi profesi",
+      "Deepen specialization for final thesis and certifications"
+    ),
+  ];
+  const aspirationPresets = [
+    "Software / Full-Stack Product Engineer",
+    "Data Analyst / Data Scientist",
+    "UI/UX Designer / Product Manager",
+    "Business Analyst / Finance Specialist",
+    "Industrial / Systems Engineer",
+    "Educator / Career Counselor / Researcher",
+    "Digital Entrepreneur / Tech Founder",
+  ];
+  const shortGoalPresets = [
+    t(
+      "Menuntaskan asesmen RIASEC dan memilih 1 target profesi utama",
+      "Finish RIASEC assessment and pick 1 primary career target"
+    ),
+    t(
+      "Menyelesaikan rencana belajar IDP dan 1 hingga 2 proyek portofolio",
+      "Complete IDP milestones and 1 to 2 portfolio projects"
+    ),
+    t(
+      "Meraih sertifikasi keahlian dan mendaftar magang atau beasiswa",
+      "Earn skill certification and apply for internships or scholarships"
+    ),
+    t(
+      "Memperkuat nilai akademik serta aktif di organisasi atau lomba",
+      "Improve academic scores and join student clubs or competitions"
+    ),
+  ];
+  const longGoalPresets = [
+    t(
+      "Diterima magang atau bekerja di perusahaan teknologi dan industri",
+      "Secure internship or full-time engineering/industry role"
+    ),
+    t(
+      "Lolos program studi atau beasiswa universitas impian",
+      "Admitted to target university program or scholarship"
+    ),
+    t(
+      "Memiliki Skill Passport lengkap yang divalidasi pembimbing",
+      "Build advisor-verified Skill Passport ready for hiring"
+    ),
+    t(
+      "Membangun inovasi atau usaha digital mandiri yang berkelanjutan",
+      "Launch independent digital innovation or venture"
+    ),
+  ];
+  const projectPresets = [
+    t("Belum ada proyek (siap mulai dari modul DEVELOP)", "No projects yet (ready to start in DEVELOP)"),
+    t("Proyek tugas sekolah atau kuliah berbasis tim", "Team school or university coursework project"),
+    t("Proyek website, aplikasi, desain, atau riset mandiri", "Independent website, app, design, or research project"),
+    t("Karya kompetisi, hackathon, atau karya ilmiah", "Competition, hackathon, or scientific paper output"),
+  ];
+  const experiencePresets = [
+    t("Belum ada pengalaman formal (baru mulai membangun)", "No formal experience yet (just getting started)"),
+    t("Aktif di OSIS, Himpunan Mahasiswa, atau UKM kampus", "Active in student council or campus organizations"),
+    t("Pernah menjadi panitia acara atau mengikuti perlombaan", "Event committee or competition participant"),
+    t("Pernah mengikuti magang, PKL, atau kerja lepas", "Completed internship, vocational placement, or freelance"),
+  ];
+  const certPresets = [
+    t("Belum memiliki sertifikasi resmi", "No official certifications yet"),
+    t("Sertifikasi Kompetensi Kejuruan / BNSP / LSP", "Vocational / BNSP Competency Certification"),
+    t("Sertifikat Kursus Online (Dicoding, Coursera, Google)", "Online Course Certificate (Dicoding, Coursera, Google)"),
+    t("Sertifikat Bootcamp, Pelatihan, atau Olimpiade", "Bootcamp, Workshop, or Olympiad Certificate"),
+  ];
+
   return (
     <div className="min-h-screen bg-[#09111F] text-white py-8 sm:py-12 px-4">
       <div className="mx-auto max-w-4xl space-y-6">
@@ -404,6 +579,11 @@ function OnboardingWizardContent() {
 
         {/* Main Card */}
         <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-2xl p-6 sm:p-9 shadow-2xl space-y-6">
+          <OnboardingMascotGuide
+            step={step}
+            careerStage={careerStage}
+            isIndonesian={language === "id"}
+          />
           {error && (
             <div className="flex items-start gap-2.5 rounded-2xl border border-red-400/35 bg-red-500/15 p-4 text-xs font-medium text-red-200">
               <AlertCircle className="h-4 w-4 shrink-0 text-red-300 mt-0.5" />
@@ -474,34 +654,28 @@ function OnboardingWizardContent() {
                   />
                 </div>
 
-                <div>
-                  <label htmlFor="onb-location" className="block text-xs font-semibold text-white/85 mb-1.5">
-                    {t("Kota / Domisili", "City / Location")}
-                  </label>
-                  <input
-                    id="onb-location"
-                    type="text"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    placeholder="Kota, Provinsi"
-                    className="w-full min-h-[44px] rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F] transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="onb-bio" className="block text-xs font-semibold text-white/85 mb-1.5">
-                  {t("Ringkasan Diri / Latar Belakang Singkat", "Short Personal Bio")}
-                </label>
-                <textarea
-                  id="onb-bio"
-                  rows={3}
-                  value={bio}
-                  onChange={(e) => setBio(e.target.value)}
-                  placeholder={t("Ceritakan secara singkat latar belakang belajar dan ketertarikanmu...", "Briefly describe your learning background and motivation...")}
-                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F] transition-colors"
+                <DropdownWithCustom
+                  id="onb-location"
+                  label={t("Kota / Domisili", "City / Location")}
+                  value={location}
+                  options={cities}
+                  selectPlaceholder={t("Pilih kota domisili", "Select your city")}
+                  customOptionLabel={customOptionLabel}
+                  customPlaceholder={t("Tulis nama kota / kabupaten", "Enter city / regency")}
+                  onChange={setLocation}
                 />
               </div>
+
+              <DropdownWithCustom
+                id="onb-bio"
+                label={t("Ringkasan Diri / Latar Belakang Singkat", "Short Personal Bio")}
+                value={bio}
+                options={bioPresets}
+                selectPlaceholder={t("Pilih deskripsi diri yang paling sesuai", "Choose closest background summary")}
+                customOptionLabel={customOptionLabel}
+                customPlaceholder={t("Ceritakan singkat latar belakang belajar dan ketertarikanmu...", "Write your brief background summary...")}
+                onChange={setBio}
+              />
             </div>
           )}
 
@@ -557,32 +731,34 @@ function OnboardingWizardContent() {
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
-                    {t("Program Studi / Jurusan / Peminatan", "Study Program or Major")}
-                  </label>
-                  <input
-                    type="text"
-                    value={studyProgram}
-                    onChange={(e) => setStudyProgram(e.target.value)}
-                    placeholder="Contoh: D4 Sistem Informasi Bisnis / IPA / TKJ"
-                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
-                  />
-                </div>
+                <DropdownWithCustom
+                  id="onb-program"
+                  label={t("Program Studi / Jurusan / Peminatan", "Study Program or Major")}
+                  value={studyProgram}
+                  options={programPresets}
+                  selectPlaceholder={t("Pilih jurusan atau peminatan", "Select major or track")}
+                  customOptionLabel={customOptionLabel}
+                  customPlaceholder={t("Contoh: D4 Sistem Informasi Bisnis / IPA / TKJ", "Enter your study program")}
+                  onChange={setStudyProgram}
+                />
 
                 <div>
-                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
+                  <label htmlFor="onb-gradyear" className="block text-xs font-semibold text-white/85 mb-1.5">
                     {t("Tahun / Perkiraan Tahun Lulus", "Graduation / Expected Year")}
                   </label>
-                  <input
-                    type="number"
-                    min={1980}
-                    max={2035}
-                    value={graduationYear}
+                  <select
+                    id="onb-gradyear"
+                    value={gradYears.includes(graduationYear) ? graduationYear : ""}
                     onChange={(e) => setGraduationYear(e.target.value)}
-                    placeholder="Contoh: 2027"
-                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
-                  />
+                    className="w-full min-h-[44px] rounded-[10px] border border-white/18 bg-[#09111F]/80 py-2.5 px-3.5 text-xs text-white focus:border-[#5B83F6] cursor-pointer"
+                  >
+                    <option value="">-- {t("Pilih tahun lulus", "Select graduation year")} --</option>
+                    {gradYears.map((yr) => (
+                      <option key={yr} value={yr}>
+                        {yr}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>
@@ -644,44 +820,38 @@ function OnboardingWizardContent() {
                 </p>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-white/85 mb-1.5">
-                  {t("Area Minat Utama", "Areas of Interest")}
-                </label>
-                <input
-                  type="text"
-                  value={interests}
-                  onChange={(e) => setInterests(e.target.value)}
-                  placeholder="Contoh: Teknologi Informasi, Analisis Data, Desain Produk, Pendidikan"
-                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
-                />
-              </div>
+              <DropdownWithCustom
+                id="onb-interests"
+                label={t("Area Minat Utama", "Areas of Interest")}
+                value={interests}
+                options={interestPresets}
+                selectPlaceholder={t("Pilih area minat utama", "Select primary interest area")}
+                customOptionLabel={customOptionLabel}
+                customPlaceholder={t("Tulis area minatmu", "Enter your interest area")}
+                onChange={setInterests}
+              />
 
-              <div>
-                <label className="block text-xs font-semibold text-white/85 mb-1.5">
-                  {t("Bidang Profesi yang Diminati", "Preferred Professional Fields")}
-                </label>
-                <input
-                  type="text"
-                  value={preferredFields}
-                  onChange={(e) => setPreferredFields(e.target.value)}
-                  placeholder="Contoh: Software Engineering, UI/UX Design, Data Science"
-                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
-                />
-              </div>
+              <DropdownWithCustom
+                id="onb-fields"
+                label={t("Bidang Profesi yang Diminati", "Preferred Professional Fields")}
+                value={preferredFields}
+                options={fieldPresets}
+                selectPlaceholder={t("Pilih bidang profesi yang diinginkan", "Select preferred career field")}
+                customOptionLabel={customOptionLabel}
+                customPlaceholder={t("Tulis bidang profesi yang diminati", "Enter preferred field")}
+                onChange={setPreferredFields}
+              />
 
-              <div>
-                <label className="block text-xs font-semibold text-white/85 mb-1.5">
-                  {t("Ketertarikan Karier Awal / Catatan Eksplorasi", "Initial Career Interests")}
-                </label>
-                <input
-                  type="text"
-                  value={initialCareerInterests}
-                  onChange={(e) => setInitialCareerInterests(e.target.value)}
-                  placeholder="Contoh: Ingin mengetahui peran Product Engineer di industri digital"
-                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
-                />
-              </div>
+              <DropdownWithCustom
+                id="onb-initial-career"
+                label={t("Ketertarikan Karier Awal / Gaya Eksplorasi", "Initial Career Interests")}
+                value={initialCareerInterests}
+                options={explorationPresets}
+                selectPlaceholder={t("Pilih aktivitas kerja yang paling menarik", "Pick what excites you most")}
+                customOptionLabel={customOptionLabel}
+                customPlaceholder={t("Tulis ide karier awalmu", "Describe your initial career interest")}
+                onChange={setInitialCareerInterests}
+              />
 
               {careers.length > 0 && (
                 <div>
@@ -718,57 +888,49 @@ function OnboardingWizardContent() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
-                    {t("Tujuan Studi / Akademik", "Study Goal")}
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={studyGoal}
-                    onChange={(e) => setStudyGoal(e.target.value)}
-                    placeholder="Contoh: Lulus tepat waktu dengan fokus proyek sistem terintegrasi / Masuk jurusan Informatika"
-                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
-                  />
-                </div>
+                <DropdownWithCustom
+                  id="onb-study-goal"
+                  label={t("Tujuan Studi / Akademik", "Study Goal")}
+                  value={studyGoal}
+                  options={studyGoalPresets}
+                  selectPlaceholder={t("Pilih fokus belajar utamamu", "Select study goal")}
+                  customOptionLabel={customOptionLabel}
+                  customPlaceholder={t("Tulis tujuan studimu", "Enter your study goal")}
+                  onChange={setStudyGoal}
+                />
 
-                <div>
-                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
-                    {t("Aspirasi Karier Utama", "Career Aspiration")}
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={careerAspiration}
-                    onChange={(e) => setCareerAspiration(e.target.value)}
-                    placeholder="Contoh: Menjadi Full-Stack Software Engineer yang berdampak pada layanan publik"
-                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
-                  />
-                </div>
+                <DropdownWithCustom
+                  id="onb-aspiration"
+                  label={t("Aspirasi Karier Utama", "Career Aspiration")}
+                  value={careerAspiration}
+                  options={aspirationPresets}
+                  selectPlaceholder={t("Pilih peran karier jangka panjang", "Select career aspiration")}
+                  customOptionLabel={customOptionLabel}
+                  customPlaceholder={t("Tulis aspirasi kariermu", "Enter career aspiration")}
+                  onChange={setCareerAspiration}
+                />
 
-                <div>
-                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
-                    {t("Target Jangka Pendek (3–6 Bulan)", "Short-Term Goals (3–6 Months)")}
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={shortTermGoal}
-                    onChange={(e) => setShortTermGoal(e.target.value)}
-                    placeholder="Contoh: Menyelesaikan asesmen RIASEC, membuat 2 proyek web, dan mengikuti program magang"
-                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
-                  />
-                </div>
+                <DropdownWithCustom
+                  id="onb-short-goal"
+                  label={t("Target Jangka Pendek (3–6 Bulan)", "Short-Term Goals (3–6 Months)")}
+                  value={shortTermGoal}
+                  options={shortGoalPresets}
+                  selectPlaceholder={t("Pilih target terdekatmu", "Select short-term goal")}
+                  customOptionLabel={customOptionLabel}
+                  customPlaceholder={t("Tulis target 3–6 bulanmu", "Enter short-term goal")}
+                  onChange={setShortTermGoal}
+                />
 
-                <div>
-                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
-                    {t("Target Jangka Panjang (1–3 Tahun)", "Long-Term Goals (1–3 Years)")}
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={longTermGoal}
-                    onChange={(e) => setLongTermGoal(e.target.value)}
-                    placeholder="Contoh: Diterima bekerja di perusahaan teknologi atau meraih beasiswa studi lanjut"
-                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
-                  />
-                </div>
+                <DropdownWithCustom
+                  id="onb-long-goal"
+                  label={t("Target Jangka Panjang (1–3 Tahun)", "Long-Term Goals (1–3 Years)")}
+                  value={longTermGoal}
+                  options={longGoalPresets}
+                  selectPlaceholder={t("Pilih visi 1–3 tahun ke depan", "Select long-term goal")}
+                  customOptionLabel={customOptionLabel}
+                  customPlaceholder={t("Tulis target jangka panjangmu", "Enter long-term goal")}
+                  onChange={setLongTermGoal}
+                />
               </div>
             </div>
           )}
@@ -785,59 +947,58 @@ function OnboardingWizardContent() {
                 </p>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-white/85 mb-1.5">
-                  {t("Keahlian yang Sudah Dimiliki", "Existing Skills")}
-                </label>
-                <input
-                  type="text"
-                  value={existingSkills}
-                  onChange={(e) => setExistingSkills(e.target.value)}
-                  placeholder="Contoh: Python, TypeScript, SQL, Figma, Komunikasi Publik"
-                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
-                />
-              </div>
+              <MultiSkillChips
+                label={t("Keahlian yang Sudah Dimiliki", "Existing Skills")}
+                value={existingSkills}
+                presets={[
+                  "Python",
+                  "JavaScript / TypeScript",
+                  "SQL & Database",
+                  "UI/UX & Figma",
+                  "Analisis Data / Excel",
+                  "Desain Grafis / Video",
+                  "Public Speaking",
+                  "Kepemimpinan Tim",
+                  "Manajemen Proyek",
+                ]}
+                customPlaceholder={t("Tambah keahlian lain lalu tekan Enter atau Tambah", "Add custom skill and press Enter")}
+                onChange={setExistingSkills}
+              />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
-                    {t("Proyek yang Pernah Dibuat", "Projects")}
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={projectsSummary}
-                    onChange={(e) => setProjectsSummary(e.target.value)}
-                    placeholder="Contoh: Aplikasi manajemen tugas kelas, riset data cuaca lokal..."
-                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
-                  />
-                </div>
+                <DropdownWithCustom
+                  id="onb-projects"
+                  label={t("Proyek yang Pernah Dibuat", "Projects")}
+                  value={projectsSummary}
+                  options={projectPresets}
+                  selectPlaceholder={t("Pilih riwayat proyek saat ini", "Select project status")}
+                  customOptionLabel={customOptionLabel}
+                  customPlaceholder={t("Ceritakan proyek yang pernah dibuat", "Describe your projects")}
+                  onChange={setProjectsSummary}
+                />
 
-                <div>
-                  <label className="block text-xs font-semibold text-white/85 mb-1.5">
-                    {t("Pengalaman Organisasi / Magang / Lomba", "Relevant Experiences")}
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={experienceSummary}
-                    onChange={(e) => setExperienceSummary(e.target.value)}
-                    placeholder="Contoh: Pengurus OSIS / Himpunan Mahasiswa, Magang Web Developer..."
-                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-white/85 mb-1.5">
-                  {t("Sertifikasi (Jika Tersedia)", "Certifications (If Available)")}
-                </label>
-                <input
-                  type="text"
-                  value={certificationsSummary}
-                  onChange={(e) => setCertificationsSummary(e.target.value)}
-                  placeholder="Contoh: BNSP Junior Web Developer, Google Data Analytics"
-                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-3 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
+                <DropdownWithCustom
+                  id="onb-experience"
+                  label={t("Pengalaman Organisasi / Magang / Lomba", "Relevant Experiences")}
+                  value={experienceSummary}
+                  options={experiencePresets}
+                  selectPlaceholder={t("Pilih pengalaman utamamu", "Select experience")}
+                  customOptionLabel={customOptionLabel}
+                  customPlaceholder={t("Tulis pengalaman organisasi / magang", "Describe your experience")}
+                  onChange={setExperienceSummary}
                 />
               </div>
+
+              <DropdownWithCustom
+                id="onb-certs"
+                label={t("Sertifikasi (Jika Tersedia)", "Certifications (If Available)")}
+                value={certificationsSummary}
+                options={certPresets}
+                selectPlaceholder={t("Pilih status sertifikasi", "Select certification status")}
+                customOptionLabel={customOptionLabel}
+                customPlaceholder={t("Contoh: BNSP Junior Web Developer, Google Data Analytics", "Enter certification title")}
+                onChange={setCertificationsSummary}
+              />
             </div>
           )}
 
