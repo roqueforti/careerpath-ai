@@ -290,6 +290,51 @@ export function useMagneticChapterNavigation(
 }
 
 /**
+ * Smoothly auto-plays [0 -> 1] to completion every time its section becomes active.
+ */
+export function useChapterAutoPlay(active: boolean, durationMs = 2400): number {
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (!active) {
+      const id = requestAnimationFrame(() => setValue(0));
+      return () => cancelAnimationFrame(id);
+    }
+
+    if (prefersReducedMotion()) {
+      const id = requestAnimationFrame(() => setValue(1));
+      return () => cancelAnimationFrame(id);
+    }
+
+    let rafId = 0;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - startTime) / durationMs);
+      const eased = 0.5 - 0.5 * Math.cos(Math.PI * t);
+      setValue(eased);
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setValue(1);
+      }
+    };
+
+    const initId = requestAnimationFrame(() => {
+      setValue(0);
+      rafId = requestAnimationFrame(tick);
+    });
+
+    return () => {
+      cancelAnimationFrame(initId);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [active, durationMs]);
+
+  return value;
+}
+
+/**
  * Precision rotating radial dial SVG built for pure Royal Cobalt + Midnight Sapphire system.
  */
 export function RotatingDialReticle({

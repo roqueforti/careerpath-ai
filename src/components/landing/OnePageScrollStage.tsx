@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -19,6 +19,7 @@ import {
   LANDING_CHAPTER_TARGETS,
   RotatingDialReticle,
   resolveLandingChapter,
+  useChapterAutoPlay,
   useMagneticChapterNavigation,
   usePinnedScrollProgress,
 } from "@/components/landing/ScrollChoreography";
@@ -57,8 +58,31 @@ const HERO_CARD_STAGES = [
 
 const HERO_AXIS_LABELS = ["R", "I", "A", "S", "E", "C"] as const;
 
-function HeroShowcaseCard({ isIndonesian }: { isIndonesian: boolean }) {
+function HeroShowcaseCard({
+  isIndonesian,
+  isActive = true,
+}: {
+  isIndonesian: boolean;
+  isActive?: boolean;
+}) {
   const [stageIdx, setStageIdx] = useState(2);
+  const manualPickRef = useRef(false);
+
+  useEffect(() => {
+    if (!isActive) {
+      manualPickRef.current = false;
+      return;
+    }
+    if (manualPickRef.current) return;
+
+    const timers = [
+      setTimeout(() => !manualPickRef.current && setStageIdx(0), 60),
+      setTimeout(() => !manualPickRef.current && setStageIdx(1), 520),
+      setTimeout(() => !manualPickRef.current && setStageIdx(2), 1020),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [isActive]);
+
   const currentStage = HERO_CARD_STAGES[stageIdx] ?? HERO_CARD_STAGES[2];
 
   const cx = 100;
@@ -184,7 +208,10 @@ function HeroShowcaseCard({ isIndonesian }: { isIndonesian: boolean }) {
         {/* Hairline Target Readout */}
         <button
           type="button"
-          onClick={() => setStageIdx((prev) => (prev + 1) % HERO_CARD_STAGES.length)}
+          onClick={() => {
+            manualPickRef.current = true;
+            setStageIdx((prev) => (prev + 1) % HERO_CARD_STAGES.length);
+          }}
           className="w-full border-t border-white/15 pt-3 flex items-center justify-between text-left cursor-pointer group"
           title={isIndonesian ? "Klik untuk ganti tahap" : "Click to switch stage"}
         >
@@ -204,7 +231,10 @@ function HeroShowcaseCard({ isIndonesian }: { isIndonesian: boolean }) {
               <button
                 key={st.code}
                 type="button"
-                onClick={() => setStageIdx(idx)}
+                onClick={() => {
+                  manualPickRef.current = true;
+                  setStageIdx(idx);
+                }}
                 className={`pb-2 text-xs font-mono cursor-pointer border-b-2 -mb-[1px] transition-colors ${
                   active
                     ? "border-[#EFF6FF] text-white font-semibold"
@@ -240,15 +270,15 @@ export function OnePageScrollStage({
 
   const [manualOrbitIdx, setManualOrbitIdx] = useState<{
     idx: number;
-    anchor: number;
+    chapter: number;
   } | null>(null);
   const [manualDialIdx, setManualDialIdx] = useState<{
     idx: number;
-    anchor: number;
+    chapter: number;
   } | null>(null);
   const [manualModulePage, setManualModulePage] = useState<{
     idx: number;
-    anchor: number;
+    chapter: number;
   } | null>(null);
   const [mobileDialIdx, setMobileDialIdx] = useState(1);
   const [expandedOccSlug, setExpandedOccSlug] = useState<string | null>(
@@ -263,20 +293,23 @@ export function OnePageScrollStage({
     LANDING_CHAPTER_TARGETS
   );
 
-  const ch1Local = Math.min(1, Math.max(0, progress / 0.165));
-  const ch2Local = Math.min(1, Math.max(0, (progress - 0.165) / 0.185));
-  const ch3Local = Math.min(1, Math.max(0, (progress - 0.35) / 0.19));
-  const ch4Local = Math.min(1, Math.max(0, (progress - 0.54) / 0.195));
+  // Each chapter auto-plays its own animation from 0 -> 1 cleanly when entered
+  const ch1Play = useChapterAutoPlay(activeChapter === 0, 2000);
+  const ch2Play = useChapterAutoPlay(activeChapter === 1, 2800);
+  const ch3Play = useChapterAutoPlay(activeChapter === 2, 3400);
+  const ch4Play = useChapterAutoPlay(activeChapter === 3, 3400);
+  const ch5Play = useChapterAutoPlay(activeChapter === 4, 1100);
+  const ch6Play = useChapterAutoPlay(activeChapter === 5, 1100);
 
   const useManualOrbit =
-    manualOrbitIdx !== null && Math.abs(ch2Local - manualOrbitIdx.anchor) <= 0.12;
+    manualOrbitIdx !== null && manualOrbitIdx.chapter === activeChapter;
   const effectiveCh2Progress = useManualOrbit
     ? (manualOrbitIdx.idx + 1) / 3
-    : ch2Local;
+    : ch2Play;
 
   const orbitRadius = 72;
   const orbitCircumference = 2 * Math.PI * orbitRadius;
-  const orbitArc = orbitCircumference * Math.min(1, Math.max(0.18, effectiveCh2Progress));
+  const orbitArc = orbitCircumference * Math.min(1, Math.max(0.08, effectiveCh2Progress));
 
   const moduleCards = [
     {
@@ -336,10 +369,15 @@ export function OnePageScrollStage({
     },
   ];
 
-  const scrollModulePage = Math.min(2, Math.floor(ch3Local * 2.5));
+  const autoModuleHighlight = Math.min(4, Math.floor(ch3Play * 4.99));
+  const autoModulePage =
+    autoModuleHighlight >= 4 ? 2 : autoModuleHighlight >= 2 ? 1 : 0;
   const useManualModule =
-    manualModulePage !== null && Math.abs(ch3Local - manualModulePage.anchor) <= 0.08;
-  const activeModulePage = useManualModule ? manualModulePage.idx : scrollModulePage;
+    manualModulePage !== null && manualModulePage.chapter === activeChapter;
+  const activeModulePage = useManualModule ? manualModulePage.idx : autoModulePage;
+  const activeModuleCardIdx = useManualModule
+    ? manualModulePage.idx
+    : autoModuleHighlight;
 
   const dialStages = [
     {
@@ -404,10 +442,10 @@ export function OnePageScrollStage({
     },
   ];
 
-  const scrollDialIdx = Math.min(4, Math.floor(ch4Local * 5));
+  const autoDialIdx = Math.min(4, Math.floor(ch4Play * 4.99));
   const useManualDial =
-    manualDialIdx !== null && Math.abs(ch4Local - manualDialIdx.anchor) <= 0.04;
-  const activeDialIndex = useManualDial ? manualDialIdx.idx : scrollDialIdx;
+    manualDialIdx !== null && manualDialIdx.chapter === activeChapter;
+  const activeDialIndex = useManualDial ? manualDialIdx.idx : autoDialIdx;
   const activeDial = dialStages[activeDialIndex] ?? dialStages[0];
 
   const faqs = [
@@ -451,9 +489,9 @@ export function OnePageScrollStage({
 
   const activeOrbitIndex = useManualOrbit
     ? manualOrbitIdx.idx
-    : ch2Local >= 0.72
+    : ch2Play >= 0.72
     ? 2
-    : ch2Local >= 0.42
+    : ch2Play >= 0.36
     ? 1
     : 0;
   const activeOrbitNode = orbitNodes[activeOrbitIndex] ?? orbitNodes[0];
@@ -524,7 +562,7 @@ export function OnePageScrollStage({
               sizes="100vw"
               className="object-cover object-center select-none"
               style={{
-                transform: `scale(${1 + ch1Local * 0.05})`,
+                transform: `scale(${1.05 - ch1Play * 0.05})`,
               }}
             />
             <div
@@ -537,7 +575,13 @@ export function OnePageScrollStage({
             />
 
             <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-8 items-center">
-              <div className="hidden xl:flex col-span-2 flex-col justify-center gap-10">
+              <div
+                className="hidden xl:flex col-span-2 flex-col justify-center gap-10"
+                style={{
+                  opacity: Math.min(1, ch1Play * 2.2),
+                  transform: `translateY(${Math.round((1 - Math.min(1, ch1Play * 1.8)) * 12)}px)`,
+                }}
+              >
                 <div>
                   <div className="text-3xl font-medium tracking-tight text-white">5</div>
                   <div className="text-xs text-white/75 mt-1">{t("Alur terpadu", "Core modules")}</div>
@@ -557,7 +601,7 @@ export function OnePageScrollStage({
               <div
                 className="col-span-7 xl:col-span-6 space-y-7"
                 style={{
-                  transform: `translateY(${Math.round(ch1Local * -22)}px)`,
+                  transform: `translateY(${Math.round((1 - ch1Play) * 14)}px)`,
                 }}
               >
                 <h1 className="text-[3.75rem] xl:text-[4.65rem] font-medium tracking-[-0.035em] leading-[1.1] text-white overflow-visible">
@@ -631,10 +675,14 @@ export function OnePageScrollStage({
               <div
                 className="col-span-5 xl:col-span-4 flex justify-end"
                 style={{
-                  transform: `translateY(${Math.round(ch1Local * 16)}px)`,
+                  opacity: Math.min(1, 0.3 + ch1Play * 1.4),
+                  transform: `translateY(${Math.round((1 - ch1Play) * 18)}px)`,
                 }}
               >
-                <HeroShowcaseCard isIndonesian={language === "id"} />
+                <HeroShowcaseCard
+                  isIndonesian={language === "id"}
+                  isActive={activeChapter === 0}
+                />
               </div>
             </div>
           </section>
@@ -655,7 +703,7 @@ export function OnePageScrollStage({
               sizes="100vw"
               className="object-cover object-center select-none"
               style={{
-                transform: `scale(${1.05 - ch2Local * 0.04})`,
+                transform: `scale(${1.05 - ch2Play * 0.04})`,
               }}
             />
             <div
@@ -675,7 +723,7 @@ export function OnePageScrollStage({
                     <button
                       key={n.code}
                       type="button"
-                      onClick={() => setManualOrbitIdx({ idx, anchor: ch2Local })}
+                      onClick={() => setManualOrbitIdx({ idx, chapter: 1 })}
                       className="text-left group cursor-pointer"
                     >
                       <div className={`text-2xl font-medium tracking-tight transition-colors ${lit ? "text-[#FDE68A]" : "text-white/35 group-hover:text-white/70"}`}>
@@ -710,7 +758,7 @@ export function OnePageScrollStage({
                       <button
                         key={node.code}
                         type="button"
-                        onClick={() => setManualOrbitIdx({ idx, anchor: ch2Local })}
+                        onClick={() => setManualOrbitIdx({ idx, chapter: 1 })}
                         className={`rounded-full px-4 py-1.5 text-xs font-medium border backdrop-blur-md transition-colors cursor-pointer ${
                           lit
                             ? "bg-[#EFF6FF] text-[#09111F] border-white font-semibold"
@@ -830,7 +878,7 @@ export function OnePageScrollStage({
                     onClick={() =>
                       setManualModulePage({
                         idx: Math.max(0, activeModulePage - 1),
-                        anchor: ch3Local,
+                        chapter: 2,
                       })
                     }
                     disabled={activeModulePage === 0}
@@ -844,7 +892,7 @@ export function OnePageScrollStage({
                     onClick={() =>
                       setManualModulePage({
                         idx: Math.min(2, activeModulePage + 1),
-                        anchor: ch3Local,
+                        chapter: 2,
                       })
                     }
                     disabled={activeModulePage >= 2}
@@ -864,18 +912,18 @@ export function OnePageScrollStage({
 
               <div className="overflow-hidden">
                 <div
-                  className="flex gap-6 transition-transform duration-300 ease-out"
+                  className="flex gap-6 transition-transform duration-700 ease-out"
                   style={{
                     transform: `translateX(calc(-${activeModulePage} * ((100% + 24px) / 3)))`,
                   }}
                 >
                   {moduleCards.map((card, i) => {
-                    const highlighted = i === activeModulePage;
+                    const highlighted = i === activeModuleCardIdx;
                     return (
                       <Link
                         key={card.step}
                         href={isAuthenticated ? card.href : "/architecture"}
-                        className={`w-[calc((100%-48px)/3)] shrink-0 group rounded-[28px] backdrop-blur-xl border p-7 min-h-[296px] flex flex-col justify-between transition-colors ${
+                        className={`w-[calc((100%-48px)/3)] shrink-0 group rounded-[28px] backdrop-blur-xl border p-7 min-h-[296px] flex flex-col justify-between transition-all duration-500 ${
                           highlighted
                             ? "bg-gradient-to-br from-[#5B83F6]/42 via-[#1B4CE2]/38 to-[#0B1736]/58 backdrop-blur-2xl border-white/28 shadow-[0_28px_70px_rgba(9,17,31,0.48)]"
                             : "bg-[#09111F]/52 hover:bg-[#1B4CE2]/36 border-white/18"
@@ -933,7 +981,7 @@ export function OnePageScrollStage({
                     <button
                       key={dot}
                       type="button"
-                      onClick={() => setManualModulePage({ idx: dot, anchor: ch3Local })}
+                      onClick={() => setManualModulePage({ idx: dot, chapter: 2 })}
                       aria-label={`Halaman ${dot + 1}`}
                       className={`h-1.5 rounded-full cursor-pointer transition-[width,background-color] ${
                         dot === activeModulePage ? "w-7 bg-[#EFF6FF]" : "w-2 bg-white/30"
@@ -961,7 +1009,7 @@ export function OnePageScrollStage({
               sizes="100vw"
               className="object-cover object-right select-none"
               style={{
-                transform: `scale(${1.04 + ch4Local * 0.04})`,
+                transform: `scale(${1.04 + ch4Play * 0.04})`,
               }}
             />
             <div
@@ -981,7 +1029,7 @@ export function OnePageScrollStage({
                     <button
                       key={st.step}
                       type="button"
-                      onClick={() => setManualDialIdx({ idx, anchor: ch4Local })}
+                      onClick={() => setManualDialIdx({ idx, chapter: 3 })}
                       className="text-left group cursor-pointer"
                     >
                       <div
@@ -1010,7 +1058,7 @@ export function OnePageScrollStage({
                       <button
                         key={st.step}
                         type="button"
-                        onClick={() => setManualDialIdx({ idx, anchor: ch4Local })}
+                        onClick={() => setManualDialIdx({ idx, chapter: 3 })}
                         className={`px-3 py-1 rounded-full text-xs font-medium cursor-pointer ${
                           idx === activeDialIndex
                             ? "bg-[#EFF6FF] text-[#09111F]"
@@ -1099,7 +1147,7 @@ export function OnePageScrollStage({
                     <div className="relative my-2 flex items-center justify-center w-full">
                       <RotatingDialReticle
                         variant="cobalt"
-                        progress={useManualDial ? manualDialIdx.idx / 4 : ch4Local}
+                        progress={useManualDial ? manualDialIdx.idx / 4 : ch4Play}
                         activeIndex={activeDialIndex}
                         centerValue={activeDial.value}
                         centerLabel={activeDial.code}
@@ -1129,13 +1177,22 @@ export function OnePageScrollStage({
               fill
               sizes="100vw"
               className="object-cover object-center select-none"
+              style={{
+                transform: `scale(${1.04 - ch5Play * 0.04})`,
+              }}
             />
             <div
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09111F]/88 via-[#09111F]/55 to-[#09111F]/68"
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-10 items-center">
+            <div
+              className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-10 items-center"
+              style={{
+                opacity: Math.min(1, 0.25 + ch5Play * 1.25),
+                transform: `translateY(${Math.round((1 - ch5Play) * 14)}px)`,
+              }}
+            >
               <div className="col-span-6 space-y-7">
                 <h2 className="text-[3.1rem] xl:text-[3.9rem] font-medium text-white tracking-[-0.035em] leading-[1.03]">
                   <span className="block">{t("Didampingi AI.", "Guided by AI.")}</span>
@@ -1228,6 +1285,9 @@ export function OnePageScrollStage({
               fill
               sizes="100vw"
               className="object-cover object-center opacity-35 select-none"
+              style={{
+                transform: `scale(${1.05 - ch6Play * 0.05})`,
+              }}
               aria-hidden="true"
             />
             <div
@@ -1235,7 +1295,13 @@ export function OnePageScrollStage({
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 my-auto space-y-12">
+            <div
+              className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 my-auto space-y-12"
+              style={{
+                opacity: Math.min(1, 0.25 + ch6Play * 1.25),
+                transform: `translateY(${Math.round((1 - ch6Play) * 14)}px)`,
+              }}
+            >
               <div className="grid grid-cols-12 gap-8 items-start border-b border-white/15 pb-10">
                 <div className="col-span-6 space-y-6">
                   <h2 className="text-[3.1rem] xl:text-[4rem] font-medium tracking-[-0.035em] text-white leading-[1.01]">
