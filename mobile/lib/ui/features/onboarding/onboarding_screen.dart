@@ -150,9 +150,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     };
   }
 
-  Future<void> _nextOrSubmit() async {
-    if (_step == 1 && _nameCtrl.text.trim().length < 2) {
+  bool _canMoveTo(int targetStep) {
+    if (_step == 1 && targetStep > 1 && _nameCtrl.text.trim().length < 2) {
       setState(() {
+        _error = widget.locale.t(
+          'Nama lengkap minimal 2 karakter wajib diisi.',
+          'Full name (min. 2 characters) is required.',
+        );
+      });
+      return false;
+    }
+    return true;
+  }
+
+  Future<void> _nextOrSubmit() async {
+    if (_step < 6) {
+      _goToStep(_step + 1);
+      return;
+    }
+
+    if (_nameCtrl.text.trim().length < 2) {
+      setState(() {
+        _step = 1;
         _error = widget.locale.t(
           'Nama lengkap minimal 2 karakter wajib diisi.',
           'Full name (min. 2 characters) is required.',
@@ -167,17 +186,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     });
 
     try {
-      if (_step < 6) {
-        final target = _step + 1;
-        await widget.workspaceRepo.saveOnboardingStep(_buildPayload(target));
-        if (mounted) setState(() => _step = target);
-      } else {
-        await widget.workspaceRepo.submitOnboarding(_buildPayload(6));
-        widget.authRepo.markOnboardingCompleted(
-          fullName: _nameCtrl.text.trim(),
-          educationLevel: _educationLevel,
-        );
-      }
+      await widget.workspaceRepo.submitOnboarding(_buildPayload(6));
+      widget.authRepo.markOnboardingCompleted(
+        fullName: _nameCtrl.text.trim(),
+        educationLevel: _educationLevel,
+      );
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
@@ -191,29 +204,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return 'assets/images/stage-mentor-bg.jpg';
   }
 
-  Future<void> _goToStep(int targetStep) async {
-    if (targetStep == _step || _saving) return;
-    if (_step == 1 && targetStep > 1 && _nameCtrl.text.trim().length < 2) {
-      setState(() {
-        _error = widget.locale.t(
-          'Nama lengkap minimal 2 karakter wajib diisi.',
-          'Full name (min. 2 characters) is required.',
-        );
-      });
-      return;
-    }
+  void _goToStep(int targetStep) {
+    if (targetStep == _step || _saving || targetStep < 1 || targetStep > 6) return;
+    if (!_canMoveTo(targetStep)) return;
     setState(() {
-      _saving = true;
       _error = null;
+      _step = targetStep;
     });
-    try {
-      await widget.workspaceRepo.saveOnboardingStep(_buildPayload(targetStep));
-      if (mounted) setState(() => _step = targetStep);
-    } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
-    } finally {
-      if (mounted) setState(() => _saving = false);
-    }
   }
 
   @override
@@ -846,7 +843,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                       if (_step > 1)
                                         Expanded(
                                           child: OutlinedButton(
-                                            onPressed: _saving ? null : () => setState(() => _step -= 1),
+                                            onPressed: _saving ? null : () => _goToStep(_step - 1),
                                             style: OutlinedButton.styleFrom(
                                               foregroundColor: Colors.white,
                                               side: BorderSide(color: Colors.white.withValues(alpha: 0.24)),
@@ -874,7 +871,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                                 )
                                               : Text(
                                                   _step < 6
-                                                      ? t('Simpan & Lanjut', 'Save & Next')
+                                                      ? t('Lanjut', 'Next')
                                                       : t('Selesaikan Profil', 'Complete Onboarding'),
                                                 ),
                                         ),

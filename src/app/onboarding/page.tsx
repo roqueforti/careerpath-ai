@@ -17,7 +17,6 @@ import {
   MailCheck,
   ExternalLink,
   Pencil,
-  Save,
   Check,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -62,10 +61,8 @@ function OnboardingWizardContent() {
   const verifyPending = searchParams.get("verifyPending") === "1";
 
   const [loading, setLoading] = useState(true);
-  const [savingDraft, setSavingDraft] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [draftSavedMsg, setDraftSavedMsg] = useState<string | null>(null);
   const [careers, setCareers] = useState<CareerOption[]>([]);
 
   const [step, setStep] = useState<number>(1);
@@ -207,43 +204,16 @@ function OnboardingWizardContent() {
     };
   }
 
-  async function saveDraftAndGo(targetStep: number) {
+  function goToStep(targetStep: number) {
+    if (submitting || targetStep < 1 || targetStep > 6 || targetStep === step) return;
     setError(null);
-    setDraftSavedMsg(null);
 
-    if (step === 1 && fullName.trim().length < 2) {
+    if (step === 1 && targetStep > 1 && fullName.trim().length < 2) {
       setError(t("Nama lengkap minimal 2 karakter wajib diisi.", "Full name (min. 2 characters) is required."));
       return;
     }
 
-    setSavingDraft(true);
-    try {
-      const res = await fetch("/api/auth/onboarding", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(buildPayload(targetStep)),
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        setError(data.error || t("Gagal menyimpan progres langkah.", "Failed to save onboarding progress."));
-        setSavingDraft(false);
-        return;
-      }
-
-      if (data.careerStage) setCareerStage(data.careerStage);
-      if (typeof data.profileCompletion === "number") {
-        setProfileCompletion(data.profileCompletion);
-      }
-
-      setStep(targetStep);
-      setDraftSavedMsg(t("Progres langkah tersimpan otomatis.", "Progress saved automatically."));
-      setTimeout(() => setDraftSavedMsg(null), 2500);
-    } catch {
-      setError(t("Terjadi gangguan koneksi saat menyimpan draf.", "Connection error while saving draft."));
-    } finally {
-      setSavingDraft(false);
-    }
+    setStep(targetStep);
   }
 
   async function handleFinalSubmit() {
@@ -491,6 +461,22 @@ function OnboardingWizardContent() {
     t("Sertifikat Bootcamp, Pelatihan, atau Olimpiade", "Bootcamp, Workshop, or Olympiad Certificate"),
   ];
 
+  const filledProfileCount = [
+    fullName,
+    location,
+    bio,
+    educationLevel,
+    schoolName,
+    interests,
+    preferredFields,
+    studyGoal,
+    careerAspiration,
+    existingSkills,
+    projectsSummary,
+    experienceSummary,
+  ].filter((v) => v.trim().length > 0).length;
+  const liveCompletion = Math.max(profileCompletion, Math.round((filledProfileCount / 12) * 100));
+
   const stageBackdrop =
     step <= 2
       ? "/hero-careerpath-bg.jpg"
@@ -544,7 +530,7 @@ function OnboardingWizardContent() {
                 {t("Kelengkapan", "Completion")}
               </div>
               <div className="text-sm font-black text-white">
-                {profileCompletion}%
+                {liveCompletion}%
               </div>
             </div>
             <div className="rounded-2xl border border-[#93C5FD]/30 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/28 to-[#0B1736]/55 backdrop-blur-xl px-4 py-2 text-right">
@@ -568,8 +554,8 @@ function OnboardingWizardContent() {
               <button
                 key={s.num}
                 type="button"
-                onClick={() => saveDraftAndGo(s.num)}
-                disabled={savingDraft || submitting}
+                onClick={() => goToStep(s.num)}
+                disabled={submitting}
                 className={`rounded-2xl border p-2.5 text-left transition-colors cursor-pointer ${
                   isActive
                     ? "border-[#93C5FD]/60 bg-[#0640E5]/45 text-white shadow-sm"
@@ -623,13 +609,6 @@ function OnboardingWizardContent() {
             <div className="flex items-start gap-2.5 rounded-2xl border border-red-400/35 bg-red-500/15 p-4 text-xs font-medium text-red-200">
               <AlertCircle className="h-4 w-4 shrink-0 text-red-300 mt-0.5" />
               <span>{error}</span>
-            </div>
-          )}
-
-          {draftSavedMsg && (
-            <div className="flex items-center gap-2 rounded-2xl border border-emerald-400/30 bg-emerald-500/15 p-3 text-xs font-semibold text-emerald-200">
-              <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" />
-              <span>{draftSavedMsg}</span>
             </div>
           )}
 
@@ -1124,33 +1103,24 @@ function OnboardingWizardContent() {
               {step > 1 && (
                 <button
                   type="button"
-                  onClick={() => saveDraftAndGo(step - 1)}
-                  disabled={savingDraft || submitting}
+                  onClick={() => goToStep(step - 1)}
+                  disabled={submitting}
                   className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 px-5 py-2.5 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer transition-colors"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>{t("Sebelumnya", "Previous")}</span>
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => saveDraftAndGo(step)}
-                disabled={savingDraft || submitting}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer transition-colors"
-              >
-                <Save className="h-3.5 w-3.5 text-[#93C5FD]" />
-                <span>{savingDraft ? t("Menyimpan...", "Saving...") : t("Simpan Draf", "Save Draft")}</span>
-              </button>
             </div>
 
             {step < 6 ? (
               <button
                 type="button"
-                onClick={() => saveDraftAndGo(step + 1)}
-                disabled={savingDraft}
+                onClick={() => goToStep(step + 1)}
+                disabled={submitting}
                 className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-6 py-3 text-xs font-semibold text-[#09111F] shadow-xs transition-colors cursor-pointer disabled:opacity-50"
               >
-                <span>{savingDraft ? t("Menyimpan...", "Saving...") : t("Simpan & Lanjut", "Save & Continue")}</span>
+                <span>{t("Lanjut", "Next")}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             ) : (
