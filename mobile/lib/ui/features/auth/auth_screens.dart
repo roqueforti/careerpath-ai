@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -199,8 +201,15 @@ class _LoginScreenState extends State<LoginScreen> {
                                   child: FilledButton(
                                     onPressed: _submitting ? null : _submit,
                                     style: FilledButton.styleFrom(
-                                      backgroundColor: const Color(0xFFEFF6FF),
-                                      foregroundColor: AppColors.midnightCanvas,
+                                      minimumSize: const Size(0, 50),
+                                      backgroundColor: const Color(0xFF0640E5),
+                                      foregroundColor: Colors.white,
+                                      side: BorderSide(
+                                        color: AppColors.skyAccent.withValues(alpha: 0.42),
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
                                     ),
                                     child: _submitting
                                         ? const SizedBox(
@@ -208,13 +217,35 @@ class _LoginScreenState extends State<LoginScreen> {
                                             height: 20,
                                             child: CircularProgressIndicator(
                                               strokeWidth: 2,
-                                              color: AppColors.midnightCanvas,
+                                              color: Colors.white,
                                             ),
                                           )
                                         : Text(t('Masuk Sekarang', 'Sign In')),
                                   ),
                                 ),
-                                const SizedBox(height: 12),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 14),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Divider(color: Colors.white.withValues(alpha: 0.12)),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                                        child: Text(
+                                          t('atau', 'or'),
+                                          style: TextStyle(
+                                            fontSize: 11.5,
+                                            color: Colors.white.withValues(alpha: 0.55),
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Divider(color: Colors.white.withValues(alpha: 0.12)),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                                 _GoogleAuthButton(
                                   authRepo: widget.authRepo,
                                   locale: widget.locale,
@@ -468,8 +499,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   child: FilledButton(
                                     onPressed: _submitting ? null : _submit,
                                     style: FilledButton.styleFrom(
-                                      backgroundColor: const Color(0xFFEFF6FF),
-                                      foregroundColor: AppColors.midnightCanvas,
+                                      minimumSize: const Size(0, 50),
+                                      backgroundColor: const Color(0xFF0640E5),
+                                      foregroundColor: Colors.white,
+                                      side: BorderSide(
+                                        color: AppColors.skyAccent.withValues(alpha: 0.42),
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
                                     ),
                                     child: _submitting
                                         ? const SizedBox(
@@ -477,13 +515,35 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                             height: 20,
                                             child: CircularProgressIndicator(
                                               strokeWidth: 2,
-                                              color: AppColors.midnightCanvas,
+                                              color: Colors.white,
                                             ),
                                           )
                                         : Text(t('Daftar & Lanjutkan Onboarding', 'Register & Continue')),
                                   ),
                                 ),
-                                const SizedBox(height: 12),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 14),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Divider(color: Colors.white.withValues(alpha: 0.12)),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                                        child: Text(
+                                          t('atau', 'or'),
+                                          style: TextStyle(
+                                            fontSize: 11.5,
+                                            color: Colors.white.withValues(alpha: 0.55),
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Divider(color: Colors.white.withValues(alpha: 0.12)),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                                 _GoogleAuthButton(
                                   authRepo: widget.authRepo,
                                   locale: widget.locale,
@@ -783,22 +843,77 @@ class _GoogleAuthButtonState extends State<_GoogleAuthButton> {
 
     return SizedBox(
       width: double.infinity,
-      child: OutlinedButton.icon(
+      child: OutlinedButton(
         onPressed: busy ? null : _startGoogleOAuth,
         style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, 48),
           foregroundColor: Colors.white,
-          side: BorderSide(color: Colors.white.withValues(alpha: 0.24)),
-          backgroundColor: Colors.white.withValues(alpha: 0.06),
+          side: BorderSide(color: Colors.white.withValues(alpha: 0.20)),
+          backgroundColor: const Color(0xFF101D36).withValues(alpha: 0.90),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
         ),
-        icon: busy
-            ? const SizedBox(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (busy)
+              const SizedBox(
                 width: 16,
                 height: 16,
                 child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
               )
-            : const Icon(Icons.g_mobiledata_rounded, size: 22),
-        label: Text(busy ? t('Menghubungkan ke Google…', 'Connecting to Google…') : label),
+            else
+              const SizedBox(
+                width: 18,
+                height: 18,
+                child: CustomPaint(painter: _GoogleLogoPainter()),
+              ),
+            const SizedBox(width: 10),
+            Text(busy ? t('Menghubungkan ke Google…', 'Connecting to Google…') : label),
+          ],
+        ),
       ),
     );
   }
+}
+
+class _GoogleLogoPainter extends CustomPainter {
+  const _GoogleLogoPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.width;
+    final stroke = s * 0.21;
+    final rect = Rect.fromLTWH(stroke * 0.6, stroke * 0.6, s - stroke * 1.2, s - stroke * 1.2);
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.butt;
+
+    paint.color = const Color(0xFFEA4335);
+    canvas.drawArc(rect, -math.pi * 0.80, math.pi * 0.60, false, paint);
+
+    paint.color = const Color(0xFFFBBC05);
+    canvas.drawArc(rect, math.pi * 0.72, math.pi * 0.48, false, paint);
+
+    paint.color = const Color(0xFF34A853);
+    canvas.drawArc(rect, math.pi * 0.16, math.pi * 0.56, false, paint);
+
+    paint.color = const Color(0xFF4285F4);
+    canvas.drawArc(rect, -0.05, math.pi * 0.26, false, paint);
+
+    final barPaint = Paint()
+      ..color = const Color(0xFF4285F4)
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.butt;
+    canvas.drawLine(
+      Offset(s * 0.52, s * 0.50),
+      Offset(s * 0.94, s * 0.50),
+      barPaint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

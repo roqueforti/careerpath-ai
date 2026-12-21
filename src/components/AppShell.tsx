@@ -418,16 +418,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   </button>
                 </div>
               ) : (
-                <div className="hidden sm:flex items-center gap-3 pl-1">
+                <div className="hidden sm:flex items-center gap-2.5 pl-1">
                   <Link
                     href="/login"
-                    className="text-xs font-medium transition-colors text-white/90 hover:text-white"
+                    className="h-9 px-4 rounded-xl border border-white/20 bg-[#101D36]/85 hover:bg-[#162747] text-xs font-semibold flex items-center text-white transition-colors"
                   >
                     {t("Masuk", "Sign in")}
                   </Link>
                   <Link
                     href="/register"
-                    className="h-9 px-4 rounded-full text-xs font-semibold flex items-center transition-colors bg-[#0640E5]/85 hover:bg-[#0640E5] border border-white/25 backdrop-blur-md text-white"
+                    className="h-9 px-4 rounded-xl text-xs font-semibold flex items-center transition-colors bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-white"
                   >
                     {t("Daftar gratis", "Get started")}
                   </Link>

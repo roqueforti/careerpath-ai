@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -385,83 +383,89 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                       ],
                     ),
                   ),
-                  ClipRect(
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-                      child: Container(
-                        padding: EdgeInsets.fromLTRB(
-                          20,
-                          14,
-                          20,
-                          MediaQuery.paddingOf(context).bottom + 18,
+                  Container(
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      20,
+                      20,
+                      MediaQuery.paddingOf(context).bottom + 18,
+                    ),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: const [0.0, 0.30, 1.0],
+                        colors: [
+                          AppColors.midnightCanvas.withValues(alpha: 0.0),
+                          AppColors.midnightCanvas.withValues(alpha: 0.88),
+                          AppColors.midnightCanvas,
+                        ],
+                      ),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: List.generate(_slideAssets.length, (i) {
+                            final active = i == _pageIndex;
+                            return AnimatedContainer(
+                              duration: const Duration(milliseconds: 220),
+                              margin: const EdgeInsets.symmetric(horizontal: 4),
+                              width: active ? 24 : 7,
+                              height: 6,
+                              decoration: BoxDecoration(
+                                color: active
+                                    ? AppColors.skyAccent
+                                    : Colors.white.withValues(alpha: 0.28),
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                            );
+                          }),
                         ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF09111F).withValues(alpha: 0.80),
-                          border: Border(
-                            top: BorderSide(
-                              color: Colors.white.withValues(alpha: 0.12),
-                            ),
-                          ),
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
+                        const SizedBox(height: 16),
+                        Row(
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: List.generate(_slideAssets.length, (i) {
-                                final active = i == _pageIndex;
-                                return AnimatedContainer(
-                                  duration: const Duration(milliseconds: 220),
-                                  margin:
-                                      const EdgeInsets.symmetric(horizontal: 4),
-                                  width: active ? 26 : 8,
-                                  height: 6,
-                                  decoration: BoxDecoration(
-                                    color: active
-                                        ? const Color(0xFFEFF6FF)
-                                        : Colors.white.withValues(alpha: 0.28),
-                                    borderRadius: BorderRadius.circular(999),
+                            Expanded(
+                              child: OutlinedButton(
+                                onPressed: () => context.push('/login'),
+                                style: OutlinedButton.styleFrom(
+                                  minimumSize: const Size(0, 50),
+                                  foregroundColor: Colors.white,
+                                  backgroundColor: const Color(0xFF101D36).withValues(alpha: 0.90),
+                                  side: BorderSide(
+                                    color: Colors.white.withValues(alpha: 0.20),
+                                    width: 1.1,
                                   ),
-                                );
-                              }),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                ),
+                                child: Text(t('Masuk', 'Sign In')),
+                              ),
                             ),
-                            const SizedBox(height: 14),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: OutlinedButton(
-                                    onPressed: () => context.push('/login'),
-                                    style: OutlinedButton.styleFrom(
-                                      foregroundColor: Colors.white,
-                                      side: BorderSide(
-                                        color:
-                                            Colors.white.withValues(alpha: 0.26),
-                                      ),
-                                      backgroundColor:
-                                          Colors.white.withValues(alpha: 0.06),
-                                    ),
-                                    child: Text(t('Masuk', 'Sign In')),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: FilledButton(
+                                onPressed: () => context.push('/register'),
+                                style: FilledButton.styleFrom(
+                                  minimumSize: const Size(0, 50),
+                                  backgroundColor: const Color(0xFF0640E5),
+                                  foregroundColor: Colors.white,
+                                  side: BorderSide(
+                                    color: AppColors.skyAccent.withValues(alpha: 0.42),
+                                    width: 1.1,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(14),
                                   ),
                                 ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  flex: 2,
-                                  child: FilledButton(
-                                    onPressed: () => context.push('/register'),
-                                    style: FilledButton.styleFrom(
-                                      backgroundColor: const Color(0xFFEFF6FF),
-                                      foregroundColor: AppColors.midnightCanvas,
-                                    ),
-                                    child: Text(
-                                      t('Daftar Gratis', 'Get Started'),
-                                    ),
-                                  ),
-                                ),
-                              ],
+                                child: Text(t('Daftar Gratis', 'Get Started')),
+                              ),
                             ),
                           ],
                         ),
-                      ),
+                      ],
                     ),
                   ),
                 ],

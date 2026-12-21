@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   AlertCircle,
   ArrowLeft,
-  ArrowRight,
   Building,
   Compass,
   Eye,
@@ -399,10 +398,9 @@ function RegisterFormContent() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white text-xs font-semibold text-[#09111F] disabled:opacity-50 transition-colors cursor-pointer"
+                className="w-full h-11 inline-flex items-center justify-center rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-xs font-semibold text-white disabled:opacity-50 transition-colors cursor-pointer"
               >
                 <span>{loading ? "Mendaftarkan Akun…" : "Daftar Akun Baru"}</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </form>
 

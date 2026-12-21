@@ -540,13 +540,13 @@ export function OnePageScrollStage({
                     <>
                       <Link
                         href="/register"
-                        className="h-12 px-8 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-sm font-semibold inline-flex items-center shadow-[0_14px_36px_rgba(9,17,31,0.45)] transition-colors"
+                        className="h-11 px-7 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-white text-sm font-semibold inline-flex items-center shadow-[0_14px_36px_rgba(6,64,229,0.35)] transition-colors"
                       >
                         {t("Mulai gratis", "Get started")}
                       </Link>
                       <Link
                         href={guardProtectedHref("/assessments", isAuthenticated)}
-                        className="h-12 px-6 rounded-full border border-white/30 bg-[#09111F]/40 hover:bg-[#09111F]/70 backdrop-blur-md text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                        className="h-11 px-5 rounded-xl border border-white/25 bg-[#101D36]/80 hover:bg-[#101D36] backdrop-blur-md text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
                       >
                         <Lock className="h-3.5 w-3.5 text-[#FDE68A]" strokeWidth={1.75} aria-hidden="true" />
                         <span>{t("Masuk untuk asesmen", "Sign in to assess")}</span>
@@ -1181,17 +1181,20 @@ export function OnePageScrollStage({
                       "Start building your verified career today."
                     )}
                   </h2>
-                  <div className="flex items-center gap-4 pt-1">
+                  <div className="flex items-center gap-3 pt-1">
                     <Link
                       href={isAuthenticated ? "/dashboard" : "/register"}
-                      className="h-12 px-8 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-sm font-semibold inline-flex items-center shadow-lg transition-colors"
+                      className="h-11 px-7 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-white text-sm font-semibold inline-flex items-center shadow-lg transition-colors"
                     >
                       {isAuthenticated
                         ? t("Lanjut ke dashboard", "Go to dashboard")
                         : t("Daftar gratis", "Create account")}
                     </Link>
                     {!isAuthenticated && (
-                      <Link href="/login" className="text-sm font-medium text-white/80 hover:text-white hover:underline">
+                      <Link
+                        href="/login"
+                        className="h-11 px-6 rounded-xl border border-white/22 bg-[#101D36]/85 hover:bg-[#162747] text-sm font-semibold text-white inline-flex items-center transition-colors"
+                      >
                         {t("Masuk akun", "Sign in")}
                       </Link>
                     )}
@@ -1260,13 +1263,13 @@ export function OnePageScrollStage({
             <div className="flex flex-wrap gap-3">
               <Link
                 href={isAuthenticated ? "/dashboard" : "/register"}
-                className="h-11 px-6 rounded-full bg-[#EFF6FF] text-[#09111F] text-xs font-semibold inline-flex items-center"
+                className="h-11 px-6 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-white text-xs font-semibold inline-flex items-center transition-colors"
               >
                 {isAuthenticated ? t("Buka dashboard", "Open dashboard") : t("Mulai gratis", "Get started")}
               </Link>
               <Link
                 href={guardProtectedHref("/assessments", isAuthenticated)}
-                className="h-11 px-4 rounded-full border border-white/30 bg-[#09111F]/55 text-xs font-medium text-white inline-flex items-center gap-1.5"
+                className="h-11 px-5 rounded-xl border border-white/22 bg-[#101D36]/85 text-xs font-medium text-white inline-flex items-center gap-1.5"
               >
                 {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#FDE68A]" />}
                 <span>{t("Asesmen minat", "Assessments")}</span>
@@ -1357,15 +1360,15 @@ export function OnePageScrollStage({
 
         <section className="bg-[#09111F] border-t border-white/10 text-white px-5 py-10 pb-28 space-y-4">
           <h2 className="text-2xl font-medium">{t("Susun portofolio Anda hari ini.", "Build your career today.")}</h2>
-          <div className="flex gap-3">
-            <Link href={isAuthenticated ? "/dashboard" : "/register"} className="h-10 px-6 rounded-full bg-[#EFF6FF] text-[#09111F] text-xs font-semibold inline-flex items-center">
-              {isAuthenticated ? t("Dashboard", "Dashboard") : t("Daftar gratis", "Create account")}
-            </Link>
+          <div className="grid grid-cols-2 gap-3">
             {!isAuthenticated && (
-              <Link href="/login" className="h-10 px-5 rounded-full border border-white/30 text-xs font-semibold inline-flex items-center">
+              <Link href="/login" className="h-11 rounded-xl border border-white/22 bg-[#101D36]/90 text-xs font-semibold text-white inline-flex items-center justify-center">
                 {t("Masuk", "Sign in")}
               </Link>
             )}
+            <Link href={isAuthenticated ? "/dashboard" : "/register"} className={`${isAuthenticated ? "col-span-2" : ""} h-11 rounded-xl bg-[#0640E5] border border-[#93C5FD]/35 text-white text-xs font-semibold inline-flex items-center justify-center`}>
+              {isAuthenticated ? t("Dashboard", "Dashboard") : t("Daftar gratis", "Create account")}
+            </Link>
           </div>
         </section>
       </div>

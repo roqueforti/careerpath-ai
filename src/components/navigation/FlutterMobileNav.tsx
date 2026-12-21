@@ -251,12 +251,12 @@ export function FlutterMobileDrawer({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-2">
-              <Link href="/login" onClick={onClose} className="h-9 flex items-center justify-center gap-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-white">
+            <div className="grid grid-cols-2 gap-2.5">
+              <Link href="/login" onClick={onClose} className="h-10 flex items-center justify-center gap-1.5 rounded-xl bg-[#101D36] border border-white/20 text-xs font-semibold text-white hover:bg-[#162747] transition-colors">
                 <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t("Masuk", "Sign in")}</span>
               </Link>
-              <Link href="/register" onClick={onClose} className="h-9 flex items-center justify-center rounded-full bg-[#EFF6FF] text-[#09111F] text-xs font-semibold">
+              <Link href="/register" onClick={onClose} className="h-10 flex items-center justify-center rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-xs font-semibold text-white transition-colors">
                 {t("Daftar", "Register")}
               </Link>
             </div>
