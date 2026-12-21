@@ -307,9 +307,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               onClick={(e) => handleSectionJump(e, 0)}
               className="flex items-center gap-2.5 shrink-0"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg shrink-0 bg-white/15 border border-white/25 text-white backdrop-blur-md">
-                <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              </div>
+              <img
+                src="/kutub-logo.svg"
+                alt="Kutub"
+                className="h-8 w-8 shrink-0 object-contain"
+              />
               <span className="text-sm sm:text-base font-semibold tracking-tight text-white">
                 Kutub
               </span>
@@ -498,9 +500,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="hidden lg:flex fixed top-0 bottom-0 left-0 z-40 w-64 border-r border-white/12 bg-[#0B1426]/95 backdrop-blur-2xl flex-col justify-between">
         <div className="flex flex-col flex-1 overflow-y-auto px-4 py-5 space-y-6">
           <Link href="/" className="flex items-center gap-2.5 px-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0640E5] border border-white/20 text-white">
-              <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            </div>
+            <img
+              src="/kutub-logo.svg"
+              alt="Kutub"
+              className="h-8 w-8 shrink-0 object-contain"
+            />
             <span className="text-lg font-semibold tracking-tight text-white">Kutub</span>
           </Link>
 

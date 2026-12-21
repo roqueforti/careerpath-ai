@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="kutubRingGrad" x1="88" y1="112" x2="424" y2="432" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="48%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#0640E5" />
+    </linearGradient>
+    <linearGradient id="northLeftGrad" x1="210" y1="44" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF3C7" />
+      <stop offset="55%" stop-color="#FDE68A" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <linearGradient id="northRightGrad" x1="256" y1="44" x2="312" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="southLeftGrad" x1="204" y1="256" x2="256" y2="452" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="southRightGrad" x1="256" y1="256" x2="308" y2="452" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#0B2475" />
+    </linearGradient>
+    <linearGradient id="westTopGrad" x1="92" y1="230" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DBEAFE" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+    <linearGradient id="eastBottomGrad" x1="256" y1="256" x2="420" y2="286" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E40AF" />
+      <stop offset="100%" stop-color="#0A226B" />
+    </linearGradient>
+  </defs>
+  <path d="M 342 98 A 180 180 0 1 1 170 98" stroke="url(#kutubRingGrad)" stroke-width="34" stroke-linecap="round" />
+  <path d="M 122 190 A 144 144 0 0 0 188 386" stroke="#93C5FD" stroke-opacity="0.48" stroke-width="8" stroke-linecap="round" />
+  <path d="M 390 190 A 144 144 0 0 1 324 386" stroke="#60A5FA" stroke-opacity="0.42" stroke-width="8" stroke-linecap="round" />
+  <polygon points="104,256 226,226 256,256" fill="url(#westTopGrad)" />
+  <polygon points="104,256 256,256 226,286" fill="#2563EB" />
+  <polygon points="408,256 256,256 286,226" fill="#3B82F6" />
+  <polygon points="408,256 286,286 256,256" fill="url(#eastBottomGrad)" />
+  <polygon points="256,408 216,282 256,256" fill="url(#southLeftGrad)" />
+  <polygon points="256,408 256,256 296,282" fill="url(#southRightGrad)" />
+  <polygon points="256,30 212,230 256,256" fill="url(#northLeftGrad)" />
+  <polygon points="256,30 256,256 300,230" fill="url(#northRightGrad)" />
+  <polygon points="256,222 290,256 256,290 222,256" fill="#0B1938" />
+  <polygon points="256,232 280,256 256,280 232,256" fill="#EFF6FF" />
+  <polygon points="256,243 269,256 256,269 243,256" fill="#2563EB" />
+</svg>

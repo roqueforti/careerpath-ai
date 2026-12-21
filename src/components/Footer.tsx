@@ -20,9 +20,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4 space-y-3.5">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0640E5] border border-white/20 text-white">
-                <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              </div>
+              <img
+                src="/kutub-logo.svg"
+                alt="Kutub"
+                className="h-8 w-8 shrink-0 object-contain"
+              />
               <span className="text-base font-semibold tracking-tight text-white">
                 Kutub
               </span>

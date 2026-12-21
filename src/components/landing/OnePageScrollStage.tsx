@@ -1225,7 +1225,11 @@ export function OnePageScrollStage({
 
               <div className="flex items-center justify-between overflow-hidden select-none">
                 <div className="inline-flex items-center gap-2.5 text-white/70">
-                  <Compass className="h-4 w-4 text-[#0640E5]" aria-hidden="true" />
+                  <img
+                    src="/kutub-logo.svg"
+                    alt="Kutub"
+                    className="h-5 w-5 shrink-0 object-contain"
+                  />
                   <span className="text-xs font-medium">Kutub Platform</span>
                 </div>
                 <div className="text-[7.5vw] font-semibold tracking-[-0.04em] leading-[0.86] text-white/10" aria-hidden="true">

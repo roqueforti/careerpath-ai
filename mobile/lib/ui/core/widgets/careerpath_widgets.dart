@@ -24,19 +24,11 @@ class CareerPathBrandMark extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
+        Image.asset(
+          'assets/images/kutub-logo.png',
           width: size,
           height: size,
-          decoration: BoxDecoration(
-            color: dark ? Colors.white.withValues(alpha: 0.14) : AppColors.royalCobalt,
-            borderRadius: BorderRadius.circular(10),
-            border: dark ? Border.all(color: Colors.white.withValues(alpha: 0.25)) : null,
-          ),
-          child: Icon(
-            Icons.explore_rounded,
-            color: Colors.white,
-            size: size * 0.56,
-          ),
+          fit: BoxFit.contain,
         ),
         const SizedBox(width: 10),
         Text(

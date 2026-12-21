@@ -114,9 +114,11 @@ function RegisterFormContent() {
           aria-hidden="true"
         />
         <Link href="/" className="relative z-10 inline-flex items-center gap-2.5 w-fit">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0640E5] text-white">
-            <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          </div>
+          <img
+            src="/kutub-logo.svg"
+            alt="Kutub"
+            className="h-8 w-8 shrink-0 object-contain"
+          />
           <span className="text-base font-semibold tracking-tight text-white">Kutub</span>
         </Link>
 
