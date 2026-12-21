@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/network/api_client.dart';
@@ -409,7 +410,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   title: t('Profil Karier', 'Profile'),
                                   value: '${d.profileCompletion}%',
                                   subtitle: t('Kelengkapan data', 'Completion'),
-                                  icon: Icons.person_outline_rounded,
+                                  icon: FluentIcons.person_available_24_filled,
                                 ),
                                 _MetricTile(
                                   title: t('Asesmen Selesai', 'Assessments'),
@@ -417,7 +418,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   subtitle: d.assessmentCompleted
                                       ? t('Terdata', 'Recorded')
                                       : t('Belum mulai', 'Not started'),
-                                  icon: Icons.fact_check_outlined,
+                                  icon: FluentIcons.clipboard_24_filled,
                                 ),
                                 _MetricTile(
                                   title: 'IDP Progress',
@@ -425,13 +426,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   subtitle: d.activeIdp != null
                                       ? '${d.activeIdp!.completedCount}/${d.activeIdp!.activityCount} ${t('aksi', 'tasks')}'
                                       : t('Belum ada IDP', 'No active IDP'),
-                                  icon: Icons.flag_outlined,
+                                  icon: FluentIcons.timeline_24_filled,
                                 ),
                                 _MetricTile(
                                   title: 'Skill Passport',
                                   value: '${d.mentorValidatedCount}',
                                   subtitle: '${d.evidenceFilesCount} ${t('bukti karya', 'proofs')}',
-                                  icon: Icons.verified_outlined,
+                                  icon: FluentIcons.checkmark_starburst_24_filled,
                                 ),
                               ],
                             ),
@@ -544,37 +545,37 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               runSpacing: 8,
                               children: [
                                 _QuickChip(
-                                  icon: Icons.quiz_outlined,
+                                  icon: FluentIcons.target_arrow_24_filled,
                                   label: 'ASSESS',
                                   onTap: () => context.push('/assessments'),
                                 ),
                                 _QuickChip(
-                                  icon: Icons.map_outlined,
+                                  icon: FluentIcons.map_24_filled,
                                   label: 'MAP',
                                   onTap: () => context.push('/career-map'),
                                 ),
                                 _QuickChip(
-                                  icon: Icons.timeline_rounded,
+                                  icon: FluentIcons.hat_graduation_24_filled,
                                   label: 'DEVELOP',
                                   onTap: () => widget.onSwitchTab(2),
                                 ),
                                 _QuickChip(
-                                  icon: Icons.badge_outlined,
+                                  icon: FluentIcons.certificate_24_filled,
                                   label: 'PROVE',
                                   onTap: () => widget.onSwitchTab(2),
                                 ),
                                 _QuickChip(
-                                  icon: Icons.work_outline_rounded,
+                                  icon: FluentIcons.briefcase_24_filled,
                                   label: 'MATCH',
                                   onTap: () => widget.onSwitchTab(3),
                                 ),
                                 _QuickChip(
-                                  icon: Icons.chat_bubble_outline_rounded,
+                                  icon: FluentIcons.chat_bubbles_question_24_filled,
                                   label: t('Tanya Kori', 'Chat Kori'),
                                   onTap: () => context.push('/ai-mentor'),
                                 ),
                                 _QuickChip(
-                                  icon: Icons.people_outline_rounded,
+                                  icon: FluentIcons.people_24_filled,
                                   label: t('Pembimbing', 'Mentoring'),
                                   onTap: () => context.push('/mentoring'),
                                 ),
@@ -650,48 +651,70 @@ class _MetricTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.inkSecondary,
-                    ),
+    return Container(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xEE132447), Color(0xF40C162B)],
+        ),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.skyAccent.withValues(alpha: 0.22)),
+      ),
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.inkSecondary,
                   ),
                 ),
-                const SizedBox(width: 4),
-                Icon(icon, size: 17, color: AppColors.skyAccent),
-              ],
-            ),
-            Text(
-              value,
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: AppColors.inkPrimary,
               ),
+              const SizedBox(width: 6),
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: AppColors.royalCobalt.withValues(alpha: 0.24),
+                  borderRadius: BorderRadius.circular(9),
+                  border: Border.all(color: AppColors.skyAccent.withValues(alpha: 0.28)),
+                ),
+                child: Center(
+                  child: Icon(
+                    icon,
+                    size: 16,
+                    color: AppColors.warmAmber,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: AppColors.inkPrimary,
             ),
-            Text(
-              subtitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 11, color: AppColors.inkMuted),
-            ),
-          ],
-        ),
+          ),
+          Text(
+            subtitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 11, color: AppColors.inkMuted),
+          ),
+        ],
       ),
     );
   }
@@ -711,7 +734,11 @@ class _QuickChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ActionChip(
-      avatar: Icon(icon, size: 16, color: AppColors.skyAccent),
+      avatar: Icon(
+        icon,
+        size: 16,
+        color: AppColors.skyAccent,
+      ),
       label: Text(label),
       onPressed: onTap,
       backgroundColor: const Color(0xD90B1426),

@@ -3,24 +3,23 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ChevronRight, X } from "lucide-react";
 import {
-  Bot,
-  Briefcase,
-  ChevronRight,
-  Compass,
-  FileCheck,
-  GraduationCap,
-  Home,
-  LayoutDashboard,
-  LogIn,
-  LogOut,
-  Map,
-  MessageSquare,
-  ShieldCheck,
-  Target,
-  User,
-  X,
-} from "lucide-react";
+  Briefcase as PhBriefcase,
+  ChatsCircle as PhChatsCircle,
+  Compass as PhCompass,
+  GraduationCap as PhGraduationCap,
+  House as PhHouse,
+  MapTrifold as PhMapTrifold,
+  Robot as PhRobot,
+  SealCheck as PhSealCheck,
+  ShieldCheck as PhShieldCheck,
+  SignIn as PhSignIn,
+  SignOut as PhSignOut,
+  SquaresFour as PhSquaresFour,
+  Target as PhTarget,
+  UserCircle as PhUserCircle,
+} from "@phosphor-icons/react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
 
@@ -58,29 +57,29 @@ export function FlutterMobileBottomBar({
   const isAuthed = Boolean(user);
 
   const tabs = [
-    { href: "/", label: t("Beranda", "Home"), icon: Home, active: pathname === "/" },
+    { href: "/", label: t("Beranda", "Home"), icon: PhHouse, active: pathname === "/" },
     {
       href: guardProtectedHref("/assessments", isAuthed),
       label: t("Asesmen", "Assess"),
-      icon: Target,
+      icon: PhTarget,
       active: pathname.startsWith("/assessments") || pathname.startsWith("/assessment-results"),
     },
     {
       href: guardProtectedHref("/career-map", isAuthed),
       label: t("Okupasi", "Map"),
-      icon: Map,
+      icon: PhMapTrifold,
       active: pathname.startsWith("/career-map"),
     },
     {
       href: guardProtectedHref("/ai-mentor", isAuthed),
       label: t("Tanya Kori", "Ask Kori"),
-      icon: Bot,
+      icon: PhRobot,
       active: pathname === "/ai-mentor" || pathname === "/development-plans" || pathname === "/portfolio",
     },
     {
       href: portalHref,
       label: user ? "Dashboard" : t("Masuk", "Sign in"),
-      icon: isAdmin ? ShieldCheck : user ? LayoutDashboard : User,
+      icon: isAdmin ? PhShieldCheck : user ? PhSquaresFour : PhUserCircle,
       active: pathname === "/dashboard" || pathname === "/login" || pathname === "/profile",
     },
   ];
@@ -100,7 +99,7 @@ export function FlutterMobileBottomBar({
                   tab.active ? "bg-[#EFF6FF] text-[#09111F]" : "text-white/70"
                 }`}
               >
-                <Icon className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                <Icon weight="duotone" className="w-[18px] h-[18px]" aria-hidden="true" />
               </div>
               <span
                 className={`text-[10px] mt-1 leading-none truncate max-w-full px-0.5 ${
@@ -177,16 +176,16 @@ export function FlutterMobileDrawer({
   };
 
   const links = [
-    { href: "/", label: t("Beranda", "Home"), icon: Home },
-    { href: "/architecture", label: t("Arsitektur Sistem", "System Architecture"), icon: Compass },
-    { href: drawerHref("/dashboard"), label: "Dashboard", icon: LayoutDashboard },
-    { href: drawerHref("/assessments"), label: "01 ASSESS", icon: Target },
-    { href: drawerHref("/career-map"), label: "02 MAP", icon: Map },
-    { href: drawerHref("/development-plans"), label: "03 DEVELOP", icon: GraduationCap },
-    { href: drawerHref("/portfolio"), label: "04 PROVE", icon: FileCheck },
-    { href: drawerHref("/opportunities"), label: "05 MATCH", icon: Briefcase },
-    { href: drawerHref("/ai-mentor"), label: "AI Career Mentor", icon: Bot },
-    { href: drawerHref("/mentoring"), label: t("Portal Mentor", "Mentoring"), icon: MessageSquare },
+    { href: "/", label: t("Beranda", "Home"), icon: PhHouse },
+    { href: "/architecture", label: t("Arsitektur Sistem", "System Architecture"), icon: PhCompass },
+    { href: drawerHref("/dashboard"), label: "Dashboard", icon: PhSquaresFour },
+    { href: drawerHref("/assessments"), label: "01 ASSESS", icon: PhTarget },
+    { href: drawerHref("/career-map"), label: "02 MAP", icon: PhMapTrifold },
+    { href: drawerHref("/development-plans"), label: "03 DEVELOP", icon: PhGraduationCap },
+    { href: drawerHref("/portfolio"), label: "04 PROVE", icon: PhSealCheck },
+    { href: drawerHref("/opportunities"), label: "05 MATCH", icon: PhBriefcase },
+    { href: drawerHref("/ai-mentor"), label: "AI Career Mentor", icon: PhRobot },
+    { href: drawerHref("/mentoring"), label: t("Portal Mentor", "Mentoring"), icon: PhChatsCircle },
   ];
 
   return (
@@ -223,7 +222,7 @@ export function FlutterMobileDrawer({
                 }`}
               >
                 <span className="flex items-center gap-3">
-                  <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[#FDE68A]" : ""}`} strokeWidth={1.5} aria-hidden="true" />
+                  <Icon weight="duotone" className={`w-[18px] h-[18px] shrink-0 ${active ? "text-[#FDE68A]" : "text-[#93C5FD]/80"}`} aria-hidden="true" />
                   <span>{item.label}</span>
                 </span>
                 <ChevronRight className="w-3.5 h-3.5 text-white/45" aria-hidden="true" />
@@ -246,14 +245,14 @@ export function FlutterMobileDrawer({
                 }}
                 className="h-9 flex items-center justify-center gap-1 rounded-full bg-[#EFF6FF] text-xs font-semibold text-[#09111F] cursor-pointer"
               >
-                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                <PhSignOut weight="duotone" className="w-4 h-4" aria-hidden="true" />
                 <span>{t("Keluar", "Sign Out")}</span>
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-2.5">
               <Link href="/login" onClick={onClose} className="h-10 flex items-center justify-center gap-1.5 rounded-xl bg-[#101D36] border border-white/20 text-xs font-semibold text-white hover:bg-[#162747] transition-colors">
-                <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+                <PhSignIn weight="duotone" className="w-4 h-4 text-[#93C5FD]" aria-hidden="true" />
                 <span>{t("Masuk", "Sign in")}</span>
               </Link>
               <Link href="/register" onClick={onClose} className="h-10 flex items-center justify-center rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-xs font-semibold text-white transition-colors">

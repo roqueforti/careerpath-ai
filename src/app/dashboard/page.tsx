@@ -4,23 +4,25 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  Target,
-  Map,
-  GraduationCap,
-  FileCheck,
-  Briefcase,
-  Bot,
   ArrowRight,
   CheckCircle2,
-  Award,
   Bell,
   RefreshCw,
   AlertCircle,
-  Compass,
-  TrendingUp,
-  UserCheck,
   Clock,
 } from "lucide-react";
+import {
+  Briefcase as PhBriefcase,
+  Compass as PhCompass,
+  GraduationCap as PhGraduationCap,
+  MapTrifold as PhMapTrifold,
+  Medal as PhMedal,
+  Robot as PhRobot,
+  SealCheck as PhSealCheck,
+  Target as PhTarget,
+  TrendUp as PhTrendUp,
+  UserCheck as PhUserCheck,
+} from "@phosphor-icons/react";
 import { MaturityBadge } from "@/components/MaturityBadge";
 import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -240,42 +242,42 @@ export default function DashboardPage() {
       name: "ASSESS",
       desc: t("Asesmen Minat & Kompetensi", "Interest & Competency Tests"),
       href: "/assessments",
-      icon: Target,
+      icon: PhTarget,
     },
     {
       code: "02",
       name: "MAP",
       desc: t("Peta Profesi & Jalur Studi", "Career & Study Map"),
       href: "/career-map",
-      icon: Map,
+      icon: PhMapTrifold,
     },
     {
       code: "03",
       name: "DEVELOP",
       desc: t("IDP & Skill Gap", "IDP & Skill Gaps"),
       href: "/development-plans",
-      icon: GraduationCap,
+      icon: PhGraduationCap,
     },
     {
       code: "04",
       name: "PROVE",
       desc: t("Skill Passport & Portofolio", "Skill Passport & Proof"),
       href: "/portfolio",
-      icon: FileCheck,
+      icon: PhSealCheck,
     },
     {
       code: "05",
       name: "MATCH",
       desc: t("Magang, Beasiswa & Kerja", "Opportunities & Matching"),
       href: "/opportunities",
-      icon: Briefcase,
+      icon: PhBriefcase,
     },
     {
       code: "AI",
       name: "AI Career Mentor",
       desc: t("Konsultasi Kontekstual 24/7", "24/7 Guided Mentoring"),
       href: "/ai-mentor",
-      icon: Bot,
+      icon: PhRobot,
     },
   ];
 
@@ -319,7 +321,7 @@ export default function DashboardPage() {
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0640E5]/35 border border-[#93C5FD]/35 px-3 py-0.5 text-[11px] font-bold text-[#DBEAFE]">
-                    <Compass className="h-3.5 w-3.5 text-[#93C5FD]" aria-hidden="true" />
+                    <PhCompass weight="duotone" className="h-4 w-4 text-[#FDE68A]" aria-hidden="true" />
                     <span>Career Stage: {d.careerStage}</span>
                   </span>
                   <span className="rounded-full bg-white/10 border border-white/16 px-2.5 py-0.5 text-[11px] font-bold text-white">
@@ -363,7 +365,7 @@ export default function DashboardPage() {
                 href={!d.onboardingCompleted ? "/onboarding" : "/profile"}
                 className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2.5 text-xs font-semibold text-[#09111F] transition-colors"
               >
-                <UserCheck className="h-3.5 w-3.5" />
+                <PhUserCheck weight="duotone" className="h-4 w-4" aria-hidden="true" />
                 <span>
                   {!d.onboardingCompleted
                     ? t("Lanjutkan Onboarding", "Resume Onboarding")
@@ -525,10 +527,12 @@ export default function DashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 space-y-2">
-              <div className="flex items-center justify-between text-xs font-semibold text-white/65">
+            <div className="rounded-2xl border border-white/14 bg-gradient-to-br from-[#132447]/90 via-[#0F1B33]/88 to-[#09111F]/92 backdrop-blur-xl p-5 space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-semibold text-white/70">
                 <span>{t("Asesmen Minat", "Assessments")}</span>
-                <Target className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
+                <span className="kutub-icon-badge h-8 w-8 text-[#93C5FD]">
+                  <PhTarget weight="duotone" className="h-[18px] w-[18px]" aria-hidden="true" />
+                </span>
               </div>
               <div className="text-2xl font-extrabold text-white">
                 {d.assessmentCompleted ? t("Selesai", "Completed") : t("Belum Ada", "Pending")}
@@ -540,10 +544,12 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 space-y-2">
-              <div className="flex items-center justify-between text-xs font-semibold text-white/65">
+            <div className="rounded-2xl border border-white/14 bg-gradient-to-br from-[#132447]/90 via-[#0F1B33]/88 to-[#09111F]/92 backdrop-blur-xl p-5 space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-semibold text-white/70">
                 <span>{t("Kelengkapan Profil", "Career Profile")}</span>
-                <UserCheck className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
+                <span className="kutub-icon-badge h-8 w-8 text-[#93C5FD]">
+                  <PhUserCheck weight="duotone" className="h-[18px] w-[18px]" aria-hidden="true" />
+                </span>
               </div>
               <div className="text-2xl font-extrabold text-white tabular-nums">
                 {d.profileCompletion}%
@@ -555,10 +561,12 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 space-y-2">
-              <div className="flex items-center justify-between text-xs font-semibold text-white/65">
+            <div className="rounded-2xl border border-white/14 bg-gradient-to-br from-[#132447]/90 via-[#0F1B33]/88 to-[#09111F]/92 backdrop-blur-xl p-5 space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-semibold text-white/70">
                 <span>{t("Progres IDP", "IDP Progress")}</span>
-                <TrendingUp className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
+                <span className="kutub-icon-badge h-8 w-8 text-[#93C5FD]">
+                  <PhTrendUp weight="duotone" className="h-[18px] w-[18px]" aria-hidden="true" />
+                </span>
               </div>
               <div className="text-2xl font-extrabold text-white tabular-nums">
                 {d.activeIdp ? `${d.activeIdp.progressPercentage}%` : "0%"}
@@ -570,10 +578,12 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 space-y-2">
-              <div className="flex items-center justify-between text-xs font-semibold text-white/65">
+            <div className="rounded-2xl border border-white/14 bg-gradient-to-br from-[#132447]/90 via-[#0F1B33]/88 to-[#09111F]/92 backdrop-blur-xl p-5 space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-semibold text-white/70">
                 <span>{t("Bukti Portofolio", "Portfolio Evidence")}</span>
-                <FileCheck className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
+                <span className="kutub-icon-badge h-8 w-8 text-[#93C5FD]">
+                  <PhSealCheck weight="duotone" className="h-[18px] w-[18px]" aria-hidden="true" />
+                </span>
               </div>
               <div className="text-2xl font-extrabold text-white tabular-nums">
                 {d.evidenceFilesCount} {t("Bukti", "Files")}
@@ -583,10 +593,12 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#93C5FD]/35 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/26 to-[#0B1736]/65 backdrop-blur-xl p-5 space-y-2">
+            <div className="rounded-2xl border border-[#93C5FD]/35 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/26 to-[#0B1736]/65 backdrop-blur-xl p-5 space-y-2.5">
               <div className="flex items-center justify-between text-xs font-bold text-[#93C5FD]">
                 <span>{t("Kesiapan Karier", "Career Readiness")}</span>
-                <Award className="h-4 w-4 text-[#FDE68A]" aria-hidden="true" />
+                <span className="kutub-icon-badge h-8 w-8 text-[#FDE68A]">
+                  <PhMedal weight="duotone" className="h-[18px] w-[18px]" aria-hidden="true" />
+                </span>
               </div>
               <div className="text-2xl font-extrabold text-white tabular-nums">
                 {d.careerMaturityScore}/100
@@ -766,13 +778,15 @@ export default function DashboardPage() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 hover:border-[#93C5FD]/50 hover:bg-[#132447]/90 transition-colors group flex flex-col justify-between gap-3"
+                  className="rounded-2xl border border-white/14 bg-gradient-to-br from-[#132447]/90 via-[#0F1B33]/88 to-[#09111F]/92 backdrop-blur-xl p-4 hover:border-[#93C5FD]/50 transition-all group flex flex-col justify-between gap-3.5"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#0640E5]/30 border border-[#93C5FD]/30 text-[#DBEAFE]">
                       {item.code}
                     </span>
-                    <Icon className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
+                    <span className="kutub-icon-badge h-8 w-8 text-[#93C5FD] group-hover:text-[#FDE68A] transition-colors">
+                      <Icon weight="duotone" className="h-[18px] w-[18px]" aria-hidden="true" />
+                    </span>
                   </div>
                   <div>
                     <div className="text-sm font-bold text-white group-hover:text-[#93C5FD] transition-colors">

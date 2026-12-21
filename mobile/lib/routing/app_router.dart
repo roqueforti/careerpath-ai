@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
@@ -295,11 +296,31 @@ class _AdaptiveStudentShell extends StatelessWidget {
       builder: (context, _) {
         final t = locale.t;
         final destinations = [
-          (icon: Icons.home_outlined, active: Icons.home_rounded, label: t('Beranda', 'Home')),
-          (icon: Icons.explore_outlined, active: Icons.explore_rounded, label: t('Eksplorasi', 'Explore')),
-          (icon: Icons.layers_outlined, active: Icons.layers_rounded, label: t('Rencana', 'Develop')),
-          (icon: Icons.work_outline_rounded, active: Icons.work_rounded, label: t('Peluang', 'Match')),
-          (icon: Icons.person_outline_rounded, active: Icons.person_rounded, label: t('Akun', 'Account')),
+          (
+            icon: FluentIcons.home_24_regular,
+            active: FluentIcons.home_24_filled,
+            label: t('Beranda', 'Home'),
+          ),
+          (
+            icon: FluentIcons.compass_northwest_24_regular,
+            active: FluentIcons.compass_northwest_24_filled,
+            label: t('Eksplorasi', 'Explore'),
+          ),
+          (
+            icon: FluentIcons.timeline_24_regular,
+            active: FluentIcons.timeline_24_filled,
+            label: t('Rencana', 'Develop'),
+          ),
+          (
+            icon: FluentIcons.briefcase_24_regular,
+            active: FluentIcons.briefcase_24_filled,
+            label: t('Peluang', 'Match'),
+          ),
+          (
+            icon: FluentIcons.person_24_regular,
+            active: FluentIcons.person_24_filled,
+            label: t('Akun', 'Account'),
+          ),
         ];
 
         return LayoutBuilder(
@@ -324,7 +345,7 @@ class _AdaptiveStudentShell extends StatelessWidget {
                           .map(
                             (d) => NavigationRailDestination(
                               icon: Icon(d.icon),
-                              selectedIcon: Icon(d.active),
+                              selectedIcon: Icon(d.active, color: AppColors.skyAccent),
                               label: Text(d.label),
                             ),
                           )
@@ -353,7 +374,7 @@ class _AdaptiveStudentShell extends StatelessWidget {
                       .map(
                         (d) => NavigationDestination(
                           icon: Icon(d.icon),
-                          selectedIcon: Icon(d.active),
+                          selectedIcon: Icon(d.active, color: AppColors.skyAccent),
                           label: d.label,
                         ),
                       )

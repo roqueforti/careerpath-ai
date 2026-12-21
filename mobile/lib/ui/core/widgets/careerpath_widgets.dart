@@ -815,16 +815,80 @@ class MidnightGlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xFF0D182C).withValues(alpha: 0.86),
-        borderRadius: BorderRadius.circular(borderRadius > 20 ? 18 : borderRadius),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+    final radius = borderRadius > 20 ? 20.0 : borderRadius;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: CustomPaint(
+        painter: _MidnightCardFacetPainter(showAccentBar: showAccentBar),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color(0xE6132344),
+                Color(0xEC0D182C),
+                Color(0xF209111F),
+              ],
+            ),
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(
+              color: showAccentBar
+                  ? AppColors.skyAccent.withValues(alpha: 0.28)
+                  : Colors.white.withValues(alpha: 0.15),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.36),
+                blurRadius: 18,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          padding: padding,
+          child: child,
+        ),
       ),
-      padding: padding,
-      child: child,
     );
   }
+}
+
+class _MidnightCardFacetPainter extends CustomPainter {
+  const _MidnightCardFacetPainter({required this.showAccentBar});
+
+  final bool showAccentBar;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Top-right polar facet arc highlight
+    final arcPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..color = AppColors.skyAccent.withValues(alpha: 0.18);
+    canvas.drawCircle(Offset(size.width * 0.94, size.height * 0.08), 54, arcPaint);
+
+    // Top specular hairline bevel
+    final topRim = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0
+      ..color = Colors.white.withValues(alpha: 0.14);
+    canvas.drawLine(const Offset(18, 1), Offset(size.width - 18, 1), topRim);
+
+    if (showAccentBar) {
+      final accentPaint = Paint()
+        ..shader = const LinearGradient(
+          colors: [AppColors.warmAmber, AppColors.skyAccent],
+        ).createShader(Rect.fromLTWH(20, 0, 72, 3));
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(const Rect.fromLTWH(20, 0, 64, 2.5), const Radius.circular(99)),
+        accentPaint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _MidnightCardFacetPainter old) =>
+      old.showAccentBar != showAccentBar;
 }
 
 class InteractivePotentialMapCard extends StatefulWidget {

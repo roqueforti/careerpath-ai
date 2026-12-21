@@ -5,26 +5,28 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowRight,
-  Award,
   Bell,
-  Bot,
-  Briefcase,
   CheckCircle2,
   ChevronDown,
-  Compass,
-  FileCheck,
-  GraduationCap,
-  LayoutDashboard,
   Lock,
   LogOut,
-  Map,
   Menu,
-  MessageSquare,
-  ShieldCheck,
-  Target,
   User,
   X,
 } from "lucide-react";
+import {
+  Briefcase as PhBriefcase,
+  ChatsCircle as PhChatsCircle,
+  Compass as PhCompass,
+  GraduationCap as PhGraduationCap,
+  MapTrifold as PhMapTrifold,
+  Medal as PhMedal,
+  Robot as PhRobot,
+  SealCheck as PhSealCheck,
+  ShieldCheck as PhShieldCheck,
+  SquaresFour as PhSquaresFour,
+  Target as PhTarget,
+} from "@phosphor-icons/react";
 import { guardProtectedHref } from "@/lib/auth/gate-href";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import {
@@ -479,21 +481,21 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     {
       label: t("Modul Utama", "Core Modules"),
       items: [
-        { name: t("Asesmen RIASEC", "RIASEC Assessments"), href: "/assessments", icon: Target },
-        { name: t("Simulasi Cepat", "Quick Fit Simulator"), href: "/input", icon: Compass },
-        { name: t("Peta Okupasi", "Occupation Map"), href: "/career-map", icon: Map },
-        { name: t("Rencana Aksi (IDP)", "Action Plan (IDP)"), href: "/development-plans", icon: GraduationCap },
-        { name: t("Skill Passport", "Skill Passport"), href: "/portfolio", icon: FileCheck },
-        { name: t("Peluang Karier", "Opportunities"), href: "/opportunities", icon: Briefcase },
-        { name: t("Chat dengan Kori", "Chat with Kori"), href: "/ai-mentor", icon: Bot },
+        { name: t("Asesmen RIASEC", "RIASEC Assessments"), href: "/assessments", icon: PhTarget },
+        { name: t("Simulasi Cepat", "Quick Fit Simulator"), href: "/input", icon: PhCompass },
+        { name: t("Peta Okupasi", "Occupation Map"), href: "/career-map", icon: PhMapTrifold },
+        { name: t("Rencana Aksi (IDP)", "Action Plan (IDP)"), href: "/development-plans", icon: PhGraduationCap },
+        { name: t("Skill Passport", "Skill Passport"), href: "/portfolio", icon: PhSealCheck },
+        { name: t("Peluang Karier", "Opportunities"), href: "/opportunities", icon: PhBriefcase },
+        { name: t("Chat dengan Kori", "Chat with Kori"), href: "/ai-mentor", icon: PhRobot },
       ],
     },
     {
       label: t("Bimbingan & Institusi", "Advising & Governance"),
       items: [
-        { name: t("Portal Mentor", "Mentor Portal"), href: "/mentoring", icon: MessageSquare },
-        { name: t("Analitik Institusi", "Institution Analytics"), href: "/institution", icon: Award },
-        { name: t("Kendali Admin", "Admin Center"), href: "/admin", icon: ShieldCheck },
+        { name: t("Portal Mentor", "Mentor Portal"), href: "/mentoring", icon: PhChatsCircle },
+        { name: t("Analitik Institusi", "Institution Analytics"), href: "/institution", icon: PhMedal },
+        { name: t("Kendali Admin", "Admin Center"), href: "/admin", icon: PhShieldCheck },
       ],
     },
   ];
@@ -528,9 +530,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     : "text-white/65 hover:text-white hover:bg-white/6"
                 }`}
               >
-                <LayoutDashboard
-                  className={`h-4 w-4 shrink-0 ${isActive("/dashboard") ? "text-[#FDE68A]" : ""}`}
-                  strokeWidth={1.5}
+                <PhSquaresFour
+                  weight="duotone"
+                  className={`h-[18px] w-[18px] shrink-0 ${isActive("/dashboard") ? "text-[#FDE68A]" : "text-[#93C5FD]"}`}
                   aria-hidden="true"
                 />
                 <span>Dashboard</span>
@@ -556,8 +558,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                       }`}
                     >
                       <Icon
-                        className={`h-4 w-4 shrink-0 ${active ? "text-[#FDE68A]" : ""}`}
-                        strokeWidth={1.5}
+                        weight="duotone"
+                        className={`h-[18px] w-[18px] shrink-0 ${active ? "text-[#FDE68A]" : "text-[#93C5FD]/85"}`}
                         aria-hidden="true"
                       />
                       <span className="truncate">{item.name}</span>

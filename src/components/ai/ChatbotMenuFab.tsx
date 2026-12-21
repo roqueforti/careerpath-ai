@@ -2,24 +2,23 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { ChevronRight, X } from "lucide-react";
 import {
-  BarChart3,
-  ChevronRight,
-  Compass,
-  FileBadge2,
-  GraduationCap,
-  MessageSquare,
-  Mic,
-  Users,
-  X,
-} from "lucide-react";
+  ChartBar as PhChartBar,
+  ChatsCircle as PhChatsCircle,
+  Compass as PhCompass,
+  GraduationCap as PhGraduationCap,
+  MicrophoneStage as PhMicrophoneStage,
+  SealCheck as PhSealCheck,
+  UsersThree as PhUsersThree,
+} from "@phosphor-icons/react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { KORI_FUN_FACTS, KoriPenguinSvg } from "@/components/KoriMascot";
 
 const CHATBOT_MODES = [
   {
     code: "CAREER_GUIDANCE",
-    icon: Compass,
+    icon: PhCompass,
     titleId: "Bimbingan Karier",
     titleEn: "Career Guidance",
     descId: "Arah profesi & pilihan studi",
@@ -27,7 +26,7 @@ const CHATBOT_MODES = [
   },
   {
     code: "SKILL_GAP",
-    icon: BarChart3,
+    icon: PhChartBar,
     titleId: "Analisis Skill Gap",
     titleEn: "Skill Gap Analysis",
     descId: "Cek kesenjangan kompetensi",
@@ -35,7 +34,7 @@ const CHATBOT_MODES = [
   },
   {
     code: "LEARNING_PLAN",
-    icon: GraduationCap,
+    icon: PhGraduationCap,
     titleId: "Rencana Belajar IDP",
     titleEn: "IDP Learning Plan",
     descId: "Rekomendasi langkah mingguan",
@@ -43,7 +42,7 @@ const CHATBOT_MODES = [
   },
   {
     code: "CV_PORTFOLIO_FEEDBACK",
-    icon: FileBadge2,
+    icon: PhSealCheck,
     titleId: "Ulasan CV & Portofolio",
     titleEn: "CV & Portfolio Review",
     descId: "Evaluasi karya Skill Passport",
@@ -51,7 +50,7 @@ const CHATBOT_MODES = [
   },
   {
     code: "INTERVIEW_SIMULATION",
-    icon: Mic,
+    icon: PhMicrophoneStage,
     titleId: "Simulasi Wawancara",
     titleEn: "Interview Simulation",
     descId: "Latihan tanya-jawab STAR",
@@ -124,8 +123,8 @@ export function ChatbotMenuFab() {
                   onClick={() => setOpen(false)}
                   className="flex items-center gap-3 px-4 py-2.5 hover:bg-white/8 transition-colors"
                 >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0640E5]/25 border border-[#93C5FD]/25 text-[#93C5FD]">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  <div className="kutub-icon-badge h-9 w-9 shrink-0 text-[#93C5FD]">
+                    <Icon weight="duotone" className="h-[19px] w-[19px]" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="text-xs font-semibold text-white truncate">
@@ -165,7 +164,7 @@ export function ChatbotMenuFab() {
               onClick={() => setOpen(false)}
               className="h-9 rounded-xl border border-white/18 bg-white/6 hover:bg-white/12 text-[11px] font-semibold text-white inline-flex items-center justify-center gap-1.5 transition-colors"
             >
-              <Users className="h-3.5 w-3.5 text-[#93C5FD]" aria-hidden="true" />
+              <PhUsersThree weight="duotone" className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
               <span>{t("Mentor Asli", "Human Mentor")}</span>
             </Link>
             <Link
@@ -173,7 +172,7 @@ export function ChatbotMenuFab() {
               onClick={() => setOpen(false)}
               className="h-9 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-[11px] font-semibold text-white inline-flex items-center justify-center gap-1.5 transition-colors"
             >
-              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+              <PhChatsCircle weight="duotone" className="h-4 w-4" aria-hidden="true" />
               <span>{t("Chat dengan Kori", "Chat with Kori")}</span>
             </Link>
           </div>

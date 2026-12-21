@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
@@ -26,7 +27,7 @@ class ChatbotModeOption {
 const kChatbotModes = <ChatbotModeOption>[
   ChatbotModeOption(
     code: 'CAREER_GUIDANCE',
-    icon: Icons.explore_outlined,
+    icon: FluentIcons.compass_northwest_24_filled,
     titleId: 'Bimbingan Karier',
     titleEn: 'Career Guidance',
     descId: 'Diskusikan arah profesi, jurusan, dan langkah karier',
@@ -34,7 +35,7 @@ const kChatbotModes = <ChatbotModeOption>[
   ),
   ChatbotModeOption(
     code: 'SKILL_GAP',
-    icon: Icons.analytics_outlined,
+    icon: FluentIcons.data_bar_vertical_24_filled,
     titleId: 'Analisis Skill Gap',
     titleEn: 'Skill Gap Analysis',
     descId: 'Bandingkan skill saat ini dengan target profesi O*NET',
@@ -42,7 +43,7 @@ const kChatbotModes = <ChatbotModeOption>[
   ),
   ChatbotModeOption(
     code: 'LEARNING_PLAN',
-    icon: Icons.timeline_rounded,
+    icon: FluentIcons.timeline_24_filled,
     titleId: 'Rencana Belajar IDP',
     titleEn: 'IDP Learning Plan',
     descId: 'Susun aktivitas mingguan dan prioritas belajar terukur',
@@ -50,7 +51,7 @@ const kChatbotModes = <ChatbotModeOption>[
   ),
   ChatbotModeOption(
     code: 'CV_PORTFOLIO_FEEDBACK',
-    icon: Icons.badge_outlined,
+    icon: FluentIcons.certificate_24_filled,
     titleId: 'Ulasan CV & Portofolio',
     titleEn: 'CV & Portfolio Review',
     descId: 'Dapatkan evaluasi karya dan bukti Skill Passport',
@@ -58,7 +59,7 @@ const kChatbotModes = <ChatbotModeOption>[
   ),
   ChatbotModeOption(
     code: 'INTERVIEW_SIMULATION',
-    icon: Icons.record_voice_over_outlined,
+    icon: FluentIcons.mic_24_filled,
     titleId: 'Simulasi Wawancara',
     titleEn: 'Interview Simulation',
     descId: 'Latihan tanya-jawab terstruktur dengan metode STAR',
@@ -174,16 +175,26 @@ Future<void> showChatbotMenuSheet(
                               child: Row(
                                 children: [
                                   Container(
-                                    width: 34,
-                                    height: 34,
+                                    width: 36,
+                                    height: 36,
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFF0640E5).withValues(alpha: 0.25),
-                                      borderRadius: BorderRadius.circular(10),
+                                      gradient: const LinearGradient(
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
+                                        colors: [Color(0x550640E5), Color(0x33101D36)],
+                                      ),
+                                      borderRadius: BorderRadius.circular(11),
                                       border: Border.all(
-                                        color: AppColors.skyAccent.withValues(alpha: 0.3),
+                                        color: AppColors.skyAccent.withValues(alpha: 0.34),
                                       ),
                                     ),
-                                    child: Icon(m.icon, size: 18, color: AppColors.skyAccent),
+                                    child: Center(
+                                      child: Icon(
+                                        m.icon,
+                                        size: 19,
+                                        color: AppColors.skyAccent,
+                                      ),
+                                    ),
                                   ),
                                   const SizedBox(width: 12),
                                   Expanded(

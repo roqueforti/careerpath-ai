@@ -66,11 +66,13 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
       ),
       cardTheme: CardThemeData(
-        color: AppColors.surfaceWhite,
-        elevation: 0,
+        color: const Color(0xFF101D36),
+        surfaceTintColor: Colors.transparent,
+        elevation: 4,
+        shadowColor: Colors.black.withValues(alpha: 0.45),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: AppColors.borderLight),
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: AppColors.skyAccent.withValues(alpha: 0.18)),
         ),
         margin: EdgeInsets.zero,
       ),
