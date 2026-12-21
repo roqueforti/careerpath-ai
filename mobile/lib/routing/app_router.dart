@@ -48,7 +48,14 @@ GoRouter createAppRouter(AppDependencies deps) {
         return loc == '/splash' ? null : '/splash';
       }
 
-      const publicRoutes = ['/welcome', '/login', '/register', '/forgot-password'];
+      const publicRoutes = [
+        '/welcome',
+        '/login',
+        '/register',
+        '/forgot-password',
+        '/callback',
+        '/auth/callback',
+      ];
 
       if (authStatus == AuthStatus.unauthenticated || user == null) {
         return publicRoutes.contains(loc) ? null : '/welcome';
@@ -98,6 +105,22 @@ GoRouter createAppRouter(AppDependencies deps) {
         builder: (context, state) => ForgotPasswordScreen(
           authRepo: deps.authRepo,
           locale: deps.locale,
+        ),
+      ),
+      GoRoute(
+        path: '/callback',
+        builder: (context, state) => _OAuthCallbackScreen(
+          authRepo: deps.authRepo,
+          locale: deps.locale,
+          uri: state.uri,
+        ),
+      ),
+      GoRoute(
+        path: '/auth/callback',
+        builder: (context, state) => _OAuthCallbackScreen(
+          authRepo: deps.authRepo,
+          locale: deps.locale,
+          uri: state.uri,
         ),
       ),
       GoRoute(
@@ -383,6 +406,85 @@ class _MentorPortalScaffoldState extends State<_MentorPortalScaffold> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _OAuthCallbackScreen extends StatefulWidget {
+  const _OAuthCallbackScreen({
+    required this.authRepo,
+    required this.locale,
+    required this.uri,
+  });
+
+  final AuthRepository authRepo;
+  final LocaleController locale;
+  final Uri uri;
+
+  @override
+  State<_OAuthCallbackScreen> createState() => _OAuthCallbackScreenState();
+}
+
+class _OAuthCallbackScreenState extends State<_OAuthCallbackScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.authRepo.handleIncomingAuthUri(widget.uri);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.locale.t;
+    return ListenableBuilder(
+      listenable: widget.authRepo,
+      builder: (context, _) {
+        final err = widget.authRepo.oauthError;
+        return Scaffold(
+          backgroundColor: AppColors.midnightCanvas,
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (err == null) ...[
+                    const CircularProgressIndicator(color: Color(0xFFEFF6FF)),
+                    const SizedBox(height: 18),
+                    Text(
+                      t(
+                        'Menyelesaikan masuk dengan Google…',
+                        'Completing Google Sign-In…',
+                      ),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600),
+                    ),
+                  ] else ...[
+                    Text(
+                      err,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: AppColors.crimsonAlert, fontSize: 14),
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: () {
+                        widget.authRepo.clearOAuthError();
+                        context.go('/login');
+                      },
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFFEFF6FF),
+                        foregroundColor: AppColors.midnightCanvas,
+                      ),
+                      child: Text(t('Kembali ke Masuk', 'Back to Sign In')),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

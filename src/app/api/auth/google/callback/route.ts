@@ -26,6 +26,56 @@ function clearOAuthCookie(response: NextResponse) {
   return response;
 }
 
+function buildMobileDeepLinkHtml(deepLinkUrl: string, errorMessage?: string): NextResponse {
+  const safeJsonUrl = JSON.stringify(deepLinkUrl);
+  const safeHref = deepLinkUrl
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  const safeSubtext = errorMessage
+    ? "Autentikasi belum selesai. Ketuk tombol di bawah untuk kembali ke aplikasi CareerPath."
+    : "Autentikasi Google berhasil. Mengarahkan Anda kembali ke aplikasi CareerPath…";
+
+  const html = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kembali ke CareerPath</title>
+  <style>
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#09111F; color:#fff; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
+    .box { max-width:360px; width:100%; text-align:center; }
+    h1 { font-size:20px; font-weight:600; margin:0 0 8px; }
+    p { font-size:13px; color:rgba(255,255,255,0.75); line-height:1.5; margin:0 0 22px; }
+    a.btn { display:inline-block; width:100%; box-sizing:border-box; padding:13px 20px; border-radius:999px; background:#EFF6FF; color:#09111F; font-size:13px; font-weight:700; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>CareerPath AI</h1>
+    <p>${safeSubtext}</p>
+    <a class="btn" href="${safeHref}">Buka Aplikasi CareerPath</a>
+  </div>
+  <script>
+    (function () {
+      var target = ${safeJsonUrl};
+      window.location.replace(target);
+      setTimeout(function () { window.location.href = target; }, 350);
+    })();
+  </script>
+</body>
+</html>`;
+
+  return new NextResponse(html, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store, no-cache, must-revalidate",
+    },
+  });
+}
+
 function buildErrorRedirect(
   origin: string,
   source: "login" | "register",
@@ -34,8 +84,9 @@ function buildErrorRedirect(
   nextPath?: string
 ) {
   if (platform === "mobile") {
-    return NextResponse.redirect(
-      `careerpath://auth/callback?error=${encodeURIComponent(errorCode)}`
+    return buildMobileDeepLinkHtml(
+      `careerpath://auth/callback?error=${encodeURIComponent(errorCode)}`,
+      errorCode
     );
   }
   const url = new URL(`/${source}`, origin);
@@ -135,7 +186,7 @@ export async function GET(request: Request) {
     if (platform === "mobile" && authResult.token) {
       const handoff = createMobileHandoffCode(authResult.token, destination);
       return clearOAuthCookie(
-        NextResponse.redirect(
+        buildMobileDeepLinkHtml(
           `careerpath://auth/callback?code=${encodeURIComponent(handoff)}&redirectTo=${encodeURIComponent(destination)}`
         )
       );

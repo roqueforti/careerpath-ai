@@ -34,6 +34,12 @@ class AuthRepository extends ChangeNotifier {
   String? _bootstrapError;
   String? get bootstrapError => _bootstrapError;
 
+  String? _oauthError;
+  String? get oauthError => _oauthError;
+  String? _lastHandledHandoffCode;
+  bool _oauthInFlight = false;
+  bool get oauthInFlight => _oauthInFlight;
+
   bool get isAuthenticated => _status == AuthStatus.authenticated && _user != null;
 
   Future<String?> _readCurrentToken() async {
@@ -149,15 +155,66 @@ class AuthRepository extends ChangeNotifier {
   }
 
   Future<void> completeGoogleHandoff(String handoffCode) async {
-    final res = await _apiClient.post(
-      '/api/auth/google',
-      body: {'handoffCode': handoffCode},
-      triggerAuthCallback: false,
-    );
-    await _applyAuthResponse(
-      res,
-      fallbackError: 'Gagal menukar kode autentikasi Google menjadi sesi mobile.',
-    );
+    if (handoffCode.isEmpty || _lastHandledHandoffCode == handoffCode) return;
+    _lastHandledHandoffCode = handoffCode;
+    _oauthInFlight = true;
+    _oauthError = null;
+    notifyListeners();
+    try {
+      final res = await _apiClient.post(
+        '/api/auth/google',
+        body: {'handoffCode': handoffCode},
+        triggerAuthCallback: false,
+      );
+      await _applyAuthResponse(
+        res,
+        fallbackError: 'Gagal menukar kode autentikasi Google menjadi sesi mobile.',
+      );
+    } on ApiException catch (e) {
+      _oauthError = e.message;
+      _lastHandledHandoffCode = null;
+      notifyListeners();
+      rethrow;
+    } catch (_) {
+      _oauthError = 'Gagal memproses sesi Google dari tautan balik.';
+      _lastHandledHandoffCode = null;
+      notifyListeners();
+      rethrow;
+    } finally {
+      _oauthInFlight = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> handleIncomingAuthUri(Uri uri) async {
+    final isAuthCallback = (uri.scheme == 'careerpath' && uri.host == 'auth') ||
+        uri.path == '/callback' ||
+        uri.path == '/auth/callback';
+    if (!isAuthCallback) return;
+
+    final err = uri.queryParameters['error'];
+    if (err != null && err.isNotEmpty) {
+      _oauthError = err == 'google_cancelled'
+          ? 'Autentikasi Google dibatalkan.'
+          : 'Gagal masuk dengan Google ($err).';
+      notifyListeners();
+      return;
+    }
+
+    final code = uri.queryParameters['code'];
+    if (code != null && code.isNotEmpty) {
+      try {
+        await completeGoogleHandoff(code);
+      } catch (_) {
+        // Error captured in _oauthError for UI presentation
+      }
+    }
+  }
+
+  void clearOAuthError() {
+    if (_oauthError == null) return;
+    _oauthError = null;
+    notifyListeners();
   }
 
   Future<String> requestPasswordReset(String email) async {

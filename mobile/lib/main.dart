@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -50,10 +53,44 @@ class CareerPathMobileApp extends StatefulWidget {
 }
 
 class _CareerPathMobileAppState extends State<CareerPathMobileApp> {
+  static const _deepLinkMethodChannel = MethodChannel('id.careerpath.mobile/deep_links');
+  static const _deepLinkEventChannel = EventChannel('id.careerpath.mobile/deep_link_events');
+
   late final _router = createAppRouter(widget.deps);
+  StreamSubscription<dynamic>? _deepLinkSub;
+
+  @override
+  void initState() {
+    super.initState();
+    _initDeepLinkHandling();
+  }
+
+  void _initDeepLinkHandling() {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      _deepLinkSub = _deepLinkEventChannel.receiveBroadcastStream().listen(
+        (event) {
+          if (event is String) {
+            final uri = Uri.tryParse(event);
+            if (uri != null) widget.deps.authRepo.handleIncomingAuthUri(uri);
+          }
+        },
+        onError: (_) {},
+      );
+      _deepLinkMethodChannel.invokeMethod<String>('getInitialLink').then((raw) {
+        if (raw != null && raw.isNotEmpty) {
+          final uri = Uri.tryParse(raw);
+          if (uri != null) widget.deps.authRepo.handleIncomingAuthUri(uri);
+        }
+      }).catchError((_) {});
+    } catch (_) {
+      // Ignore in widget tests where platform channels are absent
+    }
+  }
 
   @override
   void dispose() {
+    _deepLinkSub?.cancel();
     _router.dispose();
     super.dispose();
   }

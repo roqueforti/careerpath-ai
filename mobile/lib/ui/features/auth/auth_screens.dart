@@ -1,6 +1,3 @@
-import 'dart:async';
-
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -689,63 +686,42 @@ class _GoogleAuthButton extends StatefulWidget {
 }
 
 class _GoogleAuthButtonState extends State<_GoogleAuthButton> {
-  static const _eventChannel = EventChannel('id.careerpath.mobile/deep_link_events');
-  StreamSubscription<dynamic>? _sub;
-  bool _loading = false;
+  bool _launching = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.authRepo.addListener(_onAuthChanged);
+  }
 
   @override
   void dispose() {
-    _sub?.cancel();
+    widget.authRepo.removeListener(_onAuthChanged);
     super.dispose();
   }
 
-  Future<void> _handleIncomingUri(String rawUri) async {
-    final uri = Uri.tryParse(rawUri);
-    if (uri == null || uri.scheme != 'careerpath' || uri.host != 'auth') return;
-
-    final err = uri.queryParameters['error'];
-    if (err != null && err.isNotEmpty) {
-      if (mounted) {
-        setState(() => _loading = false);
-        widget.onError(
-          err == 'google_cancelled'
-              ? widget.locale.t('Autentikasi Google dibatalkan.', 'Google Sign-In was cancelled.')
-              : widget.locale.t('Gagal masuk dengan Google ($err).', 'Google Sign-In failed ($err).'),
-        );
-      }
-      return;
-    }
-
-    final handoffCode = uri.queryParameters['code'];
-    if (handoffCode == null || handoffCode.isEmpty) return;
-
-    try {
-      await widget.authRepo.completeGoogleHandoff(handoffCode);
-    } on ApiException catch (e) {
-      if (mounted) widget.onError(e.message);
-    } catch (_) {
-      if (mounted) {
-        widget.onError(
-          widget.locale.t(
-            'Gagal memproses sesi Google dari tautan balik.',
-            'Failed to complete Google session handoff.',
-          ),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _loading = false);
+  void _onAuthChanged() {
+    if (!mounted) return;
+    final err = widget.authRepo.oauthError;
+    if (err != null) {
+      setState(() => _launching = false);
+      widget.onError(err);
+      widget.authRepo.clearOAuthError();
+    } else if (!widget.authRepo.oauthInFlight && _launching) {
+      setState(() => _launching = false);
     }
   }
 
   Future<void> _startGoogleOAuth() async {
     final t = widget.locale.t;
-    setState(() => _loading = true);
+    widget.authRepo.clearOAuthError();
+    setState(() => _launching = true);
 
     try {
       final configured = await widget.authRepo.isGoogleLoginConfigured();
       if (!configured) {
         if (mounted) {
-          setState(() => _loading = false);
+          setState(() => _launching = false);
           widget.onError(
             t(
               'Login Google belum aktif di server (GOOGLE_CLIENT_ID dan GOOGLE_CLIENT_SECRET belum disetel).',
@@ -755,14 +731,6 @@ class _GoogleAuthButtonState extends State<_GoogleAuthButton> {
         }
         return;
       }
-
-      await _sub?.cancel();
-      _sub = _eventChannel.receiveBroadcastStream().listen(
-        (event) {
-          if (event is String) _handleIncomingUri(event);
-        },
-        onError: (_) {},
-      );
 
       final authUri = Uri.parse('${AppConfig.apiBaseUrl}/api/auth/google/start').replace(
         queryParameters: {
@@ -774,19 +742,21 @@ class _GoogleAuthButtonState extends State<_GoogleAuthButton> {
 
       final opened = await launchUrl(authUri, mode: LaunchMode.externalApplication);
       if (!opened && mounted) {
-        setState(() => _loading = false);
+        setState(() => _launching = false);
         widget.onError(
           t('Tidak dapat membuka browser untuk login Google.', 'Could not open browser for Google login.'),
         );
+      } else if (mounted) {
+        setState(() => _launching = false);
       }
     } on ApiException catch (e) {
       if (mounted) {
-        setState(() => _loading = false);
+        setState(() => _launching = false);
         widget.onError(e.message);
       }
     } catch (_) {
       if (mounted) {
-        setState(() => _loading = false);
+        setState(() => _launching = false);
         widget.onError(
           t('Gagal terhubung ke layanan Google Sign-In.', 'Unable to reach Google Sign-In service.'),
         );
@@ -797,6 +767,7 @@ class _GoogleAuthButtonState extends State<_GoogleAuthButton> {
   @override
   Widget build(BuildContext context) {
     final t = widget.locale.t;
+    final busy = _launching || widget.authRepo.oauthInFlight;
     final label = widget.source == 'register'
         ? t('Daftar dengan Google', 'Sign up with Google')
         : t('Masuk dengan Google', 'Sign in with Google');
@@ -804,20 +775,20 @@ class _GoogleAuthButtonState extends State<_GoogleAuthButton> {
     return SizedBox(
       width: double.infinity,
       child: OutlinedButton.icon(
-        onPressed: _loading ? null : _startGoogleOAuth,
+        onPressed: busy ? null : _startGoogleOAuth,
         style: OutlinedButton.styleFrom(
           foregroundColor: Colors.white,
           side: BorderSide(color: Colors.white.withValues(alpha: 0.24)),
           backgroundColor: Colors.white.withValues(alpha: 0.06),
         ),
-        icon: _loading
+        icon: busy
             ? const SizedBox(
                 width: 16,
                 height: 16,
                 child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
               )
             : const Icon(Icons.g_mobiledata_rounded, size: 22),
-        label: Text(_loading ? t('Menghubungkan ke Google…', 'Connecting to Google…') : label),
+        label: Text(busy ? t('Menghubungkan ke Google…', 'Connecting to Google…') : label),
       ),
     );
   }
