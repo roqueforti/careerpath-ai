@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { KoriPenguinSvg } from "@/components/KoriMascot";
+import { KORI_FUN_FACTS, KoriPenguinSvg } from "@/components/KoriMascot";
 
 const CHATBOT_MODES = [
   {
@@ -62,7 +62,9 @@ const CHATBOT_MODES = [
 export function ChatbotMenuFab() {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [factIdx, setFactIdx] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const currentFact = KORI_FUN_FACTS[factIdx];
 
   useEffect(() => {
     if (!open) return;
@@ -137,6 +139,24 @@ export function ChatbotMenuFab() {
                 </Link>
               );
             })}
+          </div>
+
+          <div className="px-3.5 py-2.5 border-t border-white/10 bg-[#0A1324]/90">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#FDE68A]">
+                {t("Info Lucu Kori", "Kori Fun Fact")} · {t(currentFact.tagId, currentFact.tagEn)}
+              </span>
+              <button
+                type="button"
+                onClick={() => setFactIdx((prev) => (prev + 1) % KORI_FUN_FACTS.length)}
+                className="text-[10.5px] font-semibold text-[#93C5FD] hover:text-white cursor-pointer"
+              >
+                {t("Ganti fakta →", "Next fact →")}
+              </button>
+            </div>
+            <p className="mt-1 text-[11px] text-white/75 leading-relaxed">
+              {t(currentFact.textId, currentFact.textEn)}
+            </p>
           </div>
 
           <div className="p-3 border-t border-white/10 bg-[#0F1B33]/65 grid grid-cols-2 gap-2">

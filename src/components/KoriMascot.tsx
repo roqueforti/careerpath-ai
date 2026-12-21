@@ -2,6 +2,73 @@
 
 import React, { useEffect, useState } from "react";
 import { Kori3DCanvas, type Kori3DMotion } from "@/components/Kori3DCanvas";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+
+export interface KoriFunFact {
+  tagId: string;
+  tagEn: string;
+  textId: string;
+  textEn: string;
+}
+
+export const KORI_FUN_FACTS: readonly KoriFunFact[] = [
+  {
+    tagId: "Arti Nama",
+    tagEn: "Name Lore",
+    textId:
+      "Nama Kori (氷) artinya 'Es' dalam bahasa Jepang—makanya aku penguin, biar kepala tetap dingin waktu ngelihat skill gap.",
+    textEn:
+      "In Japanese, Kōri (氷) means 'Ice'—which is why I am a penguin, keeping cool whenever a big skill gap shows up.",
+  },
+  {
+    tagId: "Kompas Karier",
+    tagEn: "Compass Lore",
+    textId:
+      "Kori juga singkatan dari Kompas Karier—plus terdengar seperti 'Core', karena kesiapanmu diukur dari bukti nyata.",
+    textEn:
+      "Kori doubles as Kompas Karier and sounds like 'Core'—because real career readiness starts from verified proof.",
+  },
+  {
+    tagId: "Menu Sarapan",
+    tagEn: "Daily Diet",
+    textId:
+      "Fakta unik: Kori tidak makan ikan mentah. Sarapanku data Holland RIASEC dan entri portofolio Skill Passport.",
+    textEn:
+      "Fun fact: I skip raw fish. My favorite breakfast is fresh Holland RIASEC data paired with verified Skill Passports.",
+  },
+  {
+    tagId: "Pin Berlian",
+    tagEn: "Chest Pin",
+    textId:
+      "Pin biru di dadaku bukan bros biasa—itu penanda lintasan L1 Explore sampai L4 Ready biar arah belajarmu nggak nyasar.",
+    textEn:
+      "That diamond pin on my chest isn't ordinary bling—it tracks L1 Explore to L4 Ready so your goals never drift off-course.",
+  },
+  {
+    tagId: "Makna Māori",
+    tagEn: "Māori Root",
+    textId:
+      "Dalam bahasa Māori, 'kori' artinya bergerak. Biar langkah sayap penguin pendek, yang penting progres terus jalan!",
+    textEn:
+      "In Māori, 'kori' means to move. Tiny penguin flippers may look small, yet steady weekly milestones always win.",
+  },
+  {
+    tagId: "Alergi Kori",
+    tagEn: "Allergies",
+    textId:
+      "Kori paling alergi sama CV palsu, klaim tanpa bukti, dan kata-kata negatif. Portofolio jujur = langsung bikin mataku berbinar!",
+    textEn:
+      "Biggest allergy: fake CVs, empty claims, and toxic vibes. Honest work in PROVE makes my eyes sparkle right away.",
+  },
+  {
+    tagId: "Ketuk Sayap",
+    tagEn: "Tap Hint",
+    textId:
+      "Fun fact: Setiap kali kamu ketuk badan 3D-ku, aku ganti jurus joget sambil ngecek ide belajar baru buatmu.",
+    textEn:
+      "Trivia: Every tap on my 3D belly triggers a fresh dance move while I brainstorm another study step for you.",
+  },
+];
 
 type KoriMotionMode = Kori3DMotion;
 
@@ -256,6 +323,10 @@ export function KoriLoadingView({
   subtitle?: string;
   compact?: boolean;
 }) {
+  const { t } = useLanguage();
+  const [factIdx, setFactIdx] = useState(() => hashSeedKey(title) % KORI_FUN_FACTS.length);
+  const fact = KORI_FUN_FACTS[factIdx];
+
   return (
     <div
       className={`${
@@ -275,7 +346,12 @@ export function KoriLoadingView({
 
       <div className="relative z-10 w-full max-w-xs px-4 py-4 text-center space-y-4">
         <div className="relative mx-auto flex h-28 w-28 items-center justify-center rounded-full border border-[#93C5FD]/25 bg-[#0640E5]/15">
-          <KoriPenguinSvg step={8} size={82} seedKey={title} />
+          <KoriPenguinSvg
+            step={8}
+            size={82}
+            seedKey={title}
+            onClick={() => setFactIdx((prev) => (prev + 1) % KORI_FUN_FACTS.length)}
+          />
         </div>
         <div className="space-y-1.5">
           <p className="text-sm font-bold text-white">{title}</p>
@@ -284,6 +360,19 @@ export function KoriLoadingView({
         <div className="mx-auto h-1.5 w-36 overflow-hidden rounded-full bg-white/12">
           <div className="h-full w-1/2 rounded-full bg-[#FDE68A] animate-pulse" />
         </div>
+        <button
+          type="button"
+          onClick={() => setFactIdx((prev) => (prev + 1) % KORI_FUN_FACTS.length)}
+          className="mx-auto block w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-left hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#FDE68A]">
+            <span>{t("Fakta Lucu Kori", "Kori Fun Fact")} · {t(fact.tagId, fact.tagEn)}</span>
+            <span className="text-[#93C5FD]">{t("Ketuk", "Tap")}</span>
+          </div>
+          <p className="mt-1 text-[11px] text-white/78 leading-relaxed">
+            {t(fact.textId, fact.textEn)}
+          </p>
+        </button>
       </div>
     </div>
   );
@@ -302,6 +391,16 @@ export function KoriCompanionBanner({
   step?: number;
   seamless?: boolean;
 }) {
+  const { t } = useLanguage();
+  const [triviaIndex, setTriviaIndex] = useState<number | null>(null);
+  const activeFact = triviaIndex !== null ? KORI_FUN_FACTS[triviaIndex] : null;
+
+  function cycleTrivia() {
+    setTriviaIndex((prev) =>
+      prev === null ? hashSeedKey(badge) % KORI_FUN_FACTS.length : (prev + 1) % KORI_FUN_FACTS.length
+    );
+  }
+
   return (
     <div
       className={
@@ -310,11 +409,37 @@ export function KoriCompanionBanner({
           : "flex items-center gap-3.5 rounded-2xl border border-[#93C5FD]/24 bg-[#0D182C]/88 px-4 py-3 text-white"
       }
     >
-      <KoriPenguinSvg step={step} size={seamless ? 56 : 52} seedKey={badge} />
+      <KoriPenguinSvg step={step} size={seamless ? 56 : 52} seedKey={badge} onClick={cycleTrivia} />
       <div className="min-w-0 flex-1 space-y-0.5">
-        <div className="text-[11px] font-bold text-[#FDE68A] drop-shadow-[0_1px_4px_rgba(9,17,31,0.8)]">{badge}</div>
-        {title && <div className="text-xs font-semibold text-white">{title}</div>}
-        <p className="text-xs text-white/85 leading-relaxed drop-shadow-[0_1px_4px_rgba(9,17,31,0.8)]">{message}</p>
+        <div className="flex items-center justify-between gap-2">
+          <div className="text-[11px] font-bold text-[#FDE68A] drop-shadow-[0_1px_4px_rgba(9,17,31,0.8)] truncate">
+            {activeFact
+              ? `${t("Catatan Kori", "Kori Trivia")} · ${t(activeFact.tagId, activeFact.tagEn)}`
+              : badge}
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            {activeFact && (
+              <button
+                type="button"
+                onClick={() => setTriviaIndex(null)}
+                className="text-[10.5px] font-semibold text-white/60 hover:text-white cursor-pointer"
+              >
+                {t("Balik", "Back")}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={cycleTrivia}
+              className="text-[10.5px] font-semibold text-[#93C5FD] hover:text-white cursor-pointer"
+            >
+              {activeFact ? t("Fakta lain", "Next fact") : t("Info lucu Kori", "Kori fun fact")}
+            </button>
+          </div>
+        </div>
+        {title && !activeFact && <div className="text-xs font-semibold text-white">{title}</div>}
+        <p className="text-xs text-white/85 leading-relaxed drop-shadow-[0_1px_4px_rgba(9,17,31,0.8)]">
+          {activeFact ? t(activeFact.textId, activeFact.textEn) : message}
+        </p>
       </div>
     </div>
   );

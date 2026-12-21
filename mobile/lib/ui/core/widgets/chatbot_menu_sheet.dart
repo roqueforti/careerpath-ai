@@ -83,7 +83,7 @@ Future<void> showChatbotMenuSheet(
     builder: (ctx) {
       return SafeArea(
         top: false,
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(18, 12, 18, 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -226,6 +226,8 @@ Future<void> showChatbotMenuSheet(
                   ],
                 ),
               ),
+              const SizedBox(height: 10),
+              _KoriMenuTriviaBanner(t: t),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -275,6 +277,72 @@ Future<void> showChatbotMenuSheet(
       );
     },
   );
+}
+
+class _KoriMenuTriviaBanner extends StatefulWidget {
+  const _KoriMenuTriviaBanner({required this.t});
+
+  final String Function(String id, String en) t;
+
+  @override
+  State<_KoriMenuTriviaBanner> createState() => _KoriMenuTriviaBannerState();
+}
+
+class _KoriMenuTriviaBannerState extends State<_KoriMenuTriviaBanner> {
+  int _idx = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final fact = kKoriFunFacts[_idx];
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: () => setState(() => _idx = (_idx + 1) % kKoriFunFacts.length),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+        decoration: BoxDecoration(
+          color: const Color(0xFF09111F),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '${widget.t('Info Lucu Kori', 'Kori Fun Fact')} · ${widget.t(fact.tagId, fact.tagEn)}',
+                  style: const TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.warmAmber,
+                  ),
+                ),
+                Text(
+                  widget.t('Ganti fakta →', 'Next fact →'),
+                  style: const TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.skyAccent,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              widget.t(fact.textId, fact.textEn),
+              style: TextStyle(
+                fontSize: 11.5,
+                height: 1.4,
+                color: Colors.white.withValues(alpha: 0.78),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// Compact floating Chatbot Menu trigger mounted cleanly in the student shell.

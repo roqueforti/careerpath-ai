@@ -1032,8 +1032,74 @@ class _KoriPenguinMascotState extends State<KoriPenguinMascot>
   }
 }
 
-/// Atmospheric full-area loading stage featuring Kori Penguin instead of plain blank spinners.
-class KoriLoadingView extends StatelessWidget {
+/// Playful Kori trivia shared across loading stages, companion banners, and the chat menu.
+class KoriFunFact {
+  const KoriFunFact({
+    required this.tagId,
+    required this.tagEn,
+    required this.textId,
+    required this.textEn,
+  });
+
+  final String tagId;
+  final String tagEn;
+  final String textId;
+  final String textEn;
+}
+
+const kKoriFunFacts = <KoriFunFact>[
+  KoriFunFact(
+    tagId: 'Arti Nama',
+    tagEn: 'Name Lore',
+    textId:
+        'Nama Kori (氷) artinya Es di bahasa Jepang—makanya aku penguin, biar kepala tetap dingin pas lihat daftar skill gap.',
+    textEn:
+        'In Japanese, Kōri (氷) means Ice—so I am a penguin, keeping cool whenever a tough skill gap pops up.',
+  ),
+  KoriFunFact(
+    tagId: 'Kompas Karier',
+    tagEn: 'Compass Lore',
+    textId:
+        'Kori juga singkatan santai Kompas Karier, sekaligus terdengar seperti Core karena progres diukur dari bukti nyata.',
+    textEn:
+        'Kori doubles as Kompas Karier and echoes Core—because real career progress relies on verified evidence.',
+  ),
+  KoriFunFact(
+    tagId: 'Menu Sarapan',
+    tagEn: 'Daily Diet',
+    textId:
+        'Fakta unik: Kori nggak makan ikan mentah. Sarapanku data Holland RIASEC dan entri portofolio Skill Passport.',
+    textEn:
+        'Fun fact: I skip raw fish. My breakfast is fresh Holland RIASEC data paired with verified Skill Passports.',
+  ),
+  KoriFunFact(
+    tagId: 'Pin Berlian',
+    tagEn: 'Chest Pin',
+    textId:
+        'Pin biru di dadaku bukan bros biasa—itu kompas L1 Explore sampai L4 Ready biar arah belajarmu nggak nyasar.',
+    textEn:
+        'My blue chest diamond isn’t ordinary bling—it marks L1 Explore through L4 Ready so you stay on course.',
+  ),
+  KoriFunFact(
+    tagId: 'Makna Māori',
+    tagEn: 'Māori Root',
+    textId:
+        'Di bahasa Māori, "kori" artinya bergerak. Meski langkah sayap penguin pendek, progres mingguan tetap jalan terus!',
+    textEn:
+        'In Māori, "kori" means to move. Small penguin steps still win when stacked every single week!',
+  ),
+  KoriFunFact(
+    tagId: 'Alergi Kori',
+    tagEn: 'Allergies',
+    textId:
+        'Aku paling alergi sama CV palsu, klaim tanpa bukti, dan kata negatif. Portofolio jujur auto bikin mataku berbinar!',
+    textEn:
+        'Zero tolerance for fake CVs, empty claims, or toxic vibes. Honest PROVE artifacts make my eyes sparkle.',
+  ),
+];
+
+/// Atmospheric full-area loading stage featuring Kori Penguin and interactive fun trivia.
+class KoriLoadingView extends StatefulWidget {
   const KoriLoadingView({
     super.key,
     required this.message,
@@ -1046,10 +1112,30 @@ class KoriLoadingView extends StatelessWidget {
   final int moodStep;
 
   @override
+  State<KoriLoadingView> createState() => _KoriLoadingViewState();
+}
+
+class _KoriLoadingViewState extends State<KoriLoadingView> {
+  late int _factIdx;
+
+  @override
+  void initState() {
+    super.initState();
+    _factIdx = widget.message.hashCode.abs() % kKoriFunFacts.length;
+  }
+
+  void _nextFact() {
+    setState(() => _factIdx = (_factIdx + 1) % kKoriFunFacts.length);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final isEn = Localizations.localeOf(context).languageCode == 'en';
+    final fact = kKoriFunFacts[_factIdx];
+
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 320),
           child: Column(
@@ -1059,8 +1145,8 @@ class KoriLoadingView extends StatelessWidget {
                 alignment: Alignment.center,
                 children: [
                   Container(
-                    width: 118,
-                    height: 118,
+                    width: 108,
+                    height: 108,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
@@ -1070,19 +1156,24 @@ class KoriLoadingView extends StatelessWidget {
                     ),
                   ),
                   Container(
-                    width: 96,
-                    height: 96,
+                    width: 88,
+                    height: 88,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: AppColors.royalCobalt.withValues(alpha: 0.16),
                     ),
                   ),
-                  KoriPenguinMascot(moodStep: 8, size: 88, seedKey: message),
+                  KoriPenguinMascot(
+                    moodStep: 8,
+                    size: 80,
+                    seedKey: widget.message,
+                    onTap: _nextFact,
+                  ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               Text(
-                message,
+                widget.message,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 15,
@@ -1090,10 +1181,10 @@ class KoriLoadingView extends StatelessWidget {
                   color: Colors.white,
                 ),
               ),
-              if (submessage != null) ...[
-                const SizedBox(height: 6),
+              if (widget.submessage != null) ...[
+                const SizedBox(height: 4),
                 Text(
-                  submessage!,
+                  widget.submessage!,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
@@ -1102,7 +1193,7 @@ class KoriLoadingView extends StatelessWidget {
                   ),
                 ),
               ],
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               ClipRRect(
                 borderRadius: BorderRadius.circular(999),
                 child: const SizedBox(
@@ -1114,6 +1205,59 @@ class KoriLoadingView extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(height: 12),
+              InkWell(
+                borderRadius: BorderRadius.circular(14),
+                onTap: _nextFact,
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.05),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '${isEn ? 'Kori Fun Fact' : 'Fakta Lucu Kori'} · ${isEn ? fact.tagEn : fact.tagId}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.warmAmber,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            isEn ? 'Tap' : 'Ketuk',
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.skyAccent,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        isEn ? fact.textEn : fact.textId,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          height: 1.4,
+                          color: Colors.white.withValues(alpha: 0.78),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -1122,8 +1266,8 @@ class KoriLoadingView extends StatelessWidget {
   }
 }
 
-/// Compact Kori companion card shown across Dashboard, Modules, Auth, and Account pages.
-class KoriCompanionStrip extends StatelessWidget {
+/// Compact Kori companion card with tap-to-read playful trivia across Dashboard and AI pages.
+class KoriCompanionStrip extends StatefulWidget {
   const KoriCompanionStrip({
     super.key,
     required this.message,
@@ -1142,55 +1286,119 @@ class KoriCompanionStrip extends StatelessWidget {
   final VoidCallback? onAction;
 
   @override
+  State<KoriCompanionStrip> createState() => _KoriCompanionStripState();
+}
+
+class _KoriCompanionStripState extends State<KoriCompanionStrip> {
+  int? _triviaIdx;
+
+  void _cycleTrivia() {
+    setState(() {
+      _triviaIdx = _triviaIdx == null
+          ? widget.badge.hashCode.abs() % kKoriFunFacts.length
+          : (_triviaIdx! + 1) % kKoriFunFacts.length;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final isEn = Localizations.localeOf(context).languageCode == 'en';
+    final fact = _triviaIdx != null ? kKoriFunFacts[_triviaIdx!] : null;
+
     final row = Row(
       children: [
         KoriPenguinMascot(
-          moodStep: moodStep,
-          size: seamless ? 54 : 50,
-          seedKey: badge,
+          moodStep: widget.moodStep,
+          size: widget.seamless ? 54 : 50,
+          seedKey: widget.badge,
+          onTap: _cycleTrivia,
         ),
         const SizedBox(width: 10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                badge,
-                style: const TextStyle(
-                  fontSize: 10.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.warmAmber,
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      fact != null
+                          ? '${isEn ? 'Kori Trivia' : 'Catatan Kori'} · ${isEn ? fact.tagEn : fact.tagId}'
+                          : widget.badge,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.warmAmber,
+                      ),
+                    ),
+                  ),
+                  if (fact != null) ...[
+                    GestureDetector(
+                      onTap: () => setState(() => _triviaIdx = null),
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 6),
+                        child: Text(
+                          isEn ? 'Back' : 'Balik',
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white.withValues(alpha: 0.6),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                  GestureDetector(
+                    onTap: _cycleTrivia,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: Text(
+                        fact != null
+                            ? (isEn ? 'Next' : 'Fakta lain')
+                            : (isEn ? 'Fun fact' : 'Info lucu'),
+                        style: const TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.skyAccent,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 2),
               Text(
-                message,
+                fact != null ? (isEn ? fact.textEn : fact.textId) : widget.message,
                 style: TextStyle(
                   fontSize: 12,
                   height: 1.4,
-                  color: Colors.white.withValues(alpha: seamless ? 0.90 : 0.88),
+                  color: Colors.white.withValues(alpha: widget.seamless ? 0.90 : 0.88),
                 ),
               ),
             ],
           ),
         ),
-        if (actionLabel != null && onAction != null) ...[
+        if (widget.actionLabel != null && widget.onAction != null && fact == null) ...[
           const SizedBox(width: 8),
           TextButton(
-            onPressed: onAction,
+            onPressed: widget.onAction,
             style: TextButton.styleFrom(
               foregroundColor: AppColors.skyAccent,
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               minimumSize: const Size(0, 32),
             ),
-            child: Text(actionLabel!, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+            child: Text(
+              widget.actionLabel!,
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ],
     );
 
-    if (seamless) {
+    if (widget.seamless) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: row,
