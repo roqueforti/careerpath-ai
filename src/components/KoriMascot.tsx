@@ -365,8 +365,12 @@ export function KoriLoadingView({
           <p className="text-sm font-bold text-white">{title}</p>
           <p className="text-xs text-white/70 leading-relaxed">{subtitle}</p>
         </div>
-        <div className="mx-auto h-1.5 w-36 overflow-hidden rounded-full bg-white/12">
-          <div className="h-full w-1/2 rounded-full bg-[#FDE68A] animate-pulse" />
+        <div
+          role="progressbar"
+          aria-label={title}
+          className="relative mx-auto h-1.5 w-40 overflow-hidden rounded-full bg-white/12 ring-1 ring-white/10"
+        >
+          <div className="kutub-loading-beam h-full w-2/5 rounded-full" />
         </div>
         <button
           type="button"
