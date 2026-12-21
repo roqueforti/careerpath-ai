@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { Kori3DCanvas, type Kori3DMotion } from "@/components/Kori3DCanvas";
 
-type KoriMotionMode = "wave" | "waddle" | "hop" | "peek" | "cheer" | "spin" | "think" | "stretch";
+type KoriMotionMode = Kori3DMotion;
 
 const MOTION_CYCLE: KoriMotionMode[] = [
   "wave",
@@ -45,12 +46,17 @@ export function KoriPenguinSvg({
   seedKey?: string;
   onClick?: () => void;
 }) {
+  const [mounted, setMounted] = useState(false);
   const [instanceIdx, setInstanceIdx] = useState<number>(0);
   const [motionMode, setMotionMode] = useState<KoriMotionMode>(() =>
     initialMotionForContext(step, seedKey, 0)
   );
   const [playTick, setPlayTick] = useState(0);
   const height = Math.round(size * 1.1);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const id = nextClientInstanceId++;
@@ -73,6 +79,16 @@ export function KoriPenguinSvg({
     return () => window.clearInterval(timer);
   }, [instanceIdx]);
 
+  const handleActivate = () => {
+    setMotionMode((prev) => {
+      const stride = instanceIdx % 2 === 0 ? 3 : 5;
+      const nextIdx = (MOTION_CYCLE.indexOf(prev) + stride) % MOTION_CYCLE.length;
+      return MOTION_CYCLE[nextIdx];
+    });
+    setPlayTick((c) => c + 1);
+    onClick?.();
+  };
+
   const bodyClass = `kori-body-${motionMode}`;
   const leftWingClass =
     motionMode === "wave" || motionMode === "peek"
@@ -91,21 +107,13 @@ export function KoriPenguinSvg({
   const showHappyEyes = step === 6 || motionMode === "cheer" || motionMode === "hop" || motionMode === "spin";
   const showSpark = motionMode === "hop" || motionMode === "cheer" || motionMode === "think" || motionMode === "spin";
   const mirrorFlip = instanceIdx % 2 === 1 ? -1 : 1;
-  const durSeconds = (2.05 + (instanceIdx % 4) * 0.28).toFixed(2);
+  const durSeconds = Number((2.05 + (instanceIdx % 4) * 0.28).toFixed(2));
   const idleDelay = `-${((instanceIdx * 0.85) % 3.2).toFixed(2)}s`;
 
-  return (
+  const fallbackSvg = (
     <button
       type="button"
-      onClick={() => {
-        setMotionMode((prev) => {
-          const stride = instanceIdx % 2 === 0 ? 3 : 5;
-          const nextIdx = (MOTION_CYCLE.indexOf(prev) + stride) % MOTION_CYCLE.length;
-          return MOTION_CYCLE[nextIdx];
-        });
-        setPlayTick((c) => c + 1);
-        onClick?.();
-      }}
+      onClick={handleActivate}
       aria-label="Kori Penguin Mascot"
       style={
         {
@@ -219,6 +227,23 @@ export function KoriPenguinSvg({
         </g>
       </svg>
     </button>
+  );
+
+  if (!mounted) {
+    return fallbackSvg;
+  }
+
+  return (
+    <Kori3DCanvas
+      size={size}
+      motion={motionMode}
+      step={step}
+      mirrorFlip={mirrorFlip}
+      durationSec={durSeconds}
+      playTick={playTick}
+      onActivate={handleActivate}
+      fallback={fallbackSvg}
+    />
   );
 }
 
