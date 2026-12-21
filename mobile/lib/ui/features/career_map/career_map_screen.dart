@@ -234,6 +234,7 @@ class _CareerMapScreenState extends State<CareerMapScreen> {
           : AtmosphericBackdrop(
               imageAsset: 'assets/images/stage-workbench-bg.jpg',
               imageOpacity: 0.34,
+              motif: KutubMotif.isobars,
               child: content,
             ),
     );

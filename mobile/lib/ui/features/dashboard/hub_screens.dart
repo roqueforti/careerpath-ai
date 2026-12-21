@@ -32,6 +32,7 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
     return AtmosphericBackdrop(
       imageAsset: 'assets/images/stage-workbench-bg.jpg',
       imageOpacity: 0.36,
+      motif: _mode == 0 ? KutubMotif.crystal : KutubMotif.isobars,
       child: Column(
         children: [
           SafeArea(
@@ -83,6 +84,7 @@ class _PlanAndProofHubScreenState extends State<PlanAndProofHubScreen> {
     return AtmosphericBackdrop(
       imageAsset: 'assets/images/stage-mentor-bg.jpg',
       imageOpacity: 0.36,
+      motif: _mode == 0 ? KutubMotif.orbit : KutubMotif.prisms,
       child: Column(
         children: [
           SafeArea(

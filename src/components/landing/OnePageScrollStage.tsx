@@ -514,9 +514,18 @@ export function OnePageScrollStage({
                 }}
               >
                 <h1 className="text-[3.75rem] xl:text-[4.65rem] font-medium tracking-[-0.035em] leading-[0.99] text-white">
-                  <span className="block">{t("Bangun", "Shape your")}</span>
-                  <span className="block">{t("kesiapan karier", "verified")}</span>
-                  <span className="block">{t("yang nyata", "career path")}</span>
+                  <span className="block kutub-word-reveal" style={{ animationDelay: "40ms" }}>
+                    {t("Bangun", "Shape your")}
+                  </span>
+                  <span className="block kutub-word-reveal" style={{ animationDelay: "140ms" }}>
+                    {t("kesiapan karier", "verified")}
+                  </span>
+                  <span
+                    className="block kutub-text-shimmer"
+                    style={{ animationDelay: "250ms" }}
+                  >
+                    {t("yang nyata", "career path")}
+                  </span>
                 </h1>
 
                 <div className="flex flex-wrap items-center gap-3.5">

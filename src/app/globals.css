@@ -338,8 +338,140 @@ select:disabled {
   .kori-rwing-stretch,
   .kori-lfoot-tap,
   .kori-rfoot-tap,
-  .kori-spark {
+  .kori-spark,
+  .kutub-word-reveal,
+  .kutub-text-shimmer,
+  .kutub-drift-slow,
+  .kutub-float-gentle,
+  [data-kutub-stage] h1,
+  [data-kutub-stage] .clean-card,
+  [data-kutub-stage] .cobalt-glass {
     animation: none !important;
     transition: none !important;
   }
+  [data-kutub-stage] h1::after {
+    animation: none !important;
+    transform: scaleX(1) !important;
+  }
+}
+
+/* ===================================================================== */
+/* KUTUB KINETIC TYPOGRAPHY & ROUTE ATMOSPHERE CHOREOGRAPHY              */
+/* ===================================================================== */
+
+@keyframes kutubWordRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes kutubTextGleam {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes kutubRuleSweep {
+  from {
+    transform: scaleX(0);
+    opacity: 0.2;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes kutubStageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kutubDriftSlow {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.02); }
+}
+
+@keyframes kutubFloatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.kutub-word-reveal {
+  opacity: 0;
+  animation: kutubWordRise 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kutub-text-shimmer {
+  background: linear-gradient(110deg, #FFFFFF 0%, #93C5FD 34%, #FDE68A 58%, #FFFFFF 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    kutubWordRise 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    kutubTextGleam 7s ease-in-out 0.6s infinite;
+}
+
+.kutub-drift-slow {
+  animation: kutubDriftSlow 22s ease-in-out infinite;
+}
+
+.kutub-float-gentle {
+  animation: kutubFloatGentle 14s ease-in-out infinite;
+}
+
+[data-kutub-stage] {
+  position: relative;
+  z-index: 1;
+}
+
+[data-kutub-stage] h1 {
+  position: relative;
+  animation: kutubWordRise 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-kutub-stage] h1::after {
+  content: "";
+  display: block;
+  margin-top: 8px;
+  height: 2px;
+  width: 56px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FDE68A, #93C5FD 70%, transparent);
+  transform-origin: left center;
+  animation: kutubRuleSweep 620ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+[data-kutub-stage] .clean-card,
+[data-kutub-stage] .cobalt-glass {
+  animation: kutubStageEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-kutub-stage] .clean-card:nth-of-type(2) { animation-delay: 50ms; }
+[data-kutub-stage] .clean-card:nth-of-type(3) { animation-delay: 100ms; }
+[data-kutub-stage] .clean-card:nth-of-type(4) { animation-delay: 150ms; }
+[data-kutub-stage] .clean-card:nth-of-type(5) { animation-delay: 200ms; }
+
+[data-kutub-stage] .clean-card:hover {
+  border-color: rgba(147, 197, 253, 0.28);
 }

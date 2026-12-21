@@ -31,6 +31,7 @@ import {
   FlutterMobileBottomBar,
   FlutterMobileDrawer,
 } from "@/components/navigation/FlutterMobileNav";
+import { KutubAtmosphere } from "@/components/KutubAtmosphere";
 import { ChatbotMenuFab } from "@/components/ai/ChatbotMenuFab";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -449,7 +450,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main id="main-content" className="flex-1 w-full max-w-full overflow-x-clip">
+        <main
+          id="main-content"
+          key={pathname}
+          data-kutub-stage={pathname !== "/" ? "active" : undefined}
+          className="relative z-10 flex-1 w-full max-w-full overflow-x-clip"
+        >
+          {pathname !== "/" && <KutubAtmosphere />}
           {children}
         </main>
 
@@ -757,7 +764,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main id="main-content" className="flex-1 w-full">
+        <main
+          id="main-content"
+          key={pathname}
+          data-kutub-stage="active"
+          className="relative z-10 flex-1 w-full"
+        >
+          <KutubAtmosphere />
           {children}
         </main>
       </div>

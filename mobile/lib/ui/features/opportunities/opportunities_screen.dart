@@ -91,6 +91,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen> {
       body: AtmosphericBackdrop(
         imageAsset: 'assets/images/stage-workbench-bg.jpg',
         imageOpacity: 0.34,
+        motif: KutubMotif.prisms,
         child: Column(
           children: [
           Padding(

@@ -552,20 +552,39 @@ class EmptyStateView extends StatelessWidget {
   }
 }
 
+enum KutubMotif {
+  compass,
+  crystal,
+  isobars,
+  orbit,
+  prisms,
+  aurora,
+}
+
 class AtmosphericBackdrop extends StatelessWidget {
   const AtmosphericBackdrop({
     super.key,
     required this.imageAsset,
     required this.child,
     this.imageOpacity = 0.72,
+    this.motif,
   });
 
   final String imageAsset;
   final Widget child;
   final double imageOpacity;
+  final KutubMotif? motif;
+
+  KutubMotif get _resolvedMotif {
+    if (motif != null) return motif!;
+    if (imageAsset.contains('workbench')) return KutubMotif.isobars;
+    if (imageAsset.contains('mentor')) return KutubMotif.aurora;
+    return KutubMotif.compass;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final activeMotif = _resolvedMotif;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -603,10 +622,179 @@ class AtmosphericBackdrop extends StatelessWidget {
             ),
           ),
         ),
+        IgnorePointer(
+          child: TweenAnimationBuilder<double>(
+            key: ValueKey(activeMotif),
+            tween: Tween<double>(begin: 0.0, end: 1.0),
+            duration: const Duration(milliseconds: 680),
+            curve: Curves.easeOutCubic,
+            builder: (context, t, _) => CustomPaint(
+              painter: _KutubBackdropMotifPainter(motif: activeMotif, reveal: t),
+              size: Size.infinite,
+            ),
+          ),
+        ),
         child,
       ],
     );
   }
+}
+
+class _KutubBackdropMotifPainter extends CustomPainter {
+  const _KutubBackdropMotifPainter({
+    required this.motif,
+    required this.reveal,
+  });
+
+  final KutubMotif motif;
+  final double reveal;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final ice = AppColors.skyAccent.withValues(alpha: 0.16 * reveal);
+    final cobalt = AppColors.royalCobalt.withValues(alpha: 0.24 * reveal);
+    final amber = AppColors.warmAmber.withValues(alpha: 0.22 * reveal);
+
+    final strokeIce = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..color = ice;
+
+    final strokeCobalt = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..color = cobalt;
+
+    final strokeAmber = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..color = amber;
+
+    final fillAmber = Paint()
+      ..style = PaintingStyle.fill
+      ..color = AppColors.warmAmber.withValues(alpha: 0.18 * reveal);
+
+    switch (motif) {
+      case KutubMotif.compass:
+        final c = Offset(size.width * 0.86, size.height * 0.16 + (1 - reveal) * 12);
+        canvas.drawCircle(c, 130 * (0.85 + 0.15 * reveal), strokeIce);
+        canvas.drawCircle(c, 92, strokeCobalt);
+        canvas.drawLine(Offset(c.dx, c.dy - 145), Offset(c.dx, c.dy + 145), strokeIce);
+        canvas.drawLine(Offset(c.dx - 110, c.dy), Offset(c.dx + 110, c.dy), strokeIce);
+        final beacon = Path()
+          ..moveTo(c.dx, c.dy - 118)
+          ..lineTo(c.dx + 9, c.dy - 10)
+          ..lineTo(c.dx, c.dy)
+          ..lineTo(c.dx - 9, c.dy - 10)
+          ..close();
+        canvas.drawPath(beacon, fillAmber);
+        break;
+
+      case KutubMotif.crystal:
+        final c = Offset(size.width * 0.82, size.height * 0.82 + (1 - reveal) * 14);
+        for (int ring = 0; ring < 3; ring++) {
+          final r = 56.0 + ring * 38.0;
+          final hex = Path();
+          for (int i = 0; i < 6; i++) {
+            final a = (i * math.pi / 3) - math.pi / 2 + (1 - reveal) * 0.18;
+            final p = Offset(c.dx + math.cos(a) * r, c.dy + math.sin(a) * r);
+            if (i == 0) {
+              hex.moveTo(p.dx, p.dy);
+            } else {
+              hex.lineTo(p.dx, p.dy);
+            }
+          }
+          hex.close();
+          canvas.drawPath(hex, ring == 1 ? strokeCobalt : strokeIce);
+        }
+        canvas.drawCircle(Offset(c.dx, c.dy - 132), 3.2, fillAmber);
+        break;
+
+      case KutubMotif.isobars:
+        for (int i = 0; i < 3; i++) {
+          final dxShift = (1 - reveal) * (16 + i * 6);
+          final p = Path()
+            ..moveTo(size.width + dxShift, size.height * (0.12 + i * 0.08))
+            ..cubicTo(
+              size.width * 0.65,
+              size.height * (0.26 + i * 0.05),
+              size.width * 0.58,
+              size.height * (0.50 + i * 0.04),
+              size.width + dxShift,
+              size.height * (0.72 + i * 0.06),
+            );
+          canvas.drawPath(p, i == 2 ? strokeAmber : (i == 1 ? strokeCobalt : strokeIce));
+        }
+        break;
+
+      case KutubMotif.orbit:
+        final c = Offset(size.width * 0.78, size.height * 0.22);
+        canvas.save();
+        canvas.translate(c.dx, c.dy);
+        canvas.rotate(-0.28 + (1 - reveal) * 0.10);
+        canvas.drawOval(Rect.fromCenter(center: Offset.zero, width: 280, height: 112), strokeIce);
+        canvas.drawOval(Rect.fromCenter(center: Offset.zero, width: 205, height: 78), strokeCobalt);
+        final node = Path()
+          ..moveTo(-110, -10)
+          ..lineTo(-103, -3)
+          ..lineTo(-110, 4)
+          ..lineTo(-117, -3)
+          ..close();
+        canvas.drawPath(node, fillAmber);
+        canvas.restore();
+        break;
+
+      case KutubMotif.prisms:
+        final shift = (1 - reveal) * 14;
+        final shardTop = Path()
+          ..moveTo(size.width * 0.68, -10 + shift)
+          ..lineTo(size.width + 10, size.height * 0.14)
+          ..lineTo(size.width * 0.86, size.height * 0.30)
+          ..lineTo(size.width * 0.56, size.height * 0.16)
+          ..close();
+        canvas.drawPath(shardTop, strokeIce);
+        final shardBottom = Path()
+          ..moveTo(0, size.height * 0.88 - shift)
+          ..lineTo(size.width * 0.28, size.height * 0.74)
+          ..lineTo(size.width * 0.38, size.height)
+          ..close();
+        canvas.drawPath(shardBottom, strokeCobalt);
+        canvas.drawCircle(Offset(size.width * 0.86, size.height * 0.30), 3.0, fillAmber);
+        break;
+
+      case KutubMotif.aurora:
+        final yOffset = (1 - reveal) * 10;
+        final wave1 = Path()
+          ..moveTo(-10, size.height * 0.18 + yOffset)
+          ..quadraticBezierTo(
+            size.width * 0.32,
+            size.height * 0.05,
+            size.width * 0.68,
+            size.height * 0.17,
+          )
+          ..quadraticBezierTo(
+            size.width * 0.86,
+            size.height * 0.22,
+            size.width + 10,
+            size.height * 0.11,
+          );
+        final wave2 = Path()
+          ..moveTo(-10, size.height * 0.24 + yOffset)
+          ..quadraticBezierTo(
+            size.width * 0.44,
+            size.height * 0.12,
+            size.width + 10,
+            size.height * 0.20,
+          );
+        canvas.drawPath(wave1, strokeCobalt);
+        canvas.drawPath(wave2, strokeAmber);
+        break;
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _KutubBackdropMotifPainter old) =>
+      old.motif != motif || old.reveal != reveal;
 }
 
 class MidnightGlassCard extends StatelessWidget {
@@ -1400,10 +1588,26 @@ class _KoriCompanionStripState extends State<KoriCompanionStrip> {
       ],
     );
 
+    final wrappedRow = TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 420),
+      curve: Curves.easeOutCubic,
+      builder: (context, t, child) {
+        return Opacity(
+          opacity: t,
+          child: Transform.translate(
+            offset: Offset(0, (1 - t) * 8),
+            child: child,
+          ),
+        );
+      },
+      child: row,
+    );
+
     if (widget.seamless) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
-        child: row,
+        child: wrappedRow,
       );
     }
 
@@ -1414,7 +1618,7 @@ class _KoriCompanionStripState extends State<KoriCompanionStrip> {
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppColors.skyAccent.withValues(alpha: 0.24)),
       ),
-      child: row,
+      child: wrappedRow,
     );
   }
 }

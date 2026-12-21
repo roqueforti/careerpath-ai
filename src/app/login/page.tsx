@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { GoogleSignInButton, mapGoogleOAuthErrorParam } from "@/components/GoogleAuthModal";
 import { KoriCompanionBanner } from "@/components/KoriMascot";
+import { KutubAtmosphere } from "@/components/KutubAtmosphere";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -88,7 +89,11 @@ function LoginFormContent() {
   }
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#09111F] text-white font-sans">
+    <div
+      data-kutub-stage="active"
+      className="relative min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#09111F] text-white font-sans overflow-x-clip"
+    >
+      <KutubAtmosphere forcedKind="aurora-ribbons" labelOverride="KUTUB · ACCESS PORTAL" />
       <div className="hidden lg:flex lg:col-span-5 relative overflow-hidden bg-[#071024] border-r border-white/10 text-white p-12 flex-col justify-between">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-25 pointer-events-none"

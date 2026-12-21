@@ -215,6 +215,7 @@ class _AssessmentsHubScreenState extends State<AssessmentsHubScreen> {
             : AtmosphericBackdrop(
                 imageAsset: 'assets/images/stage-workbench-bg.jpg',
                 imageOpacity: 0.34,
+                motif: KutubMotif.crystal,
                 child: body,
               ),
       ),

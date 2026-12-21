@@ -66,17 +66,47 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                t(
-                                  'Bangun kesiapan\nkarier yang nyata.',
-                                  'Shape your verified\ncareer path.',
-                                ),
-                                style: const TextStyle(
-                                  fontSize: 31,
-                                  height: 1.04,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: -0.9,
-                                  color: Colors.white,
+                              TweenAnimationBuilder<double>(
+                                tween: Tween<double>(begin: 0.0, end: 1.0),
+                                duration: const Duration(milliseconds: 520),
+                                curve: Curves.easeOutCubic,
+                                builder: (context, t, child) {
+                                  return Opacity(
+                                    opacity: t,
+                                    child: Transform.translate(
+                                      offset: Offset(0, (1 - t) * 14),
+                                      child: child,
+                                    ),
+                                  );
+                                },
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      t(
+                                        'Bangun kesiapan\nkarier yang nyata.',
+                                        'Shape your verified\ncareer path.',
+                                      ),
+                                      style: const TextStyle(
+                                        fontSize: 31,
+                                        height: 1.04,
+                                        fontWeight: FontWeight.w700,
+                                        letterSpacing: -0.9,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Container(
+                                      width: 48,
+                                      height: 2.5,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(999),
+                                        gradient: const LinearGradient(
+                                          colors: [AppColors.warmAmber, AppColors.skyAccent],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                               const SizedBox(height: 8),

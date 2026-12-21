@@ -128,7 +128,10 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
     }
   }
 
-  Future<void> _selectConversation(String id, {bool animateScroll = true}) async {
+  Future<void> _selectConversation(
+    String id, {
+    bool animateScroll = true,
+  }) async {
     try {
       final msgs = await widget.repo.fetchAiMessages(id);
       if (mounted) {
@@ -382,6 +385,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
       body: AtmosphericBackdrop(
         imageAsset: 'assets/images/stage-mentor-bg.jpg',
         imageOpacity: 0.36,
+        motif: KutubMotif.aurora,
         child: Column(
           children: [
             SingleChildScrollView(
@@ -491,57 +495,63 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                           ),
                       ],
                     )
-                    : ListView.builder(
-                        controller: _scrollCtrl,
-                        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                        padding: const EdgeInsets.all(16),
-                        itemCount: _messages.length + (_sending ? 1 : 0),
-                        itemBuilder: (context, idx) {
-                          if (_sending && idx == _messages.length) {
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 12),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  const KoriPenguinMascot(
-                                    moodStep: 7,
-                                    size: 32,
-                                    seedKey: 'KoriTypingBubble',
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 14,
-                                      vertical: 12,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xD90B1426),
-                                      borderRadius: BorderRadius.circular(18),
-                                      border: Border.all(
-                                        color: AppColors.skyAccent.withValues(alpha: 0.25),
-                                      ),
-                                    ),
-                                    child: Text(
-                                      t('Kori sedang mengetik…', 'Kori is typing…'),
-                                      style: const TextStyle(
-                                        fontSize: 13,
-                                        fontStyle: FontStyle.italic,
-                                        color: AppColors.skyAccent,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          }
-                          final msg = _messages[idx];
+                  : ListView.builder(
+                      controller: _scrollCtrl,
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      padding: const EdgeInsets.all(16),
+                      itemCount: _messages.length + (_sending ? 1 : 0),
+                      itemBuilder: (context, idx) {
+                        if (_sending && idx == _messages.length) {
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 12),
                             child: Row(
-                              mainAxisAlignment: msg.isUser
-                                  ? MainAxisAlignment.end
-                                  : MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                const KoriPenguinMascot(
+                                  moodStep: 7,
+                                  size: 32,
+                                  seedKey: 'KoriTypingBubble',
+                                ),
+                                const SizedBox(width: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 12,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xD90B1426),
+                                    borderRadius: BorderRadius.circular(18),
+                                    border: Border.all(
+                                      color: AppColors.skyAccent.withValues(
+                                        alpha: 0.25,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    t(
+                                      'Kori sedang mengetik…',
+                                      'Kori is typing…',
+                                    ),
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontStyle: FontStyle.italic,
+                                      color: AppColors.skyAccent,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        }
+                        final msg = _messages[idx];
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Row(
+                            mainAxisAlignment: msg.isUser
+                                ? MainAxisAlignment.end
+                                : MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               if (!msg.isUser) ...[
                                 KoriPenguinMascot(
