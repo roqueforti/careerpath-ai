@@ -197,7 +197,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   async function confirmLogout() {
     setLoggingOut(true);
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+        cache: "no-store",
+      });
     } catch (err) {
       console.error("Logout error:", err);
     } finally {
@@ -207,8 +211,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       setUserMenuOpen(false);
       setLogoutConfirmOpen(false);
       setLoggingOut(false);
-      router.push("/");
-      router.refresh();
+      window.location.replace("/");
     }
   }
 

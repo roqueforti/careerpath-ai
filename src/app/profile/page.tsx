@@ -301,14 +301,17 @@ export default function ProfilePage() {
   async function confirmLogout() {
     setLoggingOut(true);
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+        cache: "no-store",
+      });
     } catch (err) {
       console.error("Logout error:", err);
     } finally {
       setLogoutConfirmOpen(false);
       setLoggingOut(false);
-      router.push("/");
-      router.refresh();
+      window.location.replace("/");
     }
   }
 
