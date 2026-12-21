@@ -107,7 +107,7 @@ function LoginFormContent() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0640E5] text-white shadow-sm">
             <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </div>
-          <span className="text-base font-semibold tracking-tight text-white">CareerPath</span>
+          <span className="text-base font-semibold tracking-tight text-white">Kutub</span>
         </Link>
 
         <div className="relative z-10 space-y-6 max-w-md">

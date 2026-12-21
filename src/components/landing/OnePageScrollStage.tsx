@@ -471,7 +471,7 @@ export function OnePageScrollStage({
           >
             <Image
               src="/hero-careerpath-bg.jpg"
-              alt={t("Pelajar CareerPath di ruang belajar modern", "CareerPath student in modern study studio")}
+              alt={t("Pelajar Kutub di ruang belajar modern", "Kutub student in modern study studio")}
               fill
               priority
               sizes="100vw"
@@ -736,7 +736,7 @@ export function OnePageScrollStage({
           >
             <Image
               src="/stage-workbench-bg.jpg"
-              alt={t("Meja kerja studio malam CareerPath", "Evening architectural career studio")}
+              alt={t("Meja kerja studio malam Kutub", "Evening architectural career studio")}
               fill
               sizes="100vw"
               className="object-cover object-center select-none"
@@ -1226,10 +1226,10 @@ export function OnePageScrollStage({
               <div className="flex items-center justify-between overflow-hidden select-none">
                 <div className="inline-flex items-center gap-2.5 text-white/70">
                   <Compass className="h-4 w-4 text-[#0640E5]" aria-hidden="true" />
-                  <span className="text-xs font-medium">CareerPath Platform</span>
+                  <span className="text-xs font-medium">Kutub Platform</span>
                 </div>
                 <div className="text-[7.5vw] font-semibold tracking-[-0.04em] leading-[0.86] text-white/10" aria-hidden="true">
-                  CAREERPATH
+                  KUTUB
                 </div>
               </div>
             </div>
@@ -1244,7 +1244,7 @@ export function OnePageScrollStage({
         <section className="relative px-5 pt-24 pb-12 space-y-7 overflow-hidden">
           <Image
             src="/hero-careerpath-bg.jpg"
-            alt={t("Pelajar CareerPath di ruang belajar modern", "CareerPath student in study studio")}
+            alt={t("Pelajar Kutub di ruang belajar modern", "Kutub student in study studio")}
             fill
             priority
             sizes="100vw"

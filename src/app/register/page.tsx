@@ -117,7 +117,7 @@ function RegisterFormContent() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0640E5] text-white">
             <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </div>
-          <span className="text-base font-semibold tracking-tight text-white">CareerPath</span>
+          <span className="text-base font-semibold tracking-tight text-white">Kutub</span>
         </Link>
 
         <div className="relative z-10 space-y-6 max-w-md">
@@ -179,7 +179,7 @@ function RegisterFormContent() {
 
           <div className="space-y-1">
             <h1 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-white">
-              Daftar akun CareerPath
+              Daftar akun Kutub
             </h1>
             <p className="text-xs sm:text-sm text-white/65">
               Aktifkan asesmen minat, peta okupasi, IDP, dan Skill Passport terverifikasi.

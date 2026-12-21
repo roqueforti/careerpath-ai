@@ -104,7 +104,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          t('Masuk ke akun Anda', 'Sign in to CareerPath'),
+                          t('Masuk ke Kutub', 'Sign in to Kutub'),
                           style: const TextStyle(
                             fontSize: 26,
                             fontWeight: FontWeight.w700,
@@ -266,7 +266,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
                               Text(
-                                t('Belum memiliki akun?', 'New to CareerPath?'),
+                                t('Baru di Kutub?', 'New to Kutub?'),
                                 style: const TextStyle(fontSize: 13, color: AppColors.inkSecondary),
                               ),
                               TextButton(
@@ -385,7 +385,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          t('Buat Akun CareerPath', 'Create CareerPath Account'),
+                          t('Buat Akun Kutub', 'Create Kutub Account'),
                           style: const TextStyle(
                             fontSize: 26,
                             fontWeight: FontWeight.w700,

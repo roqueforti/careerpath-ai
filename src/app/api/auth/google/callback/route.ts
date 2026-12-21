@@ -34,15 +34,15 @@ function buildMobileDeepLinkHtml(deepLinkUrl: string, errorMessage?: string): Ne
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
   const safeSubtext = errorMessage
-    ? "Autentikasi belum selesai. Ketuk tombol di bawah untuk kembali ke aplikasi CareerPath."
-    : "Autentikasi Google berhasil. Mengarahkan Anda kembali ke aplikasi CareerPath…";
+    ? "Autentikasi belum selesai. Ketuk tombol di bawah untuk kembali ke aplikasi Kutub."
+    : "Autentikasi Google berhasil. Mengarahkan Anda kembali ke aplikasi Kutub…";
 
   const html = `<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kembali ke CareerPath</title>
+  <title>Kembali ke Kutub</title>
   <style>
     body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#09111F; color:#fff; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
     .box { max-width:360px; width:100%; text-align:center; }
@@ -53,9 +53,9 @@ function buildMobileDeepLinkHtml(deepLinkUrl: string, errorMessage?: string): Ne
 </head>
 <body>
   <div class="box">
-    <h1>CareerPath AI</h1>
+    <h1>Kutub</h1>
     <p>${safeSubtext}</p>
-    <a class="btn" href="${safeHref}">Buka Aplikasi CareerPath</a>
+    <a class="btn" href="${safeHref}">Buka Aplikasi Kutub</a>
   </div>
   <script>
     (function () {
@@ -92,7 +92,7 @@ function buildWebPopupResultHtml(
   const safeJsonPayload = JSON.stringify(payload);
   const titleText = result.ok ? "Autentikasi Google Berhasil" : "Autentikasi Google Belum Selesai";
   const subText = result.ok
-    ? "Menutup jendela pop-up dan masuk ke akun CareerPath Anda…"
+    ? "Menutup jendela pop-up dan masuk ke akun Kutub Anda…"
     : "Mengembalikan hasil ke halaman login…";
   const fallbackTarget = result.ok ? result.redirectTo : result.fallbackUrl;
   const safeHref = fallbackTarget

@@ -259,7 +259,7 @@ export default function AiContextAndHistoryPanel({
         </div>
         <p className="text-[11px] leading-relaxed text-white/65">
           {isEn
-            ? "Responses cite verified CareerPath records only, separate facts from assumptions, and avoid unsupported guarantees."
+            ? "Responses cite verified Kutub records only, separate facts from assumptions, and avoid unsupported guarantees."
             : "AI hanya merujuk data terverifikasi milikmu, membedakan fakta dari asumsi, dan tidak mengarang pencapaian maupun menjanjikan kelulusan."}
         </p>
       </div>

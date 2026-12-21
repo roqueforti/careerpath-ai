@@ -311,7 +311,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </div>
               <span className="text-sm sm:text-base font-semibold tracking-tight text-white">
-                CareerPath
+                Kutub
               </span>
             </Link>
 
@@ -501,7 +501,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0640E5] border border-white/20 text-white">
               <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             </div>
-            <span className="text-lg font-semibold tracking-tight text-white">CareerPath</span>
+            <span className="text-lg font-semibold tracking-tight text-white">Kutub</span>
           </Link>
 
           <nav className="space-y-5 text-xs font-medium" aria-label={t("Navigasi Aplikasi", "Application Navigation")}>
@@ -589,10 +589,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
             <Link href="/" className="lg:hidden text-sm font-semibold text-white">
-              CareerPath
+              Kutub
             </Link>
             <div className="hidden sm:flex items-center gap-2 text-xs text-white/55 truncate">
-              <span>CareerPath</span>
+              <span>Kutub</span>
               <span>/</span>
               <span className="font-semibold text-white truncate">
                 {pathname === "/dashboard" && "Dashboard"}

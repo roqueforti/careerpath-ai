@@ -47,8 +47,8 @@ function buildWelcomeMessage(isEn: boolean): Message {
     id: "initial-welcome",
     senderRole: "ASSISTANT",
     content: isEn
-      ? `Hi! I am Kori, your CareerPath navigator.\n\nPick a guidance mode on the left (Career Guidance, Skill Gap, Learning Plan, CV & Portfolio Review, or STAR Interview Simulation) and choose which CareerPath records I can inspect.\n\nWhat career step should we tackle together today?`
-      : `Hai! Aku Kori, pemandu kariermu di CareerPath.\n\nPilih mode pendampingan di panel kiri (Bimbingan Karier, Analisis Skill Gap, Rencana Belajar, Review CV & Portofolio, atau Simulasi Wawancara STAR) dan atur izin konteks data yang boleh kubaca.\n\nLangkah karier apa yang ingin kita bahas bareng hari ini?`,
+      ? `Hi! I am Kori, your Kutub navigator.\n\nPick a guidance mode on the left (Career Guidance, Skill Gap, Learning Plan, CV & Portfolio Review, or STAR Interview Simulation) and choose which Kutub records I can inspect.\n\nWhat career step should we tackle together today?`
+      : `Hai! Aku Kori, pemandu kariermu di Kutub.\n\nPilih mode pendampingan di panel kiri (Bimbingan Karier, Analisis Skill Gap, Rencana Belajar, Review CV & Portofolio, atau Simulasi Wawancara STAR) dan atur izin konteks data yang boleh kubaca.\n\nLangkah karier apa yang ingin kita bahas bareng hari ini?`,
   };
 }
 
@@ -342,8 +342,8 @@ export default function AiMentorPage() {
             step={loading ? 7 : 4}
             message={
               isEn
-                ? "I am right here with you! Pick a topic on the left or ask me anything based on your real CareerPath progress."
-                : "Aku selalu siap menemani progresmu! Pilih topik di panel kiri atau tanya langsung berdasarkan data CareerPath-mu."
+                ? "I am right here with you! Pick a topic on the left or ask me anything based on your real Kutub progress."
+                : "Aku selalu siap menemani progresmu! Pilih topik di panel kiri atau tanya langsung berdasarkan data Kutub-mu."
             }
           />
         </div>

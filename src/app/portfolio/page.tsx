@@ -503,7 +503,7 @@ export default function PortfolioPage() {
                       </span>
                     </div>
                     <p className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                      {portfolio?.title || "CareerPath Portfolio"}
+                      {portfolio?.title || "Portofolio Kutub"}
                     </p>
                     <p className="text-xs text-white/75 leading-relaxed pt-1">
                       {portfolio?.summary ||

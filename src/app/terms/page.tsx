@@ -4,7 +4,7 @@ import { LegalDocumentClient } from "@/components/landing/LegalDocumentClient";
 export const metadata: Metadata = {
   title: "Syarat dan Ketentuan",
   description:
-    "Syarat dan ketentuan penggunaan platform CareerPath AI-Assisted Mentoring bagi siswa, mahasiswa, mentor, dan institusi pendidikan.",
+    "Syarat dan ketentuan penggunaan platform Kutub bagi siswa, mahasiswa, mentor, dan institusi pendidikan.",
 };
 
 const TERMS_SECTIONS = [
@@ -12,9 +12,9 @@ const TERMS_SECTIONS = [
     headingId: "Ruang Lingkup Layanan",
     headingEn: "Scope of Service",
     bodyId:
-      "CareerPath AI-Assisted Mentoring menyediakan layanan bimbingan karier berbasis lima modul resmi (ASSESS, MAP, DEVELOP, PROVE, dan MATCH) bagi pelajar SMP/MTs, SMA/SMK/MA, mahasiswa, mahasiswa akhir, mentor, serta institusi pendidikan.",
+      "Kutub menyediakan layanan bimbingan karier berbasis lima modul resmi (ASSESS, MAP, DEVELOP, PROVE, dan MATCH) bagi pelajar SMP/MTs, SMA/SMK/MA, mahasiswa, mahasiswa akhir, mentor, serta institusi pendidikan.",
     bodyEn:
-      "CareerPath AI-Assisted Mentoring delivers career guidance through five official modules (ASSESS, MAP, DEVELOP, PROVE, and MATCH) for secondary school students, university students, mentors, and educational institutions.",
+      "Kutub delivers career guidance through five official modules (ASSESS, MAP, DEVELOP, PROVE, and MATCH) for secondary school students, university students, mentors, and educational institutions.",
   },
   {
     headingId: "Akun Pengguna & Etika Penggunaan",

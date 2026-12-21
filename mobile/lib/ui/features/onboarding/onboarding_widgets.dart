@@ -101,7 +101,7 @@ class _OnboardingMascotGuideState extends State<OnboardingMascotGuide> {
           title: t('Sedikit lagi selesai!', 'Almost ready to launch!'),
           message: t(
             'Periksa ringkasan profil di bawah. Jika sudah sesuai, tekan Selesaikan Profil untuk membuka Dashboard kariermu.',
-            'Review your summary below. Once everything looks accurate, submit to unlock your CareerPath Dashboard.',
+            'Review your summary below. Once everything looks accurate, submit to unlock your Kutub Dashboard.',
           ),
           tip: t(
             'Setelah masuk Dashboard, langkah pertama yang disarankan adalah mengerjakan asesmen Holland RIASEC.',

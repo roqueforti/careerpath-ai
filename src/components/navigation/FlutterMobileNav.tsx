@@ -203,7 +203,7 @@ export function FlutterMobileDrawer({
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
-          <div className="font-semibold text-base pr-8">{user ? user.fullName : "CareerPath"}</div>
+          <div className="font-semibold text-base pr-8">{user ? user.fullName : "Kutub"}</div>
           <div className="text-[11px] text-[#DBEAFE]/80 truncate mt-0.5">
             {user ? user.email : t("Platform Karier L1-L4", "L1-L4 Career Guidance")}
           </div>

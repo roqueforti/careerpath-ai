@@ -752,7 +752,7 @@ export default function DashboardPage() {
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-              {t("Akses Cepat Modul CareerPath", "Quick Access")}
+              {t("Akses Cepat Modul Kutub", "Quick Access")}
             </h2>
             <span className="text-xs text-white/55">
               {t("5 Pilar Resmi + AI Career Mentor", "5 Official Modules + AI Career Mentor")}

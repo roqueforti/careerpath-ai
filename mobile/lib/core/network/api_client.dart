@@ -192,7 +192,7 @@ class ApiClient {
     } on SocketException {
       throw ApiException(
         statusCode: 503,
-        message: 'Tidak dapat terhubung ke server CareerPath.',
+        message: 'Tidak dapat terhubung ke server Kutub.',
       );
     }
   }

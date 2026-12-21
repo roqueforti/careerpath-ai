@@ -75,8 +75,8 @@ export default function ForgotPasswordPage() {
             </h1>
             <p className="text-xs sm:text-sm text-white/65 leading-relaxed">
               {t(
-                "Masukkan alamat email akun CareerPath Anda. Kami akan menyiapkan tautan aman satu kali pakai untuk mengatur ulang kata sandi.",
-                "Enter your CareerPath account email address. We will prepare a secure one-time link to reset your password."
+                "Masukkan alamat email akun Kutub Anda. Kami akan menyiapkan tautan aman satu kali pakai untuk mengatur ulang kata sandi.",
+                "Enter your Kutub account email address. We will prepare a secure one-time link to reset your password."
               )}
             </p>
           </div>

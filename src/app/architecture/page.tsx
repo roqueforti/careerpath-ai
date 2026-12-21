@@ -120,11 +120,11 @@ export default function ArchitecturePage() {
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
                 {language === "en" ? (
                   <>
-                    How <span className="text-[#93C5FD]">CareerPath AI</span> Maps Vocational Careers End-to-End
+                    How <span className="text-[#93C5FD]">Kutub</span> Maps Vocational Careers End-to-End
                   </>
                 ) : (
                   <>
-                    Bagaimana <span className="text-[#93C5FD]">CareerPath AI</span> Memetakan Karier dari Hulu ke Hilir
+                    Bagaimana <span className="text-[#93C5FD]">Kutub</span> Memetakan Karier dari Hulu ke Hilir
                   </>
                 )}
               </h1>
@@ -1017,8 +1017,8 @@ export default function ArchitecturePage() {
         <section className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-white/55">
             {t(
-              "CareerPath AI Architecture · Dokumentasi Standar Arsitektur & Sistem Karier Nasional",
-              "CareerPath AI Architecture · National Career Systems & Architecture Documentation"
+              "Kutub Architecture · Dokumentasi Standar Arsitektur & Sistem Karier Nasional",
+              "Kutub Architecture · National Career Systems & Architecture Documentation"
             )}
           </div>
           <div className="flex items-center gap-3">

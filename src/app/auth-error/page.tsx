@@ -19,8 +19,8 @@ function AuthErrorContent() {
       code: "401 // UNAUTHORIZED",
       title: t("Autentikasi Diperlukan", "Authentication Required"),
       description: t(
-        "Anda harus masuk terlebih dahulu untuk mengakses halaman atau fitur CareerPath tersebut.",
-        "You need to sign in before accessing that CareerPath page or workspace."
+        "Anda harus masuk terlebih dahulu untuk mengakses halaman atau fitur Kutub tersebut.",
+        "You need to sign in before accessing that Kutub page or workspace."
       ),
     },
     session_expired: {

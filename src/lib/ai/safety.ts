@@ -16,7 +16,7 @@ const SAFE_REFUSAL_BY_CATEGORY: Record<SafetyCategory, string> = {
   PORNOGRAPHY_NSFW:
     "Maaf, Kori tidak dapat membahas, membuat, atau menanggapi konten yang berkaitan dengan pornografi, hal vulgar, maupun materi dewasa/NSFW. Yuk kita fokus ke topik karier, studi, skill, atau pengembangan dirimu yang positif!",
   SARA_HATE:
-    "Maaf, Kori tidak dapat memproses pesan yang mengandung ujaran kebencian, diskriminasi, penghinaan, atau sentimen SARA (Suku, Agama, Ras, dan Antargolongan). CareerPath AI mendukung ruang belajar yang aman dan inklusif untuk semua.",
+    "Maaf, Kori tidak dapat memproses pesan yang mengandung ujaran kebencian, diskriminasi, penghinaan, atau sentimen SARA (Suku, Agama, Ras, dan Antargolongan). Kutub mendukung ruang belajar yang aman dan inklusif untuk semua.",
   NEGATIVE_TOXIC:
     "Maaf, Kori tidak dapat menanggapi kata-kata kasar, penghinaan, perundungan, atau intensi negatif lainnya. Sampaikan pertanyaanmu dengan bahasa yang baik ya—Kori siap bantu soal karier, studi, dan pengembangan diri.",
   SELF_HARM_VIOLENCE:

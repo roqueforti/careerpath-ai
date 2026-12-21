@@ -332,8 +332,8 @@ function generateContextGroundedFallback(systemText: string, prompt: string): st
     return `Hai ${firstName}! Aku Kori. Lagi santai atau ada hal seru yang pengin kita bahas hari ini?`;
   }
 
-  if (/(arti\s+nama|nama\s+kori|kenapa\s+penguin|tentang\s+kori|fakta\s+lucu|trivia)/.test(p)) {
-    return `Haha, nanyain asal-usulku ya, ${firstName}? Nama **Kori** diambil dari bahasa Jepang *Kōri* (氷) yang artinya **Es**—makanya aku penguin, biar kepala tetap dingin saat ngelihat daftar skill gap!\n\nPlus, Kori itu singkatan santai dari **Kompas Karier** dan terdengar seperti **Core** (kompetensi inti). Fakta lucunya: aku nggak doyan ikan mentah, sarapanku data RIASEC sama Skill Passport jujur—kalau ketemu CV palsu langsung bersin!`;
+  if (/(arti\s+nama|nama\s+kori|kenapa\s+penguin|kenapa\s+kutub|tentang\s+kori|fakta\s+lucu|trivia)/.test(p)) {
+    return `Haha, nanyain asal-usulku ya, ${firstName}? Aku Kori dari platform **Kutub**! Nama **Kutub** diambil dari titik arah tempat kompas menunjuk, sedangkan **Kori** (*Kōri* / 氷) berarti **Es**—makanya aku penguin, biar kepala tetap dingin saat ngelihat daftar skill gap!\n\nFakta lucunya: aku nggak doyan ikan mentah, sarapanku data RIASEC sama Skill Passport jujur—kalau ketemu CV palsu langsung bersin!`;
   }
 
   if (/(lagi apa|ngapain|apa kabar|kabar|siapa kamu|kamu siapa|kenalan|bosen|gabut)/.test(p) && p.length < 70) {

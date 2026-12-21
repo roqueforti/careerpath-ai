@@ -99,7 +99,7 @@ export function GoogleSignInButton({
       try {
         popup.document.open();
         popup.document.write(
-          `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pilih Akun Google - CareerPath</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#09111F;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}p{font-size:13px;color:rgba(255,255,255,.78)}</style></head><body><div><p>Membuka pemilihan akun Google…</p></div></body></html>`
+          `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pilih Akun Google - Kutub</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#09111F;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}p{font-size:13px;color:rgba(255,255,255,.78)}</style></head><body><div><p>Membuka pemilihan akun Google…</p></div></body></html>`
         );
         popup.document.close();
       } catch {

@@ -40,7 +40,7 @@ class CareerPathBrandMark extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         Text(
-          'CareerPath',
+          'Kutub',
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -1052,9 +1052,9 @@ const kKoriFunFacts = <KoriFunFact>[
     tagId: 'Arti Nama',
     tagEn: 'Name Lore',
     textId:
-        'Nama Kori (氷) artinya Es di bahasa Jepang—makanya aku penguin, biar kepala tetap dingin pas lihat daftar skill gap.',
+        'Nama Kori (氷) artinya Es di bahasa Jepang—makanya aku penguin penghuni Kutub, biar kepala tetap dingin pas lihat daftar skill gap.',
     textEn:
-        'In Japanese, Kōri (氷) means Ice—so I am a penguin, keeping cool whenever a tough skill gap pops up.',
+        'In Japanese, Kōri (氷) means Ice—so I live at Kutub as a penguin, keeping cool whenever a tough skill gap pops up.',
   ),
   KoriFunFact(
     tagId: 'Kompas Karier',
@@ -1095,6 +1095,14 @@ const kKoriFunFacts = <KoriFunFact>[
         'Aku paling alergi sama CV palsu, klaim tanpa bukti, dan kata negatif. Portofolio jujur auto bikin mataku berbinar!',
     textEn:
         'Zero tolerance for fake CVs, empty claims, or toxic vibes. Honest PROVE artifacts make my eyes sparkle.',
+  ),
+  KoriFunFact(
+    tagId: 'Kenapa Kutub',
+    tagEn: 'Why Kutub',
+    textId:
+        'Kenapa aplikasi ini bernama Kutub? Karena kutub adalah titik arah tempat semua kompas menunjuk—biar kariermu selalu punya arah jelas!',
+    textEn:
+        'Why Kutub? Because every compass points toward the pole—keeping your career direction anchored to true north!',
   ),
 ];
 

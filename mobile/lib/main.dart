@@ -98,7 +98,7 @@ class _CareerPathMobileAppState extends State<CareerPathMobileApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'CareerPath AI',
+      title: 'Kutub',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       routerConfig: _router,

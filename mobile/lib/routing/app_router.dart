@@ -462,7 +462,7 @@ class _OAuthCallbackScreenState extends State<_OAuthCallbackScreen> {
                         'Kori is connecting your Google account…',
                       ),
                       submessage: t(
-                        'Menyiapkan sesi terenkripsi ke workspace CareerPath.',
+                        'Menyiapkan sesi terenkripsi ke workspace Kutub.',
                         'Preparing your encrypted session.',
                       ),
                     ),

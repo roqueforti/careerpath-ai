@@ -4,7 +4,7 @@ import { LegalDocumentClient } from "@/components/landing/LegalDocumentClient";
 export const metadata: Metadata = {
   title: "Kebijakan Privasi",
   description:
-    "Kebijakan privasi, pengelolaan persetujuan pengguna, perlindungan data siswa, dan agregasi analitik institusi pada CareerPath AI-Assisted Mentoring.",
+    "Kebijakan privasi, pengelolaan persetujuan pengguna, perlindungan data siswa, dan agregasi analitik institusi pada platform Kutub.",
 };
 
 const PRIVACY_SECTIONS = [
@@ -12,9 +12,9 @@ const PRIVACY_SECTIONS = [
     headingId: "Data yang Dikumpulkan",
     headingEn: "Data We Collect",
     bodyId:
-      "CareerPath mengumpulkan data profil akun (nama, alamat email, jenjang pendidikan), respons asesmen minat dan kompetensi, target karier, rencana pengembangan individu (IDP), serta bukti karya portofolio yang Anda unggah atau tautkan secara sadar.",
+      "Kutub mengumpulkan data profil akun (nama, alamat email, jenjang pendidikan), respons asesmen minat dan kompetensi, target karier, rencana pengembangan individu (IDP), serta bukti karya portofolio yang Anda unggah atau tautkan secara sadar.",
     bodyEn:
-      "CareerPath collects account profile details (name, email address, educational level), interest and competency assessment responses, career targets, Individual Development Plans (IDP), and portfolio evidence you deliberately submit.",
+      "Kutub collects account profile details (name, email address, educational level), interest and competency assessment responses, career targets, Individual Development Plans (IDP), and portfolio evidence you deliberately submit.",
   },
   {
     headingId: "Tujuan Pemrosesan & Integrasi AI",

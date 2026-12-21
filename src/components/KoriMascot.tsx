@@ -16,9 +16,9 @@ export const KORI_FUN_FACTS: readonly KoriFunFact[] = [
     tagId: "Arti Nama",
     tagEn: "Name Lore",
     textId:
-      "Nama Kori (氷) artinya 'Es' dalam bahasa Jepang—makanya aku penguin, biar kepala tetap dingin waktu ngelihat skill gap.",
+      "Nama Kori (氷) artinya 'Es' dalam bahasa Jepang—makanya aku penguin penghuni Kutub, biar kepala tetap dingin waktu ngelihat skill gap.",
     textEn:
-      "In Japanese, Kōri (氷) means 'Ice'—which is why I am a penguin, keeping cool whenever a big skill gap shows up.",
+      "In Japanese, Kōri (氷) means 'Ice'—so I live at Kutub as a penguin, keeping cool whenever a big skill gap shows up.",
   },
   {
     tagId: "Kompas Karier",
@@ -67,6 +67,14 @@ export const KORI_FUN_FACTS: readonly KoriFunFact[] = [
       "Fun fact: Setiap kali kamu ketuk badan 3D-ku, aku ganti jurus joget sambil ngecek ide belajar baru buatmu.",
     textEn:
       "Trivia: Every tap on my 3D belly triggers a fresh dance move while I brainstorm another study step for you.",
+  },
+  {
+    tagId: "Kenapa Kutub",
+    tagEn: "Why Kutub",
+    textId:
+      "Kenapa aplikasinya bernama Kutub? Soalnya kutub adalah titik arah utara tempat semua kompas menunjuk—biar kariermu punya arah jelas!",
+    textEn:
+      "Why Kutub? Because every compass points toward the pole—so your career journey always keeps its true north!",
   },
 ];
 

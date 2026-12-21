@@ -23,12 +23,13 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "CareerPath | Platform Bimbingan Karier Terstruktur Siswa & Mahasiswa",
-    template: "%s | CareerPath",
+    default: "Kutub | Platform Bimbingan Karier Terstruktur Siswa & Mahasiswa",
+    template: "%s | Kutub",
   },
   description:
-    "Platform bimbingan karier berbasis O*NET, KBJI, Holland RIASEC, Individual Development Plan, Skill Passport, dan bimbingan mentor terintegrasi.",
+    "Kutub adalah platform bimbingan karier berbasis O*NET, KBJI, Holland RIASEC, Individual Development Plan, Skill Passport, dan bimbingan mentor terintegrasi.",
   keywords: [
+    "Kutub",
     "bimbingan karier",
     "career mentoring",
     "Holland RIASEC",
@@ -39,9 +40,9 @@ export const metadata: Metadata = {
     "AI Career Mentor",
   ],
   openGraph: {
-    title: "CareerPath | AI-Assisted Career Mentoring",
+    title: "Kutub | Navigasi Karier Berbasis Bukti",
     description:
-      "Petakan minat, tutup kesenjangan keahlian, verifikasi portofolio, dan capai kesiapan karier terukur.",
+      "Petakan minat, tutup kesenjangan keahlian, verifikasi portofolio, dan capai kesiapan karier terukur di Kutub.",
     type: "website",
     locale: "id_ID",
   },

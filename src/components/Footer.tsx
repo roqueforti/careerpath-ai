@@ -24,7 +24,7 @@ export default function Footer() {
                 <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </div>
               <span className="text-base font-semibold tracking-tight text-white">
-                CareerPath
+                Kutub
               </span>
             </Link>
             <p className="text-xs text-white/75 leading-relaxed max-w-sm">
@@ -93,7 +93,7 @@ export default function Footer() {
 
         <div className="border-t border-white/12 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
           <span>{t("Kepemilikan data dilindungi RBAC.", "Data ownership protected under strict RBAC.")}</span>
-          <span>&copy; {new Date().getFullYear()} CareerPath</span>
+          <span>&copy; {new Date().getFullYear()} Kutub</span>
         </div>
       </div>
     </footer>
