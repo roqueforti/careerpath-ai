@@ -1226,7 +1226,7 @@ export function OnePageScrollStage({
               <div className="flex items-center justify-between overflow-hidden select-none">
                 <div className="inline-flex items-center gap-2.5 text-white/70">
                   <img
-                    src="/kutub-logo.svg"
+                    src="/brand/kutub-logo-on-dark.svg"
                     alt="Kutub"
                     className="h-5 w-5 shrink-0 object-contain"
                   />

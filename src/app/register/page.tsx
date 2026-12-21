@@ -115,7 +115,7 @@ function RegisterFormContent() {
         />
         <Link href="/" className="relative z-10 inline-flex items-center gap-2.5 w-fit">
           <img
-            src="/kutub-logo.svg"
+            src="/brand/kutub-logo-on-dark.svg"
             alt="Kutub"
             className="h-8 w-8 shrink-0 object-contain"
           />

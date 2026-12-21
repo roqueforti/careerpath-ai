@@ -308,7 +308,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               className="flex items-center gap-2.5 shrink-0"
             >
               <img
-                src="/kutub-logo.svg"
+                src="/brand/kutub-logo-on-dark.svg"
                 alt="Kutub"
                 className="h-8 w-8 shrink-0 object-contain"
               />
@@ -501,7 +501,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <div className="flex flex-col flex-1 overflow-y-auto px-4 py-5 space-y-6">
           <Link href="/" className="flex items-center gap-2.5 px-2">
             <img
-              src="/kutub-logo.svg"
+              src="/brand/kutub-logo-on-dark.svg"
               alt="Kutub"
               className="h-8 w-8 shrink-0 object-contain"
             />

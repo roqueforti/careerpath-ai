@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="ring" x1="88" y1="112" x2="424" y2="432" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DBEAFE"/><stop offset="50%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="nL" x1="210" y1="44" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB"/><stop offset="60%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="nR" x1="256" y1="44" x2="312" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="sL" x1="204" y1="256" x2="256" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DBEAFE"/><stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="sR" x1="256" y1="256" x2="308" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <path d="M 342 98 A 180 180 0 1 1 170 98" stroke="url(#ring)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M 122 190 A 144 144 0 0 0 188 386" stroke="#DBEAFE" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 390 190 A 144 144 0 0 1 324 386" stroke="#93C5FD" stroke-opacity="0.5" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="104,256 226,226 256,256" fill="#EFF6FF"/>
+  <polygon points="104,256 256,256 226,286" fill="#60A5FA"/>
+  <polygon points="408,256 256,256 286,226" fill="#93C5FD"/>
+  <polygon points="408,256 286,286 256,256" fill="#2563EB"/>
+  <polygon points="256,408 216,282 256,256" fill="url(#sL)"/>
+  <polygon points="256,408 256,256 296,282" fill="url(#sR)"/>
+  <polygon points="256,30 212,230 256,256" fill="url(#nL)"/>
+  <polygon points="256,30 256,256 300,230" fill="url(#nR)"/>
+  <polygon points="256,222 290,256 256,290 222,256" fill="#09111F" stroke="#EFF6FF" stroke-width="4"/>
+  <polygon points="256,236 276,256 256,276 236,256" fill="#FFFFFF"/>
+  <polygon points="256,245 267,256 256,267 245,256" fill="#3B82F6"/>
+</svg>

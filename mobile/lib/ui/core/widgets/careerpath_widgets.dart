@@ -25,7 +25,9 @@ class CareerPathBrandMark extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Image.asset(
-          'assets/images/kutub-logo.png',
+          dark
+              ? 'assets/images/kutub-logo-on-dark.png'
+              : 'assets/images/kutub-logo-on-light.png',
           width: size,
           height: size,
           fit: BoxFit.contain,
