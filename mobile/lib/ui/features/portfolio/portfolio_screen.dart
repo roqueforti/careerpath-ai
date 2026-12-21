@@ -215,9 +215,23 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
               Tab(text: 'Skill Passport'),
             ],
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+            child: KoriCompanionStrip(
+              badge: 'Kori · PROVE',
+              moodStep: 5,
+              message: t(
+                'Unggah proyek atau sertifikat terbaikmu agar bisa divalidasi pembimbing di Skill Passport.',
+                'Upload projects or certificates for advisor validation in your Skill Passport.',
+              ),
+            ),
+          ),
           Expanded(
             child: _loading
-                ? const Center(child: CircularProgressIndicator())
+                ? KoriLoadingView(
+                    moodStep: 5,
+                    message: t('Kori sedang membuka portofoliomu…', 'Kori is loading your portfolio…'),
+                  )
                 : _error != null
                     ? Padding(
                         padding: const EdgeInsets.all(20),

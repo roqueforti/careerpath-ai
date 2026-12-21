@@ -23,6 +23,7 @@ import {
   Compass,
   SlidersHorizontal,
 } from "lucide-react";
+import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import {
   AttachEvidenceModal,
@@ -304,12 +305,10 @@ export default function PortfolioPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#09111F] text-white mx-auto px-4 py-24 text-center font-sans">
-        <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/15 border-t-[#5B83F6] mx-auto mb-4" />
-        <p className="text-xs font-bold uppercase tracking-wider text-white/60">
-          {isEn ? "Synchronizing Portfolio & Skill Passport..." : "Sinkronisasi Bukti Karya & Paspor Kompetensi..."}
-        </p>
-      </div>
+      <KoriLoadingView
+        title={isEn ? "Kori is syncing your Skill Passport…" : "Kori sedang menyinkronkan Skill Passport…"}
+        subtitle={isEn ? "Loading projects and advisor-verified artifacts." : "Memuat proyek dan bukti karya tervalidasi."}
+      />
     );
   }
 
@@ -338,6 +337,15 @@ export default function PortfolioPage() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 space-y-10">
+        <KoriCompanionBanner
+          badge="Kori · PROVE"
+          step={5}
+          message={
+            isEn
+              ? "Attach project artifacts or certificates here so mentors can verify them and raise your Skill Passport readiness."
+              : "Unggah proyek maupun sertifikat di sini agar mentor dapat memvalidasinya dan menaikkan skor Skill Passport-mu."
+          }
+        />
         {statusBanner && (
           <div role="status" aria-live="polite" className="rounded-2xl border border-[#93C5FD]/30 bg-[#0640E5]/25 px-5 py-3 text-xs font-semibold text-[#DBEAFE] flex items-center justify-between">
             <span>{statusBanner}</span>

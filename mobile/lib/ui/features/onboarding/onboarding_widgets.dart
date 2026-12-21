@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../core/widgets/careerpath_widgets.dart';
 
 class OnboardingMascotGuide extends StatefulWidget {
   const OnboardingMascotGuide({
@@ -21,32 +22,14 @@ class OnboardingMascotGuide extends StatefulWidget {
   State<OnboardingMascotGuide> createState() => _OnboardingMascotGuideState();
 }
 
-class _OnboardingMascotGuideState extends State<OnboardingMascotGuide>
-    with SingleTickerProviderStateMixin {
+class _OnboardingMascotGuideState extends State<OnboardingMascotGuide> {
   bool _showTip = false;
-  late final AnimationController _waveCtrl;
-
-  @override
-  void initState() {
-    super.initState();
-    _waveCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2200),
-    )..forward();
-  }
-
-  @override
-  void dispose() {
-    _waveCtrl.dispose();
-    super.dispose();
-  }
 
   @override
   void didUpdateWidget(covariant OnboardingMascotGuide oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.step != widget.step) {
       _showTip = false;
-      _waveCtrl.forward(from: 0);
     }
   }
 
@@ -136,26 +119,10 @@ class _OnboardingMascotGuideState extends State<OnboardingMascotGuide>
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        GestureDetector(
-          onTap: () {
-            _waveCtrl.forward(from: 0);
-            setState(() => _showTip = !_showTip);
-          },
-          child: AnimatedBuilder(
-            animation: _waveCtrl,
-            builder: (context, _) {
-              return SizedBox(
-                width: 78,
-                height: 86,
-                child: CustomPaint(
-                  painter: _KoriMascotPainter(
-                    step: widget.step,
-                    waveProgress: _waveCtrl.value,
-                  ),
-                ),
-              );
-            },
-          ),
+        KoriPenguinMascot(
+          moodStep: widget.step,
+          size: 76,
+          onTap: () => setState(() => _showTip = !_showTip),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -253,127 +220,6 @@ class _OnboardingMascotGuideState extends State<OnboardingMascotGuide>
       ],
     );
   }
-}
-
-class _KoriMascotPainter extends CustomPainter {
-  _KoriMascotPainter({required this.step, required this.waveProgress});
-
-  final int step;
-  final double waveProgress;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-
-    final envelope = math.sin(waveProgress * math.pi).clamp(0.0, 1.0);
-    final waveAngle = -0.78 + math.sin(waveProgress * math.pi * 6) * 0.42 * envelope;
-    final bobY = -math.sin(waveProgress * math.pi * 4).abs() * 2.5 * envelope;
-
-    canvas.save();
-    canvas.translate(0, bobY);
-
-    final outerPlumage = Paint()..color = const Color(0xFF0C1E46);
-    final cobaltHighlight = Paint()..color = const Color(0xFF1D4ED8);
-    final bellyWhite = Paint()..color = const Color(0xFFEFF6FF);
-    final beakOrange = Paint()..color = const Color(0xFFF59E0B);
-    final goldAccent = Paint()..color = const Color(0xFFFDE68A);
-    final eyeDark = Paint()..color = const Color(0xFF09111F);
-    final cheekBlush = Paint()..color = const Color(0xFFFCA5A5).withValues(alpha: 0.42);
-    final outline = Paint()
-      ..color = const Color(0xFF93C5FD).withValues(alpha: 0.55)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4;
-
-    // Webbed penguin feet at bottom
-    canvas.drawOval(Rect.fromLTWH(w * 0.25, h * 0.84, w * 0.19, h * 0.10), beakOrange);
-    canvas.drawOval(Rect.fromLTWH(w * 0.56, h * 0.84, w * 0.19, h * 0.10), beakOrange);
-
-    // Right resting flipper
-    canvas.save();
-    canvas.translate(w * 0.78, h * 0.49);
-    canvas.rotate(0.28);
-    canvas.drawOval(Rect.fromLTWH(-w * 0.05, 0, w * 0.15, h * 0.30), cobaltHighlight);
-    canvas.restore();
-
-    // Left waving flipper ("dada-dada!") pivoted at left shoulder
-    canvas.save();
-    canvas.translate(w * 0.24, h * 0.48);
-    canvas.rotate(waveAngle);
-    canvas.drawOval(Rect.fromLTWH(-w * 0.12, -h * 0.25, w * 0.16, h * 0.30), cobaltHighlight);
-    canvas.drawOval(Rect.fromLTWH(-w * 0.12, -h * 0.25, w * 0.16, h * 0.30), outline);
-    canvas.restore();
-
-    // Cute head tuft feather
-    final tuft = Path()
-      ..moveTo(w * 0.48, h * 0.14)
-      ..quadraticBezierTo(w * 0.52, h * 0.03, w * 0.59, h * 0.09)
-      ..quadraticBezierTo(w * 0.54, h * 0.13, w * 0.53, h * 0.15)
-      ..close();
-    canvas.drawPath(tuft, cobaltHighlight);
-
-    // Plump penguin body silhouette
-    final bodyRect = RRect.fromRectAndRadius(
-      Rect.fromLTWH(w * 0.20, h * 0.13, w * 0.60, h * 0.75),
-      Radius.circular(w * 0.29),
-    );
-    canvas.drawRRect(bodyRect, outerPlumage);
-    canvas.drawRRect(bodyRect, outline);
-
-    // White belly patch
-    canvas.drawOval(
-      Rect.fromLTWH(w * 0.27, h * 0.42, w * 0.46, h * 0.41),
-      bellyWhite,
-    );
-
-    // Penguin arched white face mask (two overlapping ovals)
-    canvas.drawOval(Rect.fromLTWH(w * 0.27, h * 0.22, w * 0.25, h * 0.24), bellyWhite);
-    canvas.drawOval(Rect.fromLTWH(w * 0.48, h * 0.22, w * 0.25, h * 0.24), bellyWhite);
-
-    // Rosy penguin cheeks
-    canvas.drawOval(Rect.fromLTWH(w * 0.28, h * 0.36, w * 0.09, h * 0.055), cheekBlush);
-    canvas.drawOval(Rect.fromLTWH(w * 0.63, h * 0.36, w * 0.09, h * 0.055), cheekBlush);
-
-    // Expressive eyes
-    if (step == 6) {
-      final happyEye = Paint()
-        ..color = const Color(0xFF09111F)
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = 2.2;
-      canvas.drawArc(Rect.fromLTWH(w * 0.33, h * 0.29, w * 0.11, h * 0.08), 3.14, 3.14, false, happyEye);
-      canvas.drawArc(Rect.fromLTWH(w * 0.56, h * 0.29, w * 0.11, h * 0.08), 3.14, 3.14, false, happyEye);
-    } else {
-      canvas.drawCircle(Offset(w * 0.39, h * 0.32), w * 0.05, eyeDark);
-      canvas.drawCircle(Offset(w * 0.61, h * 0.32), w * 0.05, eyeDark);
-      canvas.drawCircle(Offset(w * 0.405, h * 0.305), w * 0.017, bellyWhite);
-      canvas.drawCircle(Offset(w * 0.625, h * 0.305), w * 0.017, bellyWhite);
-    }
-
-    // Orange-gold penguin beak
-    final beak = Path()
-      ..moveTo(w * 0.44, h * 0.36)
-      ..quadraticBezierTo(w * 0.50, h * 0.34, w * 0.56, h * 0.36)
-      ..quadraticBezierTo(w * 0.50, h * 0.44, w * 0.44, h * 0.36)
-      ..close();
-    canvas.drawPath(beak, beakOrange);
-
-    // Small CareerPath compass pin on penguin belly
-    final badgePin = Path()
-      ..moveTo(w * 0.50, h * 0.55)
-      ..lineTo(w * 0.55, h * 0.61)
-      ..lineTo(w * 0.50, h * 0.67)
-      ..lineTo(w * 0.45, h * 0.61)
-      ..close();
-    canvas.drawPath(badgePin, cobaltHighlight);
-    canvas.drawCircle(Offset(w * 0.50, h * 0.61), w * 0.016, goldAccent);
-
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant _KoriMascotPainter oldDelegate) =>
-      oldDelegate.step != step || oldDelegate.waveProgress != waveProgress;
 }
 
 class DropdownWithCustomField extends StatefulWidget {

@@ -457,7 +457,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ],
           ),
           body: _loading
-              ? const Center(child: CircularProgressIndicator())
+              ? AtmosphericBackdrop(
+                  imageAsset: _backdropAsset,
+                  imageOpacity: 0.48,
+                  child: KoriLoadingView(
+                    moodStep: 1,
+                    message: t(
+                      'Kori sedang menyiapkan panduan profilmu…',
+                      'Kori is preparing your onboarding guide…',
+                    ),
+                  ),
+                )
               : AtmosphericBackdrop(
                   imageAsset: _backdropAsset,
                   imageOpacity: 0.56,

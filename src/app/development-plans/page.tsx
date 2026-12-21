@@ -21,6 +21,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
 import SkillGapRecommendationsPanel, {
   DevelopmentRecommendation,
   GapAnalysisPayload,
@@ -412,14 +413,10 @@ export default function DevelopmentPlansPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#09111F] flex items-center justify-center text-white">
-        <div className="flex flex-col items-center gap-3">
-          <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#5B83F6] border-t-transparent" />
-          <span className="text-xs uppercase tracking-wider text-white/65 font-bold">
-            {isEn ? "Synchronizing DEVELOP Workspace..." : "Memuat Ruang Kerja DEVELOP..."}
-          </span>
-        </div>
-      </div>
+      <KoriLoadingView
+        title={isEn ? "Kori is opening your DEVELOP workspace…" : "Kori sedang memuat ruang kerja DEVELOP…"}
+        subtitle={isEn ? "Syncing skill gaps and IDP milestones." : "Menyinkronkan celah kompetensi dan progres IDP."}
+      />
     );
   }
 
@@ -448,6 +445,15 @@ export default function DevelopmentPlansPage() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 space-y-10">
+        <KoriCompanionBanner
+          badge="Kori · DEVELOP"
+          step={4}
+          message={
+            isEn
+              ? "Turn competency gaps into weekly milestones here. Completed activities can be documented directly inside PROVE."
+              : "Ubah celah kompetensi menjadi target mingguan di sini. Aktivitas selesai bisa langsung didokumentasikan ke PROVE."
+          }
+        />
         {toastMsg && (
           <div role="status" aria-live="polite" className="rounded-2xl border border-[#93C5FD]/30 bg-[#0640E5]/20 px-5 py-3 text-xs font-semibold text-[#DBEAFE] flex items-center justify-between">
             <span>{toastMsg}</span>

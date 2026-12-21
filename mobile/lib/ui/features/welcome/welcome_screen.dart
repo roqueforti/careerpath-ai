@@ -93,7 +93,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                   color: Colors.white.withValues(alpha: 0.78),
                                 ),
                               ),
-                              const SizedBox(height: 14),
+                              const SizedBox(height: 12),
+                              KoriCompanionStrip(
+                                badge: 'Kori · Navigator',
+                                moodStep: 1,
+                                message: t(
+                                  'Hai! Aku Kori. Ketuk L1 sampai L4 di bawah untuk melihat perkembangan peta potensimu.',
+                                  'Hi! I am Kori. Tap L1 through L4 below to preview your potential map.',
+                                ),
+                              ),
+                              const SizedBox(height: 12),
                               InteractivePotentialMapCard(locale: widget.locale),
                             ],
                           ),

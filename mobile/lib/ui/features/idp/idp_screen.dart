@@ -281,7 +281,10 @@ class _IdpScreenState extends State<IdpScreen> {
     return RefreshIndicator(
       onRefresh: _load,
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? KoriLoadingView(
+              moodStep: 4,
+              message: t('Kori sedang membuka rencana IDP-mu…', 'Kori is loading your IDP plan…'),
+            )
           : _error != null
               ? ListView(
                   padding: const EdgeInsets.all(20),
@@ -307,6 +310,15 @@ class _IdpScreenState extends State<IdpScreen> {
                   : ListView(
                       padding: const EdgeInsets.all(16),
                       children: [
+                        KoriCompanionStrip(
+                          badge: 'Kori · DEVELOP',
+                          moodStep: 4,
+                          message: t(
+                            'Centang aktivitas yang sudah selesai untuk meningkatkan skor kematangan kariermu.',
+                            'Check off completed milestones to boost your career maturity score.',
+                          ),
+                        ),
+                        const SizedBox(height: 12),
                         MidnightGlassCard(
                           showAccentBar: true,
                           padding: const EdgeInsets.all(18),

@@ -86,9 +86,23 @@ class _CareerMapScreenState extends State<CareerMapScreen> {
               ],
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
+            child: KoriCompanionStrip(
+              badge: 'Kori · MAP',
+              moodStep: 3,
+              message: t(
+                'Ketuk salah satu profesi di bawah untuk meninjau kecocokan O*NET & memilih target kariermu.',
+                'Tap any role below to inspect O*NET fit and set your target career.',
+              ),
+            ),
+          ),
           Expanded(
             child: _loading
-                ? const Center(child: CircularProgressIndicator())
+                ? KoriLoadingView(
+                    moodStep: 3,
+                    message: t('Kori sedang memetakan rekomendasi profesi…', 'Kori is mapping career matches…'),
+                  )
                 : _error != null
                     ? Padding(
                         padding: const EdgeInsets.all(20),
@@ -302,7 +316,10 @@ class _CareerDetailScreenState extends State<CareerDetailScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(d?.title ?? t('Detail Profesi', 'Career Detail'))),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? KoriLoadingView(
+              moodStep: 3,
+              message: t('Kori sedang mengambil detail okupasi…', 'Kori is loading role details…'),
+            )
           : _error != null || d == null
               ? Padding(
                   padding: const EdgeInsets.all(20),

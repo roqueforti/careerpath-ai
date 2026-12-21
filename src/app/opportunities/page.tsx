@@ -18,6 +18,7 @@ import {
   Plus,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
 import MatchMethodologyBanner, {
   MatchMethodologyInfo,
 } from "@/components/match/MatchMethodologyBanner";
@@ -412,13 +413,24 @@ export default function OpportunitiesPage() {
             </span>
           </div>
 
+          <div className="mb-6">
+            <KoriCompanionBanner
+              badge="Kori · MATCH"
+              step={6}
+              message={
+                isEn
+                  ? "Kori ranks scholarships, internships, and entry roles using your verified competencies and Skill Passport."
+                  : "Kori memeringkat beasiswa, magang, dan lowongan kerja berdasarkan bukti kompetensi dan Skill Passport milikmu."
+              }
+            />
+          </div>
+
           {loading ? (
-            <div className="py-20 text-center">
-              <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#5B83F6] border-t-transparent mx-auto mb-3" />
-              <span className="font-mono text-xs uppercase tracking-widest text-white/60 font-bold">
-                {isEn ? "Calculating Compatibility..." : "Mengalkulasi Kecocokan Peluang..."}
-              </span>
-            </div>
+            <KoriLoadingView
+              compact
+              title={isEn ? "Kori is matching your opportunities…" : "Kori sedang mencocokkan peluang terbaik…"}
+              subtitle={isEn ? "Scoring role fit and requirements." : "Menghitung kesesuaian syarat posisi."}
+            />
           ) : sortedOpportunities.length > 0 ? (
             <div className="space-y-3.5">
               {sortedOpportunities.map((opp, idx) => (

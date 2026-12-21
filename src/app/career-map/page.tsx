@@ -22,6 +22,7 @@ import CareerExplorerGraph from "@/components/CareerExplorerGraph";
 import CareerProfilePanel, { CareerProfileData } from "@/components/career-map/CareerProfilePanel";
 import CareerCompareModal from "@/components/career-map/CareerCompareModal";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
 
 interface ScoreBreakdown {
   riasecSimilarity: number;
@@ -541,13 +542,24 @@ export default function CareerMapPage() {
         </div>
 
         {/* 5. Tab Content Area */}
+        <div className="mb-6">
+          <KoriCompanionBanner
+            badge="Kori · MAP"
+            step={3}
+            message={
+              isEn
+                ? "Compare cosine-similarity fit, O*NET requirements, and study pathways before choosing your primary target career."
+                : "Bandingkan kecocokan kosinus RIASEC, syarat kompetensi O*NET, dan jalur studi sebelum menentukan target utama."
+            }
+          />
+        </div>
+
         {loading ? (
-          <div className="p-16 text-center">
-            <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/20 border-t-[#5B83F6] mx-auto mb-3" />
-            <p className="text-xs font-bold uppercase tracking-wider text-white/60">
-              {isEn ? "Calculating Career Fit..." : "Mengalkulasi Kecocokan Algoritma Karier..."}
-            </p>
-          </div>
+          <KoriLoadingView
+            compact
+            title={isEn ? "Kori is calculating career fit…" : "Kori sedang mengalkulasi kecocokan karier…"}
+            subtitle={isEn ? "Evaluating O*NET & KBJI alignments." : "Mengevaluasi keselarasan O*NET & KBJI."}
+          />
         ) : activeTab === "RECOMMENDED" ? (
           <div className="space-y-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">

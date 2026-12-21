@@ -26,6 +26,7 @@ import {
   MultiSkillChips,
   OnboardingMascotGuide,
 } from "@/components/onboarding/GuidedControls";
+import { KoriLoadingView } from "@/components/KoriMascot";
 
 type EduLevel =
   | "SMP"
@@ -294,9 +295,10 @@ function OnboardingWizardContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#09111F]">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-[#5B83F6]" />
-      </div>
+      <KoriLoadingView
+        title={t("Kori sedang menyiapkan panduan profilmu…", "Kori is preparing your onboarding guide…")}
+        subtitle={t("Memuat langkah terakhir dan preferensimu.", "Loading your latest draft.")}
+      />
     );
   }
 

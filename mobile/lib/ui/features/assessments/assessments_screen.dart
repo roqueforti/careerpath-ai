@@ -63,13 +63,30 @@ class _AssessmentsHubScreenState extends State<AssessmentsHubScreen> {
   Widget build(BuildContext context) {
     final t = widget.locale.t;
     final body = _loading
-        ? const Center(child: CircularProgressIndicator())
+        ? KoriLoadingView(
+            moodStep: 3,
+            message: t('Kori sedang memuat instrumen asesmen…', 'Kori is loading assessments…'),
+          )
         : _error != null
             ? Padding(
                 padding: const EdgeInsets.all(20),
                 child: ErrorBanner(message: _error!, onRetry: _load),
               )
-            : TabBarView(
+            : Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
+                    child: KoriCompanionStrip(
+                      badge: 'Kori · ASSESS',
+                      moodStep: 3,
+                      message: t(
+                        'Jawab setiap pernyataan sesuai kebiasaan aslimu agar profil RIASEC-mu akurat.',
+                        'Answer honestly based on your habits for an accurate RIASEC profile.',
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: TabBarView(
                 children: [
                   RefreshIndicator(
                     onRefresh: _load,
@@ -174,7 +191,10 @@ class _AssessmentsHubScreenState extends State<AssessmentsHubScreen> {
                               },
                             ),
                     ],
-                  );
+                  ),
+                  ),
+                ],
+              );
 
     return DefaultTabController(
       length: 2,
@@ -310,7 +330,10 @@ class _AssessmentTakeScreenState extends State<AssessmentTakeScreen> {
         ],
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? KoriLoadingView(
+              moodStep: 3,
+              message: t('Kori sedang membuka soal asesmen…', 'Kori is opening your questions…'),
+            )
           : _error != null && bundle == null
               ? Padding(
                   padding: const EdgeInsets.all(20),
@@ -592,7 +615,10 @@ class _AssessmentResultScreenState extends State<AssessmentResultScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(t('Hasil Asesmen', 'Assessment Result'))),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? KoriLoadingView(
+              moodStep: 6,
+              message: t('Kori sedang menghitung skor hasilmu…', 'Kori is analyzing your scores…'),
+            )
           : _error != null || r == null
               ? Padding(
                   padding: const EdgeInsets.all(20),

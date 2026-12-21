@@ -99,7 +99,16 @@ class _LoginScreenState extends State<LoginScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const CareerPathBrandMark(dark: true),
-                        const SizedBox(height: 18),
+                        const SizedBox(height: 14),
+                        KoriCompanionStrip(
+                          badge: 'Kori · Welcome Back',
+                          moodStep: 6,
+                          message: t(
+                            'Senang melihatmu lagi! Masuk dengan email atau akun Google untuk melanjutkan progresmu.',
+                            'Great to see you again! Sign in with email or Google to resume your journey.',
+                          ),
+                        ),
+                        const SizedBox(height: 16),
                         Text(
                           t('Masuk ke akun Anda', 'Sign in to CareerPath'),
                           style: const TextStyle(
@@ -345,18 +354,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             color: Colors.white,
                           ),
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          t(
-                            'Tahap karier awal disesuaikan otomatis dengan jenjang pendidikan Anda.',
-                            'Your starting career stage adapts to your education track.',
-                          ),
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.white.withValues(alpha: 0.78),
+                        const SizedBox(height: 12),
+                        KoriCompanionStrip(
+                          badge: 'Kori · Navigator',
+                          moodStep: 1,
+                          message: t(
+                            'Daftar dalam hitungan detik! Setelah masuk, Kori akan memandumu mengisi profil awal langkah demi langkah.',
+                            'Sign up in seconds! Once inside, Kori will guide your initial profile step by step.',
                           ),
                         ),
-                        const SizedBox(height: 18),
+                        const SizedBox(height: 14),
                         MidnightGlassCard(
                           showAccentBar: true,
                           padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),

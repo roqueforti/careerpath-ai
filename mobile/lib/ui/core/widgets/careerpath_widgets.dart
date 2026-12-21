@@ -849,3 +849,351 @@ class _InteractivePotentialMapCardState
     );
   }
 }
+
+/// Shared waving Kori Penguin mascot reusable across every page & loading view.
+class KoriPenguinMascot extends StatefulWidget {
+  const KoriPenguinMascot({
+    super.key,
+    this.moodStep = 3,
+    this.size = 76,
+    this.onTap,
+  });
+
+  final int moodStep;
+  final double size;
+  final VoidCallback? onTap;
+
+  @override
+  State<KoriPenguinMascot> createState() => _KoriPenguinMascotState();
+}
+
+class _KoriPenguinMascotState extends State<KoriPenguinMascot>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _waveCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _waveCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2200),
+    )..forward();
+  }
+
+  @override
+  void didUpdateWidget(covariant KoriPenguinMascot oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.moodStep != widget.moodStep) {
+      _waveCtrl.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _waveCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        _waveCtrl.forward(from: 0);
+        widget.onTap?.call();
+      },
+      child: AnimatedBuilder(
+        animation: _waveCtrl,
+        builder: (context, _) {
+          return SizedBox(
+            width: widget.size,
+            height: widget.size * 1.1,
+            child: CustomPaint(
+              painter: _KoriPenguinPainter(
+                step: widget.moodStep,
+                waveProgress: _waveCtrl.value,
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _KoriPenguinPainter extends CustomPainter {
+  _KoriPenguinPainter({required this.step, required this.waveProgress});
+
+  final int step;
+  final double waveProgress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    final envelope = math.sin(waveProgress * math.pi).clamp(0.0, 1.0);
+    final waveAngle = -0.78 + math.sin(waveProgress * math.pi * 6) * 0.42 * envelope;
+    final bobY = -math.sin(waveProgress * math.pi * 4).abs() * 2.5 * envelope;
+
+    canvas.save();
+    canvas.translate(0, bobY);
+
+    final outerPlumage = Paint()..color = const Color(0xFF0C1E46);
+    final cobaltHighlight = Paint()..color = const Color(0xFF1D4ED8);
+    final bellyWhite = Paint()..color = const Color(0xFFEFF6FF);
+    final beakOrange = Paint()..color = const Color(0xFFF59E0B);
+    final goldAccent = Paint()..color = const Color(0xFFFDE68A);
+    final eyeDark = Paint()..color = const Color(0xFF09111F);
+    final cheekBlush = Paint()..color = const Color(0xFFFCA5A5).withValues(alpha: 0.42);
+    final outline = Paint()
+      ..color = const Color(0xFF93C5FD).withValues(alpha: 0.55)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4;
+
+    canvas.drawOval(Rect.fromLTWH(w * 0.25, h * 0.84, w * 0.19, h * 0.10), beakOrange);
+    canvas.drawOval(Rect.fromLTWH(w * 0.56, h * 0.84, w * 0.19, h * 0.10), beakOrange);
+
+    canvas.save();
+    canvas.translate(w * 0.78, h * 0.49);
+    canvas.rotate(0.28);
+    canvas.drawOval(Rect.fromLTWH(-w * 0.05, 0, w * 0.15, h * 0.30), cobaltHighlight);
+    canvas.restore();
+
+    canvas.save();
+    canvas.translate(w * 0.24, h * 0.48);
+    canvas.rotate(waveAngle);
+    canvas.drawOval(Rect.fromLTWH(-w * 0.12, -h * 0.25, w * 0.16, h * 0.30), cobaltHighlight);
+    canvas.drawOval(Rect.fromLTWH(-w * 0.12, -h * 0.25, w * 0.16, h * 0.30), outline);
+    canvas.restore();
+
+    final tuft = Path()
+      ..moveTo(w * 0.48, h * 0.14)
+      ..quadraticBezierTo(w * 0.52, h * 0.03, w * 0.59, h * 0.09)
+      ..quadraticBezierTo(w * 0.54, h * 0.13, w * 0.53, h * 0.15)
+      ..close();
+    canvas.drawPath(tuft, cobaltHighlight);
+
+    final bodyRect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(w * 0.20, h * 0.13, w * 0.60, h * 0.75),
+      Radius.circular(w * 0.29),
+    );
+    canvas.drawRRect(bodyRect, outerPlumage);
+    canvas.drawRRect(bodyRect, outline);
+
+    canvas.drawOval(
+      Rect.fromLTWH(w * 0.27, h * 0.42, w * 0.46, h * 0.41),
+      bellyWhite,
+    );
+
+    canvas.drawOval(Rect.fromLTWH(w * 0.27, h * 0.22, w * 0.25, h * 0.24), bellyWhite);
+    canvas.drawOval(Rect.fromLTWH(w * 0.48, h * 0.22, w * 0.25, h * 0.24), bellyWhite);
+
+    canvas.drawOval(Rect.fromLTWH(w * 0.28, h * 0.36, w * 0.09, h * 0.055), cheekBlush);
+    canvas.drawOval(Rect.fromLTWH(w * 0.63, h * 0.36, w * 0.09, h * 0.055), cheekBlush);
+
+    if (step == 6) {
+      final happyEye = Paint()
+        ..color = const Color(0xFF09111F)
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 2.2;
+      canvas.drawArc(Rect.fromLTWH(w * 0.33, h * 0.29, w * 0.11, h * 0.08), 3.14, 3.14, false, happyEye);
+      canvas.drawArc(Rect.fromLTWH(w * 0.56, h * 0.29, w * 0.11, h * 0.08), 3.14, 3.14, false, happyEye);
+    } else {
+      canvas.drawCircle(Offset(w * 0.39, h * 0.32), w * 0.05, eyeDark);
+      canvas.drawCircle(Offset(w * 0.61, h * 0.32), w * 0.05, eyeDark);
+      canvas.drawCircle(Offset(w * 0.405, h * 0.305), w * 0.017, bellyWhite);
+      canvas.drawCircle(Offset(w * 0.625, h * 0.305), w * 0.017, bellyWhite);
+    }
+
+    final beak = Path()
+      ..moveTo(w * 0.44, h * 0.36)
+      ..quadraticBezierTo(w * 0.50, h * 0.34, w * 0.56, h * 0.36)
+      ..quadraticBezierTo(w * 0.50, h * 0.44, w * 0.44, h * 0.36)
+      ..close();
+    canvas.drawPath(beak, beakOrange);
+
+    final badgePin = Path()
+      ..moveTo(w * 0.50, h * 0.55)
+      ..lineTo(w * 0.55, h * 0.61)
+      ..lineTo(w * 0.50, h * 0.67)
+      ..lineTo(w * 0.45, h * 0.61)
+      ..close();
+    canvas.drawPath(badgePin, cobaltHighlight);
+    canvas.drawCircle(Offset(w * 0.50, h * 0.61), w * 0.016, goldAccent);
+
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _KoriPenguinPainter oldDelegate) =>
+      oldDelegate.step != step || oldDelegate.waveProgress != waveProgress;
+}
+
+/// Atmospheric full-area loading stage featuring Kori Penguin instead of plain blank spinners.
+class KoriLoadingView extends StatelessWidget {
+  const KoriLoadingView({
+    super.key,
+    required this.message,
+    this.submessage,
+    this.moodStep = 6,
+  });
+
+  final String message;
+  final String? submessage;
+  final int moodStep;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 320),
+          padding: const EdgeInsets.fromLTRB(22, 24, 22, 22),
+          decoration: BoxDecoration(
+            color: const Color(0xFF0D182C).withValues(alpha: 0.88),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    width: 112,
+                    height: 112,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppColors.skyAccent.withValues(alpha: 0.22),
+                        width: 1.2,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    width: 92,
+                    height: 92,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.royalCobalt.withValues(alpha: 0.18),
+                    ),
+                  ),
+                  KoriPenguinMascot(moodStep: moodStep, size: 84),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
+              if (submessage != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  submessage!,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.4,
+                    color: Colors.white.withValues(alpha: 0.72),
+                  ),
+                ),
+              ],
+              const SizedBox(height: 16),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(999),
+                child: const SizedBox(
+                  width: 150,
+                  child: LinearProgressIndicator(
+                    minHeight: 4.5,
+                    backgroundColor: AppColors.cobaltSoft,
+                    color: AppColors.warmAmber,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Compact Kori companion card shown across Dashboard, Modules, Auth, and Account pages.
+class KoriCompanionStrip extends StatelessWidget {
+  const KoriCompanionStrip({
+    super.key,
+    required this.message,
+    this.badge = 'Kori',
+    this.moodStep = 3,
+    this.actionLabel,
+    this.onAction,
+  });
+
+  final String message;
+  final String badge;
+  final int moodStep;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0D182C).withValues(alpha: 0.88),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.skyAccent.withValues(alpha: 0.24)),
+      ),
+      child: Row(
+        children: [
+          KoriPenguinMascot(moodStep: moodStep, size: 50),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  badge,
+                  style: const TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.warmAmber,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  message,
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.4,
+                    color: Colors.white.withValues(alpha: 0.88),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (actionLabel != null && onAction != null) ...[
+            const SizedBox(width: 8),
+            TextButton(
+              onPressed: onAction,
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.skyAccent,
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                minimumSize: const Size(0, 32),
+              ),
+              child: Text(actionLabel!, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

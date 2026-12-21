@@ -20,6 +20,7 @@ import {
   Star,
 } from "lucide-react";
 import { MaturityBadge } from "@/components/MaturityBadge";
+import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import MentorDirectorySection, {
   MentorDirectoryEntry,
@@ -325,14 +326,10 @@ export default function MentoringPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#09111F] flex items-center justify-center text-white">
-        <div className="flex flex-col items-center gap-3">
-          <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#5B83F6] border-t-transparent" />
-          <span className="font-mono text-xs uppercase tracking-widest text-white/60 font-bold">
-            {isEn ? "Synchronizing Mentoring Workspace..." : "Memuat Ekosistem Mentoring..."}
-          </span>
-        </div>
-      </div>
+      <KoriLoadingView
+        title={isEn ? "Kori is loading the Mentoring Hub…" : "Kori sedang memuat Ekosistem Mentoring…"}
+        subtitle={isEn ? "Connecting mentor directory and feedback channels." : "Menghubungkan direktori pembimbing dan diskusi."}
+      />
     );
   }
 
@@ -355,6 +352,15 @@ export default function MentoringPage() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 space-y-10">
+        <KoriCompanionBanner
+          badge="Kori · Mentoring"
+          step={5}
+          message={
+            isEn
+              ? "Consult counselors, lecturers, or industry practitioners here for async portfolio and IDP reviews."
+              : "Konsultasikan portofolio maupun rencana IDP-mu bersama guru BK, dosen, dan praktisi industri tervalidasi."
+          }
+        />
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/12 pb-8 lg:pb-0 lg:pr-10">
             <div className="space-y-5">

@@ -16,6 +16,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { GoogleSignInButton, mapGoogleOAuthErrorParam } from "@/components/GoogleAuthModal";
+import { KoriCompanionBanner } from "@/components/KoriMascot";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -158,6 +159,12 @@ function LoginFormContent() {
               Akses asesmen minat RIASEC, rencana pengembangan IDP, Skill Passport, dan bimbingan mentor.
             </p>
           </div>
+
+          <KoriCompanionBanner
+            badge="Kori · Welcome Back"
+            step={6}
+            message="Senang melihatmu lagi! Masuk pakai email atau akun Google untuk melanjutkan progres bersama Kori."
+          />
 
           <div className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl space-y-5">
             {resetSuccess && !error && (

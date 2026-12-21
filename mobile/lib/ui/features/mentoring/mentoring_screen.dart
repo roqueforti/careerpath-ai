@@ -158,7 +158,10 @@ class _MentoringScreenState extends State<MentoringScreen> {
         title: Text(_isMentor ? t('Portal Mentor', 'Mentor Portal') : t('Bimbingan Mentor', 'Human Mentoring')),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? KoriLoadingView(
+              moodStep: 5,
+              message: t('Kori sedang memuat jadwal & mentor…', 'Kori is loading mentoring hub…'),
+            )
           : _error != null
               ? Padding(
                   padding: const EdgeInsets.all(20),

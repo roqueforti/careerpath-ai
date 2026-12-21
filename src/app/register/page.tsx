@@ -19,6 +19,7 @@ import {
   User,
 } from "lucide-react";
 import { GoogleSignInButton, mapGoogleOAuthErrorParam } from "@/components/GoogleAuthModal";
+import { KoriCompanionBanner } from "@/components/KoriMascot";
 
 function RegisterFormContent() {
   const router = useRouter();
@@ -178,6 +179,12 @@ function RegisterFormContent() {
               Aktifkan asesmen minat, peta okupasi, IDP, dan Skill Passport terverifikasi.
             </p>
           </div>
+
+          <KoriCompanionBanner
+            badge="Kori · Navigator"
+            step={1}
+            message="Daftar dalam hitungan detik! Setelah masuk, Kori akan memandumu mengisi profil awal langkah demi langkah."
+          />
 
           <div className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl space-y-5">
             {error && (

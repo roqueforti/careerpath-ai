@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
+import '../ui/core/widgets/careerpath_widgets.dart';
 import '../../../data/models/career_model.dart';
 import '../../../data/models/opportunity_model.dart';
 import '../../../data/repositories/auth_repository.dart';
@@ -450,15 +451,16 @@ class _OAuthCallbackScreenState extends State<_OAuthCallbackScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (err == null) ...[
-                    const CircularProgressIndicator(color: Color(0xFFEFF6FF)),
-                    const SizedBox(height: 18),
-                    Text(
-                      t(
-                        'Menyelesaikan masuk dengan Google…',
-                        'Completing Google Sign-In…',
+                    KoriLoadingView(
+                      moodStep: 6,
+                      message: t(
+                        'Kori sedang menyambungkan akun Google-mu…',
+                        'Kori is connecting your Google account…',
                       ),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600),
+                      submessage: t(
+                        'Menyiapkan sesi terenkripsi ke workspace CareerPath.',
+                        'Preparing your encrypted session.',
+                      ),
                     ),
                   ] else ...[
                     Text(

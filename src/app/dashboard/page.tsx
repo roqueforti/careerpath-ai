@@ -22,6 +22,7 @@ import {
   Clock,
 } from "lucide-react";
 import { MaturityBadge } from "@/components/MaturityBadge";
+import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { StudentDashboardData } from "@/lib/services/analytics.service";
 
@@ -115,12 +116,10 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#09111F] mx-auto max-w-7xl px-4 py-24 sm:px-6 text-center font-sans text-white">
-        <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/20 border-t-[#5B83F6] mx-auto mb-4" />
-        <p className="text-xs font-semibold text-white/65">
-          {t("Memuat Dashboard Karier Personal…", "Loading Personalized Career Dashboard…")}
-        </p>
-      </div>
+      <KoriLoadingView
+        title={t("Kori sedang memuat Dashboard Karier…", "Kori is loading your Career Dashboard…")}
+        subtitle={t("Menghitung skor kematangan, progres IDP, dan Skill Passport.", "Syncing maturity, IDP, and Skill Passport.")}
+      />
     );
   }
 
@@ -283,6 +282,22 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-[#09111F] text-white font-sans pb-24 lg:pb-12 selection:bg-[#0640E5] selection:text-white">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-8">
+        <KoriCompanionBanner
+          badge={`Kori · ${d.careerStage}`}
+          step={d.careerMaturity === "READY" ? 6 : 3}
+          message={
+            d.assessmentCompleted
+              ? t(
+                  "Progres asesmenmu sudah tercatat. Lanjutkan target IDP dan unggah bukti karya di Skill Passport.",
+                  "Your assessment is recorded. Keep building IDP milestones and Skill Passport artifacts."
+                )
+              : t(
+                  "Halo! Yuk mulai dengan asesmen minat RIASEC supaya Kori bisa menghitung rekomendasi karier terbaikmu.",
+                  "Hi! Start with the RIASEC assessment so Kori can compute your best career matches."
+                )
+          }
+        />
+
         <section className="relative overflow-hidden rounded-3xl border border-white/25 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/24 to-[#0B1736]/75 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">

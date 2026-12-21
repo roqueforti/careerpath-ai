@@ -119,7 +119,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ],
           ),
           body: _loading && d == null
-              ? const Center(child: CircularProgressIndicator())
+              ? AtmosphericBackdrop(
+                  imageAsset: 'assets/images/hero-careerpath-bg.jpg',
+                  imageOpacity: 0.45,
+                  child: KoriLoadingView(
+                    moodStep: 3,
+                    message: t(
+                      'Kori sedang memuat ringkasan kariermu…',
+                      'Kori is loading your career summary…',
+                    ),
+                    submessage: t(
+                      'Mengambil progres asesmen, IDP, dan Skill Passport terbaru.',
+                      'Syncing assessments, IDP milestones, and Skill Passport.',
+                    ),
+                  ),
+                )
               : _error != null && d == null
                   ? Padding(
                       padding: const EdgeInsets.all(20),
@@ -215,6 +229,27 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       ),
                                       MaturityBadge(maturity: d.careerMaturity),
                                     ],
+                                  ),
+                                  const SizedBox(height: 16),
+
+                                  KoriCompanionStrip(
+                                    badge: 'Kori · ${d.careerStage}',
+                                    moodStep: d.careerMaturity == 'READY' ? 6 : 3,
+                                    message: d.assessmentCompleted
+                                        ? t(
+                                            'Bagus! Asesmenmu sudah tercatat. Pantau progres IDP dan lengkapi bukti di Skill Passport.',
+                                            'Nice! Your assessment is recorded. Keep pushing IDP tasks and Skill Passport proofs.',
+                                          )
+                                        : t(
+                                            'Yuk mulai dengan asesmen minat RIASEC agar Kori bisa merekomendasikan profesi yang cocok untukmu.',
+                                            'Start with the RIASEC assessment so Kori can match roles tailored to you.',
+                                          ),
+                                    actionLabel: d.assessmentCompleted
+                                        ? t('Buka IDP', 'Open IDP')
+                                        : t('Mulai Tes', 'Assess'),
+                                    onAction: () => d.assessmentCompleted
+                                        ? widget.onSwitchTab(2)
+                                        : context.push('/assessments'),
                                   ),
                                   const SizedBox(height: 16),
 

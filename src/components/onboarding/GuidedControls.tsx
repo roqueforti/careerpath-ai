@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Plus, X } from "lucide-react";
+import { KoriPenguinSvg } from "@/components/KoriMascot";
 
 const CUSTOM_OPTION_VALUE = "__CUSTOM__";
 
@@ -15,7 +16,6 @@ export function OnboardingMascotGuide({
   isIndonesian: boolean;
 }) {
   const [showTip, setShowTip] = useState(false);
-  const [waveTick, setWaveTick] = useState(0);
 
   const guidanceByStep: Record<number, { title: string; message: string; tip: string }> = {
     1: {
@@ -78,120 +78,12 @@ export function OnboardingMascotGuide({
 
   return (
     <div className="flex flex-col sm:flex-row items-start gap-4">
-      <style>{`
-        @keyframes koriPenguinWave {
-          0%, 100% { transform: rotate(-38deg); }
-          20% { transform: rotate(-68deg); }
-          40% { transform: rotate(-16deg); }
-          60% { transform: rotate(-66deg); }
-          80% { transform: rotate(-20deg); }
-        }
-        @keyframes koriPenguinBob {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-2.5px); }
-        }
-      `}</style>
-      <button
-        type="button"
-        onClick={() => {
-          setWaveTick((n) => n + 1);
-          setShowTip((v) => !v);
-        }}
-        aria-label="Kori Penguin Navigator"
-        className="shrink-0 cursor-pointer group focus:outline-none"
-      >
-        <svg
-          key={`${step}-${waveTick}`}
-          width="82"
-          height="90"
-          viewBox="0 0 82 90"
-          fill="none"
-          aria-hidden="true"
-          style={{ animation: "koriPenguinBob 1.1s ease-in-out 2" }}
-        >
-          {/* Webbed penguin feet */}
-          <ellipse cx="29" cy="79" rx="8" ry="4.5" fill="#F59E0B" />
-          <ellipse cx="53" cy="79" rx="8" ry="4.5" fill="#F59E0B" />
-
-          {/* Right resting flipper */}
-          <ellipse
-            cx="63"
-            cy="52"
-            rx="6"
-            ry="13"
-            transform="rotate(-16 63 52)"
-            fill="#1D4ED8"
-          />
-
-          {/* Left waving flipper (dada-dada) */}
-          <g
-            style={{
-              transformOrigin: "20px 44px",
-              animation: "koriPenguinWave 1.8s ease-in-out 1",
-            }}
-          >
-            <ellipse
-              cx="20"
-              cy="32"
-              rx="6.2"
-              ry="13.5"
-              fill="#1D4ED8"
-              stroke="#93C5FD"
-              strokeOpacity="0.6"
-              strokeWidth="1.3"
-            />
-          </g>
-
-          {/* Cute head tuft feather */}
-          <path d="M39 13 Q42 3 48 9 Q44 13 43 14 Z" fill="#1D4ED8" />
-
-          {/* Plump penguin body */}
-          <rect
-            x="17"
-            y="12"
-            width="48"
-            height="66"
-            rx="24"
-            fill="#0C1E46"
-            stroke="#93C5FD"
-            strokeOpacity="0.55"
-            strokeWidth="1.5"
-          />
-
-          {/* White penguin belly */}
-          <ellipse cx="41" cy="54" rx="18" ry="18.5" fill="#EFF6FF" />
-
-          {/* Arched penguin face mask */}
-          <ellipse cx="33" cy="30" rx="10" ry="10.5" fill="#EFF6FF" />
-          <ellipse cx="49" cy="30" rx="10" ry="10.5" fill="#EFF6FF" />
-
-          {/* Soft cheeks */}
-          <ellipse cx="26" cy="35" rx="3.8" ry="2.2" fill="#FCA5A5" fillOpacity="0.45" />
-          <ellipse cx="56" cy="35" rx="3.8" ry="2.2" fill="#FCA5A5" fillOpacity="0.45" />
-
-          {/* Eyes */}
-          {step === 6 ? (
-            <>
-              <path d="M29 30 Q33 25 37 30" stroke="#09111F" strokeWidth="2.3" strokeLinecap="round" fill="none" />
-              <path d="M45 30 Q49 25 53 30" stroke="#09111F" strokeWidth="2.3" strokeLinecap="round" fill="none" />
-            </>
-          ) : (
-            <>
-              <circle cx="33" cy="29" r="3.8" fill="#09111F" />
-              <circle cx="49" cy="29" r="3.8" fill="#09111F" />
-              <circle cx="34.2" cy="27.8" r="1.3" fill="#EFF6FF" />
-              <circle cx="50.2" cy="27.8" r="1.3" fill="#EFF6FF" />
-            </>
-          )}
-
-          {/* Penguin beak */}
-          <path d="M36 33 Q41 31 46 33 Q41 40 36 33 Z" fill="#F59E0B" />
-
-          {/* Small CareerPath compass pin on belly */}
-          <polygon points="41,49 45,54 41,59 37,54" fill="#1D4ED8" />
-          <circle cx="41" cy="54" r="1.4" fill="#FDE68A" />
-        </svg>
-      </button>
+      <KoriPenguinSvg
+        step={step}
+        size={82}
+        waveKey={step}
+        onClick={() => setShowTip((v) => !v)}
+      />
 
       <div className="flex-1 rounded-2xl rounded-tl-md border border-[#93C5FD]/30 bg-[#0B1426]/85 p-4 space-y-2">
         <div className="flex items-center justify-between gap-2">

@@ -13,6 +13,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
 
 interface AssessmentItem {
   id: string;
@@ -234,6 +235,15 @@ export default function AssessmentsPage() {
         )}
 
         {/* 3. Assessment Categories & Launch Pad */}
+        <KoriCompanionBanner
+          badge="Kori · ASSESS"
+          step={3}
+          message={t(
+            "Jawab setiap pernyataan sesuai kebiasaan aslimu supaya Kori bisa membaca kecenderungan minat RIASEC-mu secara akurat.",
+            "Answer each item honestly based on your habits so Kori can map your RIASEC profile accurately."
+          )}
+        />
+
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
             <div className="flex items-center gap-2">
@@ -262,12 +272,11 @@ export default function AssessmentsPage() {
           </div>
 
           {loading ? (
-            <div className="p-16 text-center">
-              <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/20 border-t-[#5B83F6] mx-auto mb-3" />
-              <p className="text-xs font-bold uppercase tracking-wider text-white/60">
-                {t("Memuat Instrumen Asesmen...", "Loading Assessment Instruments...")}
-              </p>
-            </div>
+            <KoriLoadingView
+              compact
+              title={t("Kori sedang memuat instrumen asesmen…", "Kori is loading assessment instruments…")}
+              subtitle={t("Menyiapkan butir soal terstandar.", "Preparing standardized questions.")}
+            />
           ) : filteredAssessments.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-white/18 p-10 text-center text-xs text-white/60">
               {t("Tidak ada instrumen aktif pada kategori ini.", "No active instruments in this category.")}

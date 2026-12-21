@@ -292,9 +292,23 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: ErrorBanner(message: _error!),
             ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+            child: KoriCompanionStrip(
+              badge: 'Kori · AI Mentor',
+              moodStep: 4,
+              message: t(
+                'Pilih topik di atas lalu tanyakan celah skill, ulasan CV, atau latihan wawancara!',
+                'Pick a mode above to ask about skill gaps, CV reviews, or interview practice.',
+              ),
+            ),
+          ),
           Expanded(
             child: _loading
-                ? const Center(child: CircularProgressIndicator())
+                ? KoriLoadingView(
+                    moodStep: 4,
+                    message: t('Kori sedang menyiapkan ruang konsultasi…', 'Kori is loading your AI chat…'),
+                  )
                 : _messages.isEmpty
                     ? EmptyStateView(
                         icon: Icons.smart_toy_outlined,

@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import AccountHistoryTab from "@/components/profile/AccountHistoryTab";
 import AccountSettingsTab from "@/components/profile/AccountSettingsTab";
+import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
 
 interface ProfileData {
   id: string;
@@ -313,10 +314,10 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#09111F] text-white mx-auto px-4 py-20 sm:px-6 font-sans text-center">
-        <div className="inline-flex h-10 w-10 animate-spin items-center justify-center rounded-full border-2 border-[#5B83F6] border-t-transparent" />
-        <p className="mt-4 text-xs font-semibold text-white/60">Memuat profil akun Anda...</p>
-      </div>
+      <KoriLoadingView
+        title="Kori sedang memuat profil & pengaturanmu…"
+        subtitle="Mengambil riwayat aktivitas dan preferensi akun."
+      />
     );
   }
 
@@ -356,6 +357,13 @@ export default function ProfilePage() {
   return (
     <div className="min-h-[calc(100vh-65px)] bg-[#09111F] text-white font-sans selection:bg-[#0640E5] selection:text-white py-8 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mb-6">
+        <KoriCompanionBanner
+          badge="Kori · Akun"
+          step={6}
+          message="Jaga data pendidikan, preferensi AI Mentor, dan pengaturan notifikasimu tetap akurat di sini."
+        />
+      </div>
       {/* Top Breadcrumb & Actions */}
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>

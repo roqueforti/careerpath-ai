@@ -16,6 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { KoriCompanionBanner } from "@/components/KoriMascot";
 import AiContextAndHistoryPanel, {
   AiContextPrefs,
   AiMentorMode,
@@ -307,6 +308,17 @@ export default function AiMentorPage() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
+        <div className="mb-6">
+          <KoriCompanionBanner
+            badge="Kori · AI Career Mentor"
+            step={4}
+            message={
+              isEn
+                ? "Pick a consulting mode on the left and control which profile records AI can reference."
+                : "Pilih mode konsultasi di panel kiri dan atur konteks profil mana saja yang boleh dibaca AI."
+            }
+          />
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4">
             <AiContextAndHistoryPanel

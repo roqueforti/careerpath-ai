@@ -265,6 +265,7 @@ void main() {
       // 3. Submit credentials and assert redirect to Dashboard (/home)
       await tester.enterText(find.byType(TextFormField).at(0), 'bagas@kampus.ac.id');
       await tester.enterText(find.byType(TextFormField).at(1), 'Password123');
+      await tester.ensureVisible(find.text('Masuk Sekarang'));
       await tester.tap(find.text('Masuk Sekarang'));
       await tester.pumpAndSettle();
 
@@ -278,6 +279,8 @@ void main() {
       expect(find.text('Keluar dari Akun'), findsOneWidget);
 
       await tester.scrollUntilVisible(find.text('Keluar dari Akun'), 200);
+      await tester.ensureVisible(find.text('Keluar dari Akun'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Keluar dari Akun'));
       await tester.pumpAndSettle();
 

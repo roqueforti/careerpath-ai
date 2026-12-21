@@ -226,7 +226,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ],
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? AtmosphericBackdrop(
+              imageAsset: 'assets/images/hero-careerpath-bg.jpg',
+              imageOpacity: 0.34,
+              child: KoriLoadingView(
+                moodStep: 1,
+                message: t('Kori sedang memuat profil & pengaturanmu…', 'Kori is loading your profile…'),
+              ),
+            )
           : _error != null && p == null
               ? Padding(
                   padding: const EdgeInsets.all(20),
@@ -238,6 +245,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: ListView(
                     padding: const EdgeInsets.all(16),
                     children: [
+                      KoriCompanionStrip(
+                        badge: 'Kori · Akun',
+                        moodStep: 6,
+                        message: t(
+                          'Pastikan data profil, preferensi AI, dan pengingat IDP selalu sesuai target terbarumu.',
+                          'Keep your profile, AI context settings, and IDP reminders up to date.',
+                        ),
+                      ),
+                      const SizedBox(height: 12),
                       if (p != null) ...[
                         MidnightGlassCard(
                           showAccentBar: true,

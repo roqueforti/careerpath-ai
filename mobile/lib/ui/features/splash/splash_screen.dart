@@ -19,27 +19,13 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _pulseCtrl;
-
+class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    _pulseCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2400),
-    )..repeat(reverse: true);
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       widget.authRepo.bootstrapSession();
     });
-  }
-
-  @override
-  void dispose() {
-    _pulseCtrl.dispose();
-    super.dispose();
   }
 
   @override
@@ -54,63 +40,42 @@ class _SplashScreenState extends State<SplashScreen>
             listenable: Listenable.merge([widget.authRepo, widget.locale]),
             builder: (context, _) {
               final err = widget.authRepo.bootstrapError;
+              final t = widget.locale.t;
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 32),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Spacer(),
-                    AnimatedBuilder(
-                      animation: _pulseCtrl,
-                      builder: (context, child) {
-                        final t = Curves.easeInOut.transform(_pulseCtrl.value);
-                        return Transform.scale(
-                          scale: 0.96 + (t * 0.06),
-                          child: Container(
-                            width: 108,
-                            height: 108,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: AppColors.skyAccent
-                                    .withValues(alpha: 0.16 + t * 0.22),
-                                width: 1.4,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: const Color(0xFF0640E5)
-                                      .withValues(alpha: 0.22 + t * 0.20),
-                                  blurRadius: 36 + t * 14,
-                                ),
-                              ],
+                    Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Container(
+                          width: 146,
+                          height: 146,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.skyAccent.withValues(alpha: 0.18),
+                              width: 1.2,
                             ),
-                            child: child,
-                          ),
-                        );
-                      },
-                      child: Container(
-                        width: 74,
-                        height: 74,
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [Color(0xFF4F7BFF), Color(0xFF0640E5)],
-                          ),
-                          borderRadius: BorderRadius.circular(22),
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.30),
                           ),
                         ),
-                        child: const Icon(
-                          Icons.explore_rounded,
-                          color: Colors.white,
-                          size: 38,
+                        Container(
+                          width: 116,
+                          height: 116,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.royalCobalt.withValues(alpha: 0.18),
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.12),
+                            ),
+                          ),
                         ),
-                      ),
+                        const KoriPenguinMascot(moodStep: 6, size: 102),
+                      ],
                     ),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 20),
                     const Text(
                       'CareerPath',
                       style: TextStyle(
@@ -120,30 +85,16 @@ class _SplashScreenState extends State<SplashScreen>
                         color: Colors.white,
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 6,
+                    const SizedBox(height: 6),
+                    Text(
+                      t(
+                        'Navigasi karier bersama Kori',
+                        'Career guidance with Kori',
                       ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.14),
-                        ),
-                      ),
-                      child: Text(
-                        widget.locale.t(
-                          'ASESMEN · PETA KARIER · SKILL PASSPORT',
-                          'ASSESS · CAREER MAP · SKILL PASSPORT',
-                        ),
-                        style: const TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.1,
-                          color: AppColors.skyAccent,
-                        ),
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white.withValues(alpha: 0.76),
                       ),
                     ),
                     const Spacer(),
@@ -156,44 +107,41 @@ class _SplashScreenState extends State<SplashScreen>
                             Text(
                               err,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 13,
-                              ),
+                              style: const TextStyle(color: Colors.white, fontSize: 13),
                             ),
                             const SizedBox(height: 14),
                             SizedBox(
                               width: double.infinity,
                               child: FilledButton.icon(
-                                onPressed: () =>
-                                    widget.authRepo.bootstrapSession(),
+                                onPressed: () => widget.authRepo.bootstrapSession(),
                                 icon: const Icon(Icons.refresh_rounded, size: 18),
-                                label: Text(
-                                  widget.locale.t('Coba Lagi', 'Retry'),
-                                ),
+                                label: Text(t('Coba Lagi', 'Retry')),
                               ),
                             ),
                           ],
                         ),
                       ),
                     ] else ...[
-                      const SizedBox(
-                        width: 24,
-                        height: 24,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.4,
-                          color: AppColors.warmAmber,
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(999),
+                        child: const SizedBox(
+                          width: 170,
+                          child: LinearProgressIndicator(
+                            minHeight: 4.5,
+                            backgroundColor: AppColors.cobaltSoft,
+                            color: AppColors.warmAmber,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        widget.locale.t(
-                          'Menyiapkan workspace karier Anda…',
-                          'Preparing your career workspace…',
+                        t(
+                          'Kori sedang menyiapkan ruang kariermu…',
+                          'Kori is preparing your career workspace…',
                         ),
                         style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.white.withValues(alpha: 0.72),
+                          fontSize: 12.5,
+                          color: Colors.white.withValues(alpha: 0.78),
                         ),
                       ),
                     ],

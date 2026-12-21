@@ -141,9 +141,23 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen> {
               ],
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
+            child: KoriCompanionStrip(
+              badge: 'Kori · MATCH',
+              moodStep: 6,
+              message: t(
+                'Kori menampilkan magang, beasiswa, & lowongan yang paling dekat dengan Skill Passport-mu.',
+                'Kori matches internships, scholarships, and jobs to your Skill Passport.',
+              ),
+            ),
+          ),
           Expanded(
             child: _loading
-                ? const Center(child: CircularProgressIndicator())
+                ? KoriLoadingView(
+                    moodStep: 6,
+                    message: t('Kori sedang mencari peluang terbaik…', 'Kori is finding best opportunities…'),
+                  )
                 : _error != null
                     ? Padding(
                         padding: const EdgeInsets.all(20),
