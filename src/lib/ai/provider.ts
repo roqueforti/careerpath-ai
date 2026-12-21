@@ -1,3 +1,5 @@
+import { getSafetyRefusalMessage, moderateAiOutput } from "./safety";
+
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
   content: string;
@@ -12,7 +14,7 @@ export interface TokenUsage {
 
 export interface AiResponse {
   content: string;
-  provider: "gemini" | "openai" | "simulation-fallback";
+  provider: "gemini" | "openai" | "simulation-fallback" | "safety-guard";
   model: string;
   latencyMs: number;
   tokenUsage: TokenUsage;
@@ -64,6 +66,12 @@ export async function callAiProvider(
         temperature: options?.temperature ?? 0.72,
         maxOutputTokens: options?.maxTokens ?? 1400,
       },
+      safetySettings: [
+        { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_LOW_AND_ABOVE" },
+        { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_LOW_AND_ABOVE" },
+        { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_LOW_AND_ABOVE" },
+        { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_LOW_AND_ABOVE" },
+      ],
     };
 
     if (systemInstruction) {
@@ -100,11 +108,48 @@ export async function callAiProvider(
 
         if (res.ok) {
           const data = await res.json();
+          const finishReason = data?.candidates?.[0]?.finishReason;
+          const blockReason = data?.promptFeedback?.blockReason;
+          if (
+            blockReason ||
+            finishReason === "SAFETY" ||
+            finishReason === "PROHIBITED_CONTENT" ||
+            finishReason === "SPII"
+          ) {
+            return {
+              content: getSafetyRefusalMessage("NEGATIVE_TOXIC"),
+              provider: "safety-guard",
+              model: `${model}-safety`,
+              latencyMs: Date.now() - startTime,
+              tokenUsage: {
+                promptTokens: estimateTokens(String(promptChars)),
+                completionTokens: 0,
+                totalTokens: estimateTokens(String(promptChars)),
+                estimated: true,
+              },
+            };
+          }
+
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (typeof text === "string" && text.trim().length > 0) {
+            const outGuard = moderateAiOutput(text);
             const usage = data?.usageMetadata;
             const promptTokens = Number(usage?.promptTokenCount ?? estimateTokens(String(promptChars)));
             const completionTokens = Number(usage?.candidatesTokenCount ?? estimateTokens(text));
+            if (!outGuard.allowed && outGuard.safeReply) {
+              return {
+                content: outGuard.safeReply,
+                provider: "safety-guard",
+                model: `${model}-output-guard`,
+                latencyMs: Date.now() - startTime,
+                tokenUsage: {
+                  promptTokens,
+                  completionTokens,
+                  totalTokens: promptTokens + completionTokens,
+                  estimated: !usage,
+                },
+              };
+            }
             return {
               content: text,
               provider: "gemini",
@@ -154,11 +199,41 @@ export async function callAiProvider(
 
       if (res.ok) {
         const data = await res.json();
-        const text = data?.choices?.[0]?.message?.content;
+        const choice = data?.choices?.[0];
+        if (choice?.finish_reason === "content_filter") {
+          return {
+            content: getSafetyRefusalMessage("NEGATIVE_TOXIC"),
+            provider: "safety-guard",
+            model: `${openAiCompatibleEndpoint.model}-safety`,
+            latencyMs: Date.now() - startTime,
+            tokenUsage: {
+              promptTokens: estimateTokens(String(promptChars)),
+              completionTokens: 0,
+              totalTokens: estimateTokens(String(promptChars)),
+              estimated: true,
+            },
+          };
+        }
+        const text = choice?.message?.content;
         if (typeof text === "string" && text.trim().length > 0) {
+          const outGuard = moderateAiOutput(text);
           const usage = data?.usage;
           const promptTokens = Number(usage?.prompt_tokens ?? estimateTokens(String(promptChars)));
           const completionTokens = Number(usage?.completion_tokens ?? estimateTokens(text));
+          if (!outGuard.allowed && outGuard.safeReply) {
+            return {
+              content: outGuard.safeReply,
+              provider: "safety-guard",
+              model: `${openAiCompatibleEndpoint.model}-output-guard`,
+              latencyMs: Date.now() - startTime,
+              tokenUsage: {
+                promptTokens,
+                completionTokens,
+                totalTokens: promptTokens + completionTokens,
+                estimated: !usage,
+              },
+            };
+          }
           return {
             content: text,
             provider: "openai",
@@ -181,14 +256,18 @@ export async function callAiProvider(
   // 3. Context-grounded deterministic fallback when external LLM keys are absent or unavailable
   const systemText = messages.find((m) => m.role === "system")?.content || "";
   const lastUserMessage = [...messages].reverse().find((m) => m.role === "user")?.content || "";
-  const fallbackReply = generateContextGroundedFallback(systemText, lastUserMessage);
+  const rawFallbackReply = generateContextGroundedFallback(systemText, lastUserMessage);
+  const fallbackGuard = moderateAiOutput(rawFallbackReply);
+  const fallbackReply = !fallbackGuard.allowed && fallbackGuard.safeReply
+    ? fallbackGuard.safeReply
+    : rawFallbackReply;
 
   const pTok = estimateTokens(systemText + lastUserMessage);
   const cTok = estimateTokens(fallbackReply);
   return {
     content: fallbackReply,
-    provider: "simulation-fallback",
-    model: "context-grounded-fallback",
+    provider: !fallbackGuard.allowed ? "safety-guard" : "simulation-fallback",
+    model: !fallbackGuard.allowed ? "kori-safety-guard" : "context-grounded-fallback",
     latencyMs: Date.now() - startTime,
     tokenUsage: {
       promptTokens: pTok,
