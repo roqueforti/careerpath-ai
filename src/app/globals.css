@@ -578,3 +578,9 @@ select:disabled {
   will-change: transform;
   animation: kutubLoadingSweep 1.35s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
+
+@media (max-width: 1023px) {
+  html:has(#home) {
+    scroll-snap-type: y proximity;
+  }
+}

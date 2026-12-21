@@ -16,7 +16,10 @@ import type {
   PublicPlatformStats,
 } from "@/lib/services/public-content.service";
 import {
+  LANDING_CHAPTER_TARGETS,
   RotatingDialReticle,
+  resolveLandingChapter,
+  useMagneticChapterNavigation,
   usePinnedScrollProgress,
 } from "@/components/landing/ScrollChoreography";
 import { KoriCompanionBanner } from "@/components/KoriMascot";
@@ -235,6 +238,10 @@ export function OnePageScrollStage({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const progress = usePinnedScrollProgress(stageRef, 0);
 
+  const [manualOrbitIdx, setManualOrbitIdx] = useState<{
+    idx: number;
+    anchor: number;
+  } | null>(null);
   const [manualDialIdx, setManualDialIdx] = useState<{
     idx: number;
     anchor: number;
@@ -249,27 +256,27 @@ export function OnePageScrollStage({
   );
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
-  const activeChapter =
-    progress < 0.165
-      ? 0
-      : progress < 0.35
-      ? 1
-      : progress < 0.54
-      ? 2
-      : progress < 0.735
-      ? 3
-      : progress < 0.89
-      ? 4
-      : 5;
+  const activeChapter = resolveLandingChapter(progress);
+  const snapToChapter = useMagneticChapterNavigation(
+    stageRef,
+    activeChapter,
+    LANDING_CHAPTER_TARGETS
+  );
 
   const ch1Local = Math.min(1, Math.max(0, progress / 0.165));
   const ch2Local = Math.min(1, Math.max(0, (progress - 0.165) / 0.185));
   const ch3Local = Math.min(1, Math.max(0, (progress - 0.35) / 0.19));
   const ch4Local = Math.min(1, Math.max(0, (progress - 0.54) / 0.195));
 
+  const useManualOrbit =
+    manualOrbitIdx !== null && Math.abs(ch2Local - manualOrbitIdx.anchor) <= 0.12;
+  const effectiveCh2Progress = useManualOrbit
+    ? (manualOrbitIdx.idx + 1) / 3
+    : ch2Local;
+
   const orbitRadius = 72;
   const orbitCircumference = 2 * Math.PI * orbitRadius;
-  const orbitArc = orbitCircumference * Math.min(1, Math.max(0.18, ch2Local));
+  const orbitArc = orbitCircumference * Math.min(1, Math.max(0.18, effectiveCh2Progress));
 
   const moduleCards = [
     {
@@ -442,8 +449,23 @@ export function OnePageScrollStage({
     { code: "03", label: t("Skill Passport", "Skill Passport"), at: 0.72 },
   ];
 
-  const activeOrbitNode =
-    ch2Local >= 0.72 ? orbitNodes[2] : ch2Local >= 0.42 ? orbitNodes[1] : orbitNodes[0];
+  const activeOrbitIndex = useManualOrbit
+    ? manualOrbitIdx.idx
+    : ch2Local >= 0.72
+    ? 2
+    : ch2Local >= 0.42
+    ? 1
+    : 0;
+  const activeOrbitNode = orbitNodes[activeOrbitIndex] ?? orbitNodes[0];
+
+  const chapterRailLabels = [
+    t("Beranda", "Intro"),
+    t("Misi", "Mission"),
+    t("Modul", "Modules"),
+    t("Tahap L1-L4", "Maturity"),
+    t("Ekosistem", "Ecosystem"),
+    t("Mulai", "Start"),
+  ];
 
   return (
     <div id="home" className="relative bg-[#09111F] text-white">
@@ -451,13 +473,40 @@ export function OnePageScrollStage({
       {/* DESKTOP (lg+): CINEMA EDITORIAL 1-PAGE SCROLLYTELLING STAGE            */}
       {/* ===================================================================== */}
       <div id="landing-stage" ref={stageRef} className="hidden lg:block relative h-[560vh]">
-        <div id="ch-orbit" className="absolute top-[21%] h-px w-px pointer-events-none" aria-hidden="true" />
-        <div id="ch-pipeline" className="absolute top-[40%] h-px w-px pointer-events-none" aria-hidden="true" />
-        <div id="ch-dial" className="absolute top-[60%] h-px w-px pointer-events-none" aria-hidden="true" />
-        <div id="ch-ecosystem" className="absolute top-[78%] h-px w-px pointer-events-none" aria-hidden="true" />
-        <div id="ch-closing" className="absolute top-[94%] h-px w-px pointer-events-none" aria-hidden="true" />
+        <div id="ch-orbit" className="absolute top-[25%] h-px w-px pointer-events-none" aria-hidden="true" />
+        <div id="ch-pipeline" className="absolute top-[43%] h-px w-px pointer-events-none" aria-hidden="true" />
+        <div id="ch-dial" className="absolute top-[62%] h-px w-px pointer-events-none" aria-hidden="true" />
+        <div id="ch-ecosystem" className="absolute top-[80%] h-px w-px pointer-events-none" aria-hidden="true" />
+        <div id="ch-closing" className="absolute top-[96%] h-px w-px pointer-events-none" aria-hidden="true" />
 
         <div className="sticky top-0 h-screen w-full overflow-hidden">
+          <nav
+            aria-label={t("Navigasi Section Magnetik", "Magnetic Section Navigation")}
+            className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-2.5"
+          >
+            {chapterRailLabels.map((label, idx) => {
+              const active = idx === activeChapter;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => snapToChapter(idx)}
+                  aria-label={label}
+                  aria-current={active ? "step" : undefined}
+                  title={label}
+                  className="group p-1 cursor-pointer focus:outline-none"
+                >
+                  <span
+                    className={`block rounded-full transition-all duration-300 ${
+                      active
+                        ? "w-1.5 h-6 bg-[#FDE68A] shadow-[0_0_10px_rgba(253,230,138,0.65)]"
+                        : "w-1.5 h-1.5 bg-white/35 group-hover:bg-white/80 group-hover:scale-125"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </nav>
           {/* CHAPTER 01: Luminous Hero Portrait + Vertical Telemetry + Cobalt Card */}
           <section
             aria-hidden={activeChapter !== 0}
@@ -553,6 +602,10 @@ export function OnePageScrollStage({
                       </Link>
                       <a
                         href="#ch-orbit"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          snapToChapter(1);
+                        }}
                         className="h-11 px-5 rounded-xl border border-white/25 bg-[#101D36]/80 hover:bg-[#101D36] backdrop-blur-md text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
                       >
                         <span>{t("Jelajahi alur", "Explore flow")}</span>
@@ -616,17 +669,22 @@ export function OnePageScrollStage({
 
             <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-8 items-center">
               <div className="hidden xl:flex col-span-2 flex-col justify-center gap-10">
-                {orbitNodes.map((n) => {
-                  const lit = ch2Local >= n.at;
+                {orbitNodes.map((n, idx) => {
+                  const lit = idx <= activeOrbitIndex;
                   return (
-                    <div key={n.code}>
-                      <div className={`text-2xl font-medium tracking-tight ${lit ? "text-[#FDE68A]" : "text-white/35"}`}>
+                    <button
+                      key={n.code}
+                      type="button"
+                      onClick={() => setManualOrbitIdx({ idx, anchor: ch2Local })}
+                      className="text-left group cursor-pointer"
+                    >
+                      <div className={`text-2xl font-medium tracking-tight transition-colors ${lit ? "text-[#FDE68A]" : "text-white/35 group-hover:text-white/70"}`}>
                         {n.code}
                       </div>
-                      <div className={`text-xs mt-1 ${lit ? "text-white/90" : "text-white/40"}`}>
+                      <div className={`text-xs mt-1 transition-colors ${lit ? "text-white/90" : "text-white/40 group-hover:text-white/70"}`}>
                         {n.label}
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -646,19 +704,21 @@ export function OnePageScrollStage({
                 </p>
 
                 <div className="flex flex-wrap items-center gap-2.5">
-                  {orbitNodes.map((node) => {
-                    const lit = ch2Local >= node.at;
+                  {orbitNodes.map((node, idx) => {
+                    const lit = idx <= activeOrbitIndex;
                     return (
-                      <span
+                      <button
                         key={node.code}
-                        className={`rounded-full px-4 py-1.5 text-xs font-medium border backdrop-blur-md transition-colors ${
+                        type="button"
+                        onClick={() => setManualOrbitIdx({ idx, anchor: ch2Local })}
+                        className={`rounded-full px-4 py-1.5 text-xs font-medium border backdrop-blur-md transition-colors cursor-pointer ${
                           lit
                             ? "bg-[#EFF6FF] text-[#09111F] border-white font-semibold"
-                            : "bg-[#09111F]/45 text-white/75 border-white/20"
+                            : "bg-[#09111F]/45 text-white/75 border-white/20 hover:bg-white/12"
                         }`}
                       >
                         {node.label}
-                      </span>
+                      </button>
                     );
                   })}
                 </div>
@@ -716,7 +776,7 @@ export function OnePageScrollStage({
                         </span>
                       </div>
                       <span className="absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-[#09111F]/90 border border-white/25 px-3.5 py-1.5 text-[11px] font-semibold text-[#FDE68A] shadow-lg">
-                        {Math.round(ch2Local * 100)}% terhubung
+                        {Math.round(effectiveCh2Progress * 100)}% terhubung
                       </span>
                     </div>
 
@@ -1240,7 +1300,7 @@ export function OnePageScrollStage({
       {/* MOBILE (< lg): UNIFIED LUMINOUS EDITORIAL STAGE                       */}
       {/* ===================================================================== */}
       <div className="lg:hidden bg-[#09111F] text-white">
-        <section className="relative px-5 pt-24 pb-12 space-y-7 overflow-hidden">
+        <section className="snap-start relative px-5 pt-24 pb-12 space-y-7 overflow-hidden">
           <Image
             src="/hero-careerpath-bg.jpg"
             alt={t("Pelajar Kutub di ruang belajar modern", "Kutub student in study studio")}
@@ -1293,7 +1353,7 @@ export function OnePageScrollStage({
           </div>
         </section>
 
-        <section id="mobile-stages" className="relative px-5 py-12 space-y-4 overflow-hidden border-t border-white/10">
+        <section id="mobile-stages" className="snap-start relative px-5 py-12 space-y-4 overflow-hidden border-t border-white/10">
           <Image
             src="/stage-workbench-bg.jpg"
             alt=""
@@ -1329,7 +1389,7 @@ export function OnePageScrollStage({
           </div>
         </section>
 
-        <section className="px-5 py-10 space-y-4 border-t border-white/10 bg-[#09111F]">
+        <section className="snap-start px-5 py-10 space-y-4 border-t border-white/10 bg-[#09111F]">
           <h2 className="text-xl font-medium text-white">{t("Kematangan L1–L4", "L1–L4 Maturity")}</h2>
           <div className="flex gap-1.5 overflow-x-auto pb-1">
             {dialStages.map((st, idx) => (
@@ -1357,7 +1417,7 @@ export function OnePageScrollStage({
           </div>
         </section>
 
-        <section className="bg-[#09111F] border-t border-white/10 text-white px-5 py-10 pb-28 space-y-4">
+        <section className="snap-start bg-[#09111F] border-t border-white/10 text-white px-5 py-10 pb-28 space-y-4">
           <h2 className="text-2xl font-medium">{t("Susun portofolio Anda hari ini.", "Build your career today.")}</h2>
           <div>
             <Link href={isAuthenticated ? "/dashboard" : "/register"} className="w-full h-11 rounded-xl bg-[#0640E5] border border-[#93C5FD]/35 text-white text-xs font-semibold inline-flex items-center justify-center">

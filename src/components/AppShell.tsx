@@ -33,6 +33,10 @@ import {
 } from "@/components/navigation/FlutterMobileNav";
 import { KutubAtmosphere } from "@/components/KutubAtmosphere";
 import { ChatbotMenuFab } from "@/components/ai/ChatbotMenuFab";
+import {
+  LANDING_CHAPTER_TARGETS,
+  resolveLandingChapter,
+} from "@/components/landing/ScrollChoreography";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -86,18 +90,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       const rect = el.getBoundingClientRect();
       const totalScrollable = Math.max(1, el.offsetHeight - window.innerHeight);
       const raw = Math.min(1, Math.max(0, -rect.top / totalScrollable));
-      const next =
-        raw < 0.165
-          ? 0
-          : raw < 0.35
-          ? 1
-          : raw < 0.54
-          ? 2
-          : raw < 0.735
-          ? 3
-          : raw < 0.89
-          ? 4
-          : 5;
+      const next = resolveLandingChapter(raw);
       setActiveChapter(next);
     };
     const schedule = () => {
@@ -113,11 +106,17 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     };
   }, [pathname]);
 
-  function handleSectionJump(e: React.MouseEvent, targetFraction: number) {
+  function handleSectionJump(e: React.MouseEvent, chapterIdx: number, targetFraction: number) {
     if (pathname !== "/") return;
     const el = document.getElementById("landing-stage");
     if (el && el.offsetHeight > 0) {
       e.preventDefault();
+      if (window.innerWidth >= 1024) {
+        window.dispatchEvent(
+          new CustomEvent("kutub:snap-chapter", { detail: { index: chapterIdx } })
+        );
+        return;
+      }
       const rect = el.getBoundingClientRect();
       const topOnDoc = rect.top + window.scrollY;
       const totalScrollable = Math.max(1, el.offsetHeight - window.innerHeight);
@@ -308,7 +307,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <div className="max-w-[1280px] mx-auto h-16 px-6 sm:px-10 flex items-center justify-between gap-4 drop-shadow-[0_1px_10px_rgba(8,28,84,0.55)]">
             <Link
               href="/#home"
-              onClick={(e) => handleSectionJump(e, 0)}
+              onClick={(e) => handleSectionJump(e, 0, LANDING_CHAPTER_TARGETS[0])}
               className="flex items-center gap-2.5 shrink-0"
             >
               <img
@@ -326,19 +325,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               aria-label={t("Navigasi Utama", "Primary Navigation")}
             >
               {[
-                { chapter: 0, href: "/#home", target: 0.0, label: t("Beranda", "Intro") },
-                { chapter: 1, href: "/#ch-orbit", target: 0.21, label: t("Misi", "Mission") },
-                { chapter: 2, href: "/#ch-pipeline", target: 0.41, label: t("Modul", "Modules") },
-                { chapter: 3, href: "/#ch-dial", target: 0.62, label: t("Tahap L1-L4", "Maturity") },
-                { chapter: 4, href: "/#ch-ecosystem", target: 0.79, label: t("Ekosistem", "Ecosystem") },
-                { chapter: 5, href: "/#ch-closing", target: 0.94, label: t("Mulai", "Start") },
+                { chapter: 0, href: "/#home", target: LANDING_CHAPTER_TARGETS[0], label: t("Beranda", "Intro") },
+                { chapter: 1, href: "/#ch-orbit", target: LANDING_CHAPTER_TARGETS[1], label: t("Misi", "Mission") },
+                { chapter: 2, href: "/#ch-pipeline", target: LANDING_CHAPTER_TARGETS[2], label: t("Modul", "Modules") },
+                { chapter: 3, href: "/#ch-dial", target: LANDING_CHAPTER_TARGETS[3], label: t("Tahap L1-L4", "Maturity") },
+                { chapter: 4, href: "/#ch-ecosystem", target: LANDING_CHAPTER_TARGETS[4], label: t("Ekosistem", "Ecosystem") },
+                { chapter: 5, href: "/#ch-closing", target: LANDING_CHAPTER_TARGETS[5], label: t("Mulai", "Start") },
               ].map((sec) => {
                 const isSecActive = isDarkLanding && activeChapter === sec.chapter;
                 return (
                   <Link
                     key={sec.href}
                     href={sec.href}
-                    onClick={(e) => handleSectionJump(e, sec.target)}
+                    onClick={(e) => handleSectionJump(e, sec.chapter, sec.target)}
                     aria-current={isSecActive ? "location" : undefined}
                     className={`relative py-1.5 inline-flex items-center gap-1.5 transition-colors ${
                       isSecActive ? "text-white font-semibold" : "text-white/65 hover:text-white"
