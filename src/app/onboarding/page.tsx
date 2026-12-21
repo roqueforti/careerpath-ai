@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import {
   User,
@@ -488,9 +489,41 @@ function OnboardingWizardContent() {
     t("Sertifikat Bootcamp, Pelatihan, atau Olimpiade", "Bootcamp, Workshop, or Olympiad Certificate"),
   ];
 
+  const stageBackdrop =
+    step <= 2
+      ? "/hero-careerpath-bg.jpg"
+      : step <= 4
+      ? "/stage-workbench-bg.jpg"
+      : "/stage-mentor-bg.jpg";
+
   return (
-    <div className="min-h-screen bg-[#09111F] text-white py-8 sm:py-12 px-4">
-      <div className="mx-auto max-w-4xl space-y-6">
+    <div className="relative min-h-screen overflow-hidden bg-[#09111F] text-white py-8 sm:py-12 px-4">
+      <Image
+        src={stageBackdrop}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="pointer-events-none object-cover object-center opacity-45 select-none transition-opacity duration-500"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09111F]/78 via-[#09111F]/58 to-[#09111F]"
+        aria-hidden="true"
+      />
+      <svg
+        className="pointer-events-none fixed top-0 right-0 h-80 w-80 opacity-60 select-none"
+        viewBox="0 0 320 320"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="290" cy="30" r="240" stroke="#93C5FD" strokeOpacity="0.14" strokeWidth="1.2" />
+        <circle cx="290" cy="30" r="165" stroke="#FFFFFF" strokeOpacity="0.08" strokeWidth="1" />
+        <circle cx="290" cy="30" r="95" stroke="#93C5FD" strokeOpacity="0.14" strokeWidth="1" />
+        <circle cx="152" cy="122" r="4" fill="#FDE68A" fillOpacity="0.75" />
+      </svg>
+
+      <div className="relative z-10 mx-auto max-w-4xl space-y-6">
         {/* Header Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>

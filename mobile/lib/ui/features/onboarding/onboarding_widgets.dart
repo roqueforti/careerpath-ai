@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/app_strings.dart';
@@ -555,6 +557,295 @@ class _SkillPresetChipsState extends State<SkillPresetChips> {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Non-repetitive corner architectural compass & route arc motif.
+class CompassCornerMotif extends StatelessWidget {
+  const CompassCornerMotif({super.key, required this.step});
+
+  final int step;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: SizedBox(
+        width: 220,
+        height: 220,
+        child: CustomPaint(
+          painter: _CompassArcMotifPainter(step: step),
+        ),
+      ),
+    );
+  }
+}
+
+class _CompassArcMotifPainter extends CustomPainter {
+  _CompassArcMotifPainter({required this.step});
+
+  final int step;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final origin = Offset(size.width * 0.92, size.height * 0.08);
+
+    final outerRing = Paint()
+      ..color = AppColors.skyAccent.withValues(alpha: 0.14)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+
+    final innerRing = Paint()
+      ..color = Colors.white.withValues(alpha: 0.08)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0;
+
+    canvas.drawCircle(origin, size.width * 0.85, outerRing);
+    canvas.drawCircle(origin, size.width * 0.58, innerRing);
+    canvas.drawCircle(origin, size.width * 0.34, outerRing);
+
+    // Subtle directional tick marks along outer arc
+    final tickPaint = Paint()
+      ..color = AppColors.warmAmber.withValues(alpha: 0.38)
+      ..strokeWidth = 1.4
+      ..strokeCap = StrokeCap.round;
+
+    for (var i = 0; i <= 8; i++) {
+      final angle = math.pi * 0.56 + (i * math.pi * 0.055);
+      final r1 = size.width * 0.82;
+      final r2 = size.width * (i % 2 == 0 ? 0.89 : 0.86);
+      canvas.drawLine(
+        Offset(origin.dx + math.cos(angle) * r1, origin.dy + math.sin(angle) * r1),
+        Offset(origin.dx + math.cos(angle) * r2, origin.dy + math.sin(angle) * r2),
+        tickPaint,
+      );
+    }
+
+    // Active milestone waypoint dot rotating with onboarding step
+    final activeAngle = math.pi * 0.62 + ((step - 1) / 5.0) * math.pi * 0.32;
+    final waypoint = Offset(
+      origin.dx + math.cos(activeAngle) * size.width * 0.58,
+      origin.dy + math.sin(activeAngle) * size.width * 0.58,
+    );
+    canvas.drawCircle(
+      waypoint,
+      4.5,
+      Paint()..color = AppColors.warmAmber.withValues(alpha: 0.88),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _CompassArcMotifPainter oldDelegate) =>
+      oldDelegate.step != step;
+}
+
+/// Interactive 6-node horizontal journey track replacing plain progress bar.
+class JourneyRouteStepper extends StatelessWidget {
+  const JourneyRouteStepper({
+    super.key,
+    required this.currentStep,
+    required this.labels,
+    required this.onSelectStep,
+  });
+
+  final int currentStep;
+  final List<String> labels;
+  final ValueChanged<int> onSelectStep;
+
+  @override
+  Widget build(BuildContext context) {
+    const icons = [
+      Icons.person_outline_rounded,
+      Icons.school_outlined,
+      Icons.explore_outlined,
+      Icons.flag_outlined,
+      Icons.workspace_premium_outlined,
+      Icons.verified_outlined,
+    ];
+
+    return Column(
+      children: [
+        Row(
+          children: List.generate(6, (idx) {
+            final stepNum = idx + 1;
+            final active = stepNum == currentStep;
+            final done = stepNum < currentStep;
+            return Expanded(
+              child: Row(
+                children: [
+                  if (idx > 0)
+                    Expanded(
+                      child: Container(
+                        height: 2,
+                        color: done || active
+                            ? AppColors.skyAccent.withValues(alpha: 0.72)
+                            : Colors.white.withValues(alpha: 0.14),
+                      ),
+                    ),
+                  GestureDetector(
+                    onTap: () => onSelectStep(stepNum),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      width: active ? 36 : 30,
+                      height: active ? 36 : 30,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: active
+                            ? AppColors.royalCobalt
+                            : done
+                                ? AppColors.emeraldBg
+                                : const Color(0xFF0D182C),
+                        border: Border.all(
+                          color: active
+                              ? const Color(0xFFEFF6FF)
+                              : done
+                                  ? AppColors.emeraldValid.withValues(alpha: 0.65)
+                                  : Colors.white.withValues(alpha: 0.18),
+                          width: active ? 1.8 : 1.2,
+                        ),
+                      ),
+                      child: Icon(
+                        done ? Icons.check_rounded : icons[idx],
+                        size: active ? 18 : 15,
+                        color: active
+                            ? Colors.white
+                            : done
+                                ? AppColors.emeraldValid
+                                : Colors.white.withValues(alpha: 0.62),
+                      ),
+                    ),
+                  ),
+                  if (idx < 5)
+                    Expanded(
+                      child: Container(
+                        height: 2,
+                        color: done
+                            ? AppColors.skyAccent.withValues(alpha: 0.72)
+                            : Colors.white.withValues(alpha: 0.14),
+                      ),
+                    ),
+                ],
+              ),
+            );
+          }),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: List.generate(6, (idx) {
+            final stepNum = idx + 1;
+            final active = stepNum == currentStep;
+            return Expanded(
+              child: Text(
+                idx < labels.length ? labels[idx] : '0$stepNum',
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                  color: active
+                      ? Colors.white
+                      : Colors.white.withValues(alpha: 0.56),
+                ),
+              ),
+            );
+          }),
+        ),
+      ],
+    );
+  }
+}
+
+class ReviewDossierSection extends StatelessWidget {
+  const ReviewDossierSection({
+    super.key,
+    required this.stepNum,
+    required this.title,
+    required this.icon,
+    required this.rows,
+    required this.editLabel,
+    required this.onEdit,
+  });
+
+  final int stepNum;
+  final String title;
+  final IconData icon;
+  final List<(String, String)> rows;
+  final String editLabel;
+  final VoidCallback onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.midnightCanvas.withValues(alpha: 0.72),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 16, color: AppColors.skyAccent),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '0$stepNum · $title',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+              TextButton.icon(
+                onPressed: onEdit,
+                icon: const Icon(Icons.edit_outlined, size: 14),
+                label: Text(editLabel, style: const TextStyle(fontSize: 12)),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.skyAccent,
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  minimumSize: const Size(0, 30),
+                ),
+              ),
+            ],
+          ),
+          const Divider(height: 14),
+          ...rows.map(
+            (r) => Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 96,
+                    child: Text(
+                      r.$1,
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: Colors.white.withValues(alpha: 0.56),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      r.$2.isEmpty ? '-' : r.$2,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
