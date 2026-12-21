@@ -61,7 +61,7 @@ export async function callAiProvider(
     const payload: Record<string, unknown> = {
       contents: conversation,
       generationConfig: {
-        temperature: options?.temperature ?? 0.6,
+        temperature: options?.temperature ?? 0.72,
         maxOutputTokens: options?.maxTokens ?? 1400,
       },
     };
@@ -147,7 +147,7 @@ export async function callAiProvider(
         body: JSON.stringify({
           model: openAiCompatibleEndpoint.model,
           messages,
-          temperature: options?.temperature ?? 0.6,
+          temperature: options?.temperature ?? 0.72,
           max_tokens: options?.maxTokens ?? 1400,
         }),
       });
@@ -207,7 +207,9 @@ function extractContextLine(systemText: string, prefix: string): string {
 }
 
 function generateContextGroundedFallback(systemText: string, prompt: string): string {
-  const p = prompt.toLowerCase();
+  const p = prompt.toLowerCase().trim();
+  const fullName = extractContextLine(systemText, "- Nama:");
+  const firstName = fullName.split(/\s+/)[0] || "kamu";
   const targetCareer = extractContextLine(systemText, "- Target Profesi Pilihan:");
   const assessment = extractContextLine(systemText, "- Hasil Asesmen:");
   const verifiedSkills = extractContextLine(systemText, "- Kompetensi Terbukti (PROVE):");
@@ -246,6 +248,23 @@ function generateContextGroundedFallback(systemText: string, prompt: string): st
     });
   }
 
+  // Natural conversational intents (small talk, greetings, mood check-in, gratitude)
+  if (/^(halo|hai|hi|hey|hello|pagi|siang|sore|malam|assalamualaikum|p+|tes|test)\b/.test(p) && p.length < 40) {
+    return `Hai ${firstName}! Aku Kori. Lagi santai atau ada hal seru yang pengin kita bahas hari ini?`;
+  }
+
+  if (/(lagi apa|ngapain|apa kabar|kabar|siapa kamu|kamu siapa|kenalan|bosen|gabut)/.test(p) && p.length < 70) {
+    return `Lagi jaga kompas sambil nungguin kamu ngobrol nih, ${firstName}! Kabarmu gimana hari ini? Kalau lagi gabut atau pengin cerita apa pun, langsung aja ketik ke Kori.`;
+  }
+
+  if (/(capek|cape|lelah|stres|stress|burnout|pusing|galau|overthinking|sedih|malas|mager|takut)/.test(p)) {
+    return `Wajar banget ngerasa kayak gitu, ${firstName}. Nggak usah dipaksain ngebut terus—tarik napas dan istirahat bentar juga bagian dari proses kok. Mau cerita yang bikin lagi kepikiran atau santai ngobrol dulu bareng Kori?`;
+  }
+
+  if (/^(makasih|terima kasih|thanks|thank you|thx|oke|ok|okey|siap|sip|mantap|keren|bagus|noted|haha|wkwk|hehe)\b/.test(p) && p.length < 50) {
+    return `Sip, sama-sama ${firstName}! Santai aja ya—kalau kapan-kapan pengin ngobrol lagi atau ngecek progres karier, tinggal panggil Kori aja.`;
+  }
+
   if (p.includes("wawancara") || p.includes("interview") || p.includes("star")) {
     return `Hai! Aku Kori. Yuk kita latihan wawancara untuk target **${targetCareer}**!\n\n- **Bekal Nyata di Profilmu:** ${verifiedSkills} | Portofolio: ${portfolioInfo}.\n- **Tips Kori:** Ceritakan hanya pengalaman dan karya yang benar-benar kamu kerjakan secara jujur ya.\n\n**Pertanyaan STAR dari Kori:**\n1. *Situation & Task:* Ceritakan salah satu proyekmu (${portfolioInfo}) dan masalah yang ingin diselesaikan.\n2. *Action:* Langkah teknis atau keputusan apa yang kamu ambil sendiri?\n3. *Result:* Hasil terukur apa yang berhasil dicapai?`;
   }
@@ -258,5 +277,9 @@ function generateContextGroundedFallback(systemText: string, prompt: string): st
     return `Hai! Aku Kori sudah membandingkan profilmu dengan target **${targetCareer}**:\n\n- **Kompetensi Terbukti:** ${verifiedSkills}\n- **Gap yang Terdeteksi:** ${skillGaps}\n- **Progres IDP Saat Ini:** ${idpStatus}\n\n**Langkah Prioritas dari Kori:**\n1. Ambil 1–2 aktivitas paling penting di modul **DEVELOP** untuk menutup gap utama.\n2. Setelah selesai, unggah buktinya ke **PROVE** agar Skill Passport-mu makin kuat saat mendaftar peluang di **MATCH**!`;
   }
 
-  return `Hai! Aku Kori, pemandu kariermu. Ini ringkasan datamu saat ini:\n- **Target Karier (MAP):** ${targetCareer}\n- **Hasil Asesmen (ASSESS):** ${assessment}\n- **Progres IDP (DEVELOP):** ${idpStatus}\n- **Kompetensi & Karya (PROVE):** ${verifiedSkills} | ${portfolioInfo}\n\nData ini jadi pijakan langkah nyatamu (bukan jaminan instan, tapi kompas yang jelas). Mau kita bahas **skill gap** (${skillGaps}), rencana belajar IDP, ulasan CV/portofolio, atau latihan wawancara dulu?`;
+  if (/(karier|karir|pekerjaan|profesi|kerja|magang|beasiswa|jurusan|prodi|asesmen|riasec|idp|belajar|rencana|target|profil|rekomendasi|saran|bingung pilih)/.test(p)) {
+    return `Hai ${firstName}! Aku Kori sudah lihat datamu sekarang:\n- **Target Karier (MAP):** ${targetCareer}\n- **Hasil Asesmen (ASSESS):** ${assessment}\n- **Progres IDP (DEVELOP):** ${idpStatus}\n- **Kompetensi & Karya (PROVE):** ${verifiedSkills} | ${portfolioInfo}\n\nKita bisa bahas mulai dari **skill gap** (${skillGaps}), menyusun rencana belajar IDP, mengulas CV/portofolio, atau latihan wawancara—mana dulu yang paling pengin kamu obrolin?`;
+  }
+
+  return `Menarik nih, ${firstName}! Aku dengerin kok—ceritain aja lebih lanjut maksudmu, atau kalau mau, kita juga bisa nyambungin obrolan ini ke rencana belajar atau target karier **${targetCareer}**-mu.`;
 }
