@@ -111,6 +111,12 @@ function LoginFormContent() {
         </Link>
 
         <div className="relative z-10 space-y-6 max-w-md">
+          <KoriCompanionBanner
+            seamless
+            badge="Kori · Welcome Back"
+            step={6}
+            message="Senang melihatmu lagi! Masuk pakai email atau akun Google untuk melanjutkan progres bersama Kori."
+          />
           <h2 className="text-3xl font-semibold tracking-tight leading-snug text-white">
             Satu profil untuk seluruh progres asesmen, rencana IDP, dan Skill Passport.
           </h2>
@@ -132,7 +138,7 @@ function LoginFormContent() {
         <div className="relative z-10 font-mono text-[11px] text-[#93C5FD]/85">O*NET v31.0 / KBJI / Holland RIASEC</div>
       </div>
 
-      <div className="lg:col-span-7 flex flex-col justify-center px-5 py-10 sm:px-12 lg:px-16 relative">
+      <div className="lg:col-span-7 flex flex-col justify-center px-5 py-8 sm:px-12 lg:px-16 relative">
         <div
           className="pointer-events-none absolute inset-0 opacity-60"
           style={{
@@ -141,32 +147,42 @@ function LoginFormContent() {
           }}
           aria-hidden="true"
         />
-        <div className="relative z-10 w-full max-w-md mx-auto space-y-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-white/65 hover:text-[#93C5FD] transition-colors"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Kembali ke Beranda</span>
-          </Link>
+        <div className="relative z-10 w-full max-w-md mx-auto space-y-5">
+          <div className="flex items-center justify-between gap-3">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-white/65 hover:text-[#93C5FD] transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Beranda</span>
+            </Link>
+            <span className="text-xs text-white/65">
+              Belum punya akun?{" "}
+              <Link href="/register" className="font-semibold text-[#93C5FD] hover:text-white hover:underline">
+                Daftar
+              </Link>
+            </span>
+          </div>
 
-          <div className="space-y-2">
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+          <div className="space-y-1.5">
+            <h1 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-white">
               Masuk ke workspace Anda
             </h1>
             <p className="text-xs sm:text-sm text-white/65 leading-relaxed">
-              Akses asesmen minat RIASEC, rencana pengembangan IDP, Skill Passport, dan bimbingan mentor.
+              Akses asesmen minat RIASEC, rencana IDP, dan Skill Passport dalam satu akun.
             </p>
           </div>
 
-          <KoriCompanionBanner
-            seamless
-            badge="Kori · Welcome Back"
-            step={6}
-            message="Senang melihatmu lagi! Masuk pakai email atau akun Google untuk melanjutkan progres bersama Kori."
-          />
+          <div className="lg:hidden">
+            <KoriCompanionBanner
+              seamless
+              badge="Kori · Welcome Back"
+              step={6}
+              message="Senang melihatmu lagi! Masuk pakai email atau Google untuk lanjut."
+            />
+          </div>
 
-          <div className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl space-y-5">
+          <div className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-2xl p-6 sm:p-7 shadow-2xl space-y-4">
             {resetSuccess && !error && (
               <div className="flex items-start gap-2.5 rounded-xl border border-emerald-400/30 bg-emerald-500/15 p-3.5 text-xs font-medium text-emerald-200">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300 mt-0.5" aria-hidden="true" />
@@ -192,9 +208,10 @@ function LoginFormContent() {
               onError={(msg) => setError(msg)}
             />
 
-            <div className="relative flex items-center justify-center">
-              <div className="w-full border-t border-white/12" />
-              <span className="bg-[#0F1B33] px-3 text-[11px] text-white/55 absolute">atau masuk dengan email</span>
+            <div className="flex items-center gap-3 py-0.5">
+              <div className="h-px flex-1 bg-white/12" />
+              <span className="text-[11px] text-white/50">atau masuk dengan email</span>
+              <div className="h-px flex-1 bg-white/12" />
             </div>
 
             <form onSubmit={handleLogin} className="space-y-4">

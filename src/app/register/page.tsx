@@ -37,6 +37,7 @@ function RegisterFormContent() {
   const [institutionCode, setInstitutionCode] = useState("");
   const [phone, setPhone] = useState("");
   const [consent, setConsent] = useState(true);
+  const [showInstitutionField, setShowInstitutionField] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(() => mapGoogleOAuthErrorParam(errorParam));
@@ -120,6 +121,12 @@ function RegisterFormContent() {
         </Link>
 
         <div className="relative z-10 space-y-6 max-w-md">
+          <KoriCompanionBanner
+            seamless
+            badge="Kori · Navigator"
+            step={1}
+            message="Daftar dalam hitungan detik! Setelah masuk, Kori akan memandumu mengisi profil awal langkah demi langkah."
+          />
           <h2 className="text-3xl font-semibold tracking-tight leading-snug text-white">
             Mulai perjalanan karier berbasis bukti dari jenjang pendidikan Anda saat ini.
           </h2>
@@ -144,7 +151,7 @@ function RegisterFormContent() {
         </div>
       </div>
 
-      <div className="lg:col-span-7 flex flex-col justify-center px-5 py-10 sm:px-10 lg:px-14 relative">
+      <div className="lg:col-span-7 flex flex-col justify-center px-5 py-8 sm:px-10 lg:px-14 relative">
         <div
           className="pointer-events-none absolute inset-0 opacity-60"
           style={{
@@ -153,40 +160,42 @@ function RegisterFormContent() {
           }}
           aria-hidden="true"
         />
-        <div className="relative z-10 w-full max-w-xl mx-auto space-y-5">
+        <div className="relative z-10 w-full max-w-lg mx-auto space-y-4">
           <div className="flex items-center justify-between gap-3">
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-white/65 hover:text-[#93C5FD] transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Kembali ke Beranda</span>
+              <span>Beranda</span>
             </Link>
             <span className="text-xs text-white/65">
-              Mentor / Institusi?{" "}
+              Sudah punya akun?{" "}
               <Link href="/login" className="font-semibold text-[#93C5FD] hover:text-white hover:underline">
-                Masuk di sini
+                Masuk
               </Link>
             </span>
           </div>
 
-          <div className="space-y-1.5">
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-              Daftar akun pelajar &amp; mahasiswa
+          <div className="space-y-1">
+            <h1 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-white">
+              Daftar akun CareerPath
             </h1>
             <p className="text-xs sm:text-sm text-white/65">
               Aktifkan asesmen minat, peta okupasi, IDP, dan Skill Passport terverifikasi.
             </p>
           </div>
 
-          <KoriCompanionBanner
-            seamless
-            badge="Kori · Navigator"
-            step={1}
-            message="Daftar dalam hitungan detik! Setelah masuk, Kori akan memandumu mengisi profil awal langkah demi langkah."
-          />
+          <div className="lg:hidden">
+            <KoriCompanionBanner
+              seamless
+              badge="Kori · Navigator"
+              step={1}
+              message="Daftar dalam hitungan detik! Kori akan memandumu mengisi profil awal."
+            />
+          </div>
 
-          <div className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl space-y-5">
+          <div className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-2xl p-6 sm:p-7 shadow-2xl space-y-4">
             {error && (
               <div
                 role="alert"
@@ -215,36 +224,59 @@ function RegisterFormContent() {
               onError={(msg) => setError(msg)}
             />
 
-            <div className="relative flex items-center justify-center">
-              <div className="w-full border-t border-white/12" />
-              <span className="bg-[#0F1B33] px-3 text-[11px] text-white/55 absolute">atau daftar dengan email</span>
+            <div className="flex items-center gap-3 py-0.5">
+              <div className="h-px flex-1 bg-white/12" />
+              <span className="text-[11px] text-white/50">atau daftar dengan email</span>
+              <div className="h-px flex-1 bg-white/12" />
             </div>
 
-            <form onSubmit={handleRegister} className="space-y-4">
-              <div>
-                <label htmlFor="reg-fullname" className="block text-xs font-semibold text-white/85 mb-1.5">
-                  Nama Lengkap &amp; Gelar
-                </label>
-                <div className="relative">
-                  <User className="absolute left-3 top-3 h-4 w-4 text-white/45" aria-hidden="true" />
-                  <input
-                    id="reg-fullname"
-                    name="fullName"
-                    type="text"
-                    autoComplete="name"
-                    required
-                    placeholder="Nama lengkap Anda"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    className="w-full h-10 rounded-[10px] border border-white/18 bg-[#09111F]/75 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F]"
-                  />
+            <form onSubmit={handleRegister} className="space-y-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label htmlFor="reg-fullname" className="block text-xs font-semibold text-white/85 mb-1.5">
+                    Nama Lengkap
+                  </label>
+                  <div className="relative">
+                    <User className="absolute left-3 top-3 h-4 w-4 text-white/45" aria-hidden="true" />
+                    <input
+                      id="reg-fullname"
+                      name="fullName"
+                      type="text"
+                      autoComplete="name"
+                      required
+                      placeholder="Nama lengkap Anda"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      className="w-full h-10 rounded-[10px] border border-white/18 bg-[#09111F]/75 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="reg-phone" className="block text-xs font-semibold text-white/85 mb-1.5">
+                    No. WhatsApp (Opsional)
+                  </label>
+                  <div className="relative">
+                    <Phone className="absolute left-3 top-3 h-4 w-4 text-white/45" aria-hidden="true" />
+                    <input
+                      id="reg-phone"
+                      name="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      inputMode="tel"
+                      placeholder="0812xxxxxxxx"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="w-full h-10 rounded-[10px] border border-white/18 bg-[#09111F]/75 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F]"
+                    />
+                  </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label htmlFor="reg-email" className="block text-xs font-semibold text-white/85 mb-1.5">
-                    Alamat Email Aktif
+                    Alamat Email
                   </label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-3 h-4 w-4 text-white/45" aria-hidden="true" />
@@ -264,27 +296,33 @@ function RegisterFormContent() {
                 </div>
 
                 <div>
-                  <label htmlFor="reg-phone" className="block text-xs font-semibold text-white/85 mb-1.5">
-                    Nomor Telepon / WhatsApp
+                  <label htmlFor="reg-education" className="block text-xs font-semibold text-white/85 mb-1.5">
+                    Jenjang Pendidikan
                   </label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-3 h-4 w-4 text-white/45" aria-hidden="true" />
-                    <input
-                      id="reg-phone"
-                      name="phone"
-                      type="tel"
-                      autoComplete="tel"
-                      inputMode="tel"
-                      placeholder="0812xxxxxxxx"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="w-full h-10 rounded-[10px] border border-white/18 bg-[#09111F]/75 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F]"
-                    />
+                    <GraduationCap className="absolute left-3 top-3 h-4 w-4 text-white/45" aria-hidden="true" />
+                    <select
+                      id="reg-education"
+                      value={educationLevel}
+                      onChange={(e) =>
+                        setEducationLevel(
+                          e.target.value as "SMP" | "SMA" | "SMK" | "MA" | "MAHASISWA" | "MAHASISWA_AKHIR" | "UMUM"
+                        )
+                      }
+                      className="w-full h-10 rounded-[10px] border border-white/18 bg-[#09111F]/75 pl-9 pr-3 text-xs text-white focus:border-[#5B83F6] focus:bg-[#09111F] cursor-pointer"
+                    >
+                      <option value="SMP">SMP / MTs (Explore)</option>
+                      <option value="SMA">SMA / MA (Plan)</option>
+                      <option value="SMK">SMK (Vokasi / Plan)</option>
+                      <option value="MAHASISWA">Mahasiswa (Develop)</option>
+                      <option value="MAHASISWA_AKHIR">Mahasiswa Tingkat Akhir</option>
+                      <option value="UMUM">Umum / Fresh Graduate</option>
+                    </select>
                   </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label htmlFor="reg-password" className="block text-xs font-semibold text-white/85 mb-1.5">
                     Kata Sandi (Min. 8 Karakter)
@@ -334,49 +372,33 @@ function RegisterFormContent() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="reg-education" className="block text-xs font-semibold text-white/85 mb-1.5">
-                    Jenjang Pendidikan
-                  </label>
-                  <div className="relative">
-                    <GraduationCap className="absolute left-3 top-3 h-4 w-4 text-white/45" aria-hidden="true" />
-                    <select
-                      id="reg-education"
-                      value={educationLevel}
-                      onChange={(e) =>
-                        setEducationLevel(
-                          e.target.value as "SMP" | "SMA" | "SMK" | "MA" | "MAHASISWA" | "MAHASISWA_AKHIR" | "UMUM"
-                        )
-                      }
-                      className="w-full h-10 rounded-[10px] border border-white/18 bg-[#09111F]/75 pl-9 pr-3 text-xs text-white focus:border-[#5B83F6] focus:bg-[#09111F] cursor-pointer"
-                    >
-                      <option value="SMP">SMP / MTs (Eksplorasi Awal)</option>
-                      <option value="SMA">SMA / MA (Peminatan Akademik)</option>
-                      <option value="SMK">SMK (Vokasi / Kejuruan)</option>
-                      <option value="MAHASISWA">Mahasiswa (Semester 1 - 6)</option>
-                      <option value="MAHASISWA_AKHIR">Mahasiswa Tingkat Akhir</option>
-                      <option value="UMUM">Umum / Fresh Graduate</option>
-                    </select>
+              <div>
+                {!showInstitutionField ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowInstitutionField(true)}
+                    className="text-[11px] font-medium text-[#93C5FD] hover:text-white hover:underline cursor-pointer"
+                  >
+                    + Punya kode institusi / sekolah? (Opsional)
+                  </button>
+                ) : (
+                  <div>
+                    <label htmlFor="reg-institution" className="block text-xs font-semibold text-white/85 mb-1.5">
+                      Kode Institusi (Opsional)
+                    </label>
+                    <div className="relative">
+                      <Building className="absolute left-3 top-3 h-4 w-4 text-white/45" aria-hidden="true" />
+                      <input
+                        id="reg-institution"
+                        type="text"
+                        placeholder="Kode institusi jika ada"
+                        value={institutionCode}
+                        onChange={(e) => setInstitutionCode(e.target.value)}
+                        className="w-full h-10 rounded-[10px] border border-white/18 bg-[#09111F]/75 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F]"
+                      />
+                    </div>
                   </div>
-                </div>
-
-                <div>
-                  <label htmlFor="reg-institution" className="block text-xs font-semibold text-white/85 mb-1.5">
-                    Kode Institusi (Opsional)
-                  </label>
-                  <div className="relative">
-                    <Building className="absolute left-3 top-3 h-4 w-4 text-white/45" aria-hidden="true" />
-                    <input
-                      id="reg-institution"
-                      type="text"
-                      placeholder="Kode institusi jika ada"
-                      value={institutionCode}
-                      onChange={(e) => setInstitutionCode(e.target.value)}
-                      className="w-full h-10 rounded-[10px] border border-white/18 bg-[#09111F]/75 pl-9 pr-3 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:bg-[#09111F]"
-                    />
-                  </div>
-                </div>
+                )}
               </div>
 
               <label

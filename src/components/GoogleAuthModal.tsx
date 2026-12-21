@@ -99,7 +99,7 @@ export function GoogleSignInButton({
       type="button"
       onClick={handleClick}
       disabled={redirecting}
-      className="w-full h-11 inline-flex items-center justify-center gap-3 rounded-full border border-white/20 bg-white/8 px-4 text-xs font-semibold text-white hover:bg-white/15 hover:border-white/35 disabled:opacity-60 transition-colors cursor-pointer"
+      className="w-full h-11 inline-flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-[#101D36]/90 px-4 text-xs font-semibold text-white hover:bg-[#162747] hover:border-white/35 disabled:opacity-60 transition-colors cursor-pointer"
     >
       <GoogleIcon className="h-4 w-4" />
       <span>{redirecting ? "Mengarahkan ke Google…" : label}</span>

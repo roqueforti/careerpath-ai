@@ -77,10 +77,12 @@ class _LoginScreenState extends State<LoginScreen> {
         final t = widget.locale.t;
         return Scaffold(
           backgroundColor: AppColors.midnightCanvas,
-          extendBodyBehindAppBar: true,
           appBar: AppBar(
-            backgroundColor: Colors.transparent,
+            backgroundColor: const Color(0xFF09111F),
+            surfaceTintColor: Colors.transparent,
             elevation: 0,
+            titleSpacing: 0,
+            title: const CareerPathBrandMark(dark: true, size: 28),
             actions: [
               Padding(
                 padding: const EdgeInsets.only(right: 16),
@@ -90,34 +92,23 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           body: AtmosphericBackdrop(
             imageAsset: 'assets/images/hero-careerpath-bg.jpg',
-            imageOpacity: 0.62,
+            imageOpacity: 0.56,
             child: SafeArea(
+              top: false,
               child: Center(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 460),
+                  constraints: const BoxConstraints(maxWidth: 440),
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+                    padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const CareerPathBrandMark(dark: true),
-                        const SizedBox(height: 14),
-                        KoriCompanionStrip(
-                          badge: 'Kori · Welcome Back',
-                          moodStep: 6,
-                          seamless: true,
-                          message: t(
-                            'Senang melihatmu lagi! Masuk dengan email atau akun Google untuk melanjutkan progresmu.',
-                            'Great to see you again! Sign in with email or Google to resume your journey.',
-                          ),
-                        ),
-                        const SizedBox(height: 16),
                         Text(
                           t('Masuk ke akun Anda', 'Sign in to CareerPath'),
                           style: const TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -0.7,
+                            fontSize: 26,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.6,
                             color: Colors.white,
                           ),
                         ),
@@ -129,13 +120,24 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           style: TextStyle(
                             fontSize: 13,
-                            color: Colors.white.withValues(alpha: 0.78),
+                            height: 1.45,
+                            color: Colors.white.withValues(alpha: 0.76),
                           ),
                         ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 14),
+                        KoriCompanionStrip(
+                          badge: 'Kori · Welcome Back',
+                          moodStep: 6,
+                          seamless: true,
+                          message: t(
+                            'Senang melihatmu lagi! Masuk pakai Google atau email untuk lanjut.',
+                            'Great to see you again! Sign in with Google or email to continue.',
+                          ),
+                        ),
+                        const SizedBox(height: 16),
                         MidnightGlassCard(
-                          showAccentBar: true,
-                          padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
+                          padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+                          borderRadius: 20,
                           child: Form(
                             key: _formKey,
                             child: Column(
@@ -143,8 +145,37 @@ class _LoginScreenState extends State<LoginScreen> {
                               children: [
                                 if (_error != null) ...[
                                   ErrorBanner(message: _error!),
-                                  const SizedBox(height: 16),
+                                  const SizedBox(height: 14),
                                 ],
+                                _GoogleAuthButton(
+                                  authRepo: widget.authRepo,
+                                  locale: widget.locale,
+                                  source: 'login',
+                                  onError: (msg) => setState(() => _error = msg),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 14),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Divider(color: Colors.white.withValues(alpha: 0.12)),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                                        child: Text(
+                                          t('atau masuk dengan email', 'or sign in with email'),
+                                          style: TextStyle(
+                                            fontSize: 11.5,
+                                            color: Colors.white.withValues(alpha: 0.55),
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Divider(color: Colors.white.withValues(alpha: 0.12)),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                                 TextFormField(
                                   controller: _emailCtrl,
                                   keyboardType: TextInputType.emailAddress,
@@ -161,7 +192,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     return null;
                                   },
                                 ),
-                                const SizedBox(height: 14),
+                                const SizedBox(height: 12),
                                 TextFormField(
                                   controller: _passwordCtrl,
                                   obscureText: _obscure,
@@ -191,11 +222,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                     onPressed: () => context.push('/forgot-password'),
                                     style: TextButton.styleFrom(
                                       foregroundColor: AppColors.skyAccent,
+                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
                                     ),
                                     child: Text(t('Lupa kata sandi?', 'Forgot password?')),
                                   ),
                                 ),
-                                const SizedBox(height: 8),
+                                const SizedBox(height: 6),
                                 SizedBox(
                                   width: double.infinity,
                                   child: FilledButton(
@@ -222,35 +254,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                           )
                                         : Text(t('Masuk Sekarang', 'Sign In')),
                                   ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 14),
-                                  child: Row(
-                                    children: [
-                                      Expanded(
-                                        child: Divider(color: Colors.white.withValues(alpha: 0.12)),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                                        child: Text(
-                                          t('atau', 'or'),
-                                          style: TextStyle(
-                                            fontSize: 11.5,
-                                            color: Colors.white.withValues(alpha: 0.55),
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: Divider(color: Colors.white.withValues(alpha: 0.12)),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                _GoogleAuthButton(
-                                  authRepo: widget.authRepo,
-                                  locale: widget.locale,
-                                  source: 'login',
-                                  onError: (msg) => setState(() => _error = msg),
                                 ),
                               ],
                             ),
@@ -310,6 +313,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   String _educationLevel = 'MAHASISWA';
   bool _obscure = true;
+  bool _showInstitutionField = false;
   bool _submitting = false;
   String? _error;
 
@@ -354,10 +358,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
         final t = widget.locale.t;
         return Scaffold(
           backgroundColor: AppColors.midnightCanvas,
-          extendBodyBehindAppBar: true,
           appBar: AppBar(
-            backgroundColor: Colors.transparent,
+            backgroundColor: const Color(0xFF09111F),
+            surfaceTintColor: Colors.transparent,
             elevation: 0,
+            titleSpacing: 0,
+            title: const CareerPathBrandMark(dark: true, size: 28),
             actions: [
               Padding(
                 padding: const EdgeInsets.only(right: 16),
@@ -367,39 +373,52 @@ class _RegisterScreenState extends State<RegisterScreen> {
           ),
           body: AtmosphericBackdrop(
             imageAsset: 'assets/images/stage-mentor-bg.jpg',
-            imageOpacity: 0.58,
+            imageOpacity: 0.54,
             child: SafeArea(
+              top: false,
               child: Center(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 460),
+                  constraints: const BoxConstraints(maxWidth: 440),
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+                    padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           t('Buat Akun CareerPath', 'Create CareerPath Account'),
                           style: const TextStyle(
-                            fontSize: 27,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -0.7,
+                            fontSize: 26,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.6,
                             color: Colors.white,
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 6),
+                        Text(
+                          t(
+                            'Aktifkan asesmen RIASEC, peta okupasi, dan Skill Passport dalam satu akun.',
+                            'Unlock RIASEC testing, career mapping, and your Skill Passport.',
+                          ),
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.45,
+                            color: Colors.white.withValues(alpha: 0.76),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
                         KoriCompanionStrip(
                           badge: 'Kori · Navigator',
                           moodStep: 1,
                           seamless: true,
                           message: t(
-                            'Daftar dalam hitungan detik! Setelah masuk, Kori akan memandumu mengisi profil awal langkah demi langkah.',
-                            'Sign up in seconds! Once inside, Kori will guide your initial profile step by step.',
+                            'Daftar cepat lewat Google atau email, lalu Kori akan memandumu mengisi profil awal.',
+                            'Sign up via Google or email, and Kori will guide your initial profile.',
                           ),
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 16),
                         MidnightGlassCard(
-                          showAccentBar: true,
-                          padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+                          padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+                          borderRadius: 20,
                           child: Form(
                             key: _formKey,
                             child: Column(
@@ -409,6 +428,36 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   ErrorBanner(message: _error!),
                                   const SizedBox(height: 14),
                                 ],
+                                _GoogleAuthButton(
+                                  authRepo: widget.authRepo,
+                                  locale: widget.locale,
+                                  source: 'register',
+                                  educationLevel: _educationLevel,
+                                  onError: (msg) => setState(() => _error = msg),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 14),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Divider(color: Colors.white.withValues(alpha: 0.12)),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                                        child: Text(
+                                          t('atau daftar dengan email', 'or sign up with email'),
+                                          style: TextStyle(
+                                            fontSize: 11.5,
+                                            color: Colors.white.withValues(alpha: 0.55),
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Divider(color: Colors.white.withValues(alpha: 0.12)),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                                 TextFormField(
                                   controller: _nameCtrl,
                                   textInputAction: TextInputAction.next,
@@ -443,7 +492,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 DropdownButtonFormField<String>(
                                   initialValue: _educationLevel,
                                   decoration: InputDecoration(
-                                    labelText: t('Jenjang Pendidikan Saat Ini', 'Education Level'),
+                                    labelText: t('Jenjang Pendidikan', 'Education Level'),
                                     prefixIcon: const Icon(Icons.school_outlined, size: 20),
                                   ),
                                   items: const [
@@ -464,6 +513,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 TextFormField(
                                   controller: _passwordCtrl,
                                   obscureText: _obscure,
+                                  textInputAction: TextInputAction.done,
                                   decoration: InputDecoration(
                                     labelText: t('Kata Sandi (Min. 8 huruf & angka)', 'Password (min 8 chars + digit)'),
                                     prefixIcon: const Icon(Icons.lock_outline_rounded, size: 20),
@@ -485,15 +535,34 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     return null;
                                   },
                                 ),
-                                const SizedBox(height: 12),
-                                TextFormField(
-                                  controller: _instCodeCtrl,
-                                  decoration: InputDecoration(
-                                    labelText: t('Kode Institusi / Sekolah (Opsional)', 'Institution Code (Optional)'),
-                                    prefixIcon: const Icon(Icons.apartment_rounded, size: 20),
+                                const SizedBox(height: 8),
+                                if (!_showInstitutionField)
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: TextButton.icon(
+                                      onPressed: () => setState(() => _showInstitutionField = true),
+                                      style: TextButton.styleFrom(
+                                        foregroundColor: AppColors.skyAccent,
+                                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                      ),
+                                      icon: const Icon(Icons.add_rounded, size: 16),
+                                      label: Text(
+                                        t('Punya kode institusi? (Opsional)', 'Have an institution code? (Optional)'),
+                                        style: const TextStyle(fontSize: 12),
+                                      ),
+                                    ),
+                                  )
+                                else ...[
+                                  const SizedBox(height: 4),
+                                  TextFormField(
+                                    controller: _instCodeCtrl,
+                                    decoration: InputDecoration(
+                                      labelText: t('Kode Institusi / Sekolah (Opsional)', 'Institution Code (Optional)'),
+                                      prefixIcon: const Icon(Icons.apartment_rounded, size: 20),
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 20),
+                                ],
+                                const SizedBox(height: 14),
                                 SizedBox(
                                   width: double.infinity,
                                   child: FilledButton(
@@ -520,36 +589,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                           )
                                         : Text(t('Daftar & Lanjutkan Onboarding', 'Register & Continue')),
                                   ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 14),
-                                  child: Row(
-                                    children: [
-                                      Expanded(
-                                        child: Divider(color: Colors.white.withValues(alpha: 0.12)),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                                        child: Text(
-                                          t('atau', 'or'),
-                                          style: TextStyle(
-                                            fontSize: 11.5,
-                                            color: Colors.white.withValues(alpha: 0.55),
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: Divider(color: Colors.white.withValues(alpha: 0.12)),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                _GoogleAuthButton(
-                                  authRepo: widget.authRepo,
-                                  locale: widget.locale,
-                                  source: 'register',
-                                  educationLevel: _educationLevel,
-                                  onError: (msg) => setState(() => _error = msg),
                                 ),
                               ],
                             ),
