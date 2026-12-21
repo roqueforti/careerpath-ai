@@ -8,7 +8,6 @@ import {
   Bell,
   CheckCircle2,
   ChevronDown,
-  Lock,
   LogOut,
   Menu,
   User,
@@ -27,7 +26,6 @@ import {
   SquaresFour as PhSquaresFour,
   Target as PhTarget,
 } from "@phosphor-icons/react";
-import { guardProtectedHref } from "@/lib/auth/gate-href";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import {
   FlutterMobileBottomBar,
@@ -363,13 +361,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
 
               <Link
-                href={guardProtectedHref("/career-map", Boolean(currentUser))}
+                href={currentUser ? "/career-map" : "/architecture"}
                 className="py-1.5 inline-flex items-center gap-1.5 transition-colors text-white/75 hover:text-white"
               >
-                {!currentUser && (
-                  <Lock className="h-3 w-3 text-[#DBEAFE]" strokeWidth={1.75} aria-hidden="true" />
-                )}
-                <span>{t("Peta Okupasi", "Occupations")}</span>
+                <span>
+                  {currentUser
+                    ? t("Peta Okupasi", "Occupations")
+                    : t("Arsitektur", "Architecture")}
+                </span>
               </Link>
             </nav>
 

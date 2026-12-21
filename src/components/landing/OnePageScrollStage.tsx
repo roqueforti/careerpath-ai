@@ -7,12 +7,10 @@ import {
   ArrowLeft,
   ArrowRight,
   Compass,
-  Lock,
   Minus,
   Plus,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { guardProtectedHref } from "@/lib/auth/gate-href";
 import type {
   PublicOccupationPreview,
   PublicPlatformStats,
@@ -551,15 +549,15 @@ export function OnePageScrollStage({
                         href="/register"
                         className="h-11 px-7 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-white text-sm font-semibold inline-flex items-center shadow-[0_14px_36px_rgba(6,64,229,0.35)] transition-colors"
                       >
-                        {t("Mulai gratis", "Get started")}
+                        {t("Mulai sekarang", "Get started")}
                       </Link>
-                      <Link
-                        href={guardProtectedHref("/assessments", isAuthenticated)}
+                      <a
+                        href="#ch-orbit"
                         className="h-11 px-5 rounded-xl border border-white/25 bg-[#101D36]/80 hover:bg-[#101D36] backdrop-blur-md text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
                       >
-                        <Lock className="h-3.5 w-3.5 text-[#FDE68A]" strokeWidth={1.75} aria-hidden="true" />
-                        <span>{t("Masuk untuk asesmen", "Sign in to assess")}</span>
-                      </Link>
+                        <span>{t("Jelajahi alur", "Explore flow")}</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-[#93C5FD]" aria-hidden="true" />
+                      </a>
                     </>
                   )}
                 </div>
@@ -796,11 +794,10 @@ export function OnePageScrollStage({
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                   <Link
-                    href={guardProtectedHref("/assessments", isAuthenticated)}
+                    href={isAuthenticated ? "/assessments" : "/architecture"}
                     className="ml-1 h-11 px-6 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg transition-colors"
                   >
-                    {!isAuthenticated && <Lock className="h-3 w-3" aria-hidden="true" />}
-                    <span>{t("Jelajahi modul", "Explore modules")}</span>
+                    <span>{isAuthenticated ? t("Jelajahi modul", "Explore modules") : t("Lihat arsitektur", "View architecture")}</span>
                   </Link>
                 </div>
               </div>
@@ -817,7 +814,7 @@ export function OnePageScrollStage({
                     return (
                       <Link
                         key={card.step}
-                        href={guardProtectedHref(card.href, isAuthenticated)}
+                        href={isAuthenticated ? card.href : "/architecture"}
                         className={`w-[calc((100%-48px)/3)] shrink-0 group rounded-[28px] backdrop-blur-xl border p-7 min-h-[296px] flex flex-col justify-between transition-colors ${
                           highlighted
                             ? "bg-gradient-to-br from-[#5B83F6]/42 via-[#1B4CE2]/38 to-[#0B1736]/58 backdrop-blur-2xl border-white/28 shadow-[0_28px_70px_rgba(9,17,31,0.48)]"
@@ -841,7 +838,7 @@ export function OnePageScrollStage({
                           <p className="text-sm text-white/80 leading-relaxed">{card.desc}</p>
                         </div>
                         <div className="pt-4 border-t border-white/15 flex items-center justify-between text-xs font-semibold text-white">
-                          <span>{t("Buka modul", "Open workspace")}</span>
+                          <span>{isAuthenticated ? t("Buka modul", "Open workspace") : t("Pelajari alur", "Learn more")}</span>
                           <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                         </div>
                       </Link>
@@ -976,11 +973,10 @@ export function OnePageScrollStage({
 
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
-                    href={guardProtectedHref("/career-map", isAuthenticated)}
+                    href={isAuthenticated ? "/career-map" : "/architecture"}
                     className="h-12 px-7 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-sm font-semibold inline-flex items-center gap-2 shadow-lg transition-colors"
                   >
-                    {!isAuthenticated && <Lock className="h-3.5 w-3.5" aria-hidden="true" />}
-                    <span>{t("Buka peta okupasi", "Browse career map")}</span>
+                    <span>{isAuthenticated ? t("Buka peta okupasi", "Browse career map") : t("Detail metrik L1–L4", "Explore L1–L4 model")}</span>
                   </Link>
                   <span className="rounded-full border border-white/25 bg-[#09111F]/50 backdrop-blur-md px-4 py-2.5 text-xs font-medium text-[#FDE68A]">
                     {activeDial.gate}
@@ -1014,10 +1010,10 @@ export function OnePageScrollStage({
                             <div className="pb-2.5 flex items-center justify-between gap-3">
                               <span className="text-xs text-white/75 line-clamp-1">{occ.description}</span>
                               <Link
-                                href={guardProtectedHref(`/career-map/${occ.slug}`, isAuthenticated)}
+                                href={isAuthenticated ? `/career-map/${occ.slug}` : "/architecture"}
                                 className="shrink-0 text-xs font-semibold text-[#EFF6FF] hover:underline"
                               >
-                                {t("Lihat", "Inspect")}
+                                {isAuthenticated ? t("Lihat", "Inspect") : t("Pelajari", "Details")}
                               </Link>
                             </div>
                           )}
@@ -1127,11 +1123,10 @@ export function OnePageScrollStage({
                     </p>
                   </div>
                   <Link
-                    href={guardProtectedHref("/ai-mentor", isAuthenticated)}
+                    href={isAuthenticated ? "/ai-mentor" : "/architecture"}
                     className="shrink-0 h-11 px-5 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                   >
-                    {!isAuthenticated && <Lock className="h-3 w-3" aria-hidden="true" />}
-                    <span>{t("Buka AI Mentor", "Open Mentor")}</span>
+                    <span>{isAuthenticated ? t("Buka AI Mentor", "Open Mentor") : t("Cara kerja AI", "How AI works")}</span>
                   </Link>
                 </div>
 
@@ -1148,11 +1143,10 @@ export function OnePageScrollStage({
                     </p>
                   </div>
                   <Link
-                    href={guardProtectedHref("/mentoring", isAuthenticated)}
+                    href={isAuthenticated ? "/mentoring" : "/architecture"}
                     className="shrink-0 h-11 px-5 rounded-full bg-white hover:bg-[#EFF6FF] text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                   >
-                    {!isAuthenticated && <Lock className="h-3 w-3 text-[#0640E5]" aria-hidden="true" />}
-                    <span>{t("Buka Portal", "Open Portal")}</span>
+                    <span>{isAuthenticated ? t("Buka Portal", "Open Portal") : t("Skema mentoring", "Mentoring model")}</span>
                   </Link>
                 </div>
               </div>
@@ -1197,16 +1191,8 @@ export function OnePageScrollStage({
                     >
                       {isAuthenticated
                         ? t("Lanjut ke dashboard", "Go to dashboard")
-                        : t("Daftar gratis", "Create account")}
+                        : t("Mulai sekarang gratis", "Create free account")}
                     </Link>
-                    {!isAuthenticated && (
-                      <Link
-                        href="/login"
-                        className="h-11 px-6 rounded-xl border border-white/22 bg-[#101D36]/85 hover:bg-[#162747] text-sm font-semibold text-white inline-flex items-center transition-colors"
-                      >
-                        {t("Masuk akun", "Sign in")}
-                      </Link>
-                    )}
                   </div>
                 </div>
 
@@ -1278,15 +1264,15 @@ export function OnePageScrollStage({
                 href={isAuthenticated ? "/dashboard" : "/register"}
                 className="h-11 px-6 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-white text-xs font-semibold inline-flex items-center transition-colors"
               >
-                {isAuthenticated ? t("Buka dashboard", "Open dashboard") : t("Mulai gratis", "Get started")}
+                {isAuthenticated ? t("Buka dashboard", "Open dashboard") : t("Mulai sekarang", "Get started")}
               </Link>
-              <Link
-                href={guardProtectedHref("/assessments", isAuthenticated)}
+              <a
+                href="#mobile-stages"
                 className="h-11 px-5 rounded-xl border border-white/22 bg-[#101D36]/85 text-xs font-medium text-white inline-flex items-center gap-1.5"
               >
-                {!isAuthenticated && <Lock className="h-3.5 w-3.5 text-[#FDE68A]" />}
-                <span>{t("Asesmen minat", "Assessments")}</span>
-              </Link>
+                <span>{t("Pelajari alur", "Explore flow")}</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#93C5FD]" aria-hidden="true" />
+              </a>
             </div>
 
             <div className="pt-1">
@@ -1307,7 +1293,7 @@ export function OnePageScrollStage({
           </div>
         </section>
 
-        <section className="relative px-5 py-12 space-y-4 overflow-hidden border-t border-white/10">
+        <section id="mobile-stages" className="relative px-5 py-12 space-y-4 overflow-hidden border-t border-white/10">
           <Image
             src="/stage-workbench-bg.jpg"
             alt=""
@@ -1324,7 +1310,7 @@ export function OnePageScrollStage({
               {moduleCards.map((c, idx) => (
                 <Link
                   key={c.step}
-                  href={guardProtectedHref(c.href, isAuthenticated)}
+                  href={isAuthenticated ? c.href : "/architecture"}
                   className={`block rounded-[22px] border p-5 space-y-1.5 backdrop-blur-xl ${
                     idx === 0
                       ? "bg-[#0640E5]/85 border-white/25"
@@ -1373,14 +1359,9 @@ export function OnePageScrollStage({
 
         <section className="bg-[#09111F] border-t border-white/10 text-white px-5 py-10 pb-28 space-y-4">
           <h2 className="text-2xl font-medium">{t("Susun portofolio Anda hari ini.", "Build your career today.")}</h2>
-          <div className="grid grid-cols-2 gap-3">
-            {!isAuthenticated && (
-              <Link href="/login" className="h-11 rounded-xl border border-white/22 bg-[#101D36]/90 text-xs font-semibold text-white inline-flex items-center justify-center">
-                {t("Masuk", "Sign in")}
-              </Link>
-            )}
-            <Link href={isAuthenticated ? "/dashboard" : "/register"} className={`${isAuthenticated ? "col-span-2" : ""} h-11 rounded-xl bg-[#0640E5] border border-[#93C5FD]/35 text-white text-xs font-semibold inline-flex items-center justify-center`}>
-              {isAuthenticated ? t("Dashboard", "Dashboard") : t("Daftar gratis", "Create account")}
+          <div>
+            <Link href={isAuthenticated ? "/dashboard" : "/register"} className="w-full h-11 rounded-xl bg-[#0640E5] border border-[#93C5FD]/35 text-white text-xs font-semibold inline-flex items-center justify-center">
+              {isAuthenticated ? t("Buka Dashboard", "Dashboard") : t("Buat akun gratis", "Create free account")}
             </Link>
           </div>
         </section>
