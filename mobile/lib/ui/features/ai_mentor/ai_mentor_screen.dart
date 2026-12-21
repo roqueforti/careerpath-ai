@@ -6,6 +6,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../data/models/mentor_model.dart';
 import '../../../data/repositories/modules_repository.dart';
 import '../../core/widgets/careerpath_widgets.dart';
+import 'chat_markdown_text.dart';
 
 class AiMentorScreen extends StatefulWidget {
   const AiMentorScreen({
@@ -115,7 +116,12 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
       if (mounted) setState(() => _error = e.message);
     } catch (_) {
       if (mounted) {
-        setState(() => _error = widget.locale.t('Gagal memuat riwayat percakapan.', 'Failed to load chat history.'));
+        setState(
+          () => _error = widget.locale.t(
+            'Gagal memuat riwayat percakapan.',
+            'Failed to load chat history.',
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -138,7 +144,12 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
       if (mounted) setState(() => _error = e.message);
     } catch (_) {
       if (mounted) {
-        setState(() => _error = widget.locale.t('Gagal memuat isi percakapan.', 'Failed to load messages.'));
+        setState(
+          () => _error = widget.locale.t(
+            'Gagal memuat isi percakapan.',
+            'Failed to load messages.',
+          ),
+        );
       }
     }
   }
@@ -187,9 +198,12 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
         });
         _scrollToBottom();
         if (wasNewConversation) {
-          widget.repo.fetchAiConversations().then((convs) {
-            if (mounted) setState(() => _conversations = convs);
-          }).catchError((_) {});
+          widget.repo
+              .fetchAiConversations()
+              .then((convs) {
+                if (mounted) setState(() => _conversations = convs);
+              })
+              .catchError((_) {});
         }
       }
     } on ApiException catch (e) {
@@ -226,11 +240,16 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                 children: [
                   Text(
                     t('Izin Konteks AI Mentor', 'AI Context Controls'),
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   SwitchListTile(
-                    title: Text(t('Profil & Tujuan Karier', 'Profile & Career Goals')),
+                    title: Text(
+                      t('Profil & Tujuan Karier', 'Profile & Career Goals'),
+                    ),
                     value: _includeProfile,
                     onChanged: (v) {
                       setState(() => _includeProfile = v);
@@ -238,7 +257,9 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                     },
                   ),
                   SwitchListTile(
-                    title: Text(t('Hasil Asesmen RIASEC', 'RIASEC Assessment Results')),
+                    title: Text(
+                      t('Hasil Asesmen RIASEC', 'RIASEC Assessment Results'),
+                    ),
                     value: _includeAssessments,
                     onChanged: (v) {
                       setState(() => _includeAssessments = v);
@@ -254,7 +275,12 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                     },
                   ),
                   SwitchListTile(
-                    title: Text(t('Portofolio & Skill Passport', 'Portfolio & Skill Passport')),
+                    title: Text(
+                      t(
+                        'Portofolio & Skill Passport',
+                        'Portfolio & Skill Passport',
+                      ),
+                    ),
                     value: _includePortfolio,
                     onChanged: (v) {
                       setState(() => _includePortfolio = v);
@@ -318,7 +344,10 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                 padding: const EdgeInsets.all(16),
                 child: Text(
                   t('Riwayat Konsultasi', 'Conversations'),
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               const Divider(),
@@ -329,8 +358,15 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                     final c = _conversations[idx];
                     return ListTile(
                       selected: c.id == _conversationId,
-                      title: Text(c.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      subtitle: Text(c.mode, style: const TextStyle(fontSize: 11)),
+                      title: Text(
+                        c.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      subtitle: Text(
+                        c.mode,
+                        style: const TextStyle(fontSize: 11),
+                      ),
                       onTap: () {
                         Navigator.pop(context);
                         _selectConversation(c.id);
@@ -348,88 +384,113 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
         imageOpacity: 0.36,
         child: Column(
           children: [
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
-            child: Row(
-              children: modes
-                  .map(
-                    (m) => Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        label: Text(m.$2),
-                        selected: _mode == m.$1,
-                        onSelected: (_) => setState(() => _mode = m.$1),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+              child: Row(
+                children: modes
+                    .map(
+                      (m) => Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          label: Text(m.$2),
+                          selected: _mode == m.$1,
+                          onSelected: (_) => setState(() => _mode = m.$1),
+                        ),
                       ),
-                    ),
-                  )
-                  .toList(),
-            ),
-          ),
-          if (_error != null)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              child: ErrorBanner(message: _error!),
-            ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-            child: KoriCompanionStrip(
-              badge: 'Kori · Personal Navigator',
-              moodStep: _sending ? 7 : 4,
-              message: _sending
-                  ? t(
-                      'Kori sedang menganalisis profil dan menyusun jawaban untukmu…',
-                      'Kori is analyzing your profile and crafting guidance…',
                     )
-                  : t(
-                      'Hai! Aku Kori. Pilih topik di atas lalu tanya apa saja soal skill gap, CV, atau latihan wawancara!',
-                      'Hi! I am Kori. Pick a mode above and ask anything about skill gaps, CV, or interviews!',
-                    ),
+                    .toList(),
+              ),
             ),
-          ),
-          Expanded(
-            child: _loading
-                ? KoriLoadingView(
-                    moodStep: 4,
-                    message: t('Kori sedang menyiapkan ruang konsultasi…', 'Kori is loading your AI chat…'),
-                  )
-                : _messages.isEmpty
-                    ? ListView(
-                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-                        children: [
-                          EmptyStateView(
-                            icon: Icons.smart_toy_outlined,
-                            title: t('Konsultasi AI Berbasis Profil Nyata', 'Profile-Grounded AI Mentor'),
-                            description: t(
-                              'Pilih pertanyaan cepat di bawah atau tulis pertanyaanmu sendiri.',
-                              'Pick a quick prompt below or type your own career question.',
-                            ),
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 4,
+                ),
+                child: ErrorBanner(message: _error!),
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+              child: KoriCompanionStrip(
+                badge: 'Kori · Personal Navigator',
+                moodStep: _sending ? 7 : 4,
+                message: _sending
+                    ? t(
+                        'Kori sedang menganalisis profil dan menyusun jawaban untukmu…',
+                        'Kori is analyzing your profile and crafting guidance…',
+                      )
+                    : t(
+                        'Hai! Aku Kori. Pilih topik di atas lalu tanya apa saja soal skill gap, CV, atau latihan wawancara!',
+                        'Hi! I am Kori. Pick a mode above and ask anything about skill gaps, CV, or interviews!',
+                      ),
+              ),
+            ),
+            Expanded(
+              child: _loading
+                  ? KoriLoadingView(
+                      moodStep: 4,
+                      message: t(
+                        'Kori sedang menyiapkan ruang konsultasi…',
+                        'Kori is loading your AI chat…',
+                      ),
+                    )
+                  : _messages.isEmpty
+                  ? ListView(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                      children: [
+                        EmptyStateView(
+                          icon: Icons.smart_toy_outlined,
+                          title: t(
+                            'Konsultasi AI Berbasis Profil Nyata',
+                            'Profile-Grounded AI Mentor',
                           ),
-                          const SizedBox(height: 12),
-                          for (final prompt in _starterPrompts(t))
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 8),
-                              child: OutlinedButton.icon(
-                                onPressed: _sending
-                                    ? null
-                                    : () {
-                                        _inputCtrl.text = prompt;
-                                        _sendMessage();
-                                      },
-                                style: OutlinedButton.styleFrom(
-                                  alignment: Alignment.centerLeft,
-                                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                                  backgroundColor: const Color(0xFF101D36),
-                                  foregroundColor: Colors.white,
-                                  side: BorderSide(color: AppColors.skyAccent.withValues(alpha: 0.25)),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          description: t(
+                            'Pilih pertanyaan cepat di bawah atau tulis pertanyaanmu sendiri.',
+                            'Pick a quick prompt below or type your own career question.',
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        for (final prompt in _starterPrompts(t))
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: OutlinedButton.icon(
+                              onPressed: _sending
+                                  ? null
+                                  : () {
+                                      _inputCtrl.text = prompt;
+                                      _sendMessage();
+                                    },
+                              style: OutlinedButton.styleFrom(
+                                alignment: Alignment.centerLeft,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 12,
                                 ),
-                                icon: const Icon(Icons.bolt_rounded, size: 17, color: AppColors.warmAmber),
-                                label: Text(prompt, style: const TextStyle(fontSize: 12.5)),
+                                backgroundColor: const Color(0xFF101D36),
+                                foregroundColor: Colors.white,
+                                side: BorderSide(
+                                  color: AppColors.skyAccent.withValues(
+                                    alpha: 0.25,
+                                  ),
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              icon: const Icon(
+                                Icons.bolt_rounded,
+                                size: 17,
+                                color: AppColors.warmAmber,
+                              ),
+                              label: Text(
+                                prompt,
+                                style: const TextStyle(fontSize: 12.5),
                               ),
                             ),
-                        ],
-                      )
+                          ),
+                      ],
+                    )
                     : ListView.builder(
                         controller: _scrollCtrl,
                         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -477,95 +538,110 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 12),
                             child: Row(
-                              mainAxisAlignment:
-                                  msg.isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
+                              mainAxisAlignment: msg.isUser
+                                  ? MainAxisAlignment.end
+                                  : MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                if (!msg.isUser) ...[
-                                  KoriPenguinMascot(
-                                    moodStep: 6,
-                                    size: 32,
-                                    seedKey: msg.id,
+                            children: [
+                              if (!msg.isUser) ...[
+                                KoriPenguinMascot(
+                                  moodStep: 6,
+                                  size: 32,
+                                  seedKey: msg.id,
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                              Flexible(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 12,
                                   ),
-                                  const SizedBox(width: 8),
-                                ],
-                                Flexible(
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 14,
-                                      vertical: 12,
-                                    ),
-                                    constraints: BoxConstraints(
-                                      maxWidth: MediaQuery.sizeOf(context).width * 0.76,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: msg.isUser
-                                          ? AppColors.royalCobalt
-                                          : const Color(0xD90B1426),
-                                      borderRadius: BorderRadius.circular(18),
-                                      border: msg.isUser
-                                          ? null
-                                          : Border.all(
-                                              color: Colors.white.withValues(alpha: 0.14),
+                                  constraints: BoxConstraints(
+                                    maxWidth:
+                                        MediaQuery.sizeOf(context).width * 0.76,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: msg.isUser
+                                        ? AppColors.royalCobalt
+                                        : const Color(0xD90B1426),
+                                    borderRadius: BorderRadius.circular(18),
+                                    border: msg.isUser
+                                        ? null
+                                        : Border.all(
+                                            color: Colors.white.withValues(
+                                              alpha: 0.14,
                                             ),
-                                    ),
-                                    child: Text(
-                                      msg.content,
-                                      style: TextStyle(
-                                        fontSize: 13.5,
-                                        height: 1.48,
-                                        color: msg.isUser ? Colors.white : AppColors.inkPrimary,
-                                      ),
+                                          ),
+                                  ),
+                                  child: ChatMarkdownText(
+                                    content: msg.content,
+                                    isUser: msg.isUser,
+                                    baseStyle: TextStyle(
+                                      fontSize: 13.5,
+                                      height: 1.48,
+                                      color: msg.isUser
+                                          ? Colors.white
+                                          : AppColors.inkPrimary,
                                     ),
                                   ),
                                 ),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
-          ),
-          SafeArea(
-            top: false,
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              decoration: BoxDecoration(
-                color: const Color(0xE60B1426),
-                border: Border(
-                  top: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
-                ),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _inputCtrl,
-                      maxLines: 3,
-                      minLines: 1,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (_) => _sendMessage(),
-                      decoration: InputDecoration(
-                        hintText: t('Tanya Kori apa saja…', 'Ask Kori anything…'),
-                      ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+            ),
+            SafeArea(
+              top: false,
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+                decoration: BoxDecoration(
+                  color: const Color(0xE60B1426),
+                  border: Border(
+                    top: BorderSide(
+                      color: Colors.white.withValues(alpha: 0.12),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  IconButton.filled(
-                    onPressed: _sending ? null : _sendMessage,
-                    icon: _sending
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                          )
-                        : const Icon(Icons.send_rounded),
-                  ),
-                ],
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _inputCtrl,
+                        maxLines: 3,
+                        minLines: 1,
+                        textInputAction: TextInputAction.send,
+                        onSubmitted: (_) => _sendMessage(),
+                        decoration: InputDecoration(
+                          hintText: t(
+                            'Tanya Kori apa saja…',
+                            'Ask Kori anything…',
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    IconButton.filled(
+                      onPressed: _sending ? null : _sendMessage,
+                      icon: _sending
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : const Icon(Icons.send_rounded),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }
@@ -574,28 +650,58 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
     switch (_mode) {
       case 'SKILL_GAP':
         return [
-          t('Skill apa yang paling mendesak saya kuasai sekarang?', 'Which skill gap should I close first?'),
-          t('Evaluasi kesiapan saya terhadap target karier saat ini.', 'Evaluate my readiness for my target career.'),
+          t(
+            'Skill apa yang paling mendesak saya kuasai sekarang?',
+            'Which skill gap should I close first?',
+          ),
+          t(
+            'Evaluasi kesiapan saya terhadap target karier saat ini.',
+            'Evaluate my readiness for my target career.',
+          ),
         ];
       case 'LEARNING_PLAN':
         return [
-          t('Susunkan jadwal belajar 2 minggu ke depan untuk IDP saya.', 'Create a 2-week study plan for my IDP.'),
-          t('Aktivitas apa yang paling efektif menutup gap kompetensi?', 'Which learning activities close my gaps fastest?'),
+          t(
+            'Susunkan jadwal belajar 2 minggu ke depan untuk IDP saya.',
+            'Create a 2-week study plan for my IDP.',
+          ),
+          t(
+            'Aktivitas apa yang paling efektif menutup gap kompetensi?',
+            'Which learning activities close my gaps fastest?',
+          ),
         ];
       case 'CV_PORTFOLIO_FEEDBACK':
         return [
-          t('Tinjau portofolio dan proyek yang sudah saya unggah.', 'Review my uploaded portfolio projects and artifacts.'),
-          t('Saran proyek nyata untuk memperkuat Skill Passport saya.', 'Suggest high-impact projects for my Skill Passport.'),
+          t(
+            'Tinjau portofolio dan proyek yang sudah saya unggah.',
+            'Review my uploaded portfolio projects and artifacts.',
+          ),
+          t(
+            'Saran proyek nyata untuk memperkuat Skill Passport saya.',
+            'Suggest high-impact projects for my Skill Passport.',
+          ),
         ];
       case 'INTERVIEW_SIMULATION':
         return [
-          t('Mulai simulasi wawancara posisi target saya dengan metode STAR.', 'Start a STAR interview drill for my target role.'),
-          t('Berikan 1 pertanyaan wawancara teknis dan cara menjawabnya.', 'Ask me one technical interview question and coach me.'),
+          t(
+            'Mulai simulasi wawancara posisi target saya dengan metode STAR.',
+            'Start a STAR interview drill for my target role.',
+          ),
+          t(
+            'Berikan 1 pertanyaan wawancara teknis dan cara menjawabnya.',
+            'Ask me one technical interview question and coach me.',
+          ),
         ];
       default:
         return [
-          t('Rangkum hasil RIASEC dan rekomendasi karier terbaik untuk saya.', 'Summarize my RIASEC results and top career fits.'),
-          t('Langkah apa yang harus saya prioritaskan minggu ini?', 'What next step should I prioritize this week?'),
+          t(
+            'Rangkum hasil RIASEC dan rekomendasi karier terbaik untuk saya.',
+            'Summarize my RIASEC results and top career fits.',
+          ),
+          t(
+            'Langkah apa yang harus saya prioritaskan minggu ini?',
+            'What next step should I prioritize this week?',
+          ),
         ];
     }
   }

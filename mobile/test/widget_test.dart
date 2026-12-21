@@ -15,6 +15,7 @@ import 'package:careerpath_mobile/data/repositories/modules_repository.dart';
 import 'package:careerpath_mobile/main.dart';
 import 'package:careerpath_mobile/routing/app_router.dart';
 import 'package:careerpath_mobile/ui/features/ai_mentor/ai_mentor_screen.dart';
+import 'package:careerpath_mobile/ui/features/ai_mentor/chat_markdown_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -414,6 +415,19 @@ void main() {
 
       expect(find.text('Skill apa yang harus saya kejar?'), findsOneWidget);
       expect(find.text('Hai! Aku Kori, menerima mode SKILL_GAP.'), findsOneWidget);
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: ChatMarkdownText(
+              content: 'Halo **Bagas**!\n- Target *Data Engineer*\n1. Cek `PROVE`',
+              baseStyle: TextStyle(fontSize: 14, color: Colors.white),
+            ),
+          ),
+        ),
+      );
+      expect(find.textContaining('Halo Bagas!', findRichText: true), findsOneWidget);
+      expect(find.textContaining('**'), findsNothing);
     });
   });
 }

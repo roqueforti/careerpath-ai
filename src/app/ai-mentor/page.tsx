@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { KoriCompanionBanner, KoriPenguinSvg } from "@/components/KoriMascot";
+import { ChatMarkdownText } from "@/components/ai/ChatMarkdownText";
 import AiContextAndHistoryPanel, {
   AiContextPrefs,
   AiMentorMode,
@@ -498,9 +499,10 @@ export default function AiMentorPage() {
                         </div>
                       </div>
 
-                      <div className="text-xs sm:text-sm leading-relaxed whitespace-pre-line font-medium text-white/90">
-                        {m.content}
-                      </div>
+                      <ChatMarkdownText
+                        content={m.content}
+                        className="text-xs sm:text-sm font-medium text-white/90"
+                      />
                     </div>
                   </div>
                 );
