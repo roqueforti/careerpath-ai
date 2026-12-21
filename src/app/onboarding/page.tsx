@@ -480,10 +480,10 @@ function OnboardingWizardContent() {
 
   const stageBackdrop =
     step <= 2
-      ? "/hero-careerpath-bg.jpg"
+      ? "/bg-onboarding-explore.jpg"
       : step <= 4
-      ? "/stage-workbench-bg.jpg"
-      : "/stage-mentor-bg.jpg";
+      ? "/bg-onboarding-plan.jpg"
+      : "/bg-onboarding-ready.jpg";
 
   return (
     <div

@@ -19,9 +19,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   int _pageIndex = 0;
 
   static const _slideAssets = [
-    'assets/images/hero-careerpath-bg.jpg',
-    'assets/images/stage-workbench-bg.jpg',
-    'assets/images/stage-mentor-bg.jpg',
+    'assets/images/bg-mobile-welcome-1.jpg',
+    'assets/images/bg-mobile-welcome-2.jpg',
+    'assets/images/bg-closing-horizon.jpg',
   ];
 
   @override

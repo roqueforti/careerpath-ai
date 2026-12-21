@@ -158,7 +158,6 @@ class _MentoringScreenState extends State<MentoringScreen> {
         title: Text(_isMentor ? t('Portal Mentor', 'Mentor Portal') : t('Bimbingan Mentor', 'Human Mentoring')),
       ),
       body: AtmosphericBackdrop(
-        imageAsset: 'assets/images/stage-mentor-bg.jpg',
         imageOpacity: 0.34,
         motif: KutubMotif.prisms,
         child: _loading

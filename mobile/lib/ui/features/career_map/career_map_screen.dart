@@ -232,7 +232,7 @@ class _CareerMapScreenState extends State<CareerMapScreen> {
       body: widget.embedded
           ? content
           : AtmosphericBackdrop(
-              imageAsset: 'assets/images/stage-workbench-bg.jpg',
+              imageAsset: 'assets/images/bg-dial-studio.jpg',
               imageOpacity: 0.34,
               motif: KutubMotif.isobars,
               child: content,

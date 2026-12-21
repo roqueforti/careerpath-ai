@@ -383,7 +383,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
         ),
       ),
       body: AtmosphericBackdrop(
-        imageAsset: 'assets/images/stage-mentor-bg.jpg',
+        imageAsset: 'assets/images/bg-mobile-ai-mentor.jpg',
         imageOpacity: 0.36,
         motif: KutubMotif.aurora,
         child: Column(

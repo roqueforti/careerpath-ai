@@ -15,7 +15,8 @@ class AiConversationSummary {
     return AiConversationSummary(
       id: (json['id'] ?? '').toString(),
       title: (json['title'] ?? 'Konsultasi Karier').toString(),
-      mode: (json['mode'] ?? json['contextTopic'] ?? 'CAREER_GUIDANCE').toString(),
+      mode: (json['mode'] ?? json['contextTopic'] ?? 'CAREER_GUIDANCE')
+          .toString(),
       updatedAt: (json['updatedAt'] ?? json['updated_at'] ?? '').toString(),
     );
   }
@@ -39,7 +40,10 @@ class AiChatMessage {
   factory AiChatMessage.fromJson(Map<String, dynamic> json) {
     return AiChatMessage(
       id: (json['id'] ?? '').toString(),
-      sender: (json['sender'] ?? json['senderRole'] ?? json['role'] ?? 'ASSISTANT').toString().toUpperCase(),
+      sender:
+          (json['sender'] ?? json['senderRole'] ?? json['role'] ?? 'ASSISTANT')
+              .toString()
+              .toUpperCase(),
       content: (json['content'] ?? json['message'] ?? '').toString(),
       createdAt: (json['createdAt'] ?? json['created_at'] ?? '').toString(),
     );
@@ -155,7 +159,8 @@ class MenteeSummaryItem {
       careerMaturityScore: (json['careerMaturityScore'] as num?)?.toInt() ?? 0,
       targetCareerTitle: json['targetCareerTitle']?.toString(),
       idpProgress: (json['idpProgress'] as num?)?.toInt() ?? 0,
-      pendingEvidenceCount: (json['pendingEvidenceCount'] as num?)?.toInt() ?? 0,
+      pendingEvidenceCount:
+          (json['pendingEvidenceCount'] as num?)?.toInt() ?? 0,
     );
   }
 }

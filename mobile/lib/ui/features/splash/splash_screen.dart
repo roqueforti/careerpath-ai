@@ -33,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
       backgroundColor: AppColors.midnightCanvas,
       body: AtmosphericBackdrop(
-        imageAsset: 'assets/images/hero-careerpath-bg.jpg',
+        imageAsset: 'assets/images/bg-mobile-splash.jpg',
         imageOpacity: 0.56,
         child: SafeArea(
           child: ListenableBuilder(

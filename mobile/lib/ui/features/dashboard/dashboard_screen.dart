@@ -126,7 +126,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
           body: _loading && d == null
               ? AtmosphericBackdrop(
-                  imageAsset: 'assets/images/hero-careerpath-bg.jpg',
+                  imageAsset: 'assets/images/bg-orbit-atrium.jpg',
                   imageOpacity: 0.45,
                   child: KoriLoadingView(
                     moodStep: 3,
@@ -160,7 +160,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 Opacity(
                                   opacity: 0.45,
                                   child: Image.asset(
-                                    'assets/images/hero-careerpath-bg.jpg',
+                                    'assets/images/bg-orbit-atrium.jpg',
                                     fit: BoxFit.cover,
                                   ),
                                 ),

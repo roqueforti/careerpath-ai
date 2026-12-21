@@ -596,7 +596,7 @@ export function OnePageScrollStage({
             }`}
           >
             <Image
-              src="/stage-mentor-bg.jpg"
+              src="/bg-orbit-atrium.jpg"
               alt={t("Atrium bimbingan karier malam hari", "Evening career guidance atrium")}
               fill
               sizes="100vw"
@@ -895,7 +895,7 @@ export function OnePageScrollStage({
             }`}
           >
             <Image
-              src="/stage-workbench-bg.jpg"
+              src="/bg-dial-studio.jpg"
               alt={t("Ruang evaluasi kesiapan karier", "Career maturity evaluation space")}
               fill
               sizes="100vw"
@@ -1163,7 +1163,7 @@ export function OnePageScrollStage({
             }`}
           >
             <Image
-              src="/hero-careerpath-bg.jpg"
+              src="/bg-closing-horizon.jpg"
               alt=""
               fill
               sizes="100vw"

@@ -564,48 +564,52 @@ enum KutubMotif {
 class AtmosphericBackdrop extends StatelessWidget {
   const AtmosphericBackdrop({
     super.key,
-    required this.imageAsset,
+    this.imageAsset,
     required this.child,
     this.imageOpacity = 0.72,
     this.motif,
   });
 
-  final String imageAsset;
+  final String? imageAsset;
   final Widget child;
   final double imageOpacity;
   final KutubMotif? motif;
 
   KutubMotif get _resolvedMotif {
     if (motif != null) return motif!;
-    if (imageAsset.contains('workbench')) return KutubMotif.isobars;
-    if (imageAsset.contains('mentor')) return KutubMotif.aurora;
+    final asset = imageAsset ?? '';
+    if (asset.contains('workbench') || asset.contains('dial')) return KutubMotif.isobars;
+    if (asset.contains('mentor') || asset.contains('orbit')) return KutubMotif.aurora;
     return KutubMotif.compass;
   }
 
   @override
   Widget build(BuildContext context) {
     final activeMotif = _resolvedMotif;
+    final asset = imageAsset;
     return Stack(
       fit: StackFit.expand,
       children: [
         ColoredBox(
           color: AppColors.midnightCanvas,
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 520),
-            switchInCurve: Curves.easeOutCubic,
-            switchOutCurve: Curves.easeInCubic,
-            child: Opacity(
-              key: ValueKey(imageAsset),
-              opacity: imageOpacity,
-              child: Image.asset(
-                imageAsset,
-                fit: BoxFit.cover,
-                width: double.infinity,
-                height: double.infinity,
-                gaplessPlayback: true,
-              ),
-            ),
-          ),
+          child: asset == null
+              ? const SizedBox.expand()
+              : AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 520),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  child: Opacity(
+                    key: ValueKey(asset),
+                    opacity: imageOpacity,
+                    child: Image.asset(
+                      asset,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: double.infinity,
+                      gaplessPlayback: true,
+                    ),
+                  ),
+                ),
         ),
         DecoratedBox(
           decoration: BoxDecoration(

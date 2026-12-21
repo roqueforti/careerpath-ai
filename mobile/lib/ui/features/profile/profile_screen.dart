@@ -227,7 +227,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       body: _loading
           ? AtmosphericBackdrop(
-              imageAsset: 'assets/images/hero-careerpath-bg.jpg',
+              motif: KutubMotif.orbit,
               imageOpacity: 0.34,
               child: KoriLoadingView(
                 moodStep: 1,
@@ -240,7 +240,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: ErrorBanner(message: _error!, onRetry: _load),
                 )
               : AtmosphericBackdrop(
-                  imageAsset: 'assets/images/hero-careerpath-bg.jpg',
+                  motif: KutubMotif.orbit,
                   imageOpacity: 0.34,
                   child: ListView(
                     padding: const EdgeInsets.all(16),

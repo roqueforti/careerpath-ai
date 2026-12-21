@@ -199,9 +199,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   String get _backdropAsset {
-    if (_step <= 2) return 'assets/images/hero-careerpath-bg.jpg';
-    if (_step <= 4) return 'assets/images/stage-workbench-bg.jpg';
-    return 'assets/images/stage-mentor-bg.jpg';
+    if (_step <= 2) return 'assets/images/bg-onboarding-explore.jpg';
+    if (_step <= 4) return 'assets/images/bg-onboarding-plan.jpg';
+    return 'assets/images/bg-onboarding-ready.jpg';
   }
 
   void _goToStep(int targetStep) {

@@ -91,7 +91,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ],
           ),
           body: AtmosphericBackdrop(
-            imageAsset: 'assets/images/hero-careerpath-bg.jpg',
+            imageAsset: 'assets/images/bg-login-portal.jpg',
             imageOpacity: 0.56,
             child: SafeArea(
               top: false,
@@ -372,7 +372,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ],
           ),
           body: AtmosphericBackdrop(
-            imageAsset: 'assets/images/stage-mentor-bg.jpg',
+            imageAsset: 'assets/images/bg-register-campus.jpg',
             imageOpacity: 0.54,
             child: SafeArea(
               top: false,
@@ -685,7 +685,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         title: Text(t('Atur Ulang Kata Sandi', 'Reset Password')),
       ),
       body: AtmosphericBackdrop(
-        imageAsset: 'assets/images/stage-workbench-bg.jpg',
+        motif: KutubMotif.aurora,
         imageOpacity: 0.54,
         child: SafeArea(
           child: Padding(

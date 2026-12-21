@@ -107,7 +107,7 @@ function RegisterFormContent() {
       <div className="hidden lg:flex lg:col-span-5 relative overflow-hidden bg-[#071024] border-r border-white/10 text-white p-12 flex-col justify-between">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-25 pointer-events-none"
-          style={{ backgroundImage: "url('/hero-careerpath-bg.jpg')" }}
+          style={{ backgroundImage: "url('/bg-register-campus.jpg')" }}
           aria-hidden="true"
         />
         <div

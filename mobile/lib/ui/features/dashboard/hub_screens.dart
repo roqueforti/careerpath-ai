@@ -30,7 +30,9 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
   Widget build(BuildContext context) {
     final t = widget.locale.t;
     return AtmosphericBackdrop(
-      imageAsset: 'assets/images/stage-workbench-bg.jpg',
+      imageAsset: _mode == 0
+          ? 'assets/images/stage-workbench-bg.jpg'
+          : 'assets/images/bg-dial-studio.jpg',
       imageOpacity: 0.36,
       motif: _mode == 0 ? KutubMotif.crystal : KutubMotif.isobars,
       child: Column(
@@ -82,7 +84,9 @@ class _PlanAndProofHubScreenState extends State<PlanAndProofHubScreen> {
   Widget build(BuildContext context) {
     final t = widget.locale.t;
     return AtmosphericBackdrop(
-      imageAsset: 'assets/images/stage-mentor-bg.jpg',
+      imageAsset: _mode == 0
+          ? 'assets/images/stage-mentor-bg.jpg'
+          : 'assets/images/hero-careerpath-bg.jpg',
       imageOpacity: 0.36,
       motif: _mode == 0 ? KutubMotif.orbit : KutubMotif.prisms,
       child: Column(
