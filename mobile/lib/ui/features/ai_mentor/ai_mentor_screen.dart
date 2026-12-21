@@ -74,11 +74,17 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
     }
   }
 
-  void _scrollToBottom() {
+  void _scrollToBottom({bool animate = true}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_scrollCtrl.hasClients) return;
+      final target = _scrollCtrl.position.maxScrollExtent;
+      if (target <= 0) return;
+      if (!animate) {
+        _scrollCtrl.jumpTo(target);
+        return;
+      }
       _scrollCtrl.animateTo(
-        _scrollCtrl.position.maxScrollExtent,
+        target,
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOut,
       );
@@ -102,7 +108,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
       if (mounted) {
         setState(() => _conversations = convs);
         if (autoOpenLatest && convs.isNotEmpty && _conversationId == null) {
-          await _selectConversation(convs.first.id);
+          await _selectConversation(convs.first.id, animateScroll: false);
         }
       }
     } on ApiException catch (e) {
@@ -116,7 +122,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
     }
   }
 
-  Future<void> _selectConversation(String id) async {
+  Future<void> _selectConversation(String id, {bool animateScroll = true}) async {
     try {
       final msgs = await widget.repo.fetchAiMessages(id);
       if (mounted) {
@@ -126,7 +132,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
             ..clear()
             ..addAll(msgs);
         });
-        _scrollToBottom();
+        _scrollToBottom(animate: animateScroll);
       }
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -426,6 +432,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                       )
                     : ListView.builder(
                         controller: _scrollCtrl,
+                        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                         padding: const EdgeInsets.all(16),
                         itemCount: _messages.length + (_sending ? 1 : 0),
                         itemBuilder: (context, idx) {

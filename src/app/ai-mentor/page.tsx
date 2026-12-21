@@ -74,7 +74,8 @@ export default function AiMentorPage() {
   const [providerTag, setProviderTag] = useState<string | null>(null);
   const [lastTokenInfo, setLastTokenInfo] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const shouldScrollChatRef = useRef(false);
 
   useEffect(() => {
     const modeParam = new URLSearchParams(window.location.search).get("mode");
@@ -113,7 +114,17 @@ export default function AiMentorPage() {
   }, []);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (!shouldScrollChatRef.current) return;
+    const container = messagesContainerRef.current;
+    if (container) {
+      container.scrollTo({
+        top: container.scrollHeight,
+        behavior: "smooth",
+      });
+    }
+    if (!loading) {
+      shouldScrollChatRef.current = false;
+    }
   }, [messages, loading]);
 
   async function refreshConversationList() {
@@ -141,6 +152,7 @@ export default function AiMentorPage() {
             ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
             : undefined,
         }));
+        shouldScrollChatRef.current = true;
         setMessages(loaded.length > 0 ? loaded : [buildWelcomeMessage(isEn)]);
       }
     } finally {
@@ -179,6 +191,7 @@ export default function AiMentorPage() {
       createdAt: timeString,
     };
 
+    shouldScrollChatRef.current = true;
     setMessages((prev) => [...prev, userMsg]);
     if (!textToSend) setInput("");
     setLoading(true);
@@ -352,7 +365,7 @@ export default function AiMentorPage() {
             />
           </div>
 
-          <div className="lg:col-span-8 flex flex-col min-h-[760px] max-h-[85vh] rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl shadow-2xl overflow-hidden">
+          <div className="lg:col-span-8 flex flex-col h-[72vh] min-h-[500px] max-h-[760px] lg:h-[calc(100vh-14rem)] lg:min-h-[540px] rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl shadow-2xl overflow-hidden">
             <div className="p-4 sm:px-6 border-b border-white/12 bg-white/5 flex items-center justify-between gap-3 shrink-0 flex-wrap">
               <div className="flex items-center gap-3">
                 <div className="font-mono text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
@@ -426,7 +439,10 @@ export default function AiMentorPage() {
               </div>
             )}
 
-            <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 bg-[#09111F]/75">
+            <div
+              ref={messagesContainerRef}
+              className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-5 bg-[#09111F]/75"
+            >
               {messages.map((m) => {
                 const isUser = m.senderRole === "USER";
                 return (
@@ -509,7 +525,6 @@ export default function AiMentorPage() {
                 </div>
               )}
 
-              <div ref={messagesEndRef} />
             </div>
 
             <div className="p-4 sm:p-5 border-t border-white/12 bg-white/5 shrink-0">
@@ -536,7 +551,7 @@ export default function AiMentorPage() {
                 <button
                   type="submit"
                   disabled={loading || !input.trim()}
-                  className="h-10 px-5 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold uppercase tracking-wider disabled:opacity-40 transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="h-10 px-5 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-white text-xs font-semibold uppercase tracking-wider disabled:opacity-40 transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
                   <span>{isEn ? "SEND" : "KIRIM"}</span>
                   <Send className="h-3.5 w-3.5" />
