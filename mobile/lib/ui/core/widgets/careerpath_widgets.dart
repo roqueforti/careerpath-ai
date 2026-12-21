@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -850,7 +851,31 @@ class _InteractivePotentialMapCardState
   }
 }
 
-/// Shared waving Kori Penguin mascot reusable across every page & loading view.
+/// Expressive motion choreography modes for Kori Penguin.
+enum KoriMotion {
+  waveGreeting,
+  waddleDance,
+  happyHop,
+  curiousPeek,
+  cheerSalute,
+}
+
+KoriMotion _initialMotionForStep(int step) {
+  switch (step) {
+    case 1:
+      return KoriMotion.waveGreeting;
+    case 2:
+      return KoriMotion.curiousPeek;
+    case 3:
+      return KoriMotion.waddleDance;
+    case 4:
+      return KoriMotion.happyHop;
+    default:
+      return KoriMotion.cheerSalute;
+  }
+}
+
+/// Shared animated Kori Penguin mascot with varied interactive & ambient choreography.
 class KoriPenguinMascot extends StatefulWidget {
   const KoriPenguinMascot({
     super.key,
@@ -869,28 +894,59 @@ class KoriPenguinMascot extends StatefulWidget {
 
 class _KoriPenguinMascotState extends State<KoriPenguinMascot>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _waveCtrl;
+  late final AnimationController _choreoCtrl;
+  late KoriMotion _motion;
+  Timer? _ambientTimer;
 
   @override
   void initState() {
     super.initState();
-    _waveCtrl = AnimationController(
+    _motion = _initialMotionForStep(widget.moodStep);
+    _choreoCtrl = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2200),
-    )..forward();
+      duration: const Duration(milliseconds: 2600),
+    );
+    _choreoCtrl.addStatusListener((status) {
+      if (status == AnimationStatus.completed && mounted) {
+        _scheduleAmbientCycle();
+      }
+    });
+    _choreoCtrl.forward();
+  }
+
+  void _scheduleAmbientCycle() {
+    _ambientTimer?.cancel();
+    _ambientTimer = Timer(const Duration(milliseconds: 3800), () {
+      if (!mounted) return;
+      _playNextMotion(cycle: true);
+    });
+  }
+
+  void _playNextMotion({bool cycle = true}) {
+    _ambientTimer?.cancel();
+    setState(() {
+      if (cycle) {
+        final nextIdx = (_motion.index + 1) % KoriMotion.values.length;
+        _motion = KoriMotion.values[nextIdx];
+      }
+    });
+    _choreoCtrl.forward(from: 0);
   }
 
   @override
   void didUpdateWidget(covariant KoriPenguinMascot oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.moodStep != widget.moodStep) {
-      _waveCtrl.forward(from: 0);
+      _ambientTimer?.cancel();
+      _motion = _initialMotionForStep(widget.moodStep);
+      _choreoCtrl.forward(from: 0);
     }
   }
 
   @override
   void dispose() {
-    _waveCtrl.dispose();
+    _ambientTimer?.cancel();
+    _choreoCtrl.dispose();
     super.dispose();
   }
 
@@ -898,11 +954,11 @@ class _KoriPenguinMascotState extends State<KoriPenguinMascot>
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        _waveCtrl.forward(from: 0);
+        _playNextMotion(cycle: true);
         widget.onTap?.call();
       },
       child: AnimatedBuilder(
-        animation: _waveCtrl,
+        animation: _choreoCtrl,
         builder: (context, _) {
           return SizedBox(
             width: widget.size,
@@ -910,7 +966,8 @@ class _KoriPenguinMascotState extends State<KoriPenguinMascot>
             child: CustomPaint(
               painter: _KoriPenguinPainter(
                 step: widget.moodStep,
-                waveProgress: _waveCtrl.value,
+                motion: _motion,
+                progress: _choreoCtrl.value,
               ),
             ),
           );
@@ -920,23 +977,178 @@ class _KoriPenguinMascotState extends State<KoriPenguinMascot>
   }
 }
 
+class _KoriPose {
+  const _KoriPose({
+    required this.offsetX,
+    required this.offsetY,
+    required this.bodyTilt,
+    required this.scaleX,
+    required this.scaleY,
+    required this.leftWingAngle,
+    required this.rightWingAngle,
+    required this.leftFootLift,
+    required this.rightFootLift,
+    required this.footTilt,
+    required this.tuftLag,
+    required this.blinkAmount,
+    required this.happyEyes,
+    required this.sparkOpacity,
+    required this.chirpOpen,
+  });
+
+  final double offsetX;
+  final double offsetY;
+  final double bodyTilt;
+  final double scaleX;
+  final double scaleY;
+  final double leftWingAngle;
+  final double rightWingAngle;
+  final double leftFootLift;
+  final double rightFootLift;
+  final double footTilt;
+  final double tuftLag;
+  final double blinkAmount;
+  final bool happyEyes;
+  final double sparkOpacity;
+  final double chirpOpen;
+}
+
 class _KoriPenguinPainter extends CustomPainter {
-  _KoriPenguinPainter({required this.step, required this.waveProgress});
+  _KoriPenguinPainter({
+    required this.step,
+    required this.motion,
+    required this.progress,
+  });
 
   final int step;
-  final double waveProgress;
+  final KoriMotion motion;
+  final double progress;
+
+  _KoriPose _computePose() {
+    final t = progress.clamp(0.0, 1.0);
+    final env = math.sin(t * math.pi).clamp(0.0, 1.0);
+
+    // Quick natural mid-routine eye blink curve.
+    double pulseBlink(double center) {
+      final d = ((t - center).abs() / 0.055).clamp(0.0, 1.0);
+      return 1.0 - d;
+    }
+
+    switch (motion) {
+      case KoriMotion.waveGreeting:
+        final wave = math.sin(t * math.pi * 6);
+        final sway = math.sin(t * math.pi * 3);
+        return _KoriPose(
+          offsetX: sway * 1.4 * env,
+          offsetY: -math.sin(t * math.pi * 4).abs() * 3.0 * env,
+          bodyTilt: sway * 0.075 * env,
+          scaleX: 1.0 - 0.02 * env,
+          scaleY: 1.0 + 0.025 * env,
+          leftWingAngle: -2.30 + env * (1.42 + wave * 0.45),
+          rightWingAngle: 2.30 - env * (0.18 + sway * 0.14),
+          leftFootLift: 0.0,
+          rightFootLift: math.max(0.0, math.sin(t * math.pi * 4)) * 2.4 * env,
+          footTilt: sway * 0.06 * env,
+          tuftLag: -sway * 0.10 * env,
+          blinkAmount: pulseBlink(0.55),
+          happyEyes: step == 6,
+          sparkOpacity: 0.0,
+          chirpOpen: env * 0.35,
+        );
+
+      case KoriMotion.waddleDance:
+        final rock = math.sin(t * math.pi * 6);
+        return _KoriPose(
+          offsetX: rock * 3.2 * env,
+          offsetY: -rock.abs() * 2.8 * env,
+          bodyTilt: rock * 0.15 * env,
+          scaleX: 1.0 + rock.abs() * 0.03 * env,
+          scaleY: 1.0 - rock.abs() * 0.025 * env,
+          leftWingAngle: -2.28 + env * (0.42 - rock * 0.38),
+          rightWingAngle: 2.28 - env * (0.42 + rock * 0.38),
+          leftFootLift: math.max(0.0, rock) * 3.6 * env,
+          rightFootLift: math.max(0.0, -rock) * 3.6 * env,
+          footTilt: rock * 0.18 * env,
+          tuftLag: -rock * 0.18 * env,
+          blinkAmount: pulseBlink(0.45),
+          happyEyes: step == 6,
+          sparkOpacity: 0.0,
+          chirpOpen: rock.abs() * 0.3,
+        );
+
+      case KoriMotion.happyHop:
+        // Double hop with squash anticipation & airborne stretch.
+        final double bounceWave = math.sin(t * math.pi * 2);
+        final airborne = bounceWave.abs();
+        final crouch = (t < 0.12 || (t > 0.44 && t < 0.56)) ? math.sin(t * math.pi * 8).abs() : 0.0;
+        final lift = airborne * 8.5 * env;
+        return _KoriPose(
+          offsetX: 0.0,
+          offsetY: crouch * 2.0 - lift,
+          bodyTilt: math.sin(t * math.pi * 4) * 0.05 * env,
+          scaleX: 1.0 + crouch * 0.07 - airborne * 0.05 * env,
+          scaleY: 1.0 - crouch * 0.08 + airborne * 0.06 * env,
+          leftWingAngle: -2.28 + env * (0.35 + airborne * 1.45),
+          rightWingAngle: 2.28 - env * (0.35 + airborne * 1.45),
+          leftFootLift: airborne * 3.5 * env,
+          rightFootLift: airborne * 3.5 * env,
+          footTilt: -airborne * 0.18 * env,
+          tuftLag: airborne * 0.15 * env,
+          blinkAmount: 0.0,
+          happyEyes: airborne > 0.45 || step == 6,
+          sparkOpacity: (airborne * env).clamp(0.0, 1.0),
+          chirpOpen: airborne * 0.75,
+        );
+
+      case KoriMotion.curiousPeek:
+        final peekCurve = math.sin(t * math.pi * 2);
+        final tilt = peekCurve * 0.17 * env;
+        final doubleBlink = math.max(pulseBlink(0.32), pulseBlink(0.68));
+        return _KoriPose(
+          offsetX: peekCurve * 2.4 * env,
+          offsetY: -env * 1.6,
+          bodyTilt: tilt,
+          scaleX: 1.0,
+          scaleY: 1.0 + env * 0.02,
+          leftWingAngle: -2.25 + math.max(0.0, peekCurve) * 0.95 * env,
+          rightWingAngle: 2.25 - math.max(0.0, -peekCurve) * 0.95 * env,
+          leftFootLift: 0.0,
+          rightFootLift: 0.0,
+          footTilt: tilt * 0.4,
+          tuftLag: -tilt * 0.8,
+          blinkAmount: doubleBlink,
+          happyEyes: false,
+          sparkOpacity: 0.0,
+          chirpOpen: 0.0,
+        );
+
+      case KoriMotion.cheerSalute:
+        final cheerPulse = math.sin(t * math.pi * 5).abs();
+        return _KoriPose(
+          offsetX: math.sin(t * math.pi * 5) * 1.5 * env,
+          offsetY: -cheerPulse * 4.2 * env,
+          bodyTilt: math.sin(t * math.pi * 5) * 0.07 * env,
+          scaleX: 1.0 - cheerPulse * 0.03 * env,
+          scaleY: 1.0 + cheerPulse * 0.04 * env,
+          leftWingAngle: -2.25 + env * (1.35 + cheerPulse * 0.35),
+          rightWingAngle: 2.25 - env * (1.35 + cheerPulse * 0.35),
+          leftFootLift: cheerPulse * 2.2 * env,
+          rightFootLift: cheerPulse * 2.2 * env,
+          footTilt: math.sin(t * math.pi * 10) * 0.14 * env,
+          tuftLag: -math.sin(t * math.pi * 5) * 0.12 * env,
+          blinkAmount: 0.0,
+          happyEyes: env > 0.20 || step == 6,
+          sparkOpacity: env,
+          chirpOpen: env * 0.85,
+        );
+    }
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-
-    final envelope = math.sin(waveProgress * math.pi).clamp(0.0, 1.0);
-    final waveAngle = -0.78 + math.sin(waveProgress * math.pi * 6) * 0.42 * envelope;
-    final bobY = -math.sin(waveProgress * math.pi * 4).abs() * 2.5 * envelope;
-
-    canvas.save();
-    canvas.translate(0, bobY);
+    final pose = _computePose();
 
     final outerPlumage = Paint()..color = const Color(0xFF0C1E46);
     final cobaltHighlight = Paint()..color = const Color(0xFF1D4ED8);
@@ -944,35 +1156,96 @@ class _KoriPenguinPainter extends CustomPainter {
     final beakOrange = Paint()..color = const Color(0xFFF59E0B);
     final goldAccent = Paint()..color = const Color(0xFFFDE68A);
     final eyeDark = Paint()..color = const Color(0xFF09111F);
-    final cheekBlush = Paint()..color = const Color(0xFFFCA5A5).withValues(alpha: 0.42);
+    final cheekBlush = Paint()..color = const Color(0xFFFCA5A5).withValues(alpha: 0.45);
     final outline = Paint()
-      ..color = const Color(0xFF93C5FD).withValues(alpha: 0.55)
+      ..color = const Color(0xFF93C5FD).withValues(alpha: 0.58)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.4;
 
-    canvas.drawOval(Rect.fromLTWH(w * 0.25, h * 0.84, w * 0.19, h * 0.10), beakOrange);
-    canvas.drawOval(Rect.fromLTWH(w * 0.56, h * 0.84, w * 0.19, h * 0.10), beakOrange);
+    // Ground shadow scales subtly with jump height.
+    final shadowScale = (1.0 - ((-pose.offsetY).clamp(0.0, 10.0) * 0.035)).clamp(0.65, 1.0);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(w * 0.50 + pose.offsetX * 0.4, h * 0.94),
+        width: w * 0.44 * shadowScale,
+        height: h * 0.055 * shadowScale,
+      ),
+      Paint()..color = const Color(0xFF040915).withValues(alpha: 0.45 * shadowScale),
+    );
+
+    // Expressive amber sparkles on Hop / Cheer peaks.
+    if (pose.sparkOpacity > 0.05) {
+      final sparkPaint = Paint()
+        ..color = const Color(0xFFFDE68A).withValues(alpha: pose.sparkOpacity * 0.9)
+        ..style = PaintingStyle.fill;
+      void drawStar(Offset c, double r) {
+        final p = Path()
+          ..moveTo(c.dx, c.dy - r)
+          ..lineTo(c.dx + r * 0.34, c.dy - r * 0.34)
+          ..lineTo(c.dx + r, c.dy)
+          ..lineTo(c.dx + r * 0.34, c.dy + r * 0.34)
+          ..lineTo(c.dx, c.dy + r)
+          ..lineTo(c.dx - r * 0.34, c.dy + r * 0.34)
+          ..lineTo(c.dx - r, c.dy)
+          ..lineTo(c.dx - r * 0.34, c.dy - r * 0.34)
+          ..close();
+        canvas.drawPath(p, sparkPaint);
+      }
+
+      drawStar(Offset(w * 0.14, h * 0.16), w * 0.055);
+      drawStar(Offset(w * 0.86, h * 0.14), w * 0.048);
+    }
 
     canvas.save();
-    canvas.translate(w * 0.78, h * 0.49);
-    canvas.rotate(0.28);
-    canvas.drawOval(Rect.fromLTWH(-w * 0.05, 0, w * 0.15, h * 0.30), cobaltHighlight);
+    // Pivot body around bottom center for natural squash/stretch & waddle tilt.
+    canvas.translate(w * 0.50 + pose.offsetX, h * 0.86 + pose.offsetY);
+    canvas.rotate(pose.bodyTilt);
+    canvas.scale(pose.scaleX, pose.scaleY);
+    canvas.translate(-w * 0.50, -h * 0.86);
+
+    // Left & Right animated feet.
+    canvas.save();
+    canvas.translate(w * 0.345, h * 0.89 - pose.leftFootLift);
+    canvas.rotate(-pose.footTilt);
+    canvas.drawOval(Rect.fromCenter(center: Offset.zero, width: w * 0.19, height: h * 0.10), beakOrange);
     canvas.restore();
 
     canvas.save();
+    canvas.translate(w * 0.655, h * 0.89 - pose.rightFootLift);
+    canvas.rotate(pose.footTilt);
+    canvas.drawOval(Rect.fromCenter(center: Offset.zero, width: w * 0.19, height: h * 0.10), beakOrange);
+    canvas.restore();
+
+    // Right flipper (animated independently).
+    canvas.save();
+    canvas.translate(w * 0.76, h * 0.48);
+    canvas.rotate(pose.rightWingAngle);
+    canvas.drawOval(Rect.fromLTWH(-w * 0.04, -h * 0.25, w * 0.16, h * 0.30), cobaltHighlight);
+    canvas.drawOval(Rect.fromLTWH(-w * 0.04, -h * 0.25, w * 0.16, h * 0.30), outline);
+    canvas.restore();
+
+    // Left flipper (animated independently).
+    canvas.save();
     canvas.translate(w * 0.24, h * 0.48);
-    canvas.rotate(waveAngle);
+    canvas.rotate(pose.leftWingAngle);
     canvas.drawOval(Rect.fromLTWH(-w * 0.12, -h * 0.25, w * 0.16, h * 0.30), cobaltHighlight);
     canvas.drawOval(Rect.fromLTWH(-w * 0.12, -h * 0.25, w * 0.16, h * 0.30), outline);
     canvas.restore();
 
+    // Top head feather tuft with inertia lag.
+    canvas.save();
+    canvas.translate(w * 0.50, h * 0.14);
+    canvas.rotate(pose.tuftLag);
+    canvas.translate(-w * 0.50, -h * 0.14);
     final tuft = Path()
       ..moveTo(w * 0.48, h * 0.14)
       ..quadraticBezierTo(w * 0.52, h * 0.03, w * 0.59, h * 0.09)
       ..quadraticBezierTo(w * 0.54, h * 0.13, w * 0.53, h * 0.15)
       ..close();
     canvas.drawPath(tuft, cobaltHighlight);
+    canvas.restore();
 
+    // Torso & head plumage.
     final bodyRect = RRect.fromRectAndRadius(
       Rect.fromLTWH(w * 0.20, h * 0.13, w * 0.60, h * 0.75),
       Radius.circular(w * 0.29),
@@ -991,7 +1264,8 @@ class _KoriPenguinPainter extends CustomPainter {
     canvas.drawOval(Rect.fromLTWH(w * 0.28, h * 0.36, w * 0.09, h * 0.055), cheekBlush);
     canvas.drawOval(Rect.fromLTWH(w * 0.63, h * 0.36, w * 0.09, h * 0.055), cheekBlush);
 
-    if (step == 6) {
+    // Expressive eyes: happy crescent arcs, blinking eyelids, or glossy open eyes.
+    if (pose.happyEyes) {
       final happyEye = Paint()
         ..color = const Color(0xFF09111F)
         ..style = PaintingStyle.stroke
@@ -999,20 +1273,35 @@ class _KoriPenguinPainter extends CustomPainter {
         ..strokeWidth = 2.2;
       canvas.drawArc(Rect.fromLTWH(w * 0.33, h * 0.29, w * 0.11, h * 0.08), 3.14, 3.14, false, happyEye);
       canvas.drawArc(Rect.fromLTWH(w * 0.56, h * 0.29, w * 0.11, h * 0.08), 3.14, 3.14, false, happyEye);
+    } else if (pose.blinkAmount > 0.55) {
+      final blinkPaint = Paint()
+        ..color = const Color(0xFF09111F)
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 2.0;
+      canvas.drawLine(Offset(w * 0.34, h * 0.32), Offset(w * 0.44, h * 0.32), blinkPaint);
+      canvas.drawLine(Offset(w * 0.56, h * 0.32), Offset(w * 0.66, h * 0.32), blinkPaint);
     } else {
+      final openness = (1.0 - pose.blinkAmount * 0.85).clamp(0.25, 1.0);
+      canvas.save();
+      canvas.translate(0, h * 0.32 * (1 - openness));
+      canvas.scale(1.0, openness);
       canvas.drawCircle(Offset(w * 0.39, h * 0.32), w * 0.05, eyeDark);
       canvas.drawCircle(Offset(w * 0.61, h * 0.32), w * 0.05, eyeDark);
       canvas.drawCircle(Offset(w * 0.405, h * 0.305), w * 0.017, bellyWhite);
       canvas.drawCircle(Offset(w * 0.625, h * 0.305), w * 0.017, bellyWhite);
+      canvas.restore();
     }
 
+    // Beak with subtle joyful chirp modulation.
     final beak = Path()
       ..moveTo(w * 0.44, h * 0.36)
       ..quadraticBezierTo(w * 0.50, h * 0.34, w * 0.56, h * 0.36)
-      ..quadraticBezierTo(w * 0.50, h * 0.44, w * 0.44, h * 0.36)
+      ..quadraticBezierTo(w * 0.50, h * (0.43 + pose.chirpOpen * 0.02), w * 0.44, h * 0.36)
       ..close();
     canvas.drawPath(beak, beakOrange);
 
+    // Chest navigator diamond pin.
     final badgePin = Path()
       ..moveTo(w * 0.50, h * 0.55)
       ..lineTo(w * 0.55, h * 0.61)
@@ -1020,14 +1309,20 @@ class _KoriPenguinPainter extends CustomPainter {
       ..lineTo(w * 0.45, h * 0.61)
       ..close();
     canvas.drawPath(badgePin, cobaltHighlight);
-    canvas.drawCircle(Offset(w * 0.50, h * 0.61), w * 0.016, goldAccent);
+    canvas.drawCircle(
+      Offset(w * 0.50, h * 0.61),
+      w * (0.016 + pose.sparkOpacity * 0.008),
+      goldAccent,
+    );
 
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _KoriPenguinPainter oldDelegate) =>
-      oldDelegate.step != step || oldDelegate.waveProgress != waveProgress;
+      oldDelegate.step != step ||
+      oldDelegate.motion != motion ||
+      oldDelegate.progress != progress;
 }
 
 /// Atmospheric full-area loading stage featuring Kori Penguin instead of plain blank spinners.

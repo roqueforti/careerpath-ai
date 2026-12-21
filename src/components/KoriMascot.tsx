@@ -1,6 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+
+type KoriMotionMode = "wave" | "waddle" | "hop" | "peek" | "cheer";
+
+const MOTION_CYCLE: KoriMotionMode[] = ["wave", "peek", "waddle", "hop", "cheer"];
+
+function initialMotionForStep(step: number): KoriMotionMode {
+  if (step === 1) return "wave";
+  if (step === 2) return "peek";
+  if (step === 3) return "waddle";
+  if (step === 4) return "hop";
+  return "cheer";
+}
 
 export function KoriPenguinSvg({
   step = 3,
@@ -13,58 +25,106 @@ export function KoriPenguinSvg({
   waveKey?: string | number;
   onClick?: () => void;
 }) {
-  const [tapCount, setTapCount] = useState(0);
+  const [motionMode, setMotionMode] = useState<KoriMotionMode>(() => initialMotionForStep(step));
+  const [playTick, setPlayTick] = useState(0);
   const height = Math.round(size * 1.1);
 
+  useEffect(() => {
+    setMotionMode(initialMotionForStep(step));
+    setPlayTick((c) => c + 1);
+  }, [step, waveKey]);
+
+  // Keep Kori naturally expressive with varied ambient gestures over time.
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setMotionMode((prev) => {
+        const nextIdx = (MOTION_CYCLE.indexOf(prev) + 1) % MOTION_CYCLE.length;
+        return MOTION_CYCLE[nextIdx];
+      });
+      setPlayTick((c) => c + 1);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const bodyClass = `kori-body-${motionMode}`;
+  const leftWingClass =
+    motionMode === "wave" || motionMode === "peek" ? "kori-lwing-wave" : "kori-lwing-flap";
+  const rightWingClass =
+    motionMode === "waddle" || motionMode === "hop" || motionMode === "cheer"
+      ? "kori-rwing-flap"
+      : "kori-rwing-rest";
+  const showHappyEyes = step === 6 || motionMode === "cheer" || motionMode === "hop";
+  const showSpark = motionMode === "hop" || motionMode === "cheer";
+
   return (
-    <>
-      <style>{`
-        @keyframes koriPenguinWaveGlobal {
-          0%, 100% { transform: rotate(-38deg); }
-          20% { transform: rotate(-68deg); }
-          40% { transform: rotate(-16deg); }
-          60% { transform: rotate(-66deg); }
-          80% { transform: rotate(-20deg); }
-        }
-        @keyframes koriPenguinBobGlobal {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-3px); }
-        }
-      `}</style>
-      <button
-        type="button"
-        onClick={() => {
-          setTapCount((c) => c + 1);
-          onClick?.();
-        }}
-        aria-label="Kori Penguin Mascot"
-        className="shrink-0 cursor-pointer focus:outline-none inline-flex items-center justify-center"
+    <button
+      type="button"
+      onClick={() => {
+        setMotionMode((prev) => {
+          const nextIdx = (MOTION_CYCLE.indexOf(prev) + 1) % MOTION_CYCLE.length;
+          return MOTION_CYCLE[nextIdx];
+        });
+        setPlayTick((c) => c + 1);
+        onClick?.();
+      }}
+      aria-label="Kori Penguin Mascot"
+      className="shrink-0 cursor-pointer focus:outline-none inline-flex items-center justify-center kori-idle-float"
+    >
+      <svg
+        key={`${step}-${waveKey}-${playTick}-${motionMode}`}
+        width={size}
+        height={height}
+        viewBox="0 0 82 90"
+        fill="none"
+        aria-hidden="true"
       >
-        <svg
-          key={`${step}-${waveKey}-${tapCount}`}
-          width={size}
-          height={height}
-          viewBox="0 0 82 90"
-          fill="none"
-          aria-hidden="true"
-          style={{ animation: "koriPenguinBobGlobal 1.1s ease-in-out 2" }}
-        >
-          <ellipse cx="29" cy="79" rx="8" ry="4.5" fill="#F59E0B" />
-          <ellipse cx="53" cy="79" rx="8" ry="4.5" fill="#F59E0B" />
+        {showSpark && (
+          <>
+            <path
+              d="M12 10 L13.8 14.2 L18 16 L13.8 17.8 L12 22 L10.2 17.8 L6 16 L10.2 14.2 Z"
+              fill="#FDE68A"
+              className="kori-spark"
+            />
+            <path
+              d="M70 8 L71.4 11.4 L74.8 12.8 L71.4 14.2 L70 17.6 L68.6 14.2 L65.2 12.8 L68.6 11.4 Z"
+              fill="#FDE68A"
+              className="kori-spark"
+            />
+          </>
+        )}
+
+        <g className={bodyClass}>
           <ellipse
-            cx="63"
-            cy="52"
-            rx="6"
-            ry="13"
-            transform="rotate(-16 63 52)"
-            fill="#1D4ED8"
+            cx="29"
+            cy="79"
+            rx="8"
+            ry="4.5"
+            fill="#F59E0B"
+            className={motionMode === "waddle" || motionMode === "hop" ? "kori-lfoot-tap" : ""}
           />
-          <g
-            style={{
-              transformOrigin: "20px 44px",
-              animation: "koriPenguinWaveGlobal 1.8s ease-in-out 1",
-            }}
-          >
+          <ellipse
+            cx="53"
+            cy="79"
+            rx="8"
+            ry="4.5"
+            fill="#F59E0B"
+            className={motionMode === "waddle" || motionMode === "wave" || motionMode === "cheer" ? "kori-rfoot-tap" : ""}
+          />
+
+          <g className={rightWingClass}>
+            <ellipse
+              cx="62"
+              cy="32"
+              rx="6.2"
+              ry="13.5"
+              fill="#1D4ED8"
+              stroke="#93C5FD"
+              strokeOpacity="0.6"
+              strokeWidth="1.3"
+            />
+          </g>
+
+          <g className={leftWingClass}>
             <ellipse
               cx="20"
               cy="32"
@@ -76,6 +136,7 @@ export function KoriPenguinSvg({
               strokeWidth="1.3"
             />
           </g>
+
           <path d="M39 13 Q42 3 48 9 Q44 13 43 14 Z" fill="#1D4ED8" />
           <rect
             x="17"
@@ -93,25 +154,25 @@ export function KoriPenguinSvg({
           <ellipse cx="49" cy="30" rx="10" ry="10.5" fill="#EFF6FF" />
           <ellipse cx="26" cy="35" rx="3.8" ry="2.2" fill="#FCA5A5" fillOpacity="0.45" />
           <ellipse cx="56" cy="35" rx="3.8" ry="2.2" fill="#FCA5A5" fillOpacity="0.45" />
-          {step === 6 ? (
+          {showHappyEyes ? (
             <>
               <path d="M29 30 Q33 25 37 30" stroke="#09111F" strokeWidth="2.3" strokeLinecap="round" fill="none" />
               <path d="M45 30 Q49 25 53 30" stroke="#09111F" strokeWidth="2.3" strokeLinecap="round" fill="none" />
             </>
           ) : (
-            <>
+            <g className="kori-blink">
               <circle cx="33" cy="29" r="3.8" fill="#09111F" />
               <circle cx="49" cy="29" r="3.8" fill="#09111F" />
               <circle cx="34.2" cy="27.8" r="1.3" fill="#EFF6FF" />
               <circle cx="50.2" cy="27.8" r="1.3" fill="#EFF6FF" />
-            </>
+            </g>
           )}
           <path d="M36 33 Q41 31 46 33 Q41 40 36 33 Z" fill="#F59E0B" />
           <polygon points="41,49 45,54 41,59 37,54" fill="#1D4ED8" />
           <circle cx="41" cy="54" r="1.4" fill="#FDE68A" />
-        </svg>
-      </button>
-    </>
+        </g>
+      </svg>
+    </button>
   );
 }
 

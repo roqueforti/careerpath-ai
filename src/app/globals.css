@@ -193,6 +193,91 @@ select:disabled {
   padding-top: max(0.25rem, env(safe-area-inset-top, 0.25rem));
 }
 
+@keyframes koriIdleFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-2.5px) rotate(1.2deg); }
+}
+@keyframes koriEyeBlink {
+  0%, 88%, 100% { transform: scaleY(1); }
+  92%, 96% { transform: scaleY(0.12); }
+}
+@keyframes koriBodyWave {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(-4deg); }
+  50% { transform: translateY(0px) rotate(3deg); }
+  75% { transform: translateY(-2.5px) rotate(-3deg); }
+}
+@keyframes koriBodyWaddle {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  20% { transform: translate(-2.5px, -2px) rotate(-8deg); }
+  45% { transform: translate(2.5px, -2.5px) rotate(8deg); }
+  70% { transform: translate(-2px, -2px) rotate(-7deg); }
+  88% { transform: translate(1.5px, -1px) rotate(5deg); }
+}
+@keyframes koriBodyHop {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  12% { transform: translateY(2px) scale(1.07, 0.92); }
+  32% { transform: translateY(-8px) scale(0.95, 1.06); }
+  48% { transform: translateY(1.5px) scale(1.06, 0.93); }
+  68% { transform: translateY(-7px) scale(0.96, 1.05); }
+  86% { transform: translateY(0px) scale(1.03, 0.97); }
+}
+@keyframes koriBodyPeek {
+  0%, 100% { transform: translateX(0px) rotate(0deg); }
+  28% { transform: translateX(2.5px) rotate(9deg); }
+  55% { transform: translateX(2.5px) rotate(9deg); }
+  78% { transform: translateX(-2px) rotate(-7deg); }
+}
+@keyframes koriBodyCheer {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  22% { transform: translateY(-5px) scale(0.97, 1.04) rotate(-3deg); }
+  48% { transform: translateY(-1px) scale(1.03, 0.97) rotate(3deg); }
+  72% { transform: translateY(-5px) scale(0.97, 1.04) rotate(-2deg); }
+}
+@keyframes koriWingWaveLeft {
+  0%, 100% { transform: rotate(-130deg); }
+  20% { transform: rotate(-38deg); }
+  40% { transform: rotate(-76deg); }
+  60% { transform: rotate(-36deg); }
+  80% { transform: rotate(-80deg); }
+}
+@keyframes koriWingFlapLeft {
+  0%, 100% { transform: rotate(-130deg); }
+  25% { transform: rotate(-48deg); }
+  50% { transform: rotate(-102deg); }
+  75% { transform: rotate(-44deg); }
+}
+@keyframes koriWingFlapRight {
+  0%, 100% { transform: rotate(130deg); }
+  25% { transform: rotate(48deg); }
+  50% { transform: rotate(102deg); }
+  75% { transform: rotate(44deg); }
+}
+@keyframes koriFootTap {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(-8deg); }
+  75% { transform: translateY(0px) rotate(5deg); }
+}
+@keyframes koriSparkTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  40%, 60% { opacity: 0.95; transform: scale(1.1); }
+}
+
+.kori-idle-float { animation: koriIdleFloat 3.4s ease-in-out infinite; }
+.kori-blink { transform-origin: 41px 29px; animation: koriEyeBlink 4.2s ease-in-out infinite; }
+.kori-body-wave { transform-origin: 41px 76px; animation: koriBodyWave 2.2s ease-in-out; }
+.kori-body-waddle { transform-origin: 41px 76px; animation: koriBodyWaddle 2.4s ease-in-out; }
+.kori-body-hop { transform-origin: 41px 76px; animation: koriBodyHop 2.2s ease-in-out; }
+.kori-body-peek { transform-origin: 41px 76px; animation: koriBodyPeek 2.5s ease-in-out; }
+.kori-body-cheer { transform-origin: 41px 76px; animation: koriBodyCheer 2.1s ease-in-out; }
+.kori-lwing-wave { transform-origin: 20px 44px; transform: rotate(-130deg); animation: koriWingWaveLeft 2.2s ease-in-out; }
+.kori-lwing-flap { transform-origin: 20px 44px; transform: rotate(-130deg); animation: koriWingFlapLeft 2.2s ease-in-out; }
+.kori-rwing-rest { transform-origin: 62px 44px; transform: rotate(130deg); }
+.kori-rwing-flap { transform-origin: 62px 44px; transform: rotate(130deg); animation: koriWingFlapRight 2.2s ease-in-out; }
+.kori-lfoot-tap { transform-origin: 29px 79px; animation: koriFootTap 2.2s ease-in-out; }
+.kori-rfoot-tap { transform-origin: 53px 79px; animation: koriFootTap 2.2s ease-in-out 0.3s; }
+.kori-spark { transform-box: fill-box; transform-origin: center; animation: koriSparkTwinkle 2.1s ease-in-out; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -200,7 +285,20 @@ select:disabled {
   .animate-fadeIn,
   .animate-scaleUp,
   .animate-stageSwitch,
-  .animate-slideInLeft {
+  .animate-slideInLeft,
+  .kori-idle-float,
+  .kori-blink,
+  .kori-body-wave,
+  .kori-body-waddle,
+  .kori-body-hop,
+  .kori-body-peek,
+  .kori-body-cheer,
+  .kori-lwing-wave,
+  .kori-lwing-flap,
+  .kori-rwing-flap,
+  .kori-lfoot-tap,
+  .kori-rfoot-tap,
+  .kori-spark {
     animation: none !important;
     transition: none !important;
   }
