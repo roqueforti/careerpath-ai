@@ -76,12 +76,95 @@ function buildMobileDeepLinkHtml(deepLinkUrl: string, errorMessage?: string): Ne
   });
 }
 
+function buildWebPopupResultHtml(
+  result:
+    | { ok: true; redirectTo: string }
+    | { ok: false; errorCode: string; fallbackUrl: string }
+): NextResponse {
+  const payload = result.ok
+    ? { type: "careerpath:google-oauth", ok: true, redirectTo: result.redirectTo }
+    : {
+        type: "careerpath:google-oauth",
+        ok: false,
+        error: result.errorCode,
+        fallbackUrl: result.fallbackUrl,
+      };
+  const safeJsonPayload = JSON.stringify(payload);
+  const titleText = result.ok ? "Autentikasi Google Berhasil" : "Autentikasi Google Belum Selesai";
+  const subText = result.ok
+    ? "Menutup jendela pop-up dan masuk ke akun CareerPath Anda…"
+    : "Mengembalikan hasil ke halaman login…";
+  const fallbackTarget = result.ok ? result.redirectTo : result.fallbackUrl;
+  const safeHref = fallbackTarget
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+  const html = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${titleText}</title>
+  <style>
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#09111F; color:#fff; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
+    .box { max-width:340px; width:100%; text-align:center; }
+    h1 { font-size:18px; font-weight:600; margin:0 0 8px; }
+    p { font-size:13px; color:rgba(255,255,255,0.75); line-height:1.5; margin:0 0 20px; }
+    a.btn { display:inline-block; padding:11px 18px; border-radius:999px; background:#2563EB; color:#fff; font-size:13px; font-weight:600; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>${titleText}</h1>
+    <p>${subText}</p>
+    <a class="btn" href="${safeHref}">Lanjutkan</a>
+  </div>
+  <script>
+    (function () {
+      var data = ${safeJsonPayload};
+      try {
+        if (typeof BroadcastChannel !== "undefined") {
+          var channel = new BroadcastChannel("careerpath-google-oauth");
+          channel.postMessage(data);
+          channel.close();
+        }
+      } catch (e) {}
+      try {
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage(data, window.location.origin);
+        }
+      } catch (e) {}
+      try {
+        window.close();
+      } catch (e) {}
+      setTimeout(function () {
+        if (!window.closed && !window.opener) {
+          window.location.replace(data.ok ? data.redirectTo : data.fallbackUrl);
+        }
+      }, 450);
+    })();
+  </script>
+</body>
+</html>`;
+
+  return new NextResponse(html, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store, no-cache, must-revalidate",
+    },
+  });
+}
+
 function buildErrorRedirect(
   origin: string,
   source: "login" | "register",
   platform: "web" | "mobile",
   errorCode: string,
-  nextPath?: string
+  nextPath?: string,
+  popup = false
 ) {
   if (platform === "mobile") {
     return buildMobileDeepLinkHtml(
@@ -92,6 +175,13 @@ function buildErrorRedirect(
   const url = new URL(`/${source}`, origin);
   url.searchParams.set("error", errorCode);
   if (nextPath) url.searchParams.set("next", nextPath);
+  if (popup) {
+    return buildWebPopupResultHtml({
+      ok: false,
+      errorCode,
+      fallbackUrl: url.toString(),
+    });
+  }
   return NextResponse.redirect(url.toString());
 }
 
@@ -108,16 +198,17 @@ export async function GET(request: Request) {
 
   const source = pending?.source || "login";
   const platform = pending?.platform || "web";
+  const isPopup = Boolean(pending?.popup);
   const nextPath = sanitizeInternalNextPath(pending?.next);
 
   if (oauthError) {
     const mapped = oauthError === "access_denied" ? "google_cancelled" : "google_failed";
-    return clearOAuthCookie(buildErrorRedirect(origin, source, platform, mapped, nextPath));
+    return clearOAuthCookie(buildErrorRedirect(origin, source, platform, mapped, nextPath, isPopup));
   }
 
   if (!pending || !code || !state || state !== pending.state) {
     return clearOAuthCookie(
-      buildErrorRedirect(origin, source, platform, "google_state_invalid", nextPath)
+      buildErrorRedirect(origin, source, platform, "google_state_invalid", nextPath, isPopup)
     );
   }
 
@@ -139,21 +230,28 @@ export async function GET(request: Request) {
 
     if (!tokenRes.ok) {
       return clearOAuthCookie(
-        buildErrorRedirect(origin, source, platform, "google_token_exchange_failed", nextPath)
+        buildErrorRedirect(
+          origin,
+          source,
+          platform,
+          "google_token_exchange_failed",
+          nextPath,
+          isPopup
+        )
       );
     }
 
     const tokenJson = (await tokenRes.json()) as { id_token?: string };
     if (!tokenJson.id_token) {
       return clearOAuthCookie(
-        buildErrorRedirect(origin, source, platform, "google_missing_id_token", nextPath)
+        buildErrorRedirect(origin, source, platform, "google_missing_id_token", nextPath, isPopup)
       );
     }
 
     const verified = await verifyGoogleIdToken(tokenJson.id_token);
     if (!verified.valid) {
       return clearOAuthCookie(
-        buildErrorRedirect(origin, source, platform, "google_token_unverified", nextPath)
+        buildErrorRedirect(origin, source, platform, "google_token_unverified", nextPath, isPopup)
       );
     }
 
@@ -174,7 +272,7 @@ export async function GET(request: Request) {
 
     if (!authResult.success || !authResult.user) {
       return clearOAuthCookie(
-        buildErrorRedirect(origin, source, platform, "google_account_rejected", nextPath)
+        buildErrorRedirect(origin, source, platform, "google_account_rejected", nextPath, isPopup)
       );
     }
 
@@ -192,12 +290,16 @@ export async function GET(request: Request) {
       );
     }
 
+    if (isPopup) {
+      return clearOAuthCookie(buildWebPopupResultHtml({ ok: true, redirectTo: destination }));
+    }
+
     const finalRedirect = new URL(destination, origin);
     return clearOAuthCookie(NextResponse.redirect(finalRedirect.toString()));
   } catch (err) {
     console.error("Google OAuth callback error:", err);
     return clearOAuthCookie(
-      buildErrorRedirect(origin, source, platform, "google_failed", nextPath)
+      buildErrorRedirect(origin, source, platform, "google_failed", nextPath, isPopup)
     );
   }
 }

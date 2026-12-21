@@ -25,6 +25,7 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const source = url.searchParams.get("source") === "register" ? "register" : "login";
   const platform = url.searchParams.get("platform") === "mobile" ? "mobile" : "web";
+  const popup = platform === "web" && url.searchParams.get("display") === "popup";
   const nextPath = sanitizeInternalNextPath(url.searchParams.get("next"));
   const rawEdu = (url.searchParams.get("educationLevel") || "MAHASISWA").toUpperCase();
   const educationLevel = ALLOWED_EDU_LEVELS.has(rawEdu) ? rawEdu : "MAHASISWA";
@@ -62,6 +63,7 @@ export async function GET(request: Request) {
     source,
     educationLevel,
     platform,
+    popup,
     iat: Date.now(),
   });
 

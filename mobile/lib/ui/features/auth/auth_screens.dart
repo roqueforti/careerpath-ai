@@ -848,7 +848,14 @@ class _GoogleAuthButtonState extends State<_GoogleAuthButton> {
         },
       );
 
-      final opened = await launchUrl(authUri, mode: LaunchMode.externalApplication);
+      var opened = await launchUrl(
+        authUri,
+        mode: LaunchMode.inAppBrowserView,
+        browserConfiguration: const BrowserConfiguration(showTitle: true),
+      );
+      if (!opened) {
+        opened = await launchUrl(authUri, mode: LaunchMode.externalApplication);
+      }
       if (!opened && mounted) {
         setState(() => _launching = false);
         widget.onError(

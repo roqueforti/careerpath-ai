@@ -12,6 +12,7 @@ export interface GoogleOAuthPendingState {
   source: "login" | "register";
   educationLevel: string;
   platform: "web" | "mobile";
+  popup?: boolean;
   iat: number;
 }
 

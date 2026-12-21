@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 export function GoogleIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -54,6 +54,13 @@ interface GoogleSignInButtonProps {
   onError: (message: string) => void;
 }
 
+interface GoogleOAuthPopupMessage {
+  type?: string;
+  ok?: boolean;
+  redirectTo?: string;
+  error?: string;
+}
+
 export function GoogleSignInButton({
   source,
   label,
@@ -62,16 +69,61 @@ export function GoogleSignInButton({
   onError,
 }: GoogleSignInButtonProps) {
   const [redirecting, setRedirecting] = useState(false);
+  const cleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      cleanupRef.current?.();
+      cleanupRef.current = null;
+    };
+  }, []);
+
+  function openCenteredPopup(): Window | null {
+    const width = 480;
+    const height = 640;
+    const dualScreenLeft = window.screenLeft ?? window.screenX ?? 0;
+    const dualScreenTop = window.screenTop ?? window.screenY ?? 0;
+    const viewportWidth = window.innerWidth || document.documentElement.clientWidth || screen.width;
+    const viewportHeight =
+      window.innerHeight || document.documentElement.clientHeight || screen.height;
+    const left = Math.max(0, Math.round(dualScreenLeft + (viewportWidth - width) / 2));
+    const top = Math.max(0, Math.round(dualScreenTop + (viewportHeight - height) / 2));
+
+    const popup = window.open(
+      "about:blank",
+      "careerpath-google-oauth",
+      `popup=yes,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
+    );
+
+    if (popup) {
+      try {
+        popup.document.open();
+        popup.document.write(
+          `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pilih Akun Google - CareerPath</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#09111F;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}p{font-size:13px;color:rgba(255,255,255,.78)}</style></head><body><div><p>Membuka pemilihan akun Google…</p></div></body></html>`
+        );
+        popup.document.close();
+      } catch {
+        // Ignore if popup document cannot be written before cross-origin navigation
+      }
+    }
+
+    return popup;
+  }
 
   async function handleClick() {
     if (redirecting) return;
     setRedirecting(true);
+    cleanupRef.current?.();
+
+    // Open synchronously inside click handler so browser popup blockers allow it
+    const popup = openCenteredPopup();
 
     try {
       const statusRes = await fetch("/api/auth/google", { cache: "no-store" });
       const statusJson = (await statusRes.json()) as { configured?: boolean };
 
       if (!statusRes.ok || !statusJson.configured) {
+        if (popup && !popup.closed) popup.close();
         setRedirecting(false);
         onError(
           "Login Google belum dikonfigurasi pada server (GOOGLE_CLIENT_ID dan GOOGLE_CLIENT_SECRET belum disetel)."
@@ -87,8 +139,82 @@ export function GoogleSignInButton({
         startUrl.searchParams.set("next", nextPath);
       }
 
-      window.location.assign(startUrl.toString());
+      if (!popup || popup.closed) {
+        // Popup blocked by browser: gracefully fall back to standard full-page OAuth
+        window.location.assign(startUrl.toString());
+        return;
+      }
+
+      startUrl.searchParams.set("display", "popup");
+
+      let settled = false;
+      let pollTimer: number | null = null;
+      let channel: BroadcastChannel | null = null;
+
+      const teardown = () => {
+        window.removeEventListener("message", onWindowMessage);
+        if (pollTimer !== null) {
+          window.clearInterval(pollTimer);
+          pollTimer = null;
+        }
+        if (channel) {
+          channel.close();
+          channel = null;
+        }
+      };
+
+      const finish = (payload: GoogleOAuthPopupMessage) => {
+        if (settled || payload?.type !== "careerpath:google-oauth") return;
+        settled = true;
+        teardown();
+        cleanupRef.current = null;
+        try {
+          if (!popup.closed) popup.close();
+        } catch {
+          // Ignore cross-origin close error
+        }
+        if (payload.ok && payload.redirectTo) {
+          window.location.assign(payload.redirectTo);
+          return;
+        }
+        setRedirecting(false);
+        onError(
+          mapGoogleOAuthErrorParam(payload.error || "google_failed") ||
+            "Proses masuk dengan Google belum selesai."
+        );
+      };
+
+      const onWindowMessage = (event: MessageEvent) => {
+        if (event.origin !== window.location.origin) return;
+        finish(event.data as GoogleOAuthPopupMessage);
+      };
+
+      window.addEventListener("message", onWindowMessage);
+      if (typeof BroadcastChannel !== "undefined") {
+        channel = new BroadcastChannel("careerpath-google-oauth");
+        channel.onmessage = (event) => finish(event.data as GoogleOAuthPopupMessage);
+      }
+
+      pollTimer = window.setInterval(() => {
+        if (settled) return;
+        if (popup.closed) {
+          window.setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              teardown();
+              cleanupRef.current = null;
+              setRedirecting(false);
+            }
+          }, 300);
+        }
+      }, 350);
+
+      cleanupRef.current = teardown;
+      popup.location.replace(startUrl.toString());
     } catch {
+      if (popup && !popup.closed) popup.close();
+      cleanupRef.current?.();
+      cleanupRef.current = null;
       setRedirecting(false);
       onError("Gagal memeriksa kesiapan layanan Google OAuth. Periksa koneksi Anda.");
     }
@@ -102,7 +228,7 @@ export function GoogleSignInButton({
       className="w-full h-11 inline-flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-[#101D36]/90 px-4 text-xs font-semibold text-white hover:bg-[#162747] hover:border-white/35 disabled:opacity-60 transition-colors cursor-pointer"
     >
       <GoogleIcon className="h-4 w-4" />
-      <span>{redirecting ? "Mengarahkan ke Google…" : label}</span>
+      <span>{redirecting ? "Memilih akun di pop-up Google…" : label}</span>
     </button>
   );
 }
