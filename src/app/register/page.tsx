@@ -181,6 +181,7 @@ function RegisterFormContent() {
           </div>
 
           <KoriCompanionBanner
+            seamless
             badge="Kori · Navigator"
             step={1}
             message="Daftar dalam hitungan detik! Setelah masuk, Kori akan memandumu mengisi profil awal langkah demi langkah."

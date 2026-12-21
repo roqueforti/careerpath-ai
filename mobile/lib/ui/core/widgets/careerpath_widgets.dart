@@ -1048,14 +1048,8 @@ class KoriLoadingView extends StatelessWidget {
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
-        child: Container(
+        child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 320),
-          padding: const EdgeInsets.fromLTRB(22, 24, 22, 22),
-          decoration: BoxDecoration(
-            color: const Color(0xFF0D182C).withValues(alpha: 0.88),
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
-          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -1063,8 +1057,8 @@ class KoriLoadingView extends StatelessWidget {
                 alignment: Alignment.center,
                 children: [
                   Container(
-                    width: 112,
-                    height: 112,
+                    width: 118,
+                    height: 118,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
@@ -1074,14 +1068,14 @@ class KoriLoadingView extends StatelessWidget {
                     ),
                   ),
                   Container(
-                    width: 92,
-                    height: 92,
+                    width: 96,
+                    height: 96,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppColors.royalCobalt.withValues(alpha: 0.18),
+                      color: AppColors.royalCobalt.withValues(alpha: 0.16),
                     ),
                   ),
-                  KoriPenguinMascot(moodStep: moodStep, size: 84),
+                  KoriPenguinMascot(moodStep: moodStep, size: 88),
                 ],
               ),
               const SizedBox(height: 16),
@@ -1102,7 +1096,7 @@ class KoriLoadingView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     height: 1.4,
-                    color: Colors.white.withValues(alpha: 0.72),
+                    color: Colors.white.withValues(alpha: 0.74),
                   ),
                 ),
               ],
@@ -1133,6 +1127,7 @@ class KoriCompanionStrip extends StatelessWidget {
     required this.message,
     this.badge = 'Kori',
     this.moodStep = 3,
+    this.seamless = false,
     this.actionLabel,
     this.onAction,
   });
@@ -1140,11 +1135,62 @@ class KoriCompanionStrip extends StatelessWidget {
   final String message;
   final String badge;
   final int moodStep;
+  final bool seamless;
   final String? actionLabel;
   final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
+    final row = Row(
+      children: [
+        KoriPenguinMascot(moodStep: moodStep, size: seamless ? 54 : 50),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                badge,
+                style: const TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.warmAmber,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                message,
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.4,
+                  color: Colors.white.withValues(alpha: seamless ? 0.90 : 0.88),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (actionLabel != null && onAction != null) ...[
+          const SizedBox(width: 8),
+          TextButton(
+            onPressed: onAction,
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.skyAccent,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              minimumSize: const Size(0, 32),
+            ),
+            child: Text(actionLabel!, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+          ),
+        ],
+      ],
+    );
+
+    if (seamless) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: row,
+      );
+    }
+
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
       decoration: BoxDecoration(
@@ -1152,48 +1198,7 @@ class KoriCompanionStrip extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppColors.skyAccent.withValues(alpha: 0.24)),
       ),
-      child: Row(
-        children: [
-          KoriPenguinMascot(moodStep: moodStep, size: 50),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  badge,
-                  style: const TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.warmAmber,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  message,
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.4,
-                    color: Colors.white.withValues(alpha: 0.88),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (actionLabel != null && onAction != null) ...[
-            const SizedBox(width: 8),
-            TextButton(
-              onPressed: onAction,
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.skyAccent,
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                minimumSize: const Size(0, 32),
-              ),
-              child: Text(actionLabel!, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-            ),
-          ],
-        ],
-      ),
+      child: row,
     );
   }
 }

@@ -161,6 +161,7 @@ function LoginFormContent() {
           </div>
 
           <KoriCompanionBanner
+            seamless
             badge="Kori · Welcome Back"
             step={6}
             message="Senang melihatmu lagi! Masuk pakai email atau akun Google untuk melanjutkan progres bersama Kori."

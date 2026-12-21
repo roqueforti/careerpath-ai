@@ -141,13 +141,13 @@ export function KoriLoadingView({
         <circle cx="132" cy="108" r="3.5" fill="#FDE68A" fillOpacity="0.7" />
       </svg>
 
-      <div className="relative z-10 w-full max-w-xs rounded-3xl border border-white/14 bg-[#0D182C]/90 px-6 py-7 text-center shadow-2xl space-y-4">
+      <div className="relative z-10 w-full max-w-xs px-4 py-4 text-center space-y-4">
         <div className="relative mx-auto flex h-28 w-28 items-center justify-center rounded-full border border-[#93C5FD]/25 bg-[#0640E5]/15">
-          <KoriPenguinSvg step={6} size={78} />
+          <KoriPenguinSvg step={6} size={82} />
         </div>
         <div className="space-y-1.5">
           <p className="text-sm font-bold text-white">{title}</p>
-          <p className="text-xs text-white/68 leading-relaxed">{subtitle}</p>
+          <p className="text-xs text-white/70 leading-relaxed">{subtitle}</p>
         </div>
         <div className="mx-auto h-1.5 w-36 overflow-hidden rounded-full bg-white/12">
           <div className="h-full w-1/2 rounded-full bg-[#FDE68A] animate-pulse" />
@@ -162,19 +162,27 @@ export function KoriCompanionBanner({
   title,
   message,
   step = 3,
+  seamless = false,
 }: {
   badge?: string;
   title?: string;
   message: string;
   step?: number;
+  seamless?: boolean;
 }) {
   return (
-    <div className="flex items-center gap-3.5 rounded-2xl border border-[#93C5FD]/24 bg-[#0D182C]/88 px-4 py-3 text-white">
-      <KoriPenguinSvg step={step} size={52} />
+    <div
+      className={
+        seamless
+          ? "flex items-center gap-3 text-white"
+          : "flex items-center gap-3.5 rounded-2xl border border-[#93C5FD]/24 bg-[#0D182C]/88 px-4 py-3 text-white"
+      }
+    >
+      <KoriPenguinSvg step={step} size={seamless ? 56 : 52} />
       <div className="min-w-0 flex-1 space-y-0.5">
-        <div className="text-[11px] font-bold text-[#FDE68A]">{badge}</div>
+        <div className="text-[11px] font-bold text-[#FDE68A] drop-shadow-[0_1px_4px_rgba(9,17,31,0.8)]">{badge}</div>
         {title && <div className="text-xs font-semibold text-white">{title}</div>}
-        <p className="text-xs text-white/78 leading-relaxed">{message}</p>
+        <p className="text-xs text-white/85 leading-relaxed drop-shadow-[0_1px_4px_rgba(9,17,31,0.8)]">{message}</p>
       </div>
     </div>
   );

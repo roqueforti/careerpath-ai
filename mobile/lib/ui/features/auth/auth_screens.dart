@@ -103,6 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         KoriCompanionStrip(
                           badge: 'Kori · Welcome Back',
                           moodStep: 6,
+                          seamless: true,
                           message: t(
                             'Senang melihatmu lagi! Masuk dengan email atau akun Google untuk melanjutkan progresmu.',
                             'Great to see you again! Sign in with email or Google to resume your journey.',
@@ -358,6 +359,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         KoriCompanionStrip(
                           badge: 'Kori · Navigator',
                           moodStep: 1,
+                          seamless: true,
                           message: t(
                             'Daftar dalam hitungan detik! Setelah masuk, Kori akan memandumu mengisi profil awal langkah demi langkah.',
                             'Sign up in seconds! Once inside, Kori will guide your initial profile step by step.',

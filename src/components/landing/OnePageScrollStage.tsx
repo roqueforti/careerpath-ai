@@ -21,6 +21,7 @@ import {
   RotatingDialReticle,
   usePinnedScrollProgress,
 } from "@/components/landing/ScrollChoreography";
+import { KoriCompanionBanner } from "@/components/KoriMascot";
 
 const HERO_CARD_STAGES = [
   {
@@ -554,9 +555,17 @@ export function OnePageScrollStage({
                   )}
                 </div>
 
-                <p className="text-xs font-medium tracking-wide text-white/80">
-                  {t("Asesmen. Peta. Bukti.", "Assess. Map. Prove.")}
-                </p>
+                <div className="max-w-md pt-1">
+                  <KoriCompanionBanner
+                    seamless
+                    badge="Kori · Navigator"
+                    step={6}
+                    message={t(
+                      "Asesmen RIASEC, peta okupasi O*NET & KBJI, hingga Skill Passport dalam satu alur.",
+                      "RIASEC assessments, O*NET & KBJI mapping, and Skill Passport in one guided path."
+                    )}
+                  />
+                </div>
               </div>
 
               <div
@@ -1264,9 +1273,17 @@ export function OnePageScrollStage({
               </Link>
             </div>
 
-            <p className="text-xs font-medium text-white/80">
-              {t("Asesmen. Peta. Bukti.", "Assess. Map. Prove.")}
-            </p>
+            <div className="pt-1">
+              <KoriCompanionBanner
+                seamless
+                badge="Kori · Navigator"
+                step={6}
+                message={t(
+                  "Hai! Aku Kori. Mulai langkahmu dari asesmen minat hingga Skill Passport.",
+                  "Hi! I am Kori. Start your journey from RIASEC testing to Skill Passport."
+                )}
+              />
+            </div>
           </div>
 
           <div className="relative z-10 flex justify-center pt-2">
