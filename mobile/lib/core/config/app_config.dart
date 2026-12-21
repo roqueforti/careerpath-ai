@@ -8,5 +8,5 @@ class AppConfig {
   );
 
   static const Duration requestTimeout = Duration(seconds: 12);
-  static const Duration aiTimeout = Duration(seconds: 25);
+  static const Duration aiTimeout = Duration(seconds: 45);
 }

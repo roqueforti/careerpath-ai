@@ -56,7 +56,33 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
     _mode = (incoming != null && _validModes.contains(incoming))
         ? incoming
         : 'CAREER_GUIDANCE';
-    _loadConversations();
+    _loadConversations(autoOpenLatest: incoming == null);
+  }
+
+  @override
+  void didUpdateWidget(covariant AiMentorScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final incoming = widget.initialMode;
+    if (incoming != oldWidget.initialMode &&
+        incoming != null &&
+        _validModes.contains(incoming)) {
+      setState(() {
+        _mode = incoming;
+        _conversationId = null;
+        _messages.clear();
+      });
+    }
+  }
+
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_scrollCtrl.hasClients) return;
+      _scrollCtrl.animateTo(
+        _scrollCtrl.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOut,
+      );
+    });
   }
 
   @override
@@ -66,7 +92,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
     super.dispose();
   }
 
-  Future<void> _loadConversations() async {
+  Future<void> _loadConversations({bool autoOpenLatest = true}) async {
     setState(() {
       _loading = true;
       _error = null;
@@ -75,12 +101,16 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
       final convs = await widget.repo.fetchAiConversations();
       if (mounted) {
         setState(() => _conversations = convs);
-        if (convs.isNotEmpty && _conversationId == null) {
+        if (autoOpenLatest && convs.isNotEmpty && _conversationId == null) {
           await _selectConversation(convs.first.id);
         }
       }
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
+    } catch (_) {
+      if (mounted) {
+        setState(() => _error = widget.locale.t('Gagal memuat riwayat percakapan.', 'Failed to load chat history.'));
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -96,9 +126,14 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
             ..clear()
             ..addAll(msgs);
         });
+        _scrollToBottom();
       }
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
+    } catch (_) {
+      if (mounted) {
+        setState(() => _error = widget.locale.t('Gagal memuat isi percakapan.', 'Failed to load messages.'));
+      }
     }
   }
 
@@ -106,6 +141,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
     final text = _inputCtrl.text.trim();
     if (text.isEmpty || _sending) return;
 
+    final wasNewConversation = _conversationId == null;
     setState(() {
       _sending = true;
       _error = null;
@@ -119,6 +155,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
         ),
       );
     });
+    _scrollToBottom();
 
     try {
       final reply = await widget.repo.sendAiChat(
@@ -142,9 +179,24 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
             ),
           );
         });
+        _scrollToBottom();
+        if (wasNewConversation) {
+          widget.repo.fetchAiConversations().then((convs) {
+            if (mounted) setState(() => _conversations = convs);
+          }).catchError((_) {});
+        }
       }
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _error = widget.locale.t(
+            'Kori belum bisa terhubung ke server. Periksa internet lalu coba kirim lagi.',
+            'Kori could not reach the server. Check your connection and try again.',
+          ),
+        );
+      }
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -375,8 +427,45 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                     : ListView.builder(
                         controller: _scrollCtrl,
                         padding: const EdgeInsets.all(16),
-                        itemCount: _messages.length,
+                        itemCount: _messages.length + (_sending ? 1 : 0),
                         itemBuilder: (context, idx) {
+                          if (_sending && idx == _messages.length) {
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  const KoriPenguinMascot(
+                                    moodStep: 7,
+                                    size: 32,
+                                    seedKey: 'KoriTypingBubble',
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                      vertical: 12,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xD90B1426),
+                                      borderRadius: BorderRadius.circular(18),
+                                      border: Border.all(
+                                        color: AppColors.skyAccent.withValues(alpha: 0.25),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      t('Kori sedang mengetik…', 'Kori is typing…'),
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        fontStyle: FontStyle.italic,
+                                        color: AppColors.skyAccent,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }
                           final msg = _messages[idx];
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 12),
@@ -446,6 +535,8 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                       controller: _inputCtrl,
                       maxLines: 3,
                       minLines: 1,
+                      textInputAction: TextInputAction.send,
+                      onSubmitted: (_) => _sendMessage(),
                       decoration: InputDecoration(
                         hintText: t('Tanya Kori apa saja…', 'Ask Kori anything…'),
                       ),

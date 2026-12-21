@@ -25,7 +25,7 @@ function estimateTokens(text: string): number {
 async function fetchWithTimeout(
   url: string,
   init: RequestInit,
-  timeoutMs = 25000
+  timeoutMs = 12000
 ): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -118,6 +118,8 @@ export async function callAiProvider(
               },
             };
           }
+        } else if (res.status === 400 || res.status === 401 || res.status === 403) {
+          break;
         }
       } catch {
         // Fallback to next candidate model safely without exposing secrets
@@ -125,18 +127,25 @@ export async function callAiProvider(
     }
   }
 
-  // 2. Try OpenAI API if server key is configured
-  if (openaiKey) {
-    const model = process.env.OPENAI_MODEL?.trim() || "gpt-4o-mini";
+  // 2. Try Neon AI Gateway or OpenAI API if configured
+  const neonGatewayUrl = process.env.NEON_AI_GATEWAY_BASE_URL?.trim();
+  const neonGatewayToken = process.env.NEON_AI_GATEWAY_TOKEN?.trim();
+  const openAiCompatibleEndpoint = openaiKey
+    ? { url: "https://api.openai.com/v1/chat/completions", token: openaiKey, model: process.env.OPENAI_MODEL?.trim() || "gpt-4o-mini" }
+    : neonGatewayUrl && neonGatewayToken
+    ? { url: `${neonGatewayUrl.replace(/\/+$/, "")}/chat/completions`, token: neonGatewayToken, model: process.env.NEON_AI_MODEL?.trim() || "gpt-4o-mini" }
+    : null;
+
+  if (openAiCompatibleEndpoint) {
     try {
-      const res = await fetchWithTimeout("https://api.openai.com/v1/chat/completions", {
+      const res = await fetchWithTimeout(openAiCompatibleEndpoint.url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${openaiKey}`,
+          Authorization: `Bearer ${openAiCompatibleEndpoint.token}`,
         },
         body: JSON.stringify({
-          model,
+          model: openAiCompatibleEndpoint.model,
           messages,
           temperature: options?.temperature ?? 0.6,
           max_tokens: options?.maxTokens ?? 1400,
@@ -153,7 +162,7 @@ export async function callAiProvider(
           return {
             content: text,
             provider: "openai",
-            model,
+            model: openAiCompatibleEndpoint.model,
             latencyMs: Date.now() - startTime,
             tokenUsage: {
               promptTokens,
@@ -238,16 +247,16 @@ function generateContextGroundedFallback(systemText: string, prompt: string): st
   }
 
   if (p.includes("wawancara") || p.includes("interview") || p.includes("star")) {
-    return `[Mode Terstruktur: Berbasis Profil Anda]\n\nUntuk persiapan wawancara **${targetCareer}**:\n\n1. **Evaluasi Jawaban / Kesiapan Anda:**\n   - Data terverifikasi di profil Anda saat ini: **${verifiedSkills}** | Portofolio: **${portfolioInfo}**.\n   - Catatan kejujuran data: Pastikan Anda hanya menceritakan proyek atau kompetensi yang benar-benar sudah Anda kerjakan dan dokumentasikan.\n\n2. **Pertanyaan Latihan STAR (Untuk Anda Jawab):**\n   - *Situation & Task:* Ceritakan konteks salah satu karya Anda (${portfolioInfo}) dan target masalah yang harus diselesaikan.\n   - *Action:* Keputusan teknis atau metode apa yang Anda ambil secara pribadi?\n   - *Result:* Apa luaran nyata atau indikator keberhasilan yang terukur?`;
+    return `Hai! Aku Kori. Yuk kita latihan wawancara untuk target **${targetCareer}**!\n\n- **Bekal Nyata di Profilmu:** ${verifiedSkills} | Portofolio: ${portfolioInfo}.\n- **Tips Kori:** Ceritakan hanya pengalaman dan karya yang benar-benar kamu kerjakan secara jujur ya.\n\n**Pertanyaan STAR dari Kori:**\n1. *Situation & Task:* Ceritakan salah satu proyekmu (${portfolioInfo}) dan masalah yang ingin diselesaikan.\n2. *Action:* Langkah teknis atau keputusan apa yang kamu ambil sendiri?\n3. *Result:* Hasil terukur apa yang berhasil dicapai?`;
   }
 
   if (p.includes("cv") || p.includes("portofolio") || p.includes("resume") || p.includes("review")) {
-    return `[Evaluasi CV & Portofolio: Berbasis Data PROVE]\n\n- **Target Peran:** ${targetCareer}\n- **Portofolio Tercatat:** ${portfolioInfo}\n- **Kompetensi Terverifikasi:** ${verifiedSkills}\n- **Celah yang Perlu Ditutup:** ${skillGaps}\n\n**Rekomendasi Perbaikan Nyata:**\n1. Pastikan setiap entri proyek di CV mencantumkan **Peran (Role)**, **Tools/Teknologi**, dan **Tautan Bukti** yang konsisten dengan modul PROVE.\n2. Hindari mencantumkan klaim kompetensi yang belum memiliki artefak; unggah bukti pendukung pada modul PROVE untuk meningkatkan kredibilitas ke Tier 2 / Tier 3.\n3. Prioritaskan penutupan gap (${skillGaps}) melalui aktivitas di modul DEVELOP.`;
+    return `Hai! Aku Kori sudah membaca catatan PROVE-mu untuk target **${targetCareer}**:\n\n- **Portofolio Tercatat:** ${portfolioInfo}\n- **Kompetensi Terbukti:** ${verifiedSkills}\n- **Gap Prioritas:** ${skillGaps}\n\n**Saran Perbaikan dari Kori:**\n1. Pastikan setiap karya di CV mencantumkan **Peran**, **Tools**, dan **Bukti Karya** yang selaras dengan Skill Passport PROVE.\n2. Hindari mencantumkan klaim keahlian tanpa artefak pendukung—unggah proyek di PROVE supaya naik ke Tier 2/3.\n3. Kejar gap (${skillGaps}) lewat aktivitas di modul DEVELOP ya!`;
   }
 
   if (p.includes("gap") || p.includes("kesenjangan")) {
-    return `[Analisis Skill Gap: Terintegrasi MAP & PROVE]\n\n- **Target Profesi:** ${targetCareer}\n- **Kompetensi Terbukti:** ${verifiedSkills}\n- **Gap Kompetensi Teridentifikasi:** ${skillGaps}\n- **IDP Saat Ini:** ${idpStatus}\n\n**Langkah Prioritas:**\n1. Fokuskan 1-2 aktivitas utama pada modul **DEVELOP** untuk kompetensi yang bertanda prioritas tinggi.\n2. Setelah menyelesaikan praktik, kirim artefak proyeknya langsung ke modul **PROVE** agar Skill Passport Anda terbarui dan meningkatkan kelayakan di modul **MATCH**.`;
+    return `Hai! Aku Kori sudah membandingkan profilmu dengan target **${targetCareer}**:\n\n- **Kompetensi Terbukti:** ${verifiedSkills}\n- **Gap yang Terdeteksi:** ${skillGaps}\n- **Progres IDP Saat Ini:** ${idpStatus}\n\n**Langkah Prioritas dari Kori:**\n1. Ambil 1–2 aktivitas paling penting di modul **DEVELOP** untuk menutup gap utama.\n2. Setelah selesai, unggah buktinya ke **PROVE** agar Skill Passport-mu makin kuat saat mendaftar peluang di **MATCH**!`;
   }
 
-  return `[CareerPath AI Mentor: Ringkasan Kontekstual]\n\nSaya telah meninjau data Anda saat ini:\n- **Target Karier (MAP):** ${targetCareer}\n- **Asesmen (ASSESS):** ${assessment}\n- **IDP (DEVELOP):** ${idpStatus}\n- **Kompetensi & Portofolio (PROVE):** ${verifiedSkills} | ${portfolioInfo}\n\n**Rekomendasi Eksplorasi:**\nGunakan data di atas sebagai pijakan refleksi, bukan jaminan mutlak hasil seleksi. Topik mana yang ingin kita dalami berikutnya: analisis skill gap (${skillGaps}), rencana belajar di IDP, review CV/portofolio, atau simulasi wawancara?`;
+  return `Hai! Aku Kori, pemandu kariermu. Ini ringkasan datamu saat ini:\n- **Target Karier (MAP):** ${targetCareer}\n- **Hasil Asesmen (ASSESS):** ${assessment}\n- **Progres IDP (DEVELOP):** ${idpStatus}\n- **Kompetensi & Karya (PROVE):** ${verifiedSkills} | ${portfolioInfo}\n\nData ini jadi pijakan langkah nyatamu (bukan jaminan instan, tapi kompas yang jelas). Mau kita bahas **skill gap** (${skillGaps}), rencana belajar IDP, ulasan CV/portofolio, atau latihan wawancara dulu?`;
 }

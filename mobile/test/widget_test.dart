@@ -6,6 +6,7 @@ import 'package:careerpath_mobile/core/storage/session_storage.dart';
 import 'package:careerpath_mobile/data/models/assessment_model.dart';
 import 'package:careerpath_mobile/data/models/career_model.dart';
 import 'package:careerpath_mobile/data/models/dashboard_model.dart';
+import 'package:careerpath_mobile/data/models/mentor_model.dart';
 import 'package:careerpath_mobile/data/models/opportunity_model.dart';
 import 'package:careerpath_mobile/data/models/user_model.dart';
 import 'package:careerpath_mobile/data/repositories/auth_repository.dart';
@@ -13,6 +14,7 @@ import 'package:careerpath_mobile/data/repositories/career_workspace_repository.
 import 'package:careerpath_mobile/data/repositories/modules_repository.dart';
 import 'package:careerpath_mobile/main.dart';
 import 'package:careerpath_mobile/routing/app_router.dart';
+import 'package:careerpath_mobile/ui/features/ai_mentor/ai_mentor_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -351,6 +353,67 @@ void main() {
       expect(find.text('2. Profil Pendidikan'), findsOneWidget);
       expect(find.text('Kori · Navigator'), findsOneWidget);
       expect(find.text('Tahap karier terklasifikasi: PLAN'), findsOneWidget);
+    });
+
+    testWidgets('Chat with Kori parses backend senderRole/contextTopic and sends chat reply', (tester) async {
+      final userMsg = AiChatMessage.fromJson({
+        'id': 'm1',
+        'senderRole': 'USER',
+        'content': 'Halo Kori',
+        'createdAt': '2026-12-21T09:00:00Z',
+      });
+      final conv = AiConversationSummary.fromJson({
+        'id': 'c1',
+        'title': 'Topik Skill Gap',
+        'contextTopic': 'SKILL_GAP',
+        'updatedAt': '2026-12-21T09:00:00Z',
+      });
+      expect(userMsg.isUser, true);
+      expect(conv.mode, 'SKILL_GAP');
+
+      final storage = InMemorySessionStorage();
+      await storage.writeToken('jwt.chat.1');
+      final mockClient = MockClient((request) async {
+        if (request.url.path == '/api/ai/conversations') {
+          return http.Response(jsonEncode({'success': true, 'conversations': []}), 200);
+        }
+        if (request.url.path == '/api/ai/chat' && request.method == 'POST') {
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          return http.Response(
+            jsonEncode({
+              'success': true,
+              'conversationId': 'conv-live-1',
+              'response': 'Hai! Aku Kori, menerima mode ${body['mode']}.',
+              'model': 'gemini-2.5-flash',
+            }),
+            200,
+          );
+        }
+        return http.Response(jsonEncode({'success': true}), 200);
+      });
+
+      final api = ApiClient(httpClient: mockClient, tokenProvider: () => storage.readToken());
+      final repo = ModulesRepository(apiClient: api);
+      final locale = LocaleController();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: AiMentorScreen(
+            repo: repo,
+            locale: locale,
+            initialMode: 'SKILL_GAP',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Chat with Kori'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'Skill apa yang harus saya kejar?');
+      await tester.tap(find.byIcon(Icons.send_rounded));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Skill apa yang harus saya kejar?'), findsOneWidget);
+      expect(find.text('Hai! Aku Kori, menerima mode SKILL_GAP.'), findsOneWidget);
     });
   });
 }

@@ -378,11 +378,12 @@ export async function chatWithAiMentor(
   // Retrieve task-relevant, authorized context
   const ctx = await retrieveAuthorizedAiContext(userId, mode, prefs);
 
-  // Store user message
+  // Store user message with explicit monotonic ISO timestamp
+  const userCreatedAt = new Date().toISOString();
   const userMsgId = `msg-${Date.now()}-${Math.random().toString(36).substring(2, 5)}-u`;
   await db.execute({
-    sql: `INSERT INTO ai_messages (id, conversation_id, sender_role, content) VALUES (?, ?, 'USER', ?);`,
-    args: [userMsgId, cId, userMessage],
+    sql: `INSERT INTO ai_messages (id, conversation_id, sender_role, content, created_at) VALUES (?, ?, 'USER', ?, ?);`,
+    args: [userMsgId, cId, userMessage, userCreatedAt],
   });
 
   // Build prompt & retrieve recent turns in chronological order
@@ -391,7 +392,7 @@ export async function chatWithAiMentor(
     sql: `SELECT sender_role, content
           FROM ai_messages
           WHERE conversation_id = ?
-          ORDER BY created_at DESC
+          ORDER BY created_at DESC, id DESC
           LIMIT 12;`,
     args: [cId],
   });
@@ -407,7 +408,8 @@ export async function chatWithAiMentor(
 
   const aiResult = await callAiProvider(chatMessages);
 
-  // Store assistant message with token & context usage telemetry
+  // Store assistant message slightly after userCreatedAt so sorting is always deterministic
+  const aiCreatedAt = new Date(Date.now() + 1).toISOString();
   const metaJson = JSON.stringify({
     mode,
     provider: aiResult.provider,
@@ -420,13 +422,13 @@ export async function chatWithAiMentor(
   const aiMsgId = `msg-${Date.now()}-${Math.random().toString(36).substring(2, 5)}-a`;
   await Promise.all([
     db.execute({
-      sql: `INSERT INTO ai_messages (id, conversation_id, sender_role, content, structured_output_json)
-            VALUES (?, ?, 'ASSISTANT', ?, ?);`,
-      args: [aiMsgId, cId, aiResult.content, metaJson],
+      sql: `INSERT INTO ai_messages (id, conversation_id, sender_role, content, structured_output_json, created_at)
+            VALUES (?, ?, 'ASSISTANT', ?, ?, ?);`,
+      args: [aiMsgId, cId, aiResult.content, metaJson, aiCreatedAt],
     }),
     db.execute({
-      sql: `UPDATE ai_conversations SET updated_at = datetime('now'), context_topic = ? WHERE id = ?;`,
-      args: [mode, cId],
+      sql: `UPDATE ai_conversations SET updated_at = ?, context_topic = ? WHERE id = ?;`,
+      args: [aiCreatedAt, mode, cId],
     }),
   ]);
 
@@ -513,7 +515,7 @@ export async function getConversationMessagesForUser(
   }
 
   const msgRes = await db.execute({
-    sql: `SELECT * FROM ai_messages WHERE conversation_id = ? ORDER BY created_at ASC;`,
+    sql: `SELECT * FROM ai_messages WHERE conversation_id = ? ORDER BY created_at ASC, id ASC;`,
     args: [conversationId],
   });
 
