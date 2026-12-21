@@ -651,28 +651,28 @@ class _KutubBackdropMotifPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final ice = AppColors.skyAccent.withValues(alpha: 0.16 * reveal);
-    final cobalt = AppColors.royalCobalt.withValues(alpha: 0.24 * reveal);
-    final amber = AppColors.warmAmber.withValues(alpha: 0.22 * reveal);
+    final ice = AppColors.skyAccent.withValues(alpha: 0.30 * reveal);
+    final cobalt = AppColors.royalCobalt.withValues(alpha: 0.42 * reveal);
+    final amber = AppColors.warmAmber.withValues(alpha: 0.36 * reveal);
 
     final strokeIce = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2
+      ..strokeWidth = 1.4
       ..color = ice;
 
     final strokeCobalt = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4
+      ..strokeWidth = 1.6
       ..color = cobalt;
 
     final strokeAmber = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2
+      ..strokeWidth = 1.4
       ..color = amber;
 
     final fillAmber = Paint()
       ..style = PaintingStyle.fill
-      ..color = AppColors.warmAmber.withValues(alpha: 0.18 * reveal);
+      ..color = AppColors.warmAmber.withValues(alpha: 0.30 * reveal);
 
     switch (motif) {
       case KutubMotif.compass:

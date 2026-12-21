@@ -157,7 +157,11 @@ class _MentoringScreenState extends State<MentoringScreen> {
       appBar: AppBar(
         title: Text(_isMentor ? t('Portal Mentor', 'Mentor Portal') : t('Bimbingan Mentor', 'Human Mentoring')),
       ),
-      body: _loading
+      body: AtmosphericBackdrop(
+        imageAsset: 'assets/images/stage-mentor-bg.jpg',
+        imageOpacity: 0.34,
+        motif: KutubMotif.prisms,
+        child: _loading
           ? KoriLoadingView(
               moodStep: 5,
               message: t('Kori sedang memuat jadwal & mentor…', 'Kori is loading mentoring hub…'),
@@ -324,6 +328,7 @@ class _MentoringScreenState extends State<MentoringScreen> {
                           ],
                   ),
                 ),
+      ),
     );
   }
 }

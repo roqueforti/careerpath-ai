@@ -457,7 +457,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           className="relative z-10 flex-1 w-full max-w-full overflow-x-clip"
         >
           {pathname !== "/" && <KutubAtmosphere />}
-          {children}
+          <div className="kutub-stage-content">{children}</div>
         </main>
 
         <FlutterMobileDrawer
@@ -770,8 +770,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           data-kutub-stage="active"
           className="relative z-10 flex-1 w-full"
         >
-          <KutubAtmosphere />
-          {children}
+          <KutubAtmosphere withSidebarOffset />
+          <div className="kutub-stage-content">{children}</div>
         </main>
       </div>
 

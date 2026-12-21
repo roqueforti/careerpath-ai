@@ -442,7 +442,15 @@ select:disabled {
 
 [data-kutub-stage] {
   position: relative;
-  z-index: 1;
+}
+
+[data-kutub-stage] .kutub-stage-content {
+  position: relative;
+  z-index: 2;
+}
+
+[data-kutub-stage] .kutub-stage-content > div[class*="min-h-screen"] {
+  background-color: transparent !important;
 }
 
 [data-kutub-stage] h1 {
@@ -450,26 +458,35 @@ select:disabled {
   animation: kutubWordRise 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+[data-kutub-stage] h2 {
+  animation: kutubWordRise 440ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+}
+
 [data-kutub-stage] h1::after {
   content: "";
   display: block;
   margin-top: 8px;
   height: 2px;
-  width: 56px;
+  width: 64px;
   border-radius: 999px;
   background: linear-gradient(90deg, #FDE68A, #93C5FD 70%, transparent);
   transform-origin: left center;
   animation: kutubRuleSweep 620ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
 }
 
+[data-kutub-stage] section,
 [data-kutub-stage] .clean-card,
 [data-kutub-stage] .cobalt-glass {
   animation: kutubStageEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+[data-kutub-stage] section:nth-of-type(2),
 [data-kutub-stage] .clean-card:nth-of-type(2) { animation-delay: 50ms; }
+[data-kutub-stage] section:nth-of-type(3),
 [data-kutub-stage] .clean-card:nth-of-type(3) { animation-delay: 100ms; }
+[data-kutub-stage] section:nth-of-type(4),
 [data-kutub-stage] .clean-card:nth-of-type(4) { animation-delay: 150ms; }
+[data-kutub-stage] section:nth-of-type(5),
 [data-kutub-stage] .clean-card:nth-of-type(5) { animation-delay: 200ms; }
 
 [data-kutub-stage] .clean-card:hover {
