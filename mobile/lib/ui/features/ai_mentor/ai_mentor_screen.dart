@@ -12,10 +12,12 @@ class AiMentorScreen extends StatefulWidget {
     super.key,
     required this.repo,
     required this.locale,
+    this.initialMode,
   });
 
   final ModulesRepository repo;
   final LocaleController locale;
+  final String? initialMode;
 
   @override
   State<AiMentorScreen> createState() => _AiMentorScreenState();
@@ -28,7 +30,7 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
   List<AiConversationSummary> _conversations = const [];
   final List<AiChatMessage> _messages = [];
   String? _conversationId;
-  String _mode = 'CAREER_GUIDANCE';
+  late String _mode;
 
   bool _includeProfile = true;
   bool _includeAssessments = true;
@@ -39,9 +41,21 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
   bool _sending = false;
   String? _error;
 
+  static const _validModes = {
+    'CAREER_GUIDANCE',
+    'SKILL_GAP',
+    'LEARNING_PLAN',
+    'CV_PORTFOLIO_FEEDBACK',
+    'INTERVIEW_SIMULATION',
+  };
+
   @override
   void initState() {
     super.initState();
+    final incoming = widget.initialMode;
+    _mode = (incoming != null && _validModes.contains(incoming))
+        ? incoming
+        : 'CAREER_GUIDANCE';
     _loadConversations();
   }
 
@@ -213,6 +227,13 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
       appBar: AppBar(
         title: const Text('AI Career Mentor'),
         actions: [
+          Builder(
+            builder: (ctx) => IconButton(
+              onPressed: () => Scaffold.of(ctx).openDrawer(),
+              icon: const Icon(Icons.history_rounded),
+              tooltip: t('Riwayat Chat', 'Chat History'),
+            ),
+          ),
           IconButton(
             onPressed: () {
               setState(() {
@@ -310,13 +331,41 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
                     message: t('Kori sedang menyiapkan ruang konsultasi…', 'Kori is loading your AI chat…'),
                   )
                 : _messages.isEmpty
-                    ? EmptyStateView(
-                        icon: Icons.smart_toy_outlined,
-                        title: t('Konsultasi AI Berbasis Profil Nyata', 'Profile-Grounded AI Mentor'),
-                        description: t(
-                          'Tanyakan strategi menutup celah kompetensi, evaluasi portofolio, atau latihan wawancara sesuai target karier Anda.',
-                          'Ask about skill gaps, portfolio review, or interview prep tailored to your verified CareerPath profile.',
-                        ),
+                    ? ListView(
+                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                        children: [
+                          EmptyStateView(
+                            icon: Icons.smart_toy_outlined,
+                            title: t('Konsultasi AI Berbasis Profil Nyata', 'Profile-Grounded AI Mentor'),
+                            description: t(
+                              'Pilih pertanyaan cepat di bawah atau tulis pertanyaanmu sendiri.',
+                              'Pick a quick prompt below or type your own career question.',
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          for (final prompt in _starterPrompts(t))
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: OutlinedButton.icon(
+                                onPressed: _sending
+                                    ? null
+                                    : () {
+                                        _inputCtrl.text = prompt;
+                                        _sendMessage();
+                                      },
+                                style: OutlinedButton.styleFrom(
+                                  alignment: Alignment.centerLeft,
+                                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                  backgroundColor: const Color(0xFF101D36),
+                                  foregroundColor: Colors.white,
+                                  side: BorderSide(color: AppColors.skyAccent.withValues(alpha: 0.25)),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                ),
+                                icon: const Icon(Icons.bolt_rounded, size: 17, color: AppColors.warmAmber),
+                                label: Text(prompt, style: const TextStyle(fontSize: 12.5)),
+                              ),
+                            ),
+                        ],
                       )
                     : ListView.builder(
                         controller: _scrollCtrl,
@@ -395,5 +444,35 @@ class _AiMentorScreenState extends State<AiMentorScreen> {
       ),
       ),
     );
+  }
+
+  List<String> _starterPrompts(String Function(String id, String en) t) {
+    switch (_mode) {
+      case 'SKILL_GAP':
+        return [
+          t('Skill apa yang paling mendesak saya kuasai sekarang?', 'Which skill gap should I close first?'),
+          t('Evaluasi kesiapan saya terhadap target karier saat ini.', 'Evaluate my readiness for my target career.'),
+        ];
+      case 'LEARNING_PLAN':
+        return [
+          t('Susunkan jadwal belajar 2 minggu ke depan untuk IDP saya.', 'Create a 2-week study plan for my IDP.'),
+          t('Aktivitas apa yang paling efektif menutup gap kompetensi?', 'Which learning activities close my gaps fastest?'),
+        ];
+      case 'CV_PORTFOLIO_FEEDBACK':
+        return [
+          t('Tinjau portofolio dan proyek yang sudah saya unggah.', 'Review my uploaded portfolio projects and artifacts.'),
+          t('Saran proyek nyata untuk memperkuat Skill Passport saya.', 'Suggest high-impact projects for my Skill Passport.'),
+        ];
+      case 'INTERVIEW_SIMULATION':
+        return [
+          t('Mulai simulasi wawancara posisi target saya dengan metode STAR.', 'Start a STAR interview drill for my target role.'),
+          t('Berikan 1 pertanyaan wawancara teknis dan cara menjawabnya.', 'Ask me one technical interview question and coach me.'),
+        ];
+      default:
+        return [
+          t('Rangkum hasil RIASEC dan rekomendasi karier terbaik untuk saya.', 'Summarize my RIASEC results and top career fits.'),
+          t('Langkah apa yang harus saya prioritaskan minggu ini?', 'What next step should I prioritize this week?'),
+        ];
+    }
   }
 }

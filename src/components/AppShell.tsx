@@ -31,6 +31,7 @@ import {
   FlutterMobileBottomBar,
   FlutterMobileDrawer,
 } from "@/components/navigation/FlutterMobileNav";
+import { ChatbotMenuFab } from "@/components/ai/ChatbotMenuFab";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -815,6 +816,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         onLogout={handleLogout}
       />
       <FlutterMobileBottomBar user={currentUser} />
+      {currentUser && pathname !== "/ai-mentor" && <ChatbotMenuFab />}
       {logoutConfirmModal}
     </div>
   );

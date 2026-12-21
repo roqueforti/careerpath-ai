@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../ui/core/widgets/careerpath_widgets.dart';
+import '../ui/core/widgets/chatbot_menu_sheet.dart';
 import '../../../data/models/career_model.dart';
 import '../../../data/models/opportunity_model.dart';
 import '../../../data/repositories/auth_repository.dart';
@@ -263,6 +264,7 @@ GoRouter createAppRouter(AppDependencies deps) {
         builder: (context, state) => AiMentorScreen(
           repo: deps.modulesRepo,
           locale: deps.locale,
+          initialMode: state.uri.queryParameters['mode'],
         ),
       ),
       GoRoute(
@@ -305,6 +307,7 @@ class _AdaptiveStudentShell extends StatelessWidget {
             final useRail = constraints.maxWidth >= 600;
             if (useRail) {
               return Scaffold(
+                floatingActionButton: ChatbotMenuButton(locale: locale),
                 body: Row(
                   children: [
                     NavigationRail(
@@ -336,6 +339,7 @@ class _AdaptiveStudentShell extends StatelessWidget {
 
             return Scaffold(
               body: navigationShell,
+              floatingActionButton: ChatbotMenuButton(locale: locale),
               bottomNavigationBar: DecoratedBox(
                 decoration: BoxDecoration(
                   border: Border(

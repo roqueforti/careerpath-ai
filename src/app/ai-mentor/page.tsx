@@ -77,6 +77,20 @@ export default function AiMentorPage() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const modeParam = new URLSearchParams(window.location.search).get("mode");
+    const validModes: AiMentorMode[] = [
+      "CAREER_GUIDANCE",
+      "SKILL_GAP",
+      "LEARNING_PLAN",
+      "CV_PORTFOLIO_FEEDBACK",
+      "INTERVIEW_SIMULATION",
+    ];
+    if (modeParam && validModes.includes(modeParam as AiMentorMode)) {
+      setActiveMode(modeParam as AiMentorMode);
+    }
+  }, []);
+
+  useEffect(() => {
     let cancelled = false;
 
     async function loadInitial() {

@@ -8,6 +8,7 @@ import '../../../data/models/dashboard_model.dart';
 import '../../../data/models/user_model.dart';
 import '../../../data/repositories/career_workspace_repository.dart';
 import '../../core/widgets/careerpath_widgets.dart';
+import '../../core/widgets/chatbot_menu_sheet.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({
@@ -105,7 +106,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
             title: const CareerPathBrandMark(dark: true, size: 30),
             actions: [
               LanguageTogglePill(locale: widget.locale, dark: true),
-              const SizedBox(width: 4),
+              IconButton(
+                onPressed: () => showChatbotMenuSheet(context, widget.locale),
+                icon: const Icon(Icons.smart_toy_outlined, color: AppColors.warmAmber),
+                tooltip: t('Menu Chatbot', 'Chatbot Menu'),
+              ),
               IconButton(
                 onPressed: () => _openNotificationsSheet(d?.recentNotifications ?? const []),
                 icon: Badge(
