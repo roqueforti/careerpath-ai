@@ -4,12 +4,17 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowRight,
-  Compass,
   Minus,
   Plus,
 } from "lucide-react";
+import {
+  Briefcase as PhBriefcase,
+  Compass as PhCompass,
+  MapTrifold as PhMapTrifold,
+  Medal as PhMedal,
+  Target as PhTarget,
+} from "@phosphor-icons/react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type {
   PublicOccupationPreview,
@@ -316,6 +321,7 @@ export function OnePageScrollStage({
     {
       step: "01",
       name: "Assess",
+      icon: PhCompass,
       title: t("Asesmen Minat & Potensi", "Interest & Competency Testing"),
       metric: t("6 Dimensi RIASEC", "6 RIASEC Axes"),
       desc: t(
@@ -327,6 +333,7 @@ export function OnePageScrollStage({
     {
       step: "02",
       name: "Map",
+      icon: PhMapTrifold,
       title: t("Peta Okupasi Baku", "Standard Occupation Map"),
       metric: `${stats.occupationsCount}+ O*NET`,
       desc: t(
@@ -338,6 +345,7 @@ export function OnePageScrollStage({
     {
       step: "03",
       name: "Develop",
+      icon: PhTarget,
       title: t("Rencana Aksi IDP", "Individual Development Plan"),
       metric: t("Analisis Celah Skill", "Skill-Gap Plan"),
       desc: t(
@@ -349,6 +357,7 @@ export function OnePageScrollStage({
     {
       step: "04",
       name: "Prove",
+      icon: PhMedal,
       title: t("Digital Skill Passport", "Digital Skill Passport"),
       metric: t("Validasi Pembimbing", "Advisor Verified"),
       desc: t(
@@ -360,6 +369,7 @@ export function OnePageScrollStage({
     {
       step: "05",
       name: "Match",
+      icon: PhBriefcase,
       title: t("Peluang Magang & Beasiswa", "Internships & Scholarships"),
       metric: `${stats.opportunitiesCount}+ ${t("Peluang", "Roles")}`,
       desc: t(
@@ -371,11 +381,8 @@ export function OnePageScrollStage({
   ];
 
   const autoModuleHighlight = Math.min(4, Math.floor(ch3Play * 4.99));
-  const autoModulePage =
-    autoModuleHighlight >= 4 ? 2 : autoModuleHighlight >= 2 ? 1 : 0;
   const useManualModule =
     manualModulePage !== null && manualModulePage.chapter === activeChapter;
-  const activeModulePage = useManualModule ? manualModulePage.idx : autoModulePage;
   const activeModuleCardIdx = useManualModule
     ? manualModulePage.idx
     : autoModuleHighlight;
@@ -912,14 +919,14 @@ export function OnePageScrollStage({
               className="object-cover object-center select-none"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09111F]/88 via-[#09111F]/48 to-[#09111F]/62"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09111F]/80 via-[#09111F]/34 to-[#09111F]/54"
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 space-y-8">
+            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 space-y-6">
               <div className="flex items-end justify-between gap-6">
                 <div className="space-y-2 max-w-2xl">
-                  <h2 className="text-[2.9rem] xl:text-[3.65rem] font-medium text-white tracking-[-0.03em] leading-[1.03]">
+                  <h2 className="text-[2.75rem] xl:text-[3.4rem] font-medium text-white tracking-[-0.03em] leading-[1.04]">
                     {t("Lima tahap berurutan.", "Five connected stages.")}
                     <span className="block text-[#DBEAFE]">
                       {t("Dari potensi hingga peluang.", "From insight to placement.")}
@@ -927,123 +934,165 @@ export function OnePageScrollStage({
                   </h2>
                 </div>
 
-                <div className="flex items-center gap-2.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setManualModulePage({
-                        idx: Math.max(0, activeModulePage - 1),
-                        chapter: 2,
-                      })
-                    }
-                    disabled={activeModulePage === 0}
-                    aria-label={t("Modul sebelumnya", "Previous modules")}
-                    className="h-11 w-11 rounded-full border border-white/25 bg-[#09111F]/45 hover:bg-[#09111F]/80 backdrop-blur-md flex items-center justify-center text-white disabled:opacity-30 cursor-pointer transition-colors"
-                  >
-                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setManualModulePage({
-                        idx: Math.min(2, activeModulePage + 1),
-                        chapter: 2,
-                      })
-                    }
-                    disabled={activeModulePage >= 2}
-                    aria-label={t("Modul berikutnya", "Next modules")}
-                    className="h-11 w-11 rounded-full border border-white/25 bg-[#09111F]/45 hover:bg-[#09111F]/80 backdrop-blur-md flex items-center justify-center text-white disabled:opacity-30 cursor-pointer transition-colors"
-                  >
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="rounded-full border border-white/24 bg-[#0B1426]/82 backdrop-blur-md px-4 py-2 text-xs font-mono text-white/90">
+                    {moduleCards[activeModuleCardIdx]?.step} · {moduleCards[activeModuleCardIdx]?.name}
+                  </span>
                   <Link
                     href={isAuthenticated ? "/assessments" : "/architecture"}
-                    className="ml-1 h-11 px-6 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg transition-colors"
+                    className="h-11 px-6 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg transition-colors"
                   >
                     <span>{isAuthenticated ? t("Jelajahi modul", "Explore modules") : t("Lihat arsitektur", "View architecture")}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
 
-              <div className="overflow-hidden">
-                <div
-                  className="flex gap-6 transition-transform duration-700 ease-out"
-                  style={{
-                    transform: `translateX(calc(-${activeModulePage} * ((100% + 24px) / 3)))`,
-                  }}
-                >
-                  {moduleCards.map((card, i) => {
-                    const highlighted = i === activeModuleCardIdx;
-                    return (
-                      <Link
-                        key={card.step}
-                        href={isAuthenticated ? card.href : "/architecture"}
-                        className={`w-[calc((100%-48px)/3)] shrink-0 group rounded-[22px] backdrop-blur-xl border p-7 min-h-[296px] flex flex-col justify-between transition-all duration-500 ${
-                          highlighted
-                            ? "bg-[#0B1426]/82 border-[#93C5FD]/45 shadow-[0_20px_54px_rgba(3,8,22,0.55)]"
-                            : "bg-[#09111F]/58 hover:bg-[#0D182C]/78 border-white/14"
+              {/* Connected 5-stage horizontal timeline bar */}
+              <div className="relative grid grid-cols-5 gap-4 pt-1">
+                <div className="pointer-events-none absolute top-[18px] left-[10%] right-[10%] h-px bg-white/18" aria-hidden="true">
+                  <div
+                    className="h-full bg-[#FDE68A] transition-all duration-500"
+                    style={{ width: `${(activeModuleCardIdx / 4) * 100}%` }}
+                  />
+                </div>
+                {moduleCards.map((card, i) => {
+                  const passed = i <= activeModuleCardIdx;
+                  const current = i === activeModuleCardIdx;
+                  return (
+                    <button
+                      key={`step-${card.step}`}
+                      type="button"
+                      onClick={() => setManualModulePage({ idx: i, chapter: 2 })}
+                      className="relative z-10 flex flex-col items-center gap-1.5 cursor-pointer group focus:outline-none"
+                    >
+                      <span
+                        className={`h-7 px-3 rounded-full text-[11px] font-mono font-semibold inline-flex items-center border transition-all duration-300 ${
+                          current
+                            ? "bg-[#FDE68A] text-[#09111F] border-[#FDE68A] scale-105 shadow-[0_0_16px_rgba(253,230,138,0.38)]"
+                            : passed
+                            ? "bg-[#0B1426] text-[#FDE68A] border-[#FDE68A]/50"
+                            : "bg-[#0B1426]/85 text-white/65 border-white/20 group-hover:text-white"
                         }`}
                       >
-                        <div className="space-y-4">
-                          <div className="flex items-center justify-between gap-2">
+                        {card.step}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* All 5 connected stages rendered side-by-side without edge clipping */}
+              <div className="grid grid-cols-5 gap-4">
+                {moduleCards.map((card, i) => {
+                  const highlighted = i === activeModuleCardIdx;
+                  const StageIcon = card.icon;
+                  return (
+                    <Link
+                      key={card.step}
+                      href={isAuthenticated ? card.href : "/architecture"}
+                      onMouseEnter={() => setManualModulePage({ idx: i, chapter: 2 })}
+                      className={`group rounded-2xl border p-5 min-h-[256px] flex flex-col justify-between transition-all duration-300 ${
+                        highlighted
+                          ? "bg-[#EFF6FF] text-[#09111F] border-white shadow-[0_22px_54px_rgba(9,17,31,0.55)] -translate-y-1.5"
+                          : "bg-[#101D36]/86 hover:bg-[#152544]/94 text-white border-white/22 backdrop-blur-xl shadow-[0_14px_34px_rgba(3,8,22,0.45)]"
+                      }`}
+                    >
+                      <div className="space-y-3.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="inline-flex items-center gap-2">
                             <span
-                              className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
+                              className={`h-8 w-8 rounded-xl inline-flex items-center justify-center border transition-colors ${
                                 highlighted
-                                  ? "bg-[#EFF6FF] text-[#09111F]"
-                                  : "bg-white/10 text-white/90 border border-white/15"
+                                  ? "bg-[#0640E5] text-white border-[#0640E5]"
+                                  : "bg-white/10 text-[#93C5FD] border-white/18"
+                              }`}
+                            >
+                              <StageIcon weight="duotone" className="h-4 w-4" aria-hidden="true" />
+                            </span>
+                            <span
+                              className={`text-xs font-bold uppercase tracking-wider ${
+                                highlighted ? "text-[#0640E5]" : "text-white"
                               }`}
                             >
                               {card.name}
                             </span>
-                            <span className="text-xs font-medium text-[#FDE68A]">{card.metric}</span>
                           </div>
-                          <h3 className="text-xl font-medium text-white leading-snug">{card.title}</h3>
-                          <p className="text-sm text-white/80 leading-relaxed">{card.desc}</p>
+                          <span
+                            className={`text-[11px] font-mono font-semibold ${
+                              highlighted ? "text-[#09111F]/65" : "text-[#FDE68A]"
+                            }`}
+                          >
+                            {card.step}
+                          </span>
                         </div>
-                        <div className="pt-4 border-t border-white/15 flex items-center justify-between text-xs font-semibold text-white">
-                          <span>{isAuthenticated ? t("Buka modul", "Open workspace") : t("Pelajari alur", "Learn more")}</span>
-                          <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+
+                        <div className="space-y-1.5">
+                          <h3
+                            className={`text-base font-semibold leading-snug ${
+                              highlighted ? "text-[#09111F]" : "text-white"
+                            }`}
+                          >
+                            {card.title}
+                          </h3>
+                          <p
+                            className={`text-xs leading-relaxed ${
+                              highlighted ? "text-[#334155]" : "text-white/82"
+                            }`}
+                          >
+                            {card.desc}
+                          </p>
                         </div>
-                      </Link>
-                    );
-                  })}
-                </div>
+                      </div>
+
+                      <div className="space-y-3 pt-4">
+                        <div
+                          className={`text-[11px] font-semibold ${
+                            highlighted ? "text-[#1D4ED8]" : "text-[#FDE68A]"
+                          }`}
+                        >
+                          {card.metric}
+                        </div>
+                        <div
+                          className={`pt-3 border-t flex items-center justify-between text-xs font-semibold ${
+                            highlighted
+                              ? "border-[#09111F]/12 text-[#09111F]"
+                              : "border-white/16 text-white/95"
+                          }`}
+                        >
+                          <span>{isAuthenticated ? t("Buka modul", "Open module") : t("Pelajari", "Explore")}</span>
+                          <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
 
-              <div className="flex items-center justify-between text-xs text-white/75 pt-1">
-                <div className="flex items-center gap-8">
-                  <span>
+              <div className="flex items-center justify-between gap-4 text-xs sm:text-sm text-white/90 pt-1">
+                <div className="flex flex-wrap items-center gap-6">
+                  <span className="rounded-full bg-[#0B1426]/75 border border-white/15 px-3.5 py-1.5">
                     <strong className="text-white font-semibold mr-1.5">
                       {stats.occupationsCount.toLocaleString("id-ID")}+
                     </strong>
                     {t("Okupasi O*NET & KBJI", "O*NET & KBJI occupations")}
                   </span>
-                  <span>
+                  <span className="rounded-full bg-[#0B1426]/75 border border-white/15 px-3.5 py-1.5">
                     <strong className="text-white font-semibold mr-1.5">
                       {stats.competenciesCount.toLocaleString("id-ID")}+
                     </strong>
                     {t("Unit kompetensi", "Competency units")}
                   </span>
-                  <span>
+                  <span className="rounded-full bg-[#0B1426]/75 border border-white/15 px-3.5 py-1.5">
                     <strong className="text-[#FDE68A] font-semibold mr-1.5">
                       {stats.opportunitiesCount.toLocaleString("id-ID")}+
                     </strong>
                     {t("Peluang terbuka", "Active opportunities")}
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  {[0, 1, 2].map((dot) => (
-                    <button
-                      key={dot}
-                      type="button"
-                      onClick={() => setManualModulePage({ idx: dot, chapter: 2 })}
-                      aria-label={`Halaman ${dot + 1}`}
-                      className={`h-1.5 rounded-full cursor-pointer transition-[width,background-color] ${
-                        dot === activeModulePage ? "w-7 bg-[#EFF6FF]" : "w-2 bg-white/30"
-                      }`}
-                    />
-                  ))}
-                </div>
+                <span className="text-xs text-white/70 hidden xl:inline">
+                  {t("Sorot atau klik tahap 01–05 untuk pratinjau", "Hover or select stages 01–05")}
+                </span>
               </div>
             </div>
           </section>
