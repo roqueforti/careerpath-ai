@@ -374,8 +374,8 @@ export default function AiMentorPage() {
             />
           </div>
 
-          <div className="lg:col-span-8 flex flex-col min-h-[72vh] lg:min-h-full rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl shadow-2xl overflow-x-clip">
-            <div className="p-4 sm:px-6 rounded-t-3xl lg:sticky lg:top-14 z-20 border-b border-white/12 bg-[#0D182C]/92 backdrop-blur-xl flex items-center justify-between gap-3 shrink-0 flex-wrap">
+          <div className="lg:col-span-8 flex flex-col min-h-[72vh] lg:min-h-full rounded-3xl border border-white/14 bg-[#0D182C]/92 shadow-2xl">
+            <div className="p-4 sm:px-6 rounded-t-[23px] border-b border-white/12 bg-[#111F3A] flex items-center justify-between gap-3 shrink-0 flex-wrap">
               <div className="flex items-center gap-3">
                 <div className="font-mono text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
                   <Terminal className="h-4 w-4 text-[#93C5FD]" />
@@ -392,7 +392,7 @@ export default function AiMentorPage() {
               </Link>
             </div>
 
-            <div className="px-5 py-3 border-b border-white/12 bg-white/4 flex flex-wrap items-center gap-2 shrink-0">
+            <div className="px-5 py-3 border-b border-white/12 bg-[#0F1B33] flex flex-wrap items-center gap-2 shrink-0">
               <span className="text-[11px] font-bold uppercase tracking-wider text-white/55 flex items-center gap-1">
                 <Zap className="h-3 w-3 text-[#93C5FD]" /> Contoh Pertanyaan:
               </span>
@@ -538,7 +538,7 @@ export default function AiMentorPage() {
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="sticky bottom-0 z-20 rounded-b-3xl p-4 sm:p-5 border-t border-white/12 bg-[#0D182C]/95 backdrop-blur-xl shrink-0">
+            <div className="sticky bottom-0 z-20 rounded-b-[23px] p-4 sm:p-5 border-t border-white/12 bg-[#0D182C] shrink-0">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
