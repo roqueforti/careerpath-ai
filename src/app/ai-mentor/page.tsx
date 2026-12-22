@@ -76,6 +76,7 @@ export default function AiMentorPage() {
   const [lastTokenInfo, setLastTokenInfo] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const shouldScrollChatRef = useRef(false);
 
   useEffect(() => {
@@ -116,12 +117,19 @@ export default function AiMentorPage() {
 
   useEffect(() => {
     if (!shouldScrollChatRef.current) return;
-    const container = messagesContainerRef.current;
-    if (container) {
-      container.scrollTo({
-        top: container.scrollHeight,
+    if (window.innerWidth >= 1024) {
+      messagesEndRef.current?.scrollIntoView({
         behavior: "smooth",
+        block: "nearest",
       });
+    } else {
+      const container = messagesContainerRef.current;
+      if (container) {
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: "smooth",
+        });
+      }
     }
     if (!loading) {
       shouldScrollChatRef.current = false;
@@ -347,7 +355,7 @@ export default function AiMentorPage() {
             }
           />
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-4">
             <AiContextAndHistoryPanel
               activeMode={activeMode}
@@ -366,8 +374,8 @@ export default function AiMentorPage() {
             />
           </div>
 
-          <div className="lg:col-span-8 flex flex-col h-[72vh] min-h-[500px] max-h-[760px] lg:h-[calc(100vh-14rem)] lg:min-h-[540px] rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl shadow-2xl overflow-hidden">
-            <div className="p-4 sm:px-6 border-b border-white/12 bg-white/5 flex items-center justify-between gap-3 shrink-0 flex-wrap">
+          <div className="lg:col-span-8 flex flex-col min-h-[72vh] lg:min-h-full rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl shadow-2xl overflow-x-clip">
+            <div className="p-4 sm:px-6 rounded-t-3xl lg:sticky lg:top-14 z-20 border-b border-white/12 bg-[#0D182C]/92 backdrop-blur-xl flex items-center justify-between gap-3 shrink-0 flex-wrap">
               <div className="flex items-center gap-3">
                 <div className="font-mono text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
                   <Terminal className="h-4 w-4 text-[#93C5FD]" />
@@ -442,7 +450,7 @@ export default function AiMentorPage() {
 
             <div
               ref={messagesContainerRef}
-              className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-5 bg-[#09111F]/75"
+              className="flex-1 p-5 sm:p-6 space-y-5 bg-[#09111F]/75 max-lg:max-h-[58vh] max-lg:overflow-y-auto overscroll-contain"
             >
               {messages.map((m) => {
                 const isUser = m.senderRole === "USER";
@@ -527,9 +535,10 @@ export default function AiMentorPage() {
                 </div>
               )}
 
+              <div ref={messagesEndRef} />
             </div>
 
-            <div className="p-4 sm:p-5 border-t border-white/12 bg-white/5 shrink-0">
+            <div className="sticky bottom-0 z-20 rounded-b-3xl p-4 sm:p-5 border-t border-white/12 bg-[#0D182C]/95 backdrop-blur-xl shrink-0">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
