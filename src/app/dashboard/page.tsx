@@ -380,140 +380,292 @@ export default function DashboardPage() {
         {/* 2. CAREER JOURNEY & 3. CAREER MATURITY (L1 - L4)          */}
         {/* ========================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <section className="lg:col-span-6 rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xl">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#93C5FD]">
-                  {t("Perjalanan Karier", "Career Journey")}
-                </span>
-                <span className="text-xs font-mono font-bold text-white/65 tabular-nums">
-                  {d.careerStage} ({journeyPercent}%)
-                </span>
+          {/* Card 1: Stepped Vertical Career Route */}
+          <section className="lg:col-span-6 rounded-3xl border border-white/14 bg-[#0D182C]/90 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xl">
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
+                  <PhCompass weight="duotone" className="h-3.5 w-3.5 text-[#FDE68A]" aria-hidden="true" />
+                  <span>{t("Perjalanan Karier", "Career Journey")}</span>
+                </div>
+                <h2 className="text-xl font-bold text-white tracking-tight">
+                  {t("Tahapan Karier Saat Ini", "Current Journey Stage")}
+                </h2>
               </div>
-              <h2 className="text-xl font-bold text-white tracking-tight">
-                {t("Tahapan Karier Saat Ini", "Current Journey Stage")}
-              </h2>
-              <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-[#5B83F6] transition-[width] duration-500"
-                  style={{ width: `${journeyPercent}%` }}
-                />
+              <div className="text-right shrink-0">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-1 text-[11px] font-mono font-bold text-[#09111F]">
+                  <span>0{(activeJourneyIdx >= 0 ? activeJourneyIdx : 0) + 1}/04</span>
+                  <span>·</span>
+                  <span>{d.careerStage}</span>
+                </div>
+                <div className="mt-1 text-[11px] font-mono text-white/55 tabular-nums">
+                  {journeyPercent}% {t("lintasan", "route")}
+                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="relative flex-1 flex flex-col justify-between space-y-2.5">
               {journeyStages.map((stage, idx) => {
                 const isCurrent = stage.code === d.careerStage;
                 const isPassed = activeJourneyIdx > idx;
+                const isLast = idx === journeyStages.length - 1;
                 return (
-                  <div
-                    key={stage.code}
-                    className={`rounded-2xl border p-4 space-y-1 transition-colors ${
-                      isCurrent
-                        ? "border-[#93C5FD]/60 bg-[#0640E5]/30 ring-1 ring-[#5B83F6]"
-                        : isPassed
-                        ? "border-[#93C5FD]/25 bg-white/8"
-                        : "border-white/10 bg-white/5"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-white">
-                        {stage.title}
-                      </span>
+                  <div key={stage.code} className="relative flex items-stretch gap-3.5">
+                    {/* Vertical connected spine */}
+                    <div className="relative flex flex-col items-center w-7 shrink-0 pt-2">
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        className={`relative z-10 h-6 w-6 rounded-full flex items-center justify-center text-[10px] font-mono font-bold border transition-all ${
                           isCurrent
-                            ? "bg-[#EFF6FF] text-[#09111F]"
+                            ? "bg-[#FDE68A] text-[#09111F] border-[#FDE68A] ring-4 ring-[#FDE68A]/20"
                             : isPassed
-                            ? "bg-[#0640E5]/30 text-[#DBEAFE] border border-[#93C5FD]/30"
-                            : "bg-white/10 text-white/60 border border-white/12"
+                            ? "bg-[#0640E5] text-white border-[#93C5FD]/60"
+                            : "bg-[#09111F] text-white/45 border-white/20"
                         }`}
                       >
-                        {isCurrent ? t("Aktif", "Current") : stage.subtitle}
+                        {isPassed ? (
+                          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          `0${idx + 1}`
+                        )}
+                      </span>
+                      {!isLast && (
+                        <span
+                          className={`mt-1 w-0.5 flex-1 min-h-[18px] rounded-full ${
+                            isPassed
+                              ? "bg-[#5B83F6]"
+                              : isCurrent
+                              ? "bg-gradient-to-b from-[#FDE68A]/70 to-white/15"
+                              : "border-l border-dashed border-white/20"
+                          }`}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+
+                    {/* Horizontal milestone bar */}
+                    <div
+                      className={`flex-1 rounded-2xl border px-4 py-3 flex items-center justify-between gap-3 transition-colors ${
+                        isCurrent
+                          ? "bg-gradient-to-r from-[#0640E5]/36 to-[#0F1B33] border-[#93C5FD]/55 shadow-[0_10px_28px_rgba(6,64,229,0.22)]"
+                          : isPassed
+                          ? "bg-white/[0.045] border-[#93C5FD]/22"
+                          : "bg-white/[0.025] border-white/10"
+                      }`}
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span
+                            className={`text-xs font-bold tracking-wide ${
+                              isCurrent
+                                ? "text-white"
+                                : isPassed
+                                ? "text-white/90"
+                                : "text-white/60"
+                            }`}
+                          >
+                            {stage.title}
+                          </span>
+                          <span className="text-[11px] font-medium text-white/50">
+                            · {stage.subtitle}
+                          </span>
+                        </div>
+                        <p
+                          className={`text-[11px] leading-snug ${
+                            isCurrent ? "text-[#DBEAFE]/90" : "text-white/55"
+                          }`}
+                        >
+                          {stage.desc}
+                        </p>
+                      </div>
+
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                          isCurrent
+                            ? "bg-[#FDE68A] text-[#09111F]"
+                            : isPassed
+                            ? "bg-emerald-500/15 text-emerald-300 border border-emerald-400/25"
+                            : "bg-white/8 text-white/50 border border-white/10"
+                        }`}
+                      >
+                        {isCurrent
+                          ? t("Aktif", "Active")
+                          : isPassed
+                          ? t("Selesai", "Done")
+                          : t("Berikutnya", "Next")}
                       </span>
                     </div>
-                    <p className="text-[11px] text-white/65">{stage.desc}</p>
                   </div>
                 );
               })}
             </div>
           </section>
 
-          <section className="lg:col-span-6 rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xl">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#93C5FD]">
-                  {t("Kematangan Karier (Berbasis Bukti Progres)", "Career Maturity (Evidence-Based)")}
-                </span>
-                <span className="text-sm font-extrabold text-[#FDE68A] tabular-nums">
-                  {d.careerMaturityScore}/100
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="text-xl font-bold text-white tracking-tight">
-                  {t("Indikator L1–L4", "L1–L4 Maturity Indicators")}
-                </h2>
-                <MaturityBadge stage={d.careerMaturity} />
-              </div>
-              <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-[#5B83F6] transition-[width] duration-500"
-                  style={{ width: `${Math.min(100, d.careerMaturityScore)}%` }}
-                />
-              </div>
-            </div>
+          {/* Card 2: Quantitative L1-L4 Maturity Calibration & Score Breakdown */}
+          {(() => {
+            const score = Math.min(100, Math.max(0, d.careerMaturityScore));
+            const r = 30;
+            const c = 2 * Math.PI * r;
+            const arc = (score / 100) * c;
+            const breakdownRows = [
+              {
+                label: t("Asesmen RIASEC", "RIASEC Assessment"),
+                pts: d.maturityBreakdown.assessmentPoints,
+                max: 20,
+                href: "/assessments",
+              },
+              {
+                label: t("Target Karier", "Career Target"),
+                pts: d.maturityBreakdown.targetCareerPoints,
+                max: 20,
+                href: "/career-map",
+              },
+              {
+                label: t("Progres IDP", "IDP Milestones"),
+                pts: d.maturityBreakdown.idpPoints,
+                max: 30,
+                href: "/development-plans",
+              },
+              {
+                label: t("Bukti Karya", "Verified Proof"),
+                pts: d.maturityBreakdown.evidencePoints,
+                max: 30,
+                href: "/portfolio",
+              },
+            ];
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {maturityLevels.map((lvl) => {
-                const active = d.careerMaturity === lvl.stage;
-                return (
-                  <div
-                    key={lvl.tier}
-                    className={`rounded-2xl border p-3 space-y-1 ${
-                      active
-                        ? "border-[#93C5FD]/60 bg-[#0640E5]/35 text-white"
-                        : "border-white/10 bg-white/5 text-white/80"
-                    }`}
-                  >
-                    <div className="text-[11px] font-bold text-white">{lvl.label}</div>
-                    <div className={`text-[10px] font-mono tabular-nums ${active ? "text-[#FDE68A]" : "text-[#93C5FD]"}`}>
-                      {lvl.range} pts
+            return (
+              <section className="lg:col-span-6 rounded-3xl border border-white/14 bg-[#0D182C]/90 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xl">
+                <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
+                      <PhTrendUp weight="duotone" className="h-3.5 w-3.5 text-[#FDE68A]" aria-hidden="true" />
+                      <span>{t("Kematangan Karier", "Career Maturity")}</span>
                     </div>
-                    <p className={`text-[10px] leading-snug ${active ? "text-white/85" : "text-white/55"}`}>
-                      {lvl.criteria}
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      <h2 className="text-xl font-bold text-white tracking-tight">
+                        {t("Indikator L1–L4", "L1–L4 Calibration")}
+                      </h2>
+                      <MaturityBadge stage={d.careerMaturity} />
+                    </div>
+                    <p className="text-[11px] text-white/60">
+                      {t(
+                        "Dihitung deterministik dari asesmen, target, IDP, dan bukti tervalidasi.",
+                        "Computed deterministically from tests, target, IDP, and verified proof."
+                      )}
                     </p>
                   </div>
-                );
-              })}
-            </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-white/10 text-[11px]">
-              <div className="rounded-xl bg-white/6 border border-white/10 p-2.5">
-                <div className="text-white/55">Asesmen</div>
-                <div className="font-bold text-white tabular-nums">
-                  {d.maturityBreakdown.assessmentPoints}/20
+                  {/* Radial Maturity Meter */}
+                  <div className="relative h-20 w-20 shrink-0 flex items-center justify-center">
+                    <svg className="h-20 w-20 -rotate-90" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+                      <circle cx="36" cy="36" r={r} stroke="rgba(255,255,255,0.12)" strokeWidth="5.5" />
+                      <circle
+                        cx="36"
+                        cy="36"
+                        r={r}
+                        stroke={score >= 85 ? "#34D399" : "#FDE68A"}
+                        strokeWidth="5.5"
+                        strokeLinecap="round"
+                        strokeDasharray={c}
+                        strokeDashoffset={c - arc}
+                        style={{ transition: "stroke-dashoffset 600ms ease-out" }}
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
+                      <span className="font-mono text-lg font-extrabold text-white tabular-nums">
+                        {score}
+                      </span>
+                      <span className="font-mono text-[10px] text-white/45 mt-0.5">/100</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div className="rounded-xl bg-white/6 border border-white/10 p-2.5">
-                <div className="text-white/55">Target Karier</div>
-                <div className="font-bold text-white tabular-nums">
-                  {d.maturityBreakdown.targetCareerPoints}/20
+
+                {/* Segmented L1-L4 Threshold Scale */}
+                <div className="space-y-2.5">
+                  <div className="relative h-2 rounded-full bg-white/8 overflow-hidden flex gap-0.5">
+                    {maturityLevels.map((lvl, i) => {
+                      const active = d.careerMaturity === lvl.stage;
+                      const widthClass = i < 2 ? "w-[30%]" : i === 2 ? "w-[25%]" : "w-[15%]";
+                      return (
+                        <div
+                          key={lvl.tier}
+                          className={`${widthClass} h-full rounded-full transition-colors ${
+                            active
+                              ? "bg-[#FDE68A]"
+                              : score >= Number(lvl.range.split("–")[0])
+                              ? "bg-[#5B83F6]/70"
+                              : "bg-white/10"
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {maturityLevels.map((lvl) => {
+                      const active = d.careerMaturity === lvl.stage;
+                      return (
+                        <div
+                          key={lvl.tier}
+                          className={`rounded-xl border px-3 py-2.5 space-y-1 transition-colors ${
+                            active
+                              ? "border-[#FDE68A]/55 bg-[#FDE68A]/10"
+                              : "border-white/10 bg-white/[0.03]"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1">
+                            <span
+                              className={`text-[11px] font-bold ${
+                                active ? "text-[#FDE68A]" : "text-white/85"
+                              }`}
+                            >
+                              {lvl.tier}
+                            </span>
+                            <span className="text-[10px] font-mono text-white/55 tabular-nums">
+                              {lvl.range}
+                            </span>
+                          </div>
+                          <div className="text-[10px] font-medium text-white/75 line-clamp-2 leading-snug">
+                            {lvl.criteria}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-              <div className="rounded-xl bg-white/6 border border-white/10 p-2.5">
-                <div className="text-white/55">Progres IDP</div>
-                <div className="font-bold text-white tabular-nums">
-                  {d.maturityBreakdown.idpPoints}/30
+
+                {/* 4 Weighted Contribution Meters with direct deep-links */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-white/10">
+                  {breakdownRows.map((item) => {
+                    const pct = Math.min(100, Math.round((item.pts / item.max) * 100));
+                    return (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        className="group rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#93C5FD]/35 px-3.5 py-2.5 space-y-1.5 transition-colors"
+                      >
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="font-medium text-white/80 group-hover:text-white transition-colors">
+                            {item.label}
+                          </span>
+                          <span className="font-mono font-bold text-white tabular-nums">
+                            {item.pts}
+                            <span className="text-white/45 font-normal">/{item.max}</span>
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-[#5B83F6] to-[#FDE68A] transition-[width] duration-500"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                      </Link>
+                    );
+                  })}
                 </div>
-              </div>
-              <div className="rounded-xl bg-white/6 border border-white/10 p-2.5">
-                <div className="text-white/55">Bukti Karya</div>
-                <div className="font-bold text-white tabular-nums">
-                  {d.maturityBreakdown.evidencePoints}/30
-                </div>
-              </div>
-            </div>
-          </section>
+              </section>
+            );
+          })()}
         </div>
 
         <section className="space-y-4">
