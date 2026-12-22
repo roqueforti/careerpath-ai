@@ -355,10 +355,10 @@ export function RotatingDialReticle({
   const isCobalt = variant === "cobalt";
 
   return (
-    <div className="relative mx-auto flex h-60 w-60 sm:h-64 sm:w-64 items-center justify-center select-none">
+    <div className="relative mx-auto flex h-48 w-48 items-center justify-center select-none">
       <svg
         className="absolute inset-0 h-full w-full"
-        viewBox="0 0 320 320"
+        viewBox="0 0 240 240"
         fill="none"
         style={{
           transform: `rotate(${rotationDeg}deg)`,
@@ -367,98 +367,72 @@ export function RotatingDialReticle({
         aria-hidden="true"
       >
         <circle
-          cx="160"
-          cy="160"
-          r="144"
+          cx="120"
+          cy="120"
+          r="106"
           stroke={isCobalt ? "#FFFFFF" : "#E2E8F0"}
-          strokeOpacity={isCobalt ? 0.28 : 1}
-          strokeWidth="1.5"
+          strokeOpacity={isCobalt ? 0.2 : 1}
+          strokeWidth="1.2"
         />
         <circle
-          cx="160"
-          cy="160"
-          r="128"
-          stroke={isCobalt ? "#DBEAFE" : "#0640E5"}
-          strokeOpacity={isCobalt ? 0.4 : 0.22}
-          strokeWidth="1.5"
-          strokeDasharray="6 6"
+          cx="120"
+          cy="120"
+          r="92"
+          stroke={isCobalt ? "#93C5FD" : "#0640E5"}
+          strokeOpacity={isCobalt ? 0.28 : 0.22}
+          strokeWidth="1"
+          strokeDasharray="3 5"
         />
         {ticks.map((i) => {
           const angle = (i / 48) * 2 * Math.PI;
           const isMajor = i % 6 === 0;
-          const rInner = isMajor ? 132 : 138;
-          const rOuter = 144;
+          const rInner = isMajor ? 96 : 101;
+          const rOuter = 106;
           return (
             <line
               key={i}
-              x1={160 + Math.cos(angle) * rInner}
-              y1={160 + Math.sin(angle) * rInner}
-              x2={160 + Math.cos(angle) * rOuter}
-              y2={160 + Math.sin(angle) * rOuter}
+              x1={120 + Math.cos(angle) * rInner}
+              y1={120 + Math.sin(angle) * rInner}
+              x2={120 + Math.cos(angle) * rOuter}
+              y2={120 + Math.sin(angle) * rOuter}
               stroke={
                 isMajor
                   ? isCobalt
-                    ? "#FFFFFF"
+                    ? "#FDE68A"
                     : "#0640E5"
                   : isCobalt
-                  ? "#DBEAFE"
+                  ? "#FFFFFF"
                   : "#94A3B8"
               }
-              strokeWidth={isMajor ? "2.2" : "1.2"}
-              strokeOpacity={isMajor ? 0.95 : 0.45}
+              strokeWidth={isMajor ? "1.8" : "1"}
+              strokeOpacity={isMajor ? 0.95 : 0.35}
             />
           );
         })}
-        <circle cx="160" cy="16" r="6" fill={isCobalt ? "#FFFFFF" : "#0640E5"} />
-        <circle cx="160" cy="16" r="11" stroke="#DBEAFE" strokeOpacity="0.7" strokeWidth="2" />
+        <circle cx="120" cy="14" r="4.2" fill={isCobalt ? "#FDE68A" : "#0640E5"} />
       </svg>
 
       <div
         key={activeIndex}
-        className={`animate-stageSwitch relative z-10 flex h-40 w-40 sm:h-44 sm:w-44 flex-col items-center justify-center rounded-full p-4 text-center ${
+        className={`animate-stageSwitch relative z-10 flex h-32 w-32 flex-col items-center justify-center rounded-full px-3 text-center ${
           isCobalt
-            ? "bg-[#09111F]/90 border border-white/25 text-white shadow-[0_18px_44px_rgba(9,17,31,0.55)]"
-            : "bg-white border border-[#E2E8F0] text-[#0B1220] shadow-[0_14px_38px_rgba(6,64,229,0.14)]"
+            ? "bg-[#09111F]/65 border border-white/15 text-white backdrop-blur-sm"
+            : "bg-white border border-[#E2E8F0] text-[#0B1220]"
         }`}
       >
         <div
-          className={`mb-1.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold border ${
-            isCobalt
-              ? "bg-white/15 border-white/25 text-[#DBEAFE]"
-              : "bg-[#EFF6FF] border-[#BFDBFE] text-[#1E40AF]"
-          }`}
-        >
-          0{activeIndex + 1} / 05
-        </div>
-        <div
-          className={`text-lg sm:text-xl font-semibold tracking-tight ${
+          className={`text-base font-mono font-semibold tracking-tight ${
             isCobalt ? "text-white" : "text-[#0B1220]"
           }`}
         >
           {centerValue}
         </div>
         <div
-          className={`mt-1 text-xs font-medium ${
-            isCobalt ? "text-[#DBEAFE]" : "text-[#0640E5]"
+          className={`mt-0.5 text-[11px] font-medium ${
+            isCobalt ? "text-[#FDE68A]" : "text-[#0640E5]"
           }`}
         >
           {centerLabel}
-        </div>
-        <div className="mt-2.5 flex items-center gap-1">
-          {[0, 1, 2, 3, 4].map((dot) => (
-            <span
-              key={dot}
-              className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
-                dot === activeIndex
-                  ? isCobalt
-                    ? "w-5 bg-white"
-                    : "w-5 bg-[#0640E5]"
-                  : isCobalt
-                  ? "w-1.5 bg-white/30"
-                  : "w-1.5 bg-[#CBD5E1]"
-              }`}
-            />
-          ))}
         </div>
       </div>
     </div>

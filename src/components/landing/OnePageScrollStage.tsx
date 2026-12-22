@@ -774,68 +774,122 @@ export function OnePageScrollStage({
               </div>
 
               <div className="col-span-5 xl:col-span-4 flex justify-end">
-                <div className="flex flex-col items-center w-[284px] sm:w-[308px] select-none">
-                  <div className="relative w-full rounded-[32px] bg-gradient-to-br from-[#5B83F6]/36 via-[#1B4CE2]/34 to-[#0B1736]/54 backdrop-blur-2xl border border-white/25 px-6 pt-7 pb-6 shadow-[0_30px_80px_rgba(9,17,31,0.48)] flex flex-col items-center justify-between min-h-[364px]">
-                    <div className="text-center space-y-0.5">
-                      <p className="text-[18px] font-medium leading-snug text-white">
-                        {t("Lingkar kesiapan.", "Readiness loop.")}
-                      </p>
-                      <p className="text-[18px] font-medium leading-snug text-[#DBEAFE]">
-                        {t("Alur berkelanjutan", "Cumulative progress")}
-                      </p>
+                <div className="relative flex flex-col w-[292px] sm:w-[320px] select-none px-2 py-2">
+                  <div
+                    className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_center,rgba(9,17,31,0.62)_0%,rgba(9,17,31,0.24)_60%,transparent_100%)]"
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative space-y-4">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <div>
+                        <h3 className="text-base font-medium tracking-tight text-white">
+                          {t("Lingkar Kesiapan", "Readiness Loop")}
+                        </h3>
+                        <p className="text-xs text-white/60 mt-0.5">
+                          {t("Sinkronisasi Lintas Modul", "Cross-Module Telemetry")}
+                        </p>
+                      </div>
+                      <div className="text-right tabular-nums shrink-0">
+                        <span className="font-mono text-xl font-medium text-[#FDE68A]">
+                          {Math.round(effectiveCh2Progress * 100)}
+                        </span>
+                        <span className="font-mono text-xs text-white/50">%</span>
+                      </div>
                     </div>
 
-                    <div className="relative my-3 flex items-center justify-center w-full">
-                      <svg className="h-44 w-44 -rotate-90" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-                        <circle
-                          cx="90"
-                          cy="90"
-                          r={orbitRadius}
-                          stroke="#FFFFFF"
-                          strokeOpacity="0.2"
-                          strokeWidth="2"
-                        />
-                        <circle
-                          cx="90"
-                          cy="90"
-                          r={orbitRadius - 18}
-                          stroke="#DBEAFE"
-                          strokeOpacity="0.24"
-                          strokeWidth="1"
-                          strokeDasharray="4 4"
-                        />
-                        <circle
-                          cx="90"
-                          cy="90"
-                          r={orbitRadius}
-                          stroke="#FDE68A"
-                          strokeWidth="3.5"
-                          strokeLinecap="round"
-                          strokeDasharray={orbitCircumference}
-                          strokeDashoffset={orbitCircumference - orbitArc}
-                          style={{ transition: "stroke-dashoffset 80ms linear" }}
-                        />
+                    <div className="relative flex items-center justify-center py-1">
+                      <svg className="h-48 w-48 overflow-visible" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                        <g className="-rotate-90 origin-center">
+                          <circle
+                            cx="90"
+                            cy="90"
+                            r={orbitRadius}
+                            stroke="#FFFFFF"
+                            strokeOpacity="0.16"
+                            strokeWidth="1.5"
+                          />
+                          <circle
+                            cx="90"
+                            cy="90"
+                            r={orbitRadius - 14}
+                            stroke="#93C5FD"
+                            strokeOpacity="0.22"
+                            strokeWidth="1"
+                            strokeDasharray="3 5"
+                          />
+                          <circle
+                            cx="90"
+                            cy="90"
+                            r={orbitRadius}
+                            stroke="#FDE68A"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeDasharray={orbitCircumference}
+                            strokeDashoffset={orbitCircumference - orbitArc}
+                            style={{ transition: "stroke-dashoffset 140ms linear" }}
+                          />
+                        </g>
+                        {orbitNodes.map((n, idx) => {
+                          const angle = -Math.PI / 2 + (idx * Math.PI * 2) / 3;
+                          const nx = 90 + Math.cos(angle) * orbitRadius;
+                          const ny = 90 + Math.sin(angle) * orbitRadius;
+                          const reached = idx <= activeOrbitIndex;
+                          return (
+                            <circle
+                              key={n.code}
+                              cx={nx}
+                              cy={ny}
+                              r={reached ? 4 : 2.5}
+                              fill={reached ? "#FDE68A" : "rgba(255,255,255,0.45)"}
+                              style={{ transition: "all 260ms ease-out" }}
+                            />
+                          );
+                        })}
                       </svg>
-                      <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="font-mono text-3xl font-semibold text-white">
+                      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
+                        <span className="font-mono text-2xl font-medium tracking-tight text-white">
                           {activeOrbitNode.code}
                         </span>
-                        <span className="text-[11px] text-[#DBEAFE] mt-0.5">
+                        <span className="text-xs text-[#DBEAFE] mt-1">
                           {activeOrbitNode.label}
                         </span>
                       </div>
-                      <span className="absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-[#09111F]/90 border border-white/25 px-3.5 py-1.5 text-[11px] font-semibold text-[#FDE68A] shadow-lg">
-                        {Math.round(effectiveCh2Progress * 100)}% terhubung
+                    </div>
+
+                    <div className="w-full border-t border-white/15 pt-3 flex items-center justify-between text-left">
+                      <span className="text-sm font-medium text-white">
+                        {activeOrbitNode.code} · {activeOrbitNode.label}
+                      </span>
+                      <span className="text-xs text-white/55">
+                        {t("Alur aktif", "Active phase")}
                       </span>
                     </div>
 
-                    <p className="text-xs text-white/80 text-center">
+                    <div className="grid grid-cols-3 border-b border-white/15">
+                      {orbitNodes.map((node, idx) => {
+                        const active = idx === activeOrbitIndex;
+                        return (
+                          <button
+                            key={node.code}
+                            type="button"
+                            onClick={() => setManualOrbitIdx({ idx, chapter: 1 })}
+                            className={`pb-2 text-xs font-mono cursor-pointer border-b-2 -mb-[1px] transition-colors ${
+                              active
+                                ? "border-[#EFF6FF] text-white font-semibold"
+                                : "border-transparent text-white/55 hover:text-white/85 font-normal"
+                            }`}
+                          >
+                            {node.code}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <p className="text-xs text-white/60 text-center pt-0.5">
                       {t("Minat → Peta → Aksi → Bukti", "Interest → Map → Sprint → Proof")}
                     </p>
                   </div>
-                  <p className="mt-3.5 text-xs font-medium text-white/95 text-center drop-shadow-[0_1px_6px_rgba(9,17,31,0.9)]">
-                    {t("Sinkronisasi penuh antar modul", "Live cross-module records")}
-                  </p>
                 </div>
               </div>
             </div>
@@ -924,10 +978,10 @@ export function OnePageScrollStage({
                       <Link
                         key={card.step}
                         href={isAuthenticated ? card.href : "/architecture"}
-                        className={`w-[calc((100%-48px)/3)] shrink-0 group rounded-[28px] backdrop-blur-xl border p-7 min-h-[296px] flex flex-col justify-between transition-all duration-500 ${
+                        className={`w-[calc((100%-48px)/3)] shrink-0 group rounded-[22px] backdrop-blur-xl border p-7 min-h-[296px] flex flex-col justify-between transition-all duration-500 ${
                           highlighted
-                            ? "bg-gradient-to-br from-[#5B83F6]/42 via-[#1B4CE2]/38 to-[#0B1736]/58 backdrop-blur-2xl border-white/28 shadow-[0_28px_70px_rgba(9,17,31,0.48)]"
-                            : "bg-[#09111F]/52 hover:bg-[#1B4CE2]/36 border-white/18"
+                            ? "bg-[#0B1426]/82 border-[#93C5FD]/45 shadow-[0_20px_54px_rgba(3,8,22,0.55)]"
+                            : "bg-[#09111F]/58 hover:bg-[#0D182C]/78 border-white/14"
                         }`}
                       >
                         <div className="space-y-4">
@@ -936,7 +990,7 @@ export function OnePageScrollStage({
                               className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
                                 highlighted
                                   ? "bg-[#EFF6FF] text-[#09111F]"
-                                  : "bg-white/12 text-white border border-white/20"
+                                  : "bg-white/10 text-white/90 border border-white/15"
                               }`}
                             >
                               {card.name}
@@ -1134,18 +1188,31 @@ export function OnePageScrollStage({
               </div>
 
               <div className="col-span-5 xl:col-span-4 flex justify-end">
-                <div className="flex flex-col items-center w-[284px] sm:w-[308px] select-none">
-                  <div className="relative w-full rounded-[32px] bg-gradient-to-br from-[#5B83F6]/36 via-[#1B4CE2]/34 to-[#0B1736]/54 backdrop-blur-2xl border border-white/25 px-5 pt-7 pb-6 shadow-[0_30px_80px_rgba(9,17,31,0.48)] flex flex-col items-center justify-between min-h-[364px]">
-                    <div className="text-center space-y-0.5">
-                      <p className="text-[18px] font-medium leading-snug text-white">
-                        {t("Kematangan L1–L4.", "L1–L4 Maturity.")}
-                      </p>
-                      <p className="text-[18px] font-medium leading-snug text-[#DBEAFE]">
-                        {t("Berbasis bukti", "Evidence verified")}
-                      </p>
+                <div className="relative flex flex-col w-[292px] sm:w-[320px] select-none px-2 py-2">
+                  <div
+                    className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_center,rgba(9,17,31,0.62)_0%,rgba(9,17,31,0.24)_60%,transparent_100%)]"
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative space-y-4">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <div>
+                        <h3 className="text-base font-medium tracking-tight text-white">
+                          {t("Kematangan L1–L4", "L1–L4 Maturity")}
+                        </h3>
+                        <p className="text-xs text-white/60 mt-0.5">
+                          {t("Skoring Berbasis Bukti", "Deterministic Proof Scoring")}
+                        </p>
+                      </div>
+                      <div className="text-right tabular-nums shrink-0">
+                        <span className="font-mono text-xl font-medium text-white">
+                          0{activeDialIndex + 1}
+                        </span>
+                        <span className="font-mono text-xs text-white/45">/05</span>
+                      </div>
                     </div>
 
-                    <div className="relative my-2 flex items-center justify-center w-full">
+                    <div className="flex items-center justify-center py-1">
                       <RotatingDialReticle
                         variant="cobalt"
                         progress={useManualDial ? manualDialIdx.idx / 4 : ch4Play}
@@ -1154,10 +1221,40 @@ export function OnePageScrollStage({
                         centerLabel={activeDial.code}
                       />
                     </div>
+
+                    <div className="w-full border-t border-white/15 pt-3 flex items-center justify-between text-left gap-2">
+                      <span className="text-sm font-medium text-white truncate">
+                        {activeDial.code}
+                      </span>
+                      <span className="text-xs text-[#FDE68A] shrink-0">
+                        {activeDial.gate}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-5 border-b border-white/15">
+                      {dialStages.map((st, idx) => {
+                        const active = idx === activeDialIndex;
+                        return (
+                          <button
+                            key={st.step}
+                            type="button"
+                            onClick={() => setManualDialIdx({ idx, chapter: 3 })}
+                            className={`pb-2 text-xs font-mono cursor-pointer border-b-2 -mb-[1px] transition-colors ${
+                              active
+                                ? "border-[#EFF6FF] text-white font-semibold"
+                                : "border-transparent text-white/55 hover:text-white/85 font-normal"
+                            }`}
+                          >
+                            {idx < 4 ? `L${idx + 1}` : "Fit"}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <p className="text-xs text-white/60 text-center pt-0.5">
+                      {t("Diperbarui dari progres nyata", "Calculated from real progress")}
+                    </p>
                   </div>
-                  <p className="mt-3.5 text-xs font-medium text-white/90 text-center">
-                    {t("Diperbarui dari progres nyata", "Calculated from real progress")}
-                  </p>
                 </div>
               </div>
             </div>
@@ -1248,7 +1345,7 @@ export function OnePageScrollStage({
                   </Link>
                 </div>
 
-                <div className="rounded-[26px] bg-gradient-to-br from-[#5B83F6]/38 via-[#1B4CE2]/34 to-[#0B1736]/56 backdrop-blur-2xl border border-white/25 p-7 flex items-center justify-between gap-6 shadow-[0_24px_60px_rgba(9,17,31,0.48)]">
+                <div className="rounded-[22px] bg-[#0B1426]/82 backdrop-blur-xl border border-[#93C5FD]/35 p-7 flex items-center justify-between gap-6">
                   <div className="space-y-1.5">
                     <h3 className="text-xl font-medium text-white">
                       {t("Portal Pembimbing & Institusi", "Advisor & Institution Portal")}
@@ -1434,10 +1531,10 @@ export function OnePageScrollStage({
                 <Link
                   key={c.step}
                   href={isAuthenticated ? c.href : "/architecture"}
-                  className={`block rounded-[22px] border p-5 space-y-1.5 backdrop-blur-xl ${
+                  className={`block rounded-[20px] border p-5 space-y-1.5 backdrop-blur-xl ${
                     idx === 0
-                      ? "bg-[#0640E5]/85 border-white/25"
-                      : "bg-[#09111F]/65 border-white/15"
+                      ? "bg-[#0B1426]/84 border-[#93C5FD]/40"
+                      : "bg-[#09111F]/68 border-white/14"
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs font-semibold">
@@ -1470,7 +1567,7 @@ export function OnePageScrollStage({
               </button>
             ))}
           </div>
-          <div className="rounded-[22px] border border-white/20 bg-[#0640E5]/80 backdrop-blur-xl p-5 space-y-2">
+          <div className="rounded-[20px] border border-[#93C5FD]/35 bg-[#0B1426]/84 backdrop-blur-xl p-5 space-y-2">
             <div className="flex items-center justify-between text-xs font-medium text-[#FDE68A]">
               <span>{dialStages[mobileDialIdx]?.code}</span>
               <span>{dialStages[mobileDialIdx]?.gate}</span>
