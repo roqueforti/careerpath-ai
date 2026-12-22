@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Compass, FileText, Mail, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { KutubLogoMark } from "@/components/KutubLogoMark";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -19,12 +20,8 @@ export default function Footer() {
       <div className="mx-auto max-w-[1280px] px-6 pt-12 pb-8 sm:px-10 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4 space-y-3.5">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <img
-                src="/brand/kutub-logo-on-dark.svg"
-                alt="Kutub"
-                className="h-8 w-8 shrink-0 object-contain"
-              />
+            <Link href="/" className="group/logo inline-flex items-center gap-2.5">
+              <KutubLogoMark size={32} variant="dark" decorative />
               <span className="text-base font-semibold tracking-tight text-white">
                 Kutub
               </span>

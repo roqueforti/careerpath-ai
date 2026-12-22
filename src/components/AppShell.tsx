@@ -33,6 +33,7 @@ import {
 } from "@/components/navigation/FlutterMobileNav";
 import { KutubAtmosphere } from "@/components/KutubAtmosphere";
 import { ChatbotMenuFab } from "@/components/ai/ChatbotMenuFab";
+import { KutubLogoMark } from "@/components/KutubLogoMark";
 import {
   LANDING_CHAPTER_TARGETS,
   resolveLandingChapter,
@@ -308,13 +309,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               href="/#home"
               onClick={(e) => handleSectionJump(e, 0, LANDING_CHAPTER_TARGETS[0])}
-              className="flex items-center gap-2.5 shrink-0"
+              className="group/logo flex items-center gap-2.5 shrink-0"
             >
-              <img
-                src="/brand/kutub-logo-on-dark.svg"
-                alt="Kutub"
-                className="h-8 w-8 shrink-0 object-contain"
-              />
+              <KutubLogoMark size={32} variant="dark" decorative />
               <span className="text-sm sm:text-base font-semibold tracking-tight text-white">
                 Kutub
               </span>
@@ -509,12 +506,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       <aside className="hidden lg:flex fixed top-0 bottom-0 left-0 z-40 w-64 border-r border-white/12 bg-[#0B1426]/95 backdrop-blur-2xl flex-col justify-between">
         <div className="flex flex-col flex-1 overflow-y-auto px-4 py-5 space-y-6">
-          <Link href="/" className="flex items-center gap-2.5 px-2">
-            <img
-              src="/brand/kutub-logo-on-dark.svg"
-              alt="Kutub"
-              className="h-8 w-8 shrink-0 object-contain"
-            />
+          <Link href="/" className="group/logo flex items-center gap-2.5 px-2">
+            <KutubLogoMark size={32} variant="dark" decorative />
             <span className="text-lg font-semibold tracking-tight text-white">Kutub</span>
           </Link>
 

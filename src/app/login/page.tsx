@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { GoogleSignInButton, mapGoogleOAuthErrorParam } from "@/components/GoogleAuthModal";
 import { KoriCompanionBanner } from "@/components/KoriMascot";
+import { KutubLogoMark } from "@/components/KutubLogoMark";
 import { KutubAtmosphere } from "@/components/KutubAtmosphere";
 
 function LoginFormContent() {
@@ -108,12 +109,8 @@ function LoginFormContent() {
           }}
           aria-hidden="true"
         />
-        <Link href="/" className="relative z-10 inline-flex items-center gap-2.5 w-fit">
-          <img
-            src="/brand/kutub-logo-on-dark.svg"
-            alt="Kutub"
-            className="h-8 w-8 shrink-0 object-contain"
-          />
+        <Link href="/" className="group/logo relative z-10 inline-flex items-center gap-2.5 w-fit">
+          <KutubLogoMark size={32} variant="dark" decorative />
           <span className="text-base font-semibold tracking-tight text-white">Kutub</span>
         </Link>
 

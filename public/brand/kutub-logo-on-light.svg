@@ -10,18 +10,36 @@
       <stop offset="0%" stop-color="#D97706"/><stop offset="100%" stop-color="#92400E"/>
     </linearGradient>
   </defs>
-  <path d="M 342 98 A 180 180 0 1 1 170 98" stroke="url(#ringL)" stroke-width="34" stroke-linecap="round"/>
-  <path d="M 122 190 A 144 144 0 0 0 188 386" stroke="#2563EB" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
-  <path d="M 390 190 A 144 144 0 0 1 324 386" stroke="#1E40AF" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
-  <polygon points="104,256 226,226 256,256" fill="#60A5FA"/>
-  <polygon points="104,256 256,256 226,286" fill="#1D4ED8"/>
-  <polygon points="408,256 256,256 286,226" fill="#2563EB"/>
-  <polygon points="408,256 286,286 256,256" fill="#0A1E5E"/>
-  <polygon points="256,408 216,282 256,256" fill="#3B82F6"/>
-  <polygon points="256,408 256,256 296,282" fill="#0B1F5E"/>
-  <polygon points="256,30 212,230 256,256" fill="url(#nL)"/>
-  <polygon points="256,30 256,256 300,230" fill="url(#nR)"/>
-  <polygon points="256,222 290,256 256,290 222,256" fill="#09111F"/>
-  <polygon points="256,232 280,256 256,280 232,256" fill="#FFFFFF"/>
-  <polygon points="256,243 269,256 256,269 243,256" fill="#0640E5"/>
+  <style>
+    @keyframes ringDraw { 0% { stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0.4; } 100% { stroke-dasharray: 100; stroke-dashoffset: 0; opacity: 1; } }
+    @keyframes orbitL { 0%, 100% { transform: rotate(-4deg); opacity: 0.72; } 50% { transform: rotate(7deg); opacity: 1; } }
+    @keyframes orbitR { 0%, 100% { transform: rotate(5deg); opacity: 0.72; } 50% { transform: rotate(-6deg); opacity: 1; } }
+    @keyframes northSettle { 0% { transform: rotate(-34deg) scale(0.86); } 40% { transform: rotate(9deg) scale(1.03); } 70% { transform: rotate(-3deg); } 100% { transform: rotate(0deg) scale(1); } }
+    @keyframes seek { 0%, 100% { transform: rotate(-2.5deg); } 45% { transform: rotate(3.2deg); } }
+    @keyframes corePulse { 0%, 100% { transform: scale(0.95); } 50% { transform: scale(1.08); } }
+    .ring { animation: ringDraw 1.05s ease-out both; }
+    .arcL { transform-origin: 256px 256px; animation: orbitL 7.2s ease-in-out infinite; }
+    .arcR { transform-origin: 256px 256px; animation: orbitR 7.2s ease-in-out infinite; }
+    .rose { transform-origin: 256px 256px; animation: northSettle 1.25s ease-out 1, seek 5.6s ease-in-out 1.25s infinite; }
+    .core { transform-origin: 256px 256px; animation: corePulse 3.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .ring, .arcL, .arcR, .rose, .core { animation: none; } }
+  </style>
+  <path class="ring" pathLength="100" d="M 342 98 A 180 180 0 1 1 170 98" stroke="url(#ringL)" stroke-width="34" stroke-linecap="round"/>
+  <g class="arcL"><path d="M 122 190 A 144 144 0 0 0 188 386" stroke="#2563EB" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/></g>
+  <g class="arcR"><path d="M 390 190 A 144 144 0 0 1 324 386" stroke="#1E40AF" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/></g>
+  <g class="rose">
+    <polygon points="104,256 226,226 256,256" fill="#60A5FA"/>
+    <polygon points="104,256 256,256 226,286" fill="#1D4ED8"/>
+    <polygon points="408,256 256,256 286,226" fill="#2563EB"/>
+    <polygon points="408,256 286,286 256,256" fill="#0A1E5E"/>
+    <polygon points="256,408 216,282 256,256" fill="#3B82F6"/>
+    <polygon points="256,408 256,256 296,282" fill="#0B1F5E"/>
+    <polygon points="256,30 212,230 256,256" fill="url(#nL)"/>
+    <polygon points="256,30 256,256 300,230" fill="url(#nR)"/>
+  </g>
+  <g class="core">
+    <polygon points="256,222 290,256 256,290 222,256" fill="#09111F"/>
+    <polygon points="256,232 280,256 256,280 232,256" fill="#FFFFFF"/>
+    <polygon points="256,243 269,256 256,269 243,256" fill="#0640E5"/>
+  </g>
 </svg>

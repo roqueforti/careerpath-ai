@@ -24,6 +24,7 @@ import {
   usePinnedScrollProgress,
 } from "@/components/landing/ScrollChoreography";
 import { KoriCompanionBanner } from "@/components/KoriMascot";
+import { KutubLogoMark } from "@/components/KutubLogoMark";
 
 const HERO_CARD_STAGES = [
   {
@@ -1345,12 +1346,8 @@ export function OnePageScrollStage({
               </div>
 
               <div className="flex items-center justify-between overflow-hidden select-none">
-                <div className="inline-flex items-center gap-2.5 text-white/70">
-                  <img
-                    src="/brand/kutub-logo-on-dark.svg"
-                    alt="Kutub"
-                    className="h-5 w-5 shrink-0 object-contain"
-                  />
+                <div className="group/logo inline-flex items-center gap-2.5 text-white/70">
+                  <KutubLogoMark size={22} variant="dark" decorative />
                   <span className="text-xs font-medium">Kutub Platform</span>
                 </div>
                 <div className="text-[7.5vw] font-semibold tracking-[-0.04em] leading-[0.86] text-white/10" aria-hidden="true">

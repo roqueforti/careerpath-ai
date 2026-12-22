@@ -9,7 +9,7 @@ import 'kori_3d_painter.dart';
 
 export 'kori_3d_painter.dart' show KoriMotion;
 
-class CareerPathBrandMark extends StatelessWidget {
+class CareerPathBrandMark extends StatefulWidget {
   const CareerPathBrandMark({
     super.key,
     this.dark = false,
@@ -20,17 +20,58 @@ class CareerPathBrandMark extends StatelessWidget {
   final double size;
 
   @override
+  State<CareerPathBrandMark> createState() => _CareerPathBrandMarkState();
+}
+
+class _CareerPathBrandMarkState extends State<CareerPathBrandMark>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+  Timer? _ambientTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1450),
+    );
+    _ctrl.addStatusListener((status) {
+      if (status == AnimationStatus.completed && mounted) {
+        _ambientTimer?.cancel();
+        _ambientTimer = Timer(const Duration(milliseconds: 3800), () {
+          if (mounted) _ctrl.forward(from: 0);
+        });
+      }
+    });
+    _ctrl.forward();
+  }
+
+  @override
+  void dispose() {
+    _ambientTimer?.cancel();
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(
-          dark
-              ? 'assets/images/kutub-logo-on-dark.png'
-              : 'assets/images/kutub-logo-on-light.png',
-          width: size,
-          height: size,
-          fit: BoxFit.contain,
+        RepaintBoundary(
+          child: SizedBox(
+            width: widget.size,
+            height: widget.size,
+            child: AnimatedBuilder(
+              animation: _ctrl,
+              builder: (context, _) => CustomPaint(
+                painter: _KutubBrandLogoPainter(
+                  phase: _ctrl.value,
+                  dark: widget.dark,
+                ),
+              ),
+            ),
+          ),
         ),
         const SizedBox(width: 10),
         Text(
@@ -38,13 +79,127 @@ class CareerPathBrandMark extends StatelessWidget {
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            letterSpacing: -0.3,
-            color: dark ? Colors.white : AppColors.inkPrimary,
+            letterSpacing: -0.35,
+            color: widget.dark ? Colors.white : AppColors.inkPrimary,
           ),
         ),
       ],
     );
   }
+}
+
+class _KutubBrandLogoPainter extends CustomPainter {
+  const _KutubBrandLogoPainter({required this.phase, required this.dark});
+
+  final double phase;
+  final bool dark;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = math.min(size.width, size.height);
+    canvas.save();
+    canvas.scale(s / 512.0, s / 512.0);
+    const center = Offset(256, 256);
+
+    final ringPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 34
+      ..strokeCap = StrokeCap.round
+      ..shader = const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFFDBEAFE), Color(0xFF60A5FA), Color(0xFF2563EB)],
+      ).createShader(const Rect.fromLTWH(76, 76, 360, 360));
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: 180),
+      -math.pi / 2 + 0.50,
+      math.pi * 2 - 1.00,
+      false,
+      ringPaint,
+    );
+
+    final orbitAngle = math.sin(phase * math.pi * 2) * 0.14;
+    canvas.save();
+    canvas.translate(256, 256);
+    canvas.rotate(orbitAngle);
+    canvas.translate(-256, -256);
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: 144),
+      2.65,
+      1.35,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 8
+        ..strokeCap = StrokeCap.round
+        ..color = const Color(0xFFDBEAFE).withValues(alpha: 0.52),
+    );
+    canvas.restore();
+
+    canvas.save();
+    canvas.translate(256, 256);
+    canvas.rotate(-orbitAngle);
+    canvas.translate(-256, -256);
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: 144),
+      -0.48,
+      1.35,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 8
+        ..strokeCap = StrokeCap.round
+        ..color = const Color(0xFF93C5FD).withValues(alpha: 0.48),
+    );
+    canvas.restore();
+
+    // Springy magnetic north calibration settle decaying smoothly back to 0 at phase = 1.0
+    final env = math.sin(phase * math.pi);
+    final needleSway = math.sin(phase * math.pi * 3) * env * 0.24;
+    canvas.save();
+    canvas.translate(256, 256);
+    canvas.rotate(needleSway);
+    canvas.translate(-256, -256);
+
+    void drawPoly(List<Offset> pts, Color color) {
+      final path = Path()..addPolygon(pts, true);
+      canvas.drawPath(path, Paint()..color = color);
+    }
+
+    drawPoly(const [Offset(104, 256), Offset(226, 226), Offset(256, 256)], const Color(0xFFEFF6FF));
+    drawPoly(const [Offset(104, 256), Offset(256, 256), Offset(226, 286)], const Color(0xFF60A5FA));
+    drawPoly(const [Offset(408, 256), Offset(256, 256), Offset(286, 226)], const Color(0xFF93C5FD));
+    drawPoly(const [Offset(408, 256), Offset(286, 286), Offset(256, 256)], const Color(0xFF2563EB));
+    drawPoly(const [Offset(256, 408), Offset(216, 282), Offset(256, 256)], const Color(0xFF93C5FD));
+    drawPoly(const [Offset(256, 408), Offset(256, 256), Offset(296, 282)], const Color(0xFF1E3A8A));
+    drawPoly(const [Offset(256, 30), Offset(212, 230), Offset(256, 256)], const Color(0xFFFDE68A));
+    drawPoly(const [Offset(256, 30), Offset(256, 256), Offset(300, 230)], const Color(0xFFD97706));
+    canvas.restore();
+
+    final coreScale = 0.95 + 0.10 * (0.5 + 0.5 * math.sin(phase * math.pi * 4));
+    canvas.save();
+    canvas.translate(256, 256);
+    canvas.scale(coreScale, coreScale);
+    canvas.translate(-256, -256);
+    drawPoly(
+      const [Offset(256, 222), Offset(290, 256), Offset(256, 290), Offset(222, 256)],
+      dark ? const Color(0xFF09111F) : const Color(0xFF0B1938),
+    );
+    drawPoly(
+      const [Offset(256, 236), Offset(276, 256), Offset(256, 276), Offset(236, 256)],
+      Colors.white,
+    );
+    drawPoly(
+      const [Offset(256, 245), Offset(267, 256), Offset(256, 267), Offset(245, 256)],
+      const Color(0xFF3B82F6),
+    );
+    canvas.restore();
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _KutubBrandLogoPainter oldDelegate) =>
+      oldDelegate.phase != phase || oldDelegate.dark != dark;
 }
 
 class LanguageTogglePill extends StatelessWidget {
