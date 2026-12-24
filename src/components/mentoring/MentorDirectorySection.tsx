@@ -160,44 +160,51 @@ export default function MentorDirectorySection({
             )}
           </div>
         ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {mentors.map((m) => (
             <div
               key={m.id}
-              className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm hover:border-[#2563EB]/35 transition-colors flex flex-col justify-between space-y-4"
+              className="kutub-card p-5 hover:border-[#2563EB]/50 transition-colors flex flex-col justify-between h-full space-y-4"
             >
-              <div className="space-y-3">
+              <div className="space-y-3 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#EFF6FF] border border-[#2563EB]/20 px-2.5 py-0.5 text-[10px] font-mono font-bold text-[#2563EB]">
+                  <span className="rounded-full bg-[#EFF6FF] border border-[#DBEAFE] px-2.5 py-0.5 text-[11px] font-bold text-[#2563EB]">
                     {CATEGORY_LABELS[m.mentorCategory] || m.mentorCategory}
                   </span>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-mono font-bold border ${
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-mono font-bold border ${
                       m.availabilityStatus === "OPEN"
-                        ? "bg-[#CCFBF1] border-[#0D9488]/25 text-[#0F766E]"
+                        ? "bg-[#F0FDFA] border-[#99F6E4] text-[#0F766E]"
                         : m.availabilityStatus === "LIMITED"
-                          ? "bg-[#FEF3C7] border-[#D97706]/25 text-[#B45309]"
+                          ? "bg-[#FFFBEB] border-[#FDE68A] text-[#B45309]"
                           : "bg-[#F1F5F9] border-[#CBD5E1] text-[#64748B]"
                     }`}
                   >
-                    {m.availabilityStatus} ({m.activeMenteesCount}/{m.maxMentees})
+                    {m.availabilityStatus} · {m.activeMenteesCount}/{m.maxMentees}
                   </span>
                 </div>
 
-                <div>
-                  <h3 className="text-base font-bold text-[#172033]">{m.name}</h3>
-                  <p className="text-xs font-semibold text-[#2563EB]">{m.headline}</p>
-                  <p className="text-[11px] text-[#64748B] flex items-center gap-1 mt-1">
-                    <Briefcase className="h-3 w-3 text-[#94A3B8]" /> {m.organization} · {m.yearsExperience} thn
+                <div className="space-y-0.5">
+                  <h3 className="text-base font-bold text-[#172554] leading-snug">{m.name}</h3>
+                  <p className="text-xs font-semibold text-[#2563EB] line-clamp-1">{m.headline}</p>
+                </div>
+
+                <div className="rounded-xl bg-[#F4F8FF] border border-[#DCE7F7] px-3 py-2 text-xs text-[#475569] space-y-1">
+                  <p className="flex items-center gap-1.5 font-medium text-[#172554] truncate">
+                    <Briefcase className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                    <span className="truncate">{m.organization}</span>
+                  </p>
+                  <p className="text-[11px] text-[#64748B]">
+                    {m.yearsExperience} {isEn ? "years experience" : "tahun pengalaman"} · {isEn ? "Capacity" : "Kapasitas"} {m.activeMenteesCount}/{m.maxMentees}
                   </p>
                 </div>
 
-                <p className="text-xs text-[#475569] leading-relaxed">
-                  <strong className="text-[#172033]">{isEn ? "Expertise:" : "Keahlian:"}</strong> {m.expertise}
+                <p className="text-xs text-[#475569] leading-relaxed line-clamp-2">
+                  <strong className="text-[#172554]">{isEn ? "Expertise:" : "Keahlian:"}</strong> {m.expertise}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#E2E8F0]">
+              <div className="pt-3 border-t border-[#EDF3FC]">
                 {m.relationshipStatus === "ASSIGNED" ? (
                   <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#CCFBF1] border border-[#0D9488]/25 py-2 text-xs font-semibold text-[#0F766E]">
                     <CheckCircle2 className="h-3.5 w-3.5" />

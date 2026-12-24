@@ -497,56 +497,72 @@ export default function DashboardPage() {
 
                 {/* 4 Essential Status KPI Tiles Visible Above the Fold */}
                 <section className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-                  <Link href="/assessments" className="kutub-card p-4 space-y-1.5 hover:border-[#2563EB] transition-colors">
-                    <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
-                      <span>{t("Asesmen", "Assessment")}</span>
-                      <PhTarget weight="duotone" className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+                  <Link href="/assessments" className="kutub-card p-4 flex flex-col justify-between gap-2.5 hover:border-[#2563EB] transition-colors group">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#64748B]">{t("Asesmen", "Assessment")}</span>
+                      <span className="h-7 w-7 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
+                        <PhTarget weight="duotone" className="h-4 w-4" aria-hidden="true" />
+                      </span>
                     </div>
-                    <div className="text-base font-extrabold text-[#172554] truncate">
-                      {d.assessmentCompleted ? t("Selesai", "Done") : t("Belum", "Pending")}
+                    <div>
+                      <div className="text-lg font-extrabold text-[#172554] leading-tight">
+                        {d.assessmentCompleted ? t("Selesai", "Done") : t("Belum", "Pending")}
+                      </div>
+                      <p className="text-xs text-[#64748B] mt-0.5 truncate group-hover:text-[#2563EB] transition-colors">
+                        {d.assessmentCompleted ? `${d.assessmentCount} hasil · ${d.hollandSummary || "RIASEC"}` : t("Ambil tes RIASEC", "Take RIASEC test")}
+                      </p>
                     </div>
-                    <p className="text-[11px] text-[#64748B] truncate">
-                      {d.assessmentCompleted ? `${d.assessmentCount} hasil · ${d.hollandSummary || "RIASEC"}` : t("Ambil tes RIASEC", "Take RIASEC test")}
-                    </p>
                   </Link>
 
-                  <Link href="/career-map" className="kutub-card p-4 space-y-1.5 hover:border-[#2563EB] transition-colors">
-                    <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
-                      <span>{t("Profil & Target", "Profile")}</span>
-                      <PhUserCheck weight="duotone" className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+                  <Link href="/career-map" className="kutub-card p-4 flex flex-col justify-between gap-2.5 hover:border-[#2563EB] transition-colors group">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#64748B]">{t("Profil & Target", "Profile")}</span>
+                      <span className="h-7 w-7 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
+                        <PhUserCheck weight="duotone" className="h-4 w-4" aria-hidden="true" />
+                      </span>
                     </div>
-                    <div className="text-base font-extrabold text-[#172554] tabular-nums">
-                      {d.profileCompletion}%
+                    <div>
+                      <div className="text-lg font-extrabold text-[#172554] leading-tight tabular-nums">
+                        {d.profileCompletion}%
+                      </div>
+                      <p className="text-xs text-[#64748B] mt-0.5 truncate group-hover:text-[#2563EB] transition-colors">
+                        {d.targetCareerTitle || t("Belum pilih target", "Set career target")}
+                      </p>
                     </div>
-                    <p className="text-[11px] text-[#64748B] truncate">
-                      {d.targetCareerTitle || t("Belum pilih target", "Set career target")}
-                    </p>
                   </Link>
 
-                  <Link href="/development-plans" className="kutub-card p-4 space-y-1.5 hover:border-[#2563EB] transition-colors">
-                    <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
-                      <span>{t("Rencana IDP", "Action Plan")}</span>
-                      <PhTrendUp weight="duotone" className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
+                  <Link href="/development-plans" className="kutub-card p-4 flex flex-col justify-between gap-2.5 hover:border-[#2563EB] transition-colors group">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#64748B]">{t("Rencana IDP", "Action Plan")}</span>
+                      <span className="h-7 w-7 rounded-lg bg-[#F0FDFA] border border-[#CCFBF1] text-[#0D9488] flex items-center justify-center shrink-0">
+                        <PhTrendUp weight="duotone" className="h-4 w-4" aria-hidden="true" />
+                      </span>
                     </div>
-                    <div className="text-base font-extrabold text-[#172554] tabular-nums">
-                      {d.activeIdp ? `${d.activeIdp.progressPercentage}%` : "0%"}
+                    <div>
+                      <div className="text-lg font-extrabold text-[#172554] leading-tight tabular-nums">
+                        {d.activeIdp ? `${d.activeIdp.progressPercentage}%` : "0%"}
+                      </div>
+                      <p className="text-xs text-[#64748B] mt-0.5 truncate group-hover:text-[#2563EB] transition-colors">
+                        {d.activeIdp ? `${d.activeIdp.completedCount}/${d.activeIdp.activityCount} aktif` : t("Susun target IDP", "Create IDP roadmap")}
+                      </p>
                     </div>
-                    <p className="text-[11px] text-[#64748B] truncate">
-                      {d.activeIdp ? `${d.activeIdp.completedCount}/${d.activeIdp.activityCount} aktif` : t("Susun target IDP", "Create IDP roadmap")}
-                    </p>
                   </Link>
 
-                  <Link href="/portfolio" className="kutub-card p-4 space-y-1.5 hover:border-[#2563EB] transition-colors">
-                    <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
-                      <span>Skill Passport</span>
-                      <PhSealCheck weight="duotone" className="h-4 w-4 text-[#D97706]" aria-hidden="true" />
+                  <Link href="/portfolio" className="kutub-card p-4 flex flex-col justify-between gap-2.5 hover:border-[#2563EB] transition-colors group">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#64748B]">Skill Passport</span>
+                      <span className="h-7 w-7 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] text-[#D97706] flex items-center justify-center shrink-0">
+                        <PhSealCheck weight="duotone" className="h-4 w-4" aria-hidden="true" />
+                      </span>
                     </div>
-                    <div className="text-base font-extrabold text-[#172554] tabular-nums">
-                      {d.evidenceFilesCount} {t("Bukti", "Items")}
+                    <div>
+                      <div className="text-lg font-extrabold text-[#172554] leading-tight tabular-nums">
+                        {d.evidenceFilesCount} {t("Bukti", "Items")}
+                      </div>
+                      <p className="text-xs text-[#64748B] mt-0.5 truncate group-hover:text-[#2563EB] transition-colors">
+                        {d.portfolioItemsCount} karya · {d.validatedEvidenceCount} valid
+                      </p>
                     </div>
-                    <p className="text-[11px] text-[#64748B] truncate">
-                      {d.portfolioItemsCount} karya · {d.validatedEvidenceCount} valid
-                    </p>
                   </Link>
                 </section>
 
@@ -586,11 +602,11 @@ export default function DashboardPage() {
               </div>
 
               {/* RIGHT COLUMN (5 cols): Langkah Berikutnya + Aktivitas & Notifikasi */}
-              <div className="lg:col-span-5 space-y-5">
-                <section className="kutub-card p-5 sm:p-6 space-y-3.5">
-                  <div className="flex items-center justify-between gap-3 border-b border-[#EDF3FC] pb-3">
+              <div className="lg:col-span-5 space-y-4">
+                <section className="kutub-card p-5 space-y-3">
+                  <div className="flex items-center justify-between gap-3 border-b border-[#EDF3FC] pb-2.5">
                     <div>
-                      <h2 className="text-base sm:text-lg font-bold text-[#172554]">
+                      <h2 className="text-base font-bold text-[#172554]">
                         {t("Langkah Berikutnya", "Recommended Next Actions")}
                       </h2>
                       <p className="text-xs text-[#64748B]">
@@ -607,7 +623,7 @@ export default function DashboardPage() {
                       {d.recommendedActivities.slice(0, 4).map((rec) => (
                         <div
                           key={rec.id}
-                          className="rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] p-3.5 flex items-center justify-between gap-3 hover:border-[#2563EB]/50 transition-colors"
+                          className="rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] p-3 flex items-center justify-between gap-3 hover:border-[#2563EB]/50 transition-colors"
                         >
                           <div className="space-y-0.5 min-w-0">
                             <div className="flex items-center gap-2">
@@ -639,15 +655,15 @@ export default function DashboardPage() {
                       ))}
                     </div>
                   ) : (
-                    <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[#F4F8FF] p-6 text-center text-xs text-[#64748B]">
-                      <CheckCircle2 className="h-6 w-6 text-[#0D9488] mx-auto mb-1.5" aria-hidden="true" />
-                      {t("Seluruh tonggak utama karier saat ini sudah terpenuhi.", "All major milestones are currently complete.")}
+                    <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[#F4F8FF] px-4 py-3.5 flex items-center gap-3 text-xs text-[#64748B]">
+                      <CheckCircle2 className="h-5 w-5 text-[#0D9488] shrink-0" aria-hidden="true" />
+                      <span>{t("Seluruh tonggak utama karier saat ini sudah terpenuhi.", "All major milestones are currently complete.")}</span>
                     </div>
                   )}
                 </section>
 
-                <section className="kutub-card p-5 sm:p-6 space-y-3.5">
-                  <div className="flex items-center justify-between border-b border-[#EDF3FC] pb-3">
+                <section className="kutub-card p-5 space-y-3">
+                  <div className="flex items-center justify-between border-b border-[#EDF3FC] pb-2.5">
                     <div className="flex items-center gap-2">
                       <Bell className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
                       <h2 className="text-base font-bold text-[#172554]">
@@ -701,17 +717,22 @@ export default function DashboardPage() {
                       ))}
                     </div>
                   ) : (
-                    <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[#F4F8FF] p-5 text-center text-xs text-[#64748B]">
-                      {t(
-                        "Belum ada notifikasi baru. Tinjauan mentor dan tugas bimbingan akan muncul di sini.",
-                        "No new notifications yet. Mentor reviews and updates appear here."
-                      )}
+                    <div className="rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-3.5 py-3 flex items-center gap-3 text-xs text-[#64748B]">
+                      <span className="h-8 w-8 rounded-lg bg-white border border-[#DCE7F7] text-[#2563EB] flex items-center justify-center shrink-0">
+                        <Bell className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <span className="leading-snug">
+                        {t(
+                          "Belum ada notifikasi baru. Tinjauan mentor dan tugas bimbingan tampil di sini.",
+                          "No new notifications yet. Mentor reviews and tasks appear here."
+                        )}
+                      </span>
                     </div>
                   )}
 
                   <div className="pt-2 border-t border-[#EDF3FC] flex items-center justify-between text-xs">
                     <Link href="/opportunities" className="font-semibold text-[#64748B] hover:text-[#2563EB]">
-                      {t("Lihat Peluang Karier →", "View Opportunities →")}
+                      {t("Peluang Karier →", "Opportunities →")}
                     </Link>
                     <Link href="/mentoring" className="font-semibold text-[#2563EB] hover:underline">
                       {t("Portal Mentor →", "Mentor Portal →")}
