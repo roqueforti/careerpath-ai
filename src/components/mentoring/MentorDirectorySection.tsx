@@ -143,7 +143,24 @@ export default function MentorDirectorySection({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {mentors.length === 0 ? (
+          <div className="kutub-card border-dashed p-8 text-center space-y-3">
+            <UserCheck className="h-8 w-8 text-[#94A3B8] mx-auto" />
+            <p className="text-sm font-bold text-[#172554]">
+              {isEn ? "No mentors found in this category" : "Belum ada mentor tersedia pada kategori ini"}
+            </p>
+            {categoryFilter !== "ALL" && (
+              <button
+                type="button"
+                onClick={() => onChangeCategory("ALL")}
+                className="rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+              >
+                {isEn ? "Show All Mentors" : "Tampilkan Semua Mentor"}
+              </button>
+            )}
+          </div>
+        ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {mentors.map((m) => (
             <div
               key={m.id}
@@ -206,6 +223,7 @@ export default function MentorDirectorySection({
             </div>
           ))}
         </div>
+        )}
       </section>
 
       {/* 2. Submitted Mentoring Requests Ledger */}

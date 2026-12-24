@@ -148,22 +148,22 @@ export default function CareerProfilePanel({
   const { assessments, aspirations, potentialSummary, targetCareer, activeIdp } = profile;
 
   return (
-    <section className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xs space-y-6">
+    <section className="kutub-card p-4 sm:p-5 space-y-3.5">
       {/* Header Row */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-[#F1F5F9] pb-5">
-        <div className="space-y-1.5">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-[#EDF3FC] pb-3.5">
+        <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#2563EB] bg-[#EFF6FF] px-2.5 py-0.5 rounded-full">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#2563EB] bg-[#EFF6FF] px-2.5 py-0.5 rounded-full">
               {isEn ? "PERSONAL CAREER PROFILE" : "PROFIL KARIER PERSONAL"}
             </span>
-            <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[10px] font-bold text-[#475569]">
+            <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-bold text-[#475569]">
               {profile.educationLevel} · {profile.careerStage}
             </span>
-            <span className="rounded-full bg-[#CCFBF1] px-2.5 py-0.5 text-[10px] font-bold text-[#0F766E]">
+            <span className="rounded-full bg-[#CCFBF1] px-2.5 py-0.5 text-[11px] font-bold text-[#0F766E]">
               Maturity {profile.careerMaturity} ({profile.careerMaturityScore}%)
             </span>
           </div>
-          <h2 className="text-xl font-bold tracking-tight text-[#172033]">
+          <h2 className="text-lg font-bold tracking-tight text-[#172554]">
             {isEn ? `${profile.fullName}'s Career Synthesis` : `Sintesis Profil Karier: ${profile.fullName}`}
           </h2>
           <p className="text-xs text-[#64748B]">
@@ -173,23 +173,23 @@ export default function CareerProfilePanel({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onRecalculate}
             disabled={recalculating}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-semibold text-[#172033] hover:bg-[#EFF6FF] disabled:opacity-50 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-3.5 py-2 text-xs font-semibold text-[#172554] hover:bg-[#EFF6FF] disabled:opacity-50 transition-colors cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 text-[#2563EB] ${recalculating ? "animate-spin" : ""}`} />
             {recalculating
-              ? isEn ? "Recalculating..." : "Menghitung ulang..."
-              : isEn ? "Recalculate Fit" : "Hitung Ulang Kecocokan"}
+              ? isEn ? "Recalculating..." : "Menghitung..."
+              : isEn ? "Recalculate Fit" : "Hitung Ulang"}
           </button>
 
           <button
             type="button"
             onClick={onOpenGoalsTab}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] px-4 py-2 text-xs font-semibold text-[#1E40AF] hover:bg-[#DBEAFE] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] px-3.5 py-2 text-xs font-semibold text-[#1E40AF] hover:bg-[#DBEAFE] transition-colors cursor-pointer"
           >
             <BookmarkCheck className="h-3.5 w-3.5 text-[#2563EB]" />
             {isEn ? `Saved (${profile.savedCareersCount})` : `Tersimpan (${profile.savedCareersCount})`}

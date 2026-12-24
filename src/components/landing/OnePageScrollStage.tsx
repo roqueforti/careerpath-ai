@@ -285,7 +285,7 @@ export function OnePageScrollStage({
       </section>
 
       {/* 02. MINAT & LINGKAR KESIAPAN (mirrors Reference Frame 2) */}
-      <section id="sec-mission" className="py-16 sm:py-20 bg-[#EEF5FE] scroll-mt-16">
+      <section id="sec-mission" className="py-12 sm:py-16 bg-[#EEF5FE] scroll-mt-16">
         <div className="mx-auto max-w-[1140px] px-5 sm:px-8 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#172554]">
@@ -361,7 +361,7 @@ export function OnePageScrollStage({
       </section>
 
       {/* 03. MODUL PIPELINE (mirrors Reference Frame 3) */}
-      <section id="sec-pipeline" className="py-16 sm:py-20 bg-white border-y border-[#DCE7F7] scroll-mt-16">
+      <section id="sec-pipeline" className="py-12 sm:py-16 bg-white border-y border-[#DCE7F7] scroll-mt-16">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#172554]">
@@ -414,7 +414,7 @@ export function OnePageScrollStage({
       </section>
 
       {/* 04. DETAIL KEMATANGAN L1-L4 (mirrors Reference Frame 4) */}
-      <section id="sec-maturity" className="py-16 sm:py-20 bg-[#EEF5FE] scroll-mt-16">
+      <section id="sec-maturity" className="py-12 sm:py-16 bg-[#EEF5FE] scroll-mt-16">
         <div className="mx-auto max-w-[1140px] px-5 sm:px-8 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#172554]">
@@ -531,7 +531,7 @@ export function OnePageScrollStage({
       </section>
 
       {/* 05. EKOSISTEM MENTOR (mirrors Reference Frame 5) */}
-      <section id="sec-ecosystem" className="py-16 sm:py-20 bg-white border-y border-[#DCE7F7] scroll-mt-16">
+      <section id="sec-ecosystem" className="py-12 sm:py-16 bg-white border-y border-[#DCE7F7] scroll-mt-16">
         <div className="mx-auto max-w-[1140px] px-5 sm:px-8 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#172554]">
@@ -581,7 +581,7 @@ export function OnePageScrollStage({
       </section>
 
       {/* 06. CLOSING / PORTFOLIO (mirrors Reference Frame 6) */}
-      <section id="sec-portfolio" className="py-16 sm:py-20 bg-gradient-to-b from-[#EEF5FE] to-[#E4EEFD] scroll-mt-16">
+      <section id="sec-portfolio" className="py-12 sm:py-16 bg-gradient-to-b from-[#EEF5FE] to-[#E4EEFD] scroll-mt-16">
         <div className="mx-auto max-w-[1140px] px-5 sm:px-8 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#172554]">

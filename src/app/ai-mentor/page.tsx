@@ -320,12 +320,12 @@ export default function AiMentorPage() {
   };
 
   return (
-    <div className="min-h-screen text-[#172033] selection:bg-[#2563EB] selection:text-white pb-24 lg:pb-14 font-sans">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-6">
+    <div className="min-h-screen text-[#172033] selection:bg-[#2563EB] selection:text-white pb-24 lg:pb-10 font-sans">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 space-y-5">
         {/* Clean Frame 17 Header */}
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554]">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172554]">
               {isEn ? "Chat with Kari" : "Chat with Kari"}
             </h1>
             <p className="text-xs sm:text-sm text-[#64748B] mt-1">

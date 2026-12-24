@@ -421,7 +421,7 @@ export default function CareerMapPage() {
 
   return (
     <div className="min-h-screen text-[#172033] font-sans pb-24 lg:pb-12">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-7">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 space-y-5">
         {feedbackBanner && (
           <div role="status" aria-live="polite" className="rounded-2xl border border-[#DBEAFE] bg-[#EFF6FF] px-5 py-3 text-xs font-semibold text-[#1E40AF] flex items-center justify-between gap-3">
             <span>{feedbackBanner}</span>
@@ -436,15 +436,15 @@ export default function CareerMapPage() {
         )}
 
         {/* Clean Frame 13 Header */}
-        <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-          <div className="space-y-1.5 max-w-2xl">
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554]">
+        <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="space-y-1 max-w-2xl">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172554]">
               {isEn ? "Career Exploration Map" : "Peta Eksplorasi Karier"}
             </h1>
-            <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#64748B] leading-snug">
               {isEn
                 ? `Explore ${occupations.length} O*NET & KBJI occupations matched by RIASEC (40%), skills (30%), study (20%), and proof (10%).`
-                : `Jelajahi ${occupations.length} bidang karier O*NET & KBJI sesuai kecocokan minat RIASEC, kompetensi, dan studimu.`}
+                : `Jelajahi ${occupations.length} bidang karier O*NET & KBJI sesuai kecocokan minat RIASEC (40%), skill (30%), studi (20%), dan bukti (10%).`}
             </p>
           </div>
 
@@ -495,9 +495,9 @@ export default function CareerMapPage() {
           </div>
         </section>
 
-        {/* Frame 13 Signature 4x2 Career Exploration Cluster Grid */}
-        <section className="kutub-card p-5 sm:p-6 space-y-5">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        {/* Compact Single-Row 8-Category Exploration Bar + Search */}
+        <section className="kutub-card p-4 space-y-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
             {explorationClusters.map((tile) => {
               const Icon = tile.icon;
               const isSelected = clusterTile === tile.id || (tile.id === "other" && clusterTile === "ALL");
@@ -510,16 +510,16 @@ export default function CareerMapPage() {
                     setClusterTile(next);
                     if (activeTab === "GOALS") setActiveTab("ALL");
                   }}
-                  className={`group rounded-2xl border p-4 text-center flex flex-col items-center justify-center gap-2.5 transition-all cursor-pointer ${
+                  className={`group rounded-xl border px-2.5 py-2.5 text-center flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer ${
                     isSelected
-                      ? "border-[#2563EB] bg-[#EFF6FF] shadow-xs ring-2 ring-[#DBEAFE]"
-                      : "border-[#DCE7F7] bg-white hover:border-[#2563EB]/60 hover:bg-[#F8FBFF]"
+                      ? "border-[#2563EB] bg-[#EFF6FF] shadow-xs"
+                      : "border-[#DCE7F7] bg-[#F8FBFF] hover:border-[#2563EB]/60 hover:bg-white"
                   }`}
                 >
-                  <div className={`h-11 w-11 rounded-2xl flex items-center justify-center ${tile.iconBg} ${tile.iconColor}`}>
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <div className={`h-8 w-8 rounded-xl flex items-center justify-center ${tile.iconBg} ${tile.iconColor}`}>
+                    <Icon className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <span className="text-xs font-bold text-[#172554] leading-snug">
+                  <span className="text-[11px] font-bold text-[#172554] leading-tight line-clamp-1">
                     {tile.label}
                   </span>
                 </button>
@@ -533,7 +533,7 @@ export default function CareerMapPage() {
                 aria-label={isEn ? "Filter by career cluster" : "Filter klaster bidang karier"}
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full sm:w-auto rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-4 py-2.5 text-xs font-semibold text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none cursor-pointer"
+                className="w-full sm:w-auto rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-3.5 py-2 text-xs font-semibold text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none cursor-pointer"
               >
                 {categories.map((c) => (
                   <option key={c} value={c}>
@@ -543,7 +543,7 @@ export default function CareerMapPage() {
               </select>
 
               <div className="relative flex-1 min-w-0">
-                <Search className="absolute left-3.5 top-3 h-3.5 w-3.5 text-[#94A3B8]" />
+                <Search className="absolute left-3.5 top-2.5 h-3.5 w-3.5 text-[#94A3B8]" />
                 <input
                   type="text"
                   aria-label={isEn ? "Search occupations" : "Cari profesi"}
@@ -554,7 +554,7 @@ export default function CareerMapPage() {
                   }
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] pl-9 pr-4 py-2.5 text-xs font-medium text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] pl-9 pr-4 py-2 text-xs font-medium text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>

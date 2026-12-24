@@ -358,12 +358,12 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-65px)] text-[#172033] font-sans selection:bg-[#2563EB] selection:text-white py-8 sm:py-10 pb-24 lg:pb-12">
-      <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[calc(100vh-65px)] text-[#172033] font-sans selection:bg-[#2563EB] selection:text-white py-5 sm:py-6 pb-24 lg:pb-12">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
       {/* Clean Frame 19 Header */}
-      <div className="mb-7 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div className="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172554]">
             Profil &amp; Pengaturan
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-[#64748B]">
@@ -390,7 +390,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Frame 19 Two Signature Top Cards: Informasi Profil + Pengaturan Akun */}
-      <div className="mb-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="mb-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Informasi Profil Card */}
         <section className="lg:col-span-7 kutub-card p-6 sm:p-7 flex flex-col justify-between gap-5">
           <div className="flex items-center justify-between gap-4">
