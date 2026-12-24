@@ -6,6 +6,8 @@ export interface PublicOccupationPreview {
   title: string;
   category: string;
   description: string;
+  educationPaths: string | null;
+  explorationActivities: string | null;
   onetCode: string | null;
   kbjiCode: string | null;
   salaryRange: string | null;
@@ -52,6 +54,8 @@ interface OccupationRow {
   title: string;
   category: string;
   description: string;
+  education_paths: string | null;
+  exploration_activities: string | null;
   onet_code: string | null;
   kbji_code: string | null;
   salary_range: string | null;
@@ -109,10 +113,10 @@ export async function getPublicLandingData(): Promise<PublicLandingData> {
       db.execute("SELECT COUNT(*) as count FROM opportunities WHERE is_active = 1"),
       db.execute("SELECT COUNT(*) as count FROM users WHERE role = 'MENTOR'"),
       db.execute(
-        `SELECT id, slug, title, category, description, onet_code, kbji_code, salary_range, outlook
+        `SELECT id, slug, title, category, description, education_paths, exploration_activities, onet_code, kbji_code, salary_range, outlook
          FROM occupations
          ORDER BY CASE outlook WHEN 'VERY_HIGH' THEN 1 WHEN 'HIGH' THEN 2 WHEN 'GROWING' THEN 3 ELSE 4 END, title ASC
-         LIMIT 4`
+         LIMIT 6`
       ),
       db.execute(
         `SELECT u.id, u.full_name, mp.mentor_category, mp.headline, mp.organization, mp.expertise, mp.years_experience
@@ -150,6 +154,8 @@ export async function getPublicLandingData(): Promise<PublicLandingData> {
         title: occ.title,
         category: occ.category,
         description: occ.description,
+        educationPaths: occ.education_paths,
+        explorationActivities: occ.exploration_activities,
         onetCode: occ.onet_code,
         kbjiCode: occ.kbji_code,
         salaryRange: occ.salary_range,

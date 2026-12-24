@@ -379,6 +379,93 @@ export default function DashboardPage() {
           </div>
         </section>
 
+        {/* Visual Career-Entry Milestone Strip */}
+        <section className="rounded-3xl border border-white/14 bg-[#0D182C]/90 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#93C5FD]">
+                {t("Peta Jalan Masuk Industri", "Your Career-Entry Track")}
+              </span>
+              <h2 className="text-base sm:text-lg font-bold text-white">
+                {d.targetCareerTitle
+                  ? t(`Menuju Peran: ${d.targetCareerTitle}`, `Path Toward: ${d.targetCareerTitle}`)
+                  : t("4 Langkah Menuju Karier Impianmu", "4 Steps Toward Your Dream Role")}
+              </h2>
+            </div>
+            <span className="rounded-full bg-[#0640E5]/30 border border-[#93C5FD]/30 px-3 py-1 text-xs font-mono font-bold text-[#FDE68A]">
+              {d.careerMaturityScore}% {t("siap masuk", "ready")}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              {
+                num: "01",
+                title: t("Kenali Minat", "Discover Fit"),
+                done: d.assessmentCompleted,
+                status: d.assessmentCompleted
+                  ? d.hollandSummary || t("Profil selesai", "Fit mapped")
+                  : t("Mulai tes 5 menit", "Take 5-min test"),
+                href: "/assessments",
+              },
+              {
+                num: "02",
+                title: t("Kunci Target Peran", "Lock Target Role"),
+                done: Boolean(d.targetCareerTitle),
+                status: d.targetCareerTitle || t("Pilih 1 peran tujuan", "Pick 1 target role"),
+                href: "/career-map",
+              },
+              {
+                num: "03",
+                title: t("Karya & Skill Gap", "Skills & Portfolio"),
+                done: d.evidenceFilesCount > 0 || (d.activeIdp?.progressPercentage ?? 0) >= 50,
+                status:
+                  d.evidenceFilesCount > 0
+                    ? `${d.evidenceFilesCount} ${t("bukti karya", "proofs")} · ${d.activeIdp?.progressPercentage ?? 0}% IDP`
+                    : `${d.activeIdp?.progressPercentage ?? 0}% IDP`,
+                href: "/portfolio",
+              },
+              {
+                num: "04",
+                title: t("Validasi & Peluang", "Mentor & Entry Roles"),
+                done: d.validatedEvidenceCount > 0,
+                status:
+                  d.validatedEvidenceCount > 0
+                    ? t("Siap lamar peluang", "Ready for roles")
+                    : t("Cek lowongan & magang", "Browse opportunities"),
+                href: "/opportunities",
+              },
+            ].map((step) => (
+              <Link
+                key={step.num}
+                href={step.href}
+                className={`group rounded-2xl border p-4 flex items-start justify-between gap-3 transition-all ${
+                  step.done
+                    ? "bg-[#0640E5]/20 border-[#93C5FD]/40 hover:bg-[#0640E5]/28"
+                    : "bg-white/[0.04] border-white/12 hover:bg-white/[0.08]"
+                }`}
+              >
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`h-6 w-6 rounded-full text-[11px] font-mono font-bold flex items-center justify-center shrink-0 ${
+                        step.done
+                          ? "bg-emerald-400 text-[#09111F]"
+                          : "bg-white/12 text-[#FDE68A]"
+                      }`}
+                    >
+                      {step.done ? "✓" : step.num}
+                    </span>
+                    <span className="text-xs font-bold text-white truncate">{step.title}</span>
+                  </div>
+                  <div className="text-[11px] text-white/70 truncate pl-8">{step.status}</div>
+                </div>
+                <ArrowRight className="h-3.5 w-3.5 text-white/50 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* ========================================================= */}
         {/* 2. CAREER JOURNEY & 3. CAREER MATURITY (L1 - L4)          */}
         {/* ========================================================= */}
