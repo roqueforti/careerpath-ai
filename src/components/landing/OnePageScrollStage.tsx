@@ -73,6 +73,7 @@ function splitCommaList(value: string | null | undefined, limit = 3): string[] {
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean)
+    .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
     .slice(0, limit);
 }
 
@@ -149,37 +150,40 @@ function HeroCareerEntryCard({
   const completionPct = Math.min(100, (stepProgressIdx + 1) * 25);
 
   return (
-    <div className="relative w-full max-w-[392px] rounded-[26px] border border-white/22 bg-[#0B1732]/86 backdrop-blur-2xl p-5 shadow-[0_28px_72px_rgba(3,8,24,0.68)] space-y-4 select-none">
-      {/* Interactive Track Selector Tabs */}
-      {trackPool.length > 1 && (
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          {trackPool.map((occ, idx) => {
-            const active = idx === selectedIdx % trackPool.length;
-            return (
-              <button
-                key={occ.id}
-                type="button"
-                onClick={() => onSelectIdx(idx)}
-                className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold transition-all cursor-pointer border ${
-                  active
-                    ? "bg-[#EFF6FF] text-[#09111F] border-white shadow-sm"
-                    : "bg-white/6 text-white/75 border-white/14 hover:bg-white/12 hover:text-white"
-                }`}
-              >
-                {occ.title}
-              </button>
-            );
-          })}
-        </div>
-      )}
+    <div className="relative w-full max-w-[396px] rounded-[26px] border border-white/22 bg-[#0B1732]/86 backdrop-blur-2xl p-5 shadow-[0_28px_72px_rgba(3,8,24,0.68)] space-y-4 select-none">
+      {/* Compact Track Header + Prev/Next Switcher */}
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-[#93C5FD]">
+          {isIndonesian ? "Jalur Karier Pilihanmu" : "Selected Career Track"} · 0{(selectedIdx % trackPool.length) + 1}/0{trackPool.length}
+        </span>
+        {trackPool.length > 1 && (
+          <div className="flex items-center gap-1">
+            {trackPool.map((occ, idx) => {
+              const active = idx === selectedIdx % trackPool.length;
+              return (
+                <button
+                  key={occ.id}
+                  type="button"
+                  onClick={() => onSelectIdx(idx)}
+                  aria-label={occ.title}
+                  title={occ.title}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    active ? "w-5 bg-[#FDE68A]" : "w-2 bg-white/30 hover:bg-white/60"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        )}
+      </div>
 
       {/* Career Outcome Header */}
-      <div className="rounded-2xl border border-[#93C5FD]/22 bg-gradient-to-br from-[#0640E5]/28 via-[#0B1B42]/75 to-[#09111F]/90 p-4 space-y-2">
+      <div className="rounded-2xl border border-[#93C5FD]/22 bg-gradient-to-br from-[#0640E5]/28 via-[#0B1B42]/75 to-[#09111F]/90 p-4 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#93C5FD]">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#93C5FD] truncate">
             {currentOcc.category}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/18 border border-emerald-400/35 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-200">
+          <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-emerald-500/18 border border-emerald-400/35 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-200">
             <TrendingUp className="h-3 w-3" />
             {isIndonesian ? outlookLabel.id : outlookLabel.en}
           </span>
@@ -190,11 +194,11 @@ function HeroCareerEntryCard({
         </h3>
 
         {currentOcc.salaryRange && (
-          <div className="flex items-center justify-between text-xs pt-0.5">
-            <span className="text-white/65">
-              {isIndonesian ? "Estimasi penghasilan" : "Est. salary range"}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-xs pt-0.5">
+            <span className="text-white/65 shrink-0">
+              {isIndonesian ? "Estimasi gaji" : "Est. salary"}
             </span>
-            <span className="font-mono font-semibold text-[#FDE68A]">
+            <span className="font-mono font-semibold text-[#FDE68A] whitespace-nowrap">
               {currentOcc.salaryRange}
             </span>
           </div>
