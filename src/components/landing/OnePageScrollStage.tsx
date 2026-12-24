@@ -592,7 +592,7 @@ export function OnePageScrollStage({
               <div
                 className="hidden xl:flex col-span-2 flex-col justify-center gap-10"
                 style={{
-                  opacity: Math.min(1, ch1Play * 2.2),
+                  opacity: Math.min(1, 0.5 + ch1Play * 0.5),
                   transform: `translateY(${Math.round((1 - Math.min(1, ch1Play * 1.8)) * 12)}px)`,
                 }}
               >
@@ -1510,16 +1510,18 @@ export function OnePageScrollStage({
                     )}
                   </p>
                   {featuredOpportunities.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-lg">
                       {featuredOpportunities.slice(0, 2).map((opp) => (
                         <Link
                           key={opp.id}
                           href={isAuthenticated ? `/opportunities/${opp.id}` : "/register"}
-                          className="rounded-full border border-white/20 bg-[#0B1426]/80 hover:bg-[#101D36] px-3.5 py-1.5 text-[11px] text-[#DBEAFE] inline-flex items-center gap-1.5 transition-colors"
+                          className="rounded-xl border border-white/20 bg-[#0B1426]/82 hover:bg-[#101D36] px-3.5 py-2.5 text-left flex items-center gap-2.5 transition-colors min-w-0"
                         >
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#FDE68A]" />
-                          <span className="font-medium text-white">{opp.title}</span>
-                          <span className="text-white/55">· {opp.organization}</span>
+                          <span className="h-2 w-2 rounded-full bg-[#FDE68A] shrink-0" />
+                          <div className="min-w-0">
+                            <div className="text-xs font-semibold text-white truncate">{opp.title}</div>
+                            <div className="text-[11px] text-[#DBEAFE]/70 truncate">{opp.organization} · {opp.workType}</div>
+                          </div>
                         </Link>
                       ))}
                     </div>

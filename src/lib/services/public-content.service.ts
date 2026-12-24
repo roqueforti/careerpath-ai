@@ -126,6 +126,7 @@ export async function getPublicLandingData(): Promise<PublicLandingData> {
         `SELECT id, title, type, organization, location, work_type
          FROM opportunities
          WHERE is_active = 1
+           AND UPPER(organization) NOT LIKE '%PT PAL%'
          ORDER BY created_at DESC
          LIMIT 3`
       ),
