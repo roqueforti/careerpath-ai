@@ -194,7 +194,7 @@ function HeroTrackSheet({
         <div className="grid grid-cols-3 border-b border-white/10 pt-1">
           {trackPool.map((occ, idx) => {
             const active = idx === selectedIdx % trackPool.length;
-            const shortName = occ.title.split(" ").slice(0, 2).join(" ");
+            const shortName = occ.title.split(/\s*[&·-]\s*/)[0]?.trim() || occ.title;
             return (
               <button
                 key={occ.id}
@@ -882,7 +882,7 @@ export function OnePageScrollStage({
                       key={card.step}
                       href={isAuthenticated ? card.href : "/register"}
                       onMouseEnter={() => setManualModulePage({ idx: i, chapter: 2 })}
-                      className={`group rounded-2xl border p-5 min-h-[248px] flex flex-col justify-between transition-colors ${
+                      className={`group rounded-2xl border p-5 min-h-[248px] flex flex-col justify-between ${
                         highlighted
                           ? "bg-[#EFF6FF] text-[#09111F] border-white"
                           : "bg-[#0C1526]/90 hover:bg-[#111D33] text-white border-white/10"
