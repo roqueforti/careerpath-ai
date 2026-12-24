@@ -246,7 +246,16 @@ export function OnePageScrollStage({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-3xl bg-white p-2.5 shadow-[0_20px_50px_-15px_rgba(37,99,235,0.2)] border border-white">
+              <div className="relative kutub-notebook p-3 sm:p-4 border-l-4 border-l-[#2563EB]">
+                <div className="kutub-tape mx-auto -mt-5 mb-2 h-4 w-28 rounded-md" aria-hidden="true" />
+                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 px-1">
+                  <span className="kutub-sticky px-3 py-1 text-xs font-bold inline-flex items-center gap-1.5">
+                    <span>Catatan Cita-Citaku &amp; Pekerjaan</span>
+                  </span>
+                  <span className="text-[11px] font-mono font-semibold text-[#2563EB]">
+                    O*NET · KBJI · SKKNI
+                  </span>
+                </div>
                 <IllustrationHeroStudents className="w-full h-auto rounded-2xl" />
               </div>
             </div>

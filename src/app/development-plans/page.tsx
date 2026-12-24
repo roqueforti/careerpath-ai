@@ -488,7 +488,7 @@ export default function DevelopmentPlansPage() {
         {/* Asymmetric 12-Col Roadmap + Skill Gap Overview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* LEFT (7 cols): 3-Horizon Roadmap Timeline + Active Goals */}
-          <section className="lg:col-span-7 kutub-card p-5 sm:p-6 space-y-4">
+          <section className="lg:col-span-7 kutub-notebook border-l-4 border-l-[#2563EB] p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF3FC] pb-3">
               <div>
                 <h2 className="text-base sm:text-lg font-bold text-[#172554]">

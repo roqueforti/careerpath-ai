@@ -615,7 +615,7 @@ export default function PortfolioPage() {
           </section>
 
           {/* RIGHT (4 cols): Official Skill Passport Identity + Verification Seal */}
-          <aside className="lg:col-span-4 kutub-card p-5 space-y-4">
+          <aside className="lg:col-span-4 kutub-notebook border-l-4 border-l-[#2563EB] p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-[#EDF3FC] pb-3">
               <div className="flex items-center gap-2">
                 <Award className="h-4 w-4 text-[#2563EB]" />

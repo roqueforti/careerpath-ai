@@ -359,6 +359,34 @@ export default function DashboardPage() {
           </div>
         </section>
 
+        {/* Pinned School-Notebook Note: Cita-Citaku & Target Pekerjaan */}
+        <section className="kutub-notebook border-l-4 border-l-[#2563EB] px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3 min-w-0">
+            <span className="kutub-sticky px-2.5 py-1 text-xs font-bold shrink-0">
+              {t("Cita-Citaku", "My Dream Goal")}
+            </span>
+            <span className="text-xs sm:text-sm font-bold text-[#172554] truncate">
+              {d.careerAspiration || t("Belum ditulis di Buku Karier", "Not written yet")}
+            </span>
+            <span className="hidden sm:inline text-[#CBD5E1]">|</span>
+            <span className="text-xs text-[#64748B]">
+              {t("Target Pekerjaan:", "Target Job:")}{" "}
+              <strong className="text-[#2563EB]">
+                {d.targetCareerTitle || t("Belum dipilih di Peta Pekerjaan", "Explore jobs in Career Map")}
+              </strong>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 text-xs shrink-0">
+            <Link href="/profile" className="font-semibold text-[#64748B] hover:text-[#172554]">
+              {t("Tulis Cita-cita →", "Edit Aspiration →")}
+            </Link>
+            <Link href="/career-map" className="font-bold text-[#2563EB] hover:underline">
+              {t("Cari Pekerjaan →", "Explore Jobs →")}
+            </Link>
+          </div>
+        </section>
+
         {/* 2. Primary Dense 12-Col Bento Dashboard */}
         {(() => {
           const score = Math.min(100, Math.max(0, d.careerMaturityScore));
@@ -603,7 +631,7 @@ export default function DashboardPage() {
 
               {/* RIGHT COLUMN (5 cols): Langkah Berikutnya + Aktivitas & Notifikasi */}
               <div className="lg:col-span-5 space-y-4">
-                <section className="kutub-card p-5 space-y-3">
+                <section className="kutub-notebook border-l-4 border-l-[#0D9488] p-5 space-y-3">
                   <div className="flex items-center justify-between gap-3 border-b border-[#EDF3FC] pb-2.5">
                     <div>
                       <h2 className="text-base font-bold text-[#172554]">

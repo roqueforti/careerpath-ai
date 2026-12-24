@@ -96,6 +96,34 @@ input, select, textarea {
   border-radius: 1.25rem;
 }
 
+.kutub-notebook {
+  background-color: #FFFDF9;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(37, 99, 235, 0.065) 27px,
+    rgba(37, 99, 235, 0.065) 28px
+  );
+  border: 1px solid #DCE7F7;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 28px -12px rgba(37, 99, 235, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.kutub-sticky {
+  background-color: #FEF9C3;
+  border: 1px solid #FDE047;
+  color: #172554;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px -4px rgba(202, 138, 4, 0.18);
+}
+
+.kutub-tape {
+  background-color: rgba(219, 234, 254, 0.75);
+  border: 1px dashed rgba(37, 99, 235, 0.25);
+  backdrop-filter: blur(2px);
+}
+
 @keyframes kutubFadeIn {
   from {
     opacity: 0;

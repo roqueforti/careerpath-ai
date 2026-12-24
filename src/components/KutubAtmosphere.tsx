@@ -32,8 +32,9 @@ export function KutubAtmosphere({
       <div
         className="absolute inset-0"
         style={{
-          background:
-            "radial-gradient(circle at 90% 10%, rgba(191, 219, 254, 0.55) 0%, rgba(238, 245, 254, 0) 45%), radial-gradient(circle at 12% 88%, rgba(219, 234, 254, 0.5) 0%, rgba(238, 245, 254, 0) 40%)",
+          backgroundImage:
+            "radial-gradient(circle at 90% 10%, rgba(191, 219, 254, 0.55) 0%, rgba(238, 245, 254, 0) 45%), radial-gradient(circle at 12% 88%, rgba(219, 234, 254, 0.5) 0%, rgba(238, 245, 254, 0) 40%), linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px)",
+          backgroundSize: "100% 100%, 100% 100%, 28px 28px, 28px 28px",
         }}
       />
     </div>

@@ -78,28 +78,33 @@ export function IllustrationHeroStudents({ className = "w-full h-auto" }: { clas
         <circle cx="395.2" cy="218.5" r="1.2" fill="#FFFFFF" />
         <path d="M366 238 Q378 249 390 238" stroke="#9A5B3C" strokeWidth="3" strokeLinecap="round" fill="none" />
 
-        {/* Folder/Tablet */}
-        <rect x="318" y="336" width="96" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" strokeWidth="2" />
-        <rect x="334" y="352" width="48" height="7" rx="3.5" fill="#2563EB" />
-        <rect x="334" y="366" width="62" height="5" rx="2.5" fill="#CBD5E1" />
-        <rect x="334" y="378" width="44" height="5" rx="2.5" fill="#0D9488" />
+        {/* Folder/Open School Notebook */}
+        <rect x="312" y="330" width="110" height="68" rx="10" fill="#FFFDF9" stroke="#BFDBFE" strokeWidth="2" />
+        <line x1="367" y1="330" x2="367" y2="398" stroke="#DBEAFE" strokeWidth="2" />
+        <rect x="322" y="346" width="36" height="6" rx="3" fill="#2563EB" />
+        <rect x="322" y="358" width="32" height="4.5" rx="2" fill="#94A3B8" />
+        <rect x="322" y="369" width="34" height="4.5" rx="2" fill="#0D9488" />
+        <rect x="376" y="346" width="36" height="18" rx="5" fill="#FEF9C3" stroke="#FDE047" strokeWidth="1.2" />
+        <rect x="380" y="352" width="24" height="5" rx="2.5" fill="#D97706" />
+        <rect x="376" y="370" width="36" height="5" rx="2.5" fill="#CBD5E1" />
       </g>
 
-      {/* Clean floating UI indicator badges mirroring crisp EdTech style */}
+      {/* Sticky-Note & School Career Dream Cards */}
       <g>
-        <rect x="44" y="48" width="154" height="64" rx="16" fill="#FFFFFF" stroke="#DCE7F7" strokeWidth="1.5" />
-        <circle cx="72" cy="80" r="14" fill="#EFF6FF" />
-        <path d="M66 80 L70 84 L79 75" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="96" y="70" width="84" height="8" rx="4" fill="#172554" />
-        <rect x="96" y="84" width="60" height="6" rx="3" fill="#94A3B8" />
+        <rect x="40" y="42" width="158" height="68" rx="14" fill="#FFFDF9" stroke="#DCE7F7" strokeWidth="1.5" />
+        <rect x="92" y="36" width="46" height="12" rx="4" fill="#DBEAFE" fillOpacity="0.85" />
+        <circle cx="68" cy="76" r="14" fill="#FEF9C3" stroke="#FDE047" strokeWidth="1.5" />
+        <path d="M62 76 L66 80 L75 71" stroke="#D97706" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="90" y="71" fill="#172554" fontSize="10.5" fontWeight="800">Cita-Citaku</text>
+        <text x="90" y="86" fill="#64748B" fontSize="8.5" fontWeight="600">Engineer · Desainer</text>
       </g>
 
       <g>
-        <rect x="360" y="48" width="142" height="54" rx="14" fill="#FFFFFF" stroke="#DCE7F7" strokeWidth="1.5" />
-        <circle cx="384" cy="75" r="11" fill="#CCFBF1" />
-        <polygon points="384,68 386.5,73 391.5,75 386.5,77 384,82 381.5,77 376.5,75 381.5,73" fill="#0D9488" />
-        <rect x="404" y="67" width="76" height="7" rx="3.5" fill="#172033" />
-        <rect x="404" y="79" width="54" height="5" rx="2.5" fill="#2563EB" fillOpacity="0.65" />
+        <rect x="358" y="44" width="146" height="58" rx="14" fill="#FEF9C3" stroke="#FDE047" strokeWidth="1.5" />
+        <circle cx="382" cy="73" r="11" fill="#FFFFFF" />
+        <polygon points="382,66 384.5,71 389.5,73 384.5,75 382,80 379.5,75 374.5,73 379.5,71" fill="#2563EB" />
+        <text x="400" y="69" fill="#172554" fontSize="10" fontWeight="800">Pekerjaan</text>
+        <text x="400" y="82" fill="#92400E" fontSize="8.5" fontWeight="600">12+ Pilihan Karier</text>
       </g>
     </svg>
   );
@@ -270,12 +275,12 @@ export function IllustrationMentorPair({ className = "w-full h-auto" }: { classN
       <circle cx="220" cy="129.5" r="3.5" fill="#172033" />
       <path d="M185 152 Q200 165 215 152" stroke="#9A5B3C" strokeWidth="3.2" strokeLinecap="round" fill="#FFFFFF" />
 
-      {/* Floating verified badge */}
-      <rect x="266" y="34" width="106" height="46" rx="14" fill="#FFFFFF" stroke="#BFDBFE" strokeWidth="1.5" />
-      <circle cx="288" cy="57" r="10" fill="#CCFBF1" />
-      <path d="M283.5 57 L286.5 60 L292.5 54" stroke="#0D9488" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="305" y="50" width="52" height="6" rx="3" fill="#172554" />
-      <rect x="305" y="61" width="38" height="4.5" rx="2" fill="#64748B" />
+      {/* Floating Open Notebook & Sticky Note Badge */}
+      <rect x="262" y="34" width="112" height="52" rx="14" fill="#FFFDF9" stroke="#FDE047" strokeWidth="1.6" />
+      <circle cx="284" cy="60" r="11" fill="#FEF9C3" />
+      <path d="M279.5 60 L282.5 63 L288.5 57" stroke="#D97706" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="302" y="56" fill="#172554" fontSize="9.5" fontWeight="800">Buku Karier</text>
+      <text x="302" y="69" fill="#64748B" fontSize="8" fontWeight="600">Review Mentor</text>
     </svg>
   );
 }
@@ -290,15 +295,16 @@ export function IllustrationPortfolioTrophy({ className = "w-full h-auto" }: { c
       <rect width="380" height="290" rx="24" fill="#EBF3FE" />
       <circle cx="190" cy="145" r="112" fill="#DBEAFE" fillOpacity="0.55" />
 
-      {/* Floating cards & certificates */}
-      <rect x="214" y="68" width="122" height="154" rx="16" fill="#FFFFFF" stroke="#BFDBFE" strokeWidth="1.8" />
-      <circle cx="242" cy="100" r="13" fill="#EFF6FF" />
-      <path d="M236.5 100 L240 103.5 L247.5 96" stroke="#2563EB" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="263" y="93" width="56" height="7" rx="3.5" fill="#172554" />
-      <rect x="263" y="106" width="40" height="5" rx="2.5" fill="#94A3B8" />
-      <rect x="232" y="134" width="88" height="7" rx="3.5" fill="#E2E8F0" />
-      <rect x="232" y="134" width="66" height="7" rx="3.5" fill="#2563EB" />
-      <rect x="232" y="152" width="88" height="7" rx="3.5" fill="#E2E8F0" />
+      {/* Ruled Notebook Page & Certificate Card */}
+      <rect x="214" y="66" width="126" height="158" rx="16" fill="#FFFDF9" stroke="#BFDBFE" strokeWidth="1.8" />
+      <line x1="226" y1="122" x2="326" y2="122" stroke="#E2E8F0" strokeWidth="1.2" />
+      <line x1="226" y1="142" x2="326" y2="142" stroke="#E2E8F0" strokeWidth="1.2" />
+      <line x1="226" y1="162" x2="326" y2="162" stroke="#E2E8F0" strokeWidth="1.2" />
+      <circle cx="242" cy="96" r="13" fill="#FEF9C3" stroke="#FDE047" strokeWidth="1.4" />
+      <path d="M236.5 96 L240 99.5 L247.5 92" stroke="#D97706" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="262" y="93" fill="#172554" fontSize="9.5" fontWeight="800">Rapor Karier</text>
+      <text x="262" y="106" fill="#64748B" fontSize="8" fontWeight="600">Karya &amp; Skill</text>
+      <rect x="232" y="132" width="66" height="7" rx="3.5" fill="#2563EB" />
       <rect x="232" y="152" width="54" height="7" rx="3.5" fill="#0D9488" />
       <rect x="232" y="178" width="88" height="26" rx="9" fill="#EFF6FF" />
       <text x="276" y="195" textAnchor="middle" fill="#2563EB" fontSize="10" fontWeight="700">VERIFIED</text>
@@ -340,11 +346,17 @@ export function IllustrationAuthStudent({ className = "w-full max-w-[300px] h-au
       <circle cx="171" cy="96" r="3" fill="#172033" />
       <path d="M151 110 Q160 118 169 110" stroke="#9A5B3C" strokeWidth="2.5" strokeLinecap="round" fill="none" />
 
-      {/* Open Laptop & Desk */}
+      {/* Open Laptop, Ringed School Notebook & Sticky Note on Desk */}
       <rect x="44" y="218" width="232" height="14" rx="7" fill="#BFDBFE" />
       <rect x="108" y="164" width="104" height="58" rx="9" fill="#FFFFFF" stroke="#93C5FD" strokeWidth="2" />
       <circle cx="160" cy="193" r="10" fill="#EFF6FF" />
       <circle cx="160" cy="193" r="4" fill="#2563EB" />
+      {/* Mini ringed notebook + sticky note */}
+      <rect x="48" y="182" width="48" height="36" rx="6" fill="#FFFDF9" stroke="#DCE7F7" strokeWidth="1.5" />
+      <line x1="56" y1="194" x2="88" y2="194" stroke="#93C5FD" strokeWidth="2" />
+      <line x1="56" y1="204" x2="84" y2="204" stroke="#CBD5E1" strokeWidth="2" />
+      <rect x="224" y="178" width="44" height="34" rx="6" fill="#FEF9C3" stroke="#FDE047" strokeWidth="1.5" />
+      <text x="246" y="198" textAnchor="middle" fill="#172554" fontSize="8" fontWeight="800">Cita2</text>
     </svg>
   );
 }
@@ -379,7 +391,12 @@ export function IllustrationRiasecExploration({ className = "w-full max-w-[260px
   ];
   return (
     <svg viewBox="0 0 280 220" fill="none" className={className} aria-hidden="true">
-      <circle cx="140" cy="110" r="92" fill="#EFF6FF" />
+      {/* Notebook Grid Sheet Background */}
+      <rect x="16" y="8" width="248" height="204" rx="18" fill="#FFFDF9" stroke="#DCE7F7" strokeWidth="1.6" />
+      <line x1="16" y1="54" x2="264" y2="54" stroke="#EBF2FE" strokeWidth="1" />
+      <line x1="16" y1="110" x2="264" y2="110" stroke="#EBF2FE" strokeWidth="1" />
+      <line x1="16" y1="166" x2="264" y2="166" stroke="#EBF2FE" strokeWidth="1" />
+      <circle cx="140" cy="110" r="82" fill="#EFF6FF" />
       <circle cx="140" cy="110" r="64" stroke="#BFDBFE" strokeWidth="2" strokeDasharray="5 5" />
       {nodes.map((n) => (
         <g key={n.label}>
@@ -397,41 +414,58 @@ export function IllustrationRiasecExploration({ className = "w-full max-w-[260px
 }
 
 /**
- * 14. Rencana Aksi IOP — Clipboard & milestone progress card illustration matching Frame 14.
+ * 14. Rencana Aksi IOP — Spiral school planner notebook with ruled lines, highlighter & sticky tab.
  */
 export function IllustrationIdpRoadmap({ className = "w-full max-w-[240px] h-auto" }: { className?: string }) {
   return (
     <svg viewBox="0 0 260 230" fill="none" className={className} aria-hidden="true">
       <circle cx="130" cy="115" r="94" fill="#EFF6FF" />
-      <rect x="62" y="34" width="136" height="164" rx="18" fill="#FFFFFF" stroke="#BFDBFE" strokeWidth="2" />
-      <rect x="96" y="22" width="68" height="22" rx="11" fill="#2563EB" />
-      <circle cx="90" cy="76" r="11" fill="#CCFBF1" />
-      <path d="M85 76 L88.5 79.5 L95.5 72.5" stroke="#0D9488" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="112" y="72" width="66" height="7" rx="3.5" fill="#172554" />
-      <circle cx="90" cy="114" r="11" fill="#DBEAFE" />
-      <circle cx="90" cy="114" r="4.5" fill="#2563EB" />
-      <rect x="112" y="110" width="60" height="7" rx="3.5" fill="#2563EB" />
-      <circle cx="90" cy="152" r="11" fill="#FEF3C7" />
-      <circle cx="90" cy="152" r="4.5" fill="#D97706" />
-      <rect x="112" y="148" width="52" height="7" rx="3.5" fill="#94A3B8" />
+      {/* Notebook Card with Ruled Paper */}
+      <rect x="58" y="30" width="144" height="172" rx="16" fill="#FFFDF9" stroke="#BFDBFE" strokeWidth="2" />
+      {/* Top Yellow Sticky Header Tab */}
+      <rect x="86" y="20" width="88" height="22" rx="8" fill="#FEF9C3" stroke="#FDE047" strokeWidth="1.5" />
+      <text x="130" y="34" textAnchor="middle" fill="#172554" fontSize="8.5" fontWeight="800">BUKU RENCANA</text>
+      {/* Spiral Binder Rings on Left */}
+      {[62, 92, 122, 152, 182].map((cy) => (
+        <g key={cy}>
+          <circle cx="68" cy={cy} r="4.5" fill="#DBEAFE" />
+          <path d={`M50 ${cy} H68`} stroke="#2563EB" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      ))}
+      {/* Horizontal Ruled Notebook Lines */}
+      <line x1="80" y1="88" x2="188" y2="88" stroke="#E2E8F0" strokeWidth="1.2" />
+      <line x1="80" y1="126" x2="188" y2="126" stroke="#E2E8F0" strokeWidth="1.2" />
+      <line x1="80" y1="164" x2="188" y2="164" stroke="#E2E8F0" strokeWidth="1.2" />
+      {/* Milestones */}
+      <circle cx="94" cy="74" r="10" fill="#CCFBF1" />
+      <path d="M89.5 74 L93 77.5 L99.5 71" stroke="#0D9488" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="112" y="70" width="66" height="7" rx="3.5" fill="#172554" />
+      <circle cx="94" cy="112" r="10" fill="#DBEAFE" />
+      <circle cx="94" cy="112" r="4" fill="#2563EB" />
+      <rect x="112" y="108" width="60" height="7" rx="3.5" fill="#2563EB" />
+      <circle cx="94" cy="150" r="10" fill="#FEF3C7" />
+      <circle cx="94" cy="150" r="4" fill="#D97706" />
+      <rect x="112" y="146" width="54" height="7" rx="3.5" fill="#94A3B8" />
     </svg>
   );
 }
 
 /**
- * 15. Skill Passport — Gold ribbon seal & certificate emblem matching Frame 15.
+ * 15. Skill Passport — Student passport booklet with ruled entries & gold seal.
  */
 export function IllustrationPassportSeal({ className = "w-full max-w-[240px] h-auto" }: { className?: string }) {
   return (
     <svg viewBox="0 0 260 220" fill="none" className={className} aria-hidden="true">
       <circle cx="130" cy="110" r="88" fill="#EFF6FF" />
-      <rect x="52" y="42" width="156" height="128" rx="16" fill="#FFFFFF" stroke="#BFDBFE" strokeWidth="2" />
-      <rect x="72" y="64" width="74" height="8" rx="4" fill="#172554" />
-      <rect x="72" y="80" width="54" height="6" rx="3" fill="#94A3B8" />
-      <rect x="72" y="102" width="84" height="6" rx="3" fill="#2563EB" />
-      <rect x="72" y="116" width="66" height="6" rx="3" fill="#0D9488" />
-      <rect x="72" y="136" width="62" height="18" rx="9" fill="#EFF6FF" />
-      <text x="103" y="148" textAnchor="middle" fill="#2563EB" fontSize="8.5" fontWeight="700">VERIFIED</text>
+      <rect x="48" y="38" width="164" height="134" rx="16" fill="#FFFDF9" stroke="#BFDBFE" strokeWidth="2" />
+      <rect x="48" y="38" width="14" height="134" rx="6" fill="#2563EB" fillOpacity="0.16" />
+      <rect x="74" y="58" width="76" height="8" rx="4" fill="#172554" />
+      <rect x="74" y="74" width="54" height="6" rx="3" fill="#94A3B8" />
+      <line x1="74" y1="92" x2="188" y2="92" stroke="#E2E8F0" strokeWidth="1.2" />
+      <rect x="74" y="102" width="84" height="6" rx="3" fill="#2563EB" />
+      <rect x="74" y="116" width="66" height="6" rx="3" fill="#0D9488" />
+      <rect x="74" y="136" width="68" height="18" rx="9" fill="#FEF9C3" stroke="#FDE047" strokeWidth="1.2" />
+      <text x="108" y="148" textAnchor="middle" fill="#172554" fontSize="8.5" fontWeight="800">RAPOR SKILL</text>
       {/* Ribbon Badge */}
       <path d="M174 134 L164 176 L180 166 L196 176 L186 134 Z" fill="#2563EB" />
       <circle cx="180" cy="118" r="24" fill="#FBBF24" stroke="#FFFFFF" strokeWidth="3" />
@@ -441,8 +475,7 @@ export function IllustrationPassportSeal({ className = "w-full max-w-[240px] h-a
 }
 
 /**
- * 20. Onboarding Kari — Cheerful backpack student waving enthusiastically against soft blue waves
- * matching Frame 20.
+ * 20. Onboarding Kari — Backpack student with school dream notebook & sticky tags.
  */
 export function IllustrationOnboardingStudent({ className = "w-full max-w-[300px] h-auto" }: { className?: string }) {
   return (
@@ -456,6 +489,9 @@ export function IllustrationOnboardingStudent({ className = "w-full max-w-[300px
       {/* Raised enthusiastic arm */}
       <path d="M222 236 L258 144 C262 134 276 140 272 152 L242 252 Z" fill="#3B82F6" />
       <circle cx="268" cy="134" r="16" fill="#F2CAA7" />
+      {/* Handheld School Notebook */}
+      <rect x="66" y="226" width="66" height="82" rx="10" fill="#FFFDF9" stroke="#BFDBFE" strokeWidth="2" transform="rotate(-8 66 226)" />
+      <rect x="78" y="242" width="40" height="18" rx="5" fill="#FEF9C3" stroke="#FDE047" strokeWidth="1.2" transform="rotate(-8 78 242)" />
       {/* Head */}
       <rect x="158" y="176" width="28" height="32" rx="12" fill="#E8BD9B" />
       <circle cx="172" cy="136" r="44" fill="#F4CEAF" />

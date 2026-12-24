@@ -492,6 +492,9 @@ function OnboardingWizardContent() {
 
         <div className="mx-auto w-full max-w-[1140px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-8">
           <div className="lg:col-span-6 space-y-6">
+            <span className="kutub-sticky inline-flex items-center gap-2 px-3 py-1 text-xs font-bold">
+              {t("Buku Cita-Citaku & Pilihan Pekerjaan · 1 / 6", "My Dream & Career Notebook · 1 / 6")}
+            </span>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#172554] leading-[1.12]">
               {t("Selamat Datang", "Welcome")}
               <br />
@@ -499,8 +502,8 @@ function OnboardingWizardContent() {
             </h1>
             <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-md">
               {t(
-                "Yuk, kenali lebih jauh tentang dirimu untuk memulai perjalanan karier.",
-                "Let us learn a bit about you to start mapping your personalized career journey."
+                "Yuk, tulis cita-cita, minat pelajaran, dan pilihan pekerjaan impianmu untuk memulai perjalanan karier.",
+                "Write down your dream career, school interests, and goals to start mapping your pathway."
               )}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -524,7 +527,7 @@ function OnboardingWizardContent() {
           </div>
 
           <div className="lg:col-span-6 flex justify-center">
-            <div className="rounded-3xl bg-white/65 border border-white p-6 shadow-[0_18px_46px_-16px_rgba(37,99,235,0.18)]">
+            <div className="kutub-notebook border-l-4 border-l-[#2563EB] p-6">
               <IllustrationOnboardingStudent className="w-72 sm:w-80 h-auto" />
             </div>
           </div>
