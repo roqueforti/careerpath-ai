@@ -23,26 +23,26 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Kutub | Platform Bimbingan Karier Terstruktur Siswa & Mahasiswa",
+    default: "Kutub | Platform Bimbingan Karier Pelajar & Mahasiswa Indonesia",
     template: "%s | Kutub",
   },
   description:
-    "Kutub adalah platform bimbingan karier berbasis O*NET, KBJI, Holland RIASEC, Individual Development Plan, Skill Passport, dan bimbingan mentor terintegrasi.",
+    "Kutub adalah platform pengembangan karier edukatif berbasis Holland RIASEC, O*NET, KBJI, Individual Development Plan, Skill Passport, dan bimbingan mentor terintegrasi.",
   keywords: [
     "Kutub",
     "bimbingan karier",
-    "career mentoring",
+    "pengembangan karier",
     "Holland RIASEC",
     "O*NET",
     "KBJI",
     "Individual Development Plan",
     "Skill Passport",
-    "AI Career Mentor",
+    "Kori Career Companion",
   ],
   openGraph: {
-    title: "Kutub | Navigasi Karier Berbasis Bukti",
+    title: "Kutub | Temukan Arah, Rancang Masa Depanmu",
     description:
-      "Petakan minat, tutup kesenjangan keahlian, verifikasi portofolio, dan capai kesiapan karier terukur di Kutub.",
+      "Kenali potensi, eksplorasi karier O*NET & KBJI, susun rencana aksi IDP, dan buktikan kompetensi di Skill Passport.",
     type: "website",
     locale: "id_ID",
   },
@@ -60,8 +60,11 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="id" className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} h-full antialiased font-sans overflow-x-clip`}>
-      <body className="min-h-full w-full max-w-full overflow-x-clip flex flex-col bg-[#09111F] text-white font-sans">
+    <html
+      lang="id"
+      className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} h-full antialiased font-sans overflow-x-clip`}
+    >
+      <body className="min-h-full w-full max-w-full overflow-x-clip flex flex-col bg-[#F8FAFC] text-[#172033] font-sans">
         <Suspense fallback={null}>
           <LanguageProvider>
             <AppShell>

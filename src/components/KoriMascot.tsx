@@ -339,21 +339,21 @@ export function KoriLoadingView({
     <div
       className={`${
         compact ? "py-14" : "min-h-screen"
-      } relative flex items-center justify-center bg-[#09111F] px-4 text-white overflow-hidden`}
+      } relative flex items-center justify-center bg-[#F8FAFC] px-4 text-[#172033] overflow-hidden`}
     >
       <svg
-        className="pointer-events-none absolute top-0 right-0 h-72 w-72 opacity-50 select-none"
+        className="pointer-events-none absolute top-0 right-0 h-72 w-72 opacity-60 select-none"
         viewBox="0 0 280 280"
         fill="none"
         aria-hidden="true"
       >
-        <circle cx="250" cy="30" r="200" stroke="#93C5FD" strokeOpacity="0.14" strokeWidth="1.2" />
-        <circle cx="250" cy="30" r="130" stroke="#FFFFFF" strokeOpacity="0.08" strokeWidth="1" />
-        <circle cx="132" cy="108" r="3.5" fill="#FDE68A" fillOpacity="0.7" />
+        <circle cx="250" cy="30" r="200" stroke="#BFDBFE" strokeOpacity="0.65" strokeWidth="1.2" />
+        <circle cx="250" cy="30" r="130" stroke="#DBEAFE" strokeOpacity="0.9" strokeWidth="1" />
+        <circle cx="132" cy="108" r="3.5" fill="#2563EB" fillOpacity="0.45" />
       </svg>
 
       <div className="relative z-10 w-full max-w-xs px-4 py-4 text-center space-y-4">
-        <div className="relative mx-auto flex h-28 w-28 items-center justify-center rounded-full border border-[#93C5FD]/25 bg-[#0640E5]/15">
+        <div className="relative mx-auto flex h-28 w-28 items-center justify-center rounded-full border border-[#DBEAFE] bg-[#EFF6FF] shadow-sm">
           <KoriPenguinSvg
             step={8}
             size={82}
@@ -362,26 +362,26 @@ export function KoriLoadingView({
           />
         </div>
         <div className="space-y-1.5">
-          <p className="text-sm font-bold text-white">{title}</p>
-          <p className="text-xs text-white/70 leading-relaxed">{subtitle}</p>
+          <p className="text-sm font-bold text-[#172033]">{title}</p>
+          <p className="text-xs text-[#64748B] leading-relaxed">{subtitle}</p>
         </div>
         <div
           role="progressbar"
           aria-label={title}
-          className="relative mx-auto h-1.5 w-40 overflow-hidden rounded-full bg-white/12 ring-1 ring-white/10"
+          className="relative mx-auto h-1.5 w-40 overflow-hidden rounded-full bg-[#E2E8F0]"
         >
           <div className="kutub-loading-beam h-full w-2/5 rounded-full" />
         </div>
         <button
           type="button"
           onClick={() => setFactIdx((prev) => (prev + 1) % KORI_FUN_FACTS.length)}
-          className="mx-auto block w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-left hover:bg-white/10 transition-colors cursor-pointer"
+          className="mx-auto block w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-left hover:bg-[#EFF6FF] shadow-xs transition-colors cursor-pointer"
         >
-          <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#FDE68A]">
+          <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#2563EB]">
             <span>{t("Fakta Lucu Kori", "Kori Fun Fact")} · {t(fact.tagId, fact.tagEn)}</span>
-            <span className="text-[#93C5FD]">{t("Ketuk", "Tap")}</span>
+            <span className="text-[#64748B]">{t("Ketuk", "Tap")}</span>
           </div>
-          <p className="mt-1 text-[11px] text-white/78 leading-relaxed">
+          <p className="mt-1 text-[11px] text-[#475569] leading-relaxed">
             {t(fact.textId, fact.textEn)}
           </p>
         </button>
@@ -417,14 +417,14 @@ export function KoriCompanionBanner({
     <div
       className={
         seamless
-          ? "flex items-center gap-3 text-white"
-          : "flex items-center gap-3.5 rounded-2xl border border-[#93C5FD]/24 bg-[#0D182C]/88 px-4 py-3 text-white"
+          ? "flex items-center gap-3 text-[#172033]"
+          : "flex items-center gap-3.5 rounded-2xl border border-[#DBEAFE] bg-[#EFF6FF]/90 px-4 py-3 text-[#172033]"
       }
     >
       <KoriPenguinSvg step={step} size={seamless ? 56 : 52} seedKey={badge} onClick={cycleTrivia} />
       <div className="min-w-0 flex-1 space-y-0.5">
         <div className="flex items-center justify-between gap-2">
-          <div className="text-[11px] font-bold text-[#FDE68A] drop-shadow-[0_1px_4px_rgba(9,17,31,0.8)] truncate">
+          <div className="text-[11px] font-bold text-[#1E40AF] truncate">
             {activeFact
               ? `${t("Catatan Kori", "Kori Trivia")} · ${t(activeFact.tagId, activeFact.tagEn)}`
               : badge}
@@ -434,7 +434,7 @@ export function KoriCompanionBanner({
               <button
                 type="button"
                 onClick={() => setTriviaIndex(null)}
-                className="text-[10.5px] font-semibold text-white/60 hover:text-white cursor-pointer"
+                className="text-[10.5px] font-semibold text-[#64748B] hover:text-[#172033] cursor-pointer"
               >
                 {t("Balik", "Back")}
               </button>
@@ -442,14 +442,14 @@ export function KoriCompanionBanner({
             <button
               type="button"
               onClick={cycleTrivia}
-              className="text-[10.5px] font-semibold text-[#93C5FD] hover:text-white cursor-pointer"
+              className="text-[10.5px] font-semibold text-[#2563EB] hover:text-[#1E40AF] cursor-pointer"
             >
               {activeFact ? t("Fakta lain", "Next fact") : t("Info lucu Kori", "Kori fun fact")}
             </button>
           </div>
         </div>
-        {title && !activeFact && <div className="text-xs font-semibold text-white">{title}</div>}
-        <p className="text-xs text-white/85 leading-relaxed drop-shadow-[0_1px_4px_rgba(9,17,31,0.8)]">
+        {title && !activeFact && <div className="text-xs font-semibold text-[#172033]">{title}</div>}
+        <p className="text-xs text-[#475569] leading-relaxed">
           {activeFact ? t(activeFact.textId, activeFact.textEn) : message}
         </p>
       </div>

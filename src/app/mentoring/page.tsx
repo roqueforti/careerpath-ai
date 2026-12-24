@@ -337,21 +337,21 @@ export default function MentoringPage() {
   const pendingReqCount = requests.filter((r) => r.status === "PENDING").length;
 
   return (
-    <div className="min-h-screen bg-[#09111F] text-white selection:bg-[#0640E5] selection:text-white pb-16 font-sans">
-      <div className="border-b border-white/10 bg-[#0B1426]/90 backdrop-blur-xl text-white overflow-x-auto px-4 sm:px-6 lg:px-8 py-2.5">
-        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-5 text-xs font-semibold text-white/75 items-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0640E5]/28 px-3 py-0.5 text-[11px] font-bold text-[#DBEAFE] border border-[#93C5FD]/30">
-            <Radio className="h-3.5 w-3.5 text-[#93C5FD]" />
-            Mentoring Manusia &amp; Kolaborasi Asinkron
+    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] selection:bg-[#2563EB] selection:text-white pb-16 font-sans">
+      <div className="border-b border-[#E2E8F0] bg-white px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
+        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-5 text-xs font-medium text-[#64748B] items-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-0.5 text-[11px] font-semibold text-[#2563EB] border border-[#2563EB]/20">
+            <Radio className="h-3.5 w-3.5 text-[#2563EB]" />
+            Portal Mentor &amp; Kolaborasi Asinkron
           </span>
-          <span className="text-white/25">|</span>
+          <span className="text-[#CBD5E1]">|</span>
           <span>Guru BK · Dosen · Alumni · Praktisi · Konselor</span>
-          <span className="text-white/25">|</span>
+          <span className="text-[#CBD5E1]">|</span>
           <span>Chat · Diskusi · Umpan Balik Dokumen &amp; Video · Tugas</span>
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 space-y-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-7 space-y-8">
         <KoriCompanionBanner
           badge="Kori · Mentoring"
           step={5}
@@ -361,96 +361,99 @@ export default function MentoringPage() {
               : "Konsultasikan portofolio maupun rencana IDP-mu bersama guru BK, dosen, dan praktisi industri tervalidasi."
           }
         />
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/12 pb-8 lg:pb-0 lg:pr-10">
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider bg-white/10 border border-white/18 text-white px-2.5 py-1 rounded-full">
-                  GUIDANCE · {isMentor ? "MENTOR DESK" : "MENTEE WORKSPACE"}
-                </span>
-                <span className="text-[11px] font-bold text-[#DBEAFE] bg-[#0640E5]/28 border border-[#93C5FD]/30 px-2.5 py-1 rounded-full">
-                  VERIFIED HUMAN FEEDBACK
-                </span>
-              </div>
 
-              <div>
-                <h1 className="text-5xl sm:text-6xl font-black tracking-tighter text-white leading-[0.94]">
-                  {isMentor ? "MENTOR" : "HUMAN"} <br />
-                  <span className="text-[#93C5FD]">
-                    {isMentor ? "STUDIO." : "MENTOR."}
+        <section className="rounded-3xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#E2E8F0] pb-6 lg:pb-0 lg:pr-8 space-y-5">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider bg-[#EFF6FF] border border-[#2563EB]/20 text-[#2563EB] px-3 py-1 rounded-full">
+                    GUIDANCE · {isMentor ? "MENTOR DESK" : "MENTEE WORKSPACE"}
                   </span>
-                </h1>
-                <p className="mt-4 text-sm text-white/70 max-w-xl leading-relaxed">
-                  {isMentor
-                    ? isEn
-                      ? "Review authorized mentees, evaluate PROVE evidence, deliver IDP & asynchronous document/video feedback, and track assigned tasks."
-                      : "Kelola pengajuan bimbingan, tinjau progres mentee terotorisasi, validasi bukti PROVE, dan kirim umpan balik asinkron pada IDP maupun portofolio."
-                    : isEn
-                      ? "Discover verified counselors, lecturers, alumni, and practitioners, submit mentoring requests, and collaborate asynchronously."
-                      : "Temukan Guru BK, Dosen, Alumni, Konselor, dan Praktisi Industri; ajukan bimbingan; dan berkolaborasi secara asinkron melalui chat, diskusi, dokumen, serta video feedback."}
-                </p>
-              </div>
-
-              <div className="p-5 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-xl border border-[#93C5FD]/30 bg-[#0640E5]/28 text-[#DBEAFE] flex items-center justify-center font-bold shrink-0">
-                    <UserCheck className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] uppercase font-bold text-white/55 block">
-                      {isEn ? "ACTIVE MENTORING STATUS" : "STATUS BIMBINGAN AKTIF"}
-                    </span>
-                    <span className="font-bold text-xs text-white">
-                      {isMentor
-                        ? `${mentees.length} Mentee Aktif · ${pendingReqCount} Pengajuan Pending`
-                        : assignedMentors.length > 0
-                          ? `Terhubung dengan: ${assignedMentors.map((m) => m.name).join(", ")}`
-                          : "Belum terhubung - pilih mentor di direktori di bawah"}
-                    </span>
-                  </div>
+                  <span className="text-[11px] font-semibold text-[#0D9488] bg-[#CCFBF1]/70 border border-[#0D9488]/20 px-3 py-1 rounded-full">
+                    VERIFIED HUMAN FEEDBACK
+                  </span>
                 </div>
 
-                {isMentor && mentees.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setShowTaskModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] hover:bg-white px-4 py-2 text-xs font-semibold uppercase text-[#09111F] cursor-pointer"
-                  >
-                    <Plus className="h-4 w-4" /> {isEn ? "Assign Task" : "Beri Tugas"}
-                  </button>
-                )}
+                <div>
+                  <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172033]">
+                    {isMentor ? "Ruang Pembimbing &" : "Portal Mentor &"}{" "}
+                    <span className="text-[#2563EB]">
+                      {isMentor ? "Validasi Mentee" : "Bimbingan Terarah"}
+                    </span>
+                  </h1>
+                  <p className="mt-2.5 text-sm text-[#64748B] max-w-xl leading-relaxed">
+                    {isMentor
+                      ? isEn
+                        ? "Review authorized mentees, evaluate PROVE evidence, deliver IDP & asynchronous document/video feedback, and track assigned tasks."
+                        : "Kelola pengajuan bimbingan, tinjau progres mentee terotorisasi, validasi bukti PROVE, dan kirim umpan balik asinkron pada IDP maupun portofolio."
+                      : isEn
+                        ? "Discover verified counselors, lecturers, alumni, and practitioners, submit mentoring requests, and collaborate asynchronously."
+                        : "Temukan Guru BK, Dosen, Alumni, Konselor, dan Praktisi Industri; ajukan bimbingan; dan berkolaborasi secara asinkron melalui chat, diskusi, dokumen, serta video feedback."}
+                  </p>
+                </div>
+
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="h-10 w-10 rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center font-bold shrink-0">
+                      <UserCheck className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-[#64748B] block">
+                        {isEn ? "ACTIVE MENTORING STATUS" : "STATUS BIMBINGAN AKTIF"}
+                      </span>
+                      <span className="font-semibold text-xs text-[#172033]">
+                        {isMentor
+                          ? `${mentees.length} Mentee Aktif · ${pendingReqCount} Pengajuan Pending`
+                          : assignedMentors.length > 0
+                            ? `Terhubung dengan: ${assignedMentors.map((m) => m.name).join(", ")}`
+                            : "Belum terhubung - pilih mentor di direktori di bawah"}
+                      </span>
+                    </div>
+                  </div>
+
+                  {isMentor && mentees.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowTaskModal(true)}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white shadow-sm cursor-pointer transition-colors"
+                    >
+                      <Plus className="h-4 w-4" /> {isEn ? "Assign Task" : "Beri Tugas"}
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-5 flex flex-col justify-center">
-            <div className="rounded-3xl border border-white/25 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/24 to-[#0B1736]/75 backdrop-blur-2xl shadow-2xl p-6 space-y-5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#DBEAFE]">
-                  ASYNC HUMAN-IN-THE-LOOP
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
-                  <ShieldCheck className="h-3.5 w-3.5" /> RBAC GUARDED
-                </span>
-              </div>
-
-              <div className="space-y-1">
-                <span className="text-[10px] uppercase font-bold text-white/60">
-                  TASKS &amp; THREADS
-                </span>
-                <div className="text-2xl font-black text-white tabular-nums">
-                  {tasks.length} Tugas · {discussions.length} Diskusi
+            <div className="lg:col-span-5 flex flex-col justify-center">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 sm:p-6 space-y-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+                    ASYNC HUMAN-IN-THE-LOOP
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CCFBF1] border border-[#0D9488]/25 px-2.5 py-0.5 text-[10px] font-bold text-[#0F766E]">
+                    <ShieldCheck className="h-3.5 w-3.5" /> RBAC GUARDED
+                  </span>
                 </div>
-              </div>
 
-              <div className="divide-y divide-white/12 border-t border-white/15 pt-1 text-xs">
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="font-semibold text-white/65">Kanal Interaksi Resmi</span>
-                  <span className="font-bold text-[#93C5FD]">Chat · Forum · Tugas</span>
+                <div className="space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-[#64748B]">
+                    TASKS &amp; THREADS
+                  </span>
+                  <div className="text-2xl font-extrabold text-[#172033] tabular-nums">
+                    {tasks.length} Tugas · {discussions.length} Diskusi
+                  </div>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="font-semibold text-white/65">Tinjauan Artefak</span>
-                  <span className="font-bold text-emerald-300">Dokumen &amp; Video Feedback</span>
+
+                <div className="divide-y divide-[#E2E8F0] border-t border-[#E2E8F0] pt-1 text-xs">
+                  <div className="py-2.5 flex items-center justify-between">
+                    <span className="font-medium text-[#64748B]">Kanal Interaksi Resmi</span>
+                    <span className="font-semibold text-[#2563EB]">Chat · Forum · Tugas</span>
+                  </div>
+                  <div className="py-2.5 flex items-center justify-between">
+                    <span className="font-medium text-[#64748B]">Tinjauan Artefak</span>
+                    <span className="font-semibold text-[#0D9488]">Dokumen &amp; Video Feedback</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -458,17 +461,17 @@ export default function MentoringPage() {
         </section>
 
         {/* 3. Navigation Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-white/12 pb-3">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-[#E2E8F0] pb-3">
           <button
             type="button"
             onClick={() => setActiveTab("DISCOVER_OR_ROSTER")}
-            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold border cursor-pointer transition-colors ${
+            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold border cursor-pointer transition-colors ${
               activeTab === "DISCOVER_OR_ROSTER"
-                ? "bg-[#EFF6FF] text-[#09111F] border-[#EFF6FF]"
-                : "bg-white/6 text-white/80 border-white/16 hover:bg-white/12"
+                ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
+                : "bg-white text-[#475569] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#172033]"
             }`}
           >
-            <Users className={`h-3.5 w-3.5 ${activeTab === "DISCOVER_OR_ROSTER" ? "text-[#0640E5]" : "text-[#93C5FD]"}`} />
+            <Users className={`h-3.5 w-3.5 ${activeTab === "DISCOVER_OR_ROSTER" ? "text-white" : "text-[#2563EB]"}`} />
             {isMentor
               ? isEn ? `Mentees & Requests (${mentees.length})` : `Mentee & Pengajuan (${mentees.length})`
               : isEn ? "Discover Mentors & Requests" : "Direktori Mentor & Pengajuan"}
@@ -477,13 +480,13 @@ export default function MentoringPage() {
           <button
             type="button"
             onClick={() => setActiveTab("TASKS_AND_ASYNC")}
-            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold border cursor-pointer transition-colors ${
+            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold border cursor-pointer transition-colors ${
               activeTab === "TASKS_AND_ASYNC"
-                ? "bg-[#EFF6FF] text-[#09111F] border-[#EFF6FF]"
-                : "bg-white/6 text-white/80 border-white/16 hover:bg-white/12"
+                ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
+                : "bg-white text-[#475569] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#172033]"
             }`}
           >
-            <MessageSquare className={`h-3.5 w-3.5 ${activeTab === "TASKS_AND_ASYNC" ? "text-[#0640E5]" : "text-[#93C5FD]"}`} />
+            <MessageSquare className={`h-3.5 w-3.5 ${activeTab === "TASKS_AND_ASYNC" ? "text-white" : "text-[#2563EB]"}`} />
             {isEn
               ? `Async Chat, Tasks & Feedback (${discussions.length + tasks.length})`
               : `Tugas & Diskusi Asinkron (${discussions.length + tasks.length})`}
@@ -493,13 +496,13 @@ export default function MentoringPage() {
             <button
               type="button"
               onClick={() => setActiveTab("FEEDBACK_HISTORY")}
-              className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold border cursor-pointer transition-colors ${
+              className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold border cursor-pointer transition-colors ${
                 activeTab === "FEEDBACK_HISTORY"
-                  ? "bg-[#EFF6FF] text-[#09111F] border-[#EFF6FF]"
-                  : "bg-white/6 text-white/80 border-white/16 hover:bg-white/12"
+                  ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
+                  : "bg-white text-[#475569] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#172033]"
               }`}
             >
-              <History className={`h-3.5 w-3.5 ${activeTab === "FEEDBACK_HISTORY" ? "text-[#0640E5]" : "text-[#93C5FD]"}`} />
+              <History className={`h-3.5 w-3.5 ${activeTab === "FEEDBACK_HISTORY" ? "text-white" : "text-[#2563EB]"}`} />
               {isEn
                 ? `Feedback History (${feedbackHistory.length})`
                 : `Riwayat Feedback (${feedbackHistory.length})`}
@@ -521,17 +524,17 @@ export default function MentoringPage() {
 
               {/* Assigned Mentees Roster */}
               <section className="space-y-4">
-                <div className="flex items-center justify-between border-b border-white/12 pb-3">
+                <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
                   <div className="flex items-center gap-2">
-                    <Users className="h-4 w-4 text-[#93C5FD]" />
-                    <h2 className="text-sm font-black font-mono uppercase tracking-widest text-white">
+                    <Users className="h-4 w-4 text-[#2563EB]" />
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-[#172033]">
                       ASSIGNED MENTEES ({mentees.length})
                     </h2>
                   </div>
                 </div>
 
                 {mentees.length === 0 ? (
-                  <div className="rounded-3xl border border-dashed border-white/20 bg-[#0F1B33]/60 p-10 text-center text-xs text-white/60">
+                  <div className="rounded-3xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center text-xs text-[#64748B]">
                     Belum ada mentee aktif yang terhubung. Terima pengajuan di atas untuk mulai membimbing.
                   </div>
                 ) : (
@@ -539,42 +542,42 @@ export default function MentoringPage() {
                     {mentees.map((m, idx) => (
                       <div
                         key={m.id}
-                        className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 shadow-xl flex flex-col justify-between space-y-4"
+                        className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm flex flex-col justify-between space-y-4"
                       >
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-[10px] font-black text-white/55">
+                            <span className="font-mono text-[10px] font-bold text-[#64748B]">
                               MENTEE {"//"} {String(idx + 1).padStart(2, "0")}
                             </span>
                             <MaturityBadge stage={m.careerMaturity} />
                           </div>
 
                           <div>
-                            <h3 className="text-lg font-black text-white">{m.name}</h3>
-                            <p className="text-xs text-white/60 font-mono">{m.educationLevel}</p>
+                            <h3 className="text-lg font-bold text-[#172033]">{m.name}</h3>
+                            <p className="text-xs text-[#64748B] font-mono">{m.educationLevel}</p>
                           </div>
 
-                          <div className="rounded-2xl bg-white/5 p-3.5 text-xs border border-white/12 space-y-1">
-                            <p className="text-white/80">
-                              <strong className="text-white">Target:</strong> {m.targetCareerTitle || "Belum dipilih"}
+                          <div className="rounded-xl bg-[#F8FAFC] p-3.5 text-xs border border-[#E2E8F0] space-y-1">
+                            <p className="text-[#475569]">
+                              <strong className="text-[#172033]">Target:</strong> {m.targetCareerTitle || "Belum dipilih"}
                             </p>
                             {m.activeIdpTitle && (
-                              <p className="text-white/80">
-                                <strong className="text-white">IDP:</strong> {m.idpProgressPercentage}%
+                              <p className="text-[#475569]">
+                                <strong className="text-[#172033]">IDP:</strong> {m.idpProgressPercentage}%
                               </p>
                             )}
                           </div>
                         </div>
 
-                        <div className="pt-3 border-t border-white/12 flex items-center justify-between gap-2 text-xs">
+                        <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2 text-xs">
                           <span className="font-mono text-[11px] font-bold flex items-center gap-1">
                             {m.pendingEvidenceCount > 0 ? (
                               <>
-                                <AlertCircle className="h-3.5 w-3.5 text-[#93C5FD]" />
-                                <span className="text-[#93C5FD]">{m.pendingEvidenceCount} Pending</span>
+                                <AlertCircle className="h-3.5 w-3.5 text-[#D97706]" />
+                                <span className="text-[#D97706]">{m.pendingEvidenceCount} Pending</span>
                               </>
                             ) : (
-                              <span className="text-emerald-300 flex items-center gap-1">
+                              <span className="text-[#0D9488] flex items-center gap-1">
                                 <Check className="h-3.5 w-3.5" /> Clean
                               </span>
                             )}
@@ -584,7 +587,7 @@ export default function MentoringPage() {
                             <button
                               type="button"
                               onClick={() => setReviewMenteeId(m.id)}
-                              className="rounded-full bg-[#EFF6FF] hover:bg-white px-3.5 py-1.5 text-[11px] font-semibold text-[#09111F] cursor-pointer"
+                              className="rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-3.5 py-1.5 text-[11px] font-semibold text-white cursor-pointer transition-colors"
                             >
                               Tinjau &amp; Validasi
                             </button>
@@ -594,7 +597,7 @@ export default function MentoringPage() {
                                 setSelectedMenteeId(m.id);
                                 setShowTaskModal(true);
                               }}
-                              className="font-mono text-xs font-bold text-white/85 hover:text-[#93C5FD] cursor-pointer"
+                              className="font-mono text-xs font-bold text-[#2563EB] hover:text-[#1E40AF] cursor-pointer"
                             >
                               + Tugas
                             </button>
@@ -618,11 +621,11 @@ export default function MentoringPage() {
           )
         ) : activeTab === "FEEDBACK_HISTORY" ? (
           <section className="space-y-4">
-            <h2 className="text-sm font-black font-mono uppercase tracking-widest text-white">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172033]">
               {isEn ? "MENTORING & EVIDENCE FEEDBACK HISTORY" : "RIWAYAT UMPAN BALIK MENTOR"} ({feedbackHistory.length})
             </h2>
             {feedbackHistory.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-white/20 bg-[#0F1B33]/60 p-10 text-center text-xs text-white/60">
+              <div className="rounded-3xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center text-xs text-[#64748B]">
                 Belum ada riwayat umpan balik dari mentor pada IDP maupun portofolio PROVE Anda.
               </div>
             ) : (
@@ -630,27 +633,27 @@ export default function MentoringPage() {
                 {feedbackHistory.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 space-y-2 text-xs"
+                    className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm space-y-2 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <span className="font-mono text-[10px] font-bold uppercase text-[#93C5FD]">
+                      <span className="font-mono text-[10px] font-bold uppercase text-[#2563EB]">
                         {item.source === "IDP_FEEDBACK" ? "IDP GUIDANCE" : `PROVE EVIDENCE (${item.status})`}
                       </span>
                       <div className="flex items-center gap-2">
                         {item.rating !== null && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 font-bold text-[#FDE68A]">
-                            <Star className="h-3 w-3 fill-[#FDE68A] text-[#FDE68A]" /> {item.rating}/5
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF3C7] border border-[#D97706]/25 px-2.5 py-0.5 font-bold text-[#B45309]">
+                            <Star className="h-3 w-3 fill-[#D97706] text-[#D97706]" /> {item.rating}/5
                           </span>
                         )}
-                        <span className="font-mono text-[10px] text-white/55">
+                        <span className="font-mono text-[10px] text-[#64748B]">
                           {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : ""}
                         </span>
                       </div>
                     </div>
-                    <p className="font-bold text-white">
-                      {item.targetTitle} · <span className="text-white/60 font-normal">oleh {item.mentorName}</span>
+                    <p className="font-bold text-[#172033]">
+                      {item.targetTitle} · <span className="text-[#64748B] font-normal">oleh {item.mentorName}</span>
                     </p>
-                    <p className="text-white/80 bg-white/5 border border-white/10 p-3 rounded-xl">
+                    <p className="text-[#475569] bg-[#F8FAFC] border border-[#E2E8F0] p-3 rounded-xl">
                       {item.feedbackText}
                     </p>
                   </div>
@@ -663,10 +666,10 @@ export default function MentoringPage() {
           <div className="space-y-10">
             {/* Tasks Pipeline */}
             <section className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/12 pb-3">
+              <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-[#93C5FD]" />
-                  <h2 className="text-sm font-black font-mono uppercase tracking-widest text-white">
+                  <Calendar className="h-4 w-4 text-[#2563EB]" />
+                  <h2 className="text-sm font-bold uppercase tracking-wider text-[#172033]">
                     MENTORING TASKS ({tasks.length})
                   </h2>
                 </div>
@@ -674,7 +677,7 @@ export default function MentoringPage() {
                   <button
                     type="button"
                     onClick={() => setShowTaskModal(true)}
-                    className="text-xs font-bold text-[#93C5FD] hover:text-white hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[#2563EB] hover:text-[#1E40AF] hover:underline cursor-pointer"
                   >
                     + Beri Tugas Baru
                   </button>
@@ -685,32 +688,32 @@ export default function MentoringPage() {
                 {tasks.map((t, idx) => (
                   <div
                     key={t.id}
-                    className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+                    className="rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
                   >
                     <div className="space-y-2 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mono text-[10px] font-black uppercase text-white/55">
+                        <span className="font-mono text-[10px] font-bold uppercase text-[#64748B]">
                           TASK {"//"} #{String(idx + 1).padStart(2, "0")}
                         </span>
                         <span
                           className={`font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
                             t.status === "COMPLETED"
-                              ? "bg-emerald-500/15 text-emerald-200 border-emerald-400/30"
+                              ? "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/25"
                               : t.status === "SUBMITTED"
-                                ? "bg-[#EFF6FF] text-[#09111F] border-[#EFF6FF]"
-                                : "bg-amber-500/15 text-[#FDE68A] border-amber-400/30"
+                                ? "bg-[#EFF6FF] text-[#2563EB] border-[#2563EB]/25"
+                                : "bg-[#FEF3C7] text-[#B45309] border-[#D97706]/25"
                           }`}
                         >
                           {t.status}
                         </span>
-                        <span className="font-mono text-[10px] text-white/55">TENGGAT: {t.dueDate}</span>
+                        <span className="font-mono text-[10px] text-[#64748B]">TENGGAT: {t.dueDate}</span>
                       </div>
 
-                      <h3 className="text-base font-black text-white">{t.title}</h3>
-                      <p className="text-xs text-white/70 leading-relaxed max-w-3xl">
+                      <h3 className="text-base font-bold text-[#172033]">{t.title}</h3>
+                      <p className="text-xs text-[#475569] leading-relaxed max-w-3xl">
                         {t.description}
                       </p>
-                      <p className="font-mono text-[11px] text-white/55">
+                      <p className="font-mono text-[11px] text-[#64748B]">
                         {isMentor ? `MENTEE: ${t.menteeName}` : `MENTOR: ${t.mentorName}`}
                       </p>
                     </div>
@@ -721,7 +724,7 @@ export default function MentoringPage() {
                           <button
                             type="button"
                             onClick={() => handleUpdateTaskStatus(t.id, "COMPLETED")}
-                            className="rounded-full bg-emerald-500/20 border border-emerald-400/35 px-5 py-2 font-mono text-xs font-bold text-emerald-200 hover:bg-emerald-500/30 cursor-pointer"
+                            className="rounded-xl bg-[#0D9488] hover:bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white cursor-pointer transition-colors"
                           >
                             Tandai Selesai
                           </button>
@@ -730,16 +733,16 @@ export default function MentoringPage() {
                         <button
                           type="button"
                           onClick={() => handleUpdateTaskStatus(t.id, "SUBMITTED")}
-                          className="rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2 font-mono text-xs font-semibold text-[#09111F] cursor-pointer"
+                          className="rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white cursor-pointer transition-colors"
                         >
                           Kirim Hasil Tugas
                         </button>
                       ) : t.status === "SUBMITTED" ? (
-                        <span className="font-mono text-xs text-white/75 font-bold bg-white/10 border border-white/16 px-3 py-1.5 rounded-full">
+                        <span className="font-mono text-xs text-[#2563EB] font-semibold bg-[#EFF6FF] border border-[#2563EB]/25 px-3 py-1.5 rounded-full">
                           MENUNGGU REVIEW
                         </span>
                       ) : (
-                        <span className="font-mono text-xs text-emerald-200 font-black flex items-center gap-1.5 bg-emerald-500/15 px-3 py-1.5 rounded-full border border-emerald-400/30">
+                        <span className="font-mono text-xs text-[#0F766E] font-bold flex items-center gap-1.5 bg-[#CCFBF1] px-3 py-1.5 rounded-full border border-[#0D9488]/25">
                           <CheckCircle2 className="h-4 w-4" /> SELESAI
                         </span>
                       )}
@@ -747,7 +750,7 @@ export default function MentoringPage() {
                   </div>
                 ))}
                 {tasks.length === 0 && (
-                  <div className="rounded-3xl border border-dashed border-white/20 bg-[#0F1B33]/60 p-8 text-center text-xs font-mono text-white/55">
+                  <div className="rounded-3xl border border-dashed border-[#CBD5E1] bg-white p-8 text-center text-xs font-mono text-[#64748B]">
                     BELUM ADA TUGAS MENTORING AKTIF
                   </div>
                 )}
@@ -756,10 +759,10 @@ export default function MentoringPage() {
 
             {/* Asynchronous Interaction Threads */}
             <section className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/12 pb-3">
+              <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
                 <div className="flex items-center gap-2">
-                  <MessageSquare className="h-4 w-4 text-[#93C5FD]" />
-                  <h2 className="text-sm font-black font-mono uppercase tracking-widest text-white">
+                  <MessageSquare className="h-4 w-4 text-[#2563EB]" />
+                  <h2 className="text-sm font-bold uppercase tracking-wider text-[#172033]">
                     ASYNC DISCUSSION, CHAT &amp; FEEDBACK ({discussions.length})
                   </h2>
                 </div>
@@ -768,7 +771,7 @@ export default function MentoringPage() {
                   <button
                     type="button"
                     onClick={() => setShowNewThreadModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] hover:bg-white px-4 py-1.5 text-xs font-semibold text-[#09111F] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white cursor-pointer shadow-sm transition-colors"
                   >
                     <Plus className="h-3.5 w-3.5" /> Mulai Topik Baru
                   </button>
@@ -779,18 +782,18 @@ export default function MentoringPage() {
                 {discussions.map((d) => (
                   <div
                     key={d.id}
-                    className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 shadow-xl space-y-4"
+                    className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm space-y-4"
                   >
-                    <div className="flex items-center justify-between border-b border-white/12 pb-3 flex-wrap gap-2">
+                    <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3 flex-wrap gap-2">
                       <div>
-                        <span className="font-black text-sm text-white block">
+                        <span className="font-bold text-sm text-[#172033] block">
                           {d.title}
                         </span>
-                        <span className="text-[11px] text-white/60">
+                        <span className="text-[11px] text-[#64748B]">
                           Mentor: {d.mentorName} · Mentee: {d.menteeName}
                         </span>
                       </div>
-                      <span className="font-mono text-[10px] font-bold text-white/80 bg-white/8 border border-white/14 px-2.5 py-0.5 rounded-full">
+                      <span className="font-mono text-[10px] font-bold text-[#475569] bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-0.5 rounded-full">
                         {d.targetType}
                       </span>
                     </div>
@@ -803,32 +806,32 @@ export default function MentoringPage() {
                             key={c.id}
                             className={`rounded-2xl p-4 text-xs border space-y-1.5 ${
                               isM
-                                ? "bg-[#0640E5]/20 border-[#93C5FD]/30"
-                                : "bg-white/5 border-white/12"
+                                ? "bg-[#EFF6FF] border-[#2563EB]/20"
+                                : "bg-[#F8FAFC] border-[#E2E8F0]"
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2 flex-wrap">
                               <div className="flex items-center gap-2">
-                                <span className={`font-black ${isM ? "text-[#93C5FD]" : "text-white"}`}>
+                                <span className={`font-bold ${isM ? "text-[#1E40AF]" : "text-[#172033]"}`}>
                                   {c.userName} ({c.userRole})
                                 </span>
                                 {c.interactionType && (
-                                  <span className="inline-flex items-center gap-1 rounded-full bg-[#09111F]/70 border border-white/15 px-2 py-0.5 text-[9px] font-mono font-bold text-white/80">
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-white border border-[#E2E8F0] px-2 py-0.5 text-[9px] font-mono font-bold text-[#475569]">
                                     {c.interactionType === "VIDEO_FEEDBACK" ? (
-                                      <Video className="h-2.5 w-2.5 text-[#93C5FD]" />
+                                      <Video className="h-2.5 w-2.5 text-[#2563EB]" />
                                     ) : c.interactionType === "DOCUMENT_FEEDBACK" ? (
-                                      <FileText className="h-2.5 w-2.5 text-[#93C5FD]" />
+                                      <FileText className="h-2.5 w-2.5 text-[#2563EB]" />
                                     ) : null}
                                     {c.interactionType}
                                   </span>
                                 )}
                               </div>
-                              <span className="font-mono text-[10px] text-white/50">
+                              <span className="font-mono text-[10px] text-[#64748B]">
                                 {new Date(c.createdAt).toLocaleString()}
                               </span>
                             </div>
 
-                            <p className="text-white/85 leading-relaxed whitespace-pre-line">
+                            <p className="text-[#334155] leading-relaxed whitespace-pre-line">
                               {c.message}
                             </p>
 
@@ -837,7 +840,7 @@ export default function MentoringPage() {
                                 href={c.attachmentUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#93C5FD] hover:text-white hover:underline pt-1"
+                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2563EB] hover:text-[#1E40AF] hover:underline pt-1"
                               >
                                 <ExternalLink className="h-3 w-3" />
                                 {c.interactionType === "VIDEO_FEEDBACK"
@@ -851,8 +854,8 @@ export default function MentoringPage() {
                     </div>
 
                     {/* Async Reply Controls */}
-                    <div className="space-y-2 pt-2 border-t border-white/12">
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div className="space-y-2.5 pt-2 border-t border-[#E2E8F0]">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <select
                           value={commentChannel[d.id] || "CHAT"}
                           onChange={(e) =>
@@ -865,7 +868,7 @@ export default function MentoringPage() {
                                 | "VIDEO_FEEDBACK",
                             }))
                           }
-                          className="rounded-[10px] border border-white/18 px-3 py-2 text-xs bg-[#09111F]/75 text-white focus:border-[#5B83F6] focus:outline-none"
+                          className="rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs bg-[#F8FAFC] text-[#172033] focus:bg-white focus:border-[#2563EB] focus:outline-none"
                         >
                           <option value="CHAT">Async Chat</option>
                           <option value="DISCUSSION">Diskusi Forum</option>
@@ -882,7 +885,7 @@ export default function MentoringPage() {
                             onChange={(e) =>
                               setCommentAttachment((prev) => ({ ...prev, [d.id]: e.target.value }))
                             }
-                            className="sm:col-span-2 rounded-[10px] border border-white/18 px-3 py-2 text-xs bg-[#09111F]/75 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
+                            className="sm:col-span-2 rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs bg-[#F8FAFC] text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none"
                           />
                         )}
                       </div>
@@ -894,12 +897,12 @@ export default function MentoringPage() {
                           value={commentInput[d.id] || ""}
                           onChange={(e) => setCommentInput((prev) => ({ ...prev, [d.id]: e.target.value }))}
                           onKeyDown={(e) => e.key === "Enter" && handleSendComment(d.id)}
-                          className="flex-1 rounded-[10px] border border-white/18 px-4 py-2 text-xs bg-[#09111F]/75 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
+                          className="flex-1 rounded-xl border border-[#E2E8F0] px-4 py-2 text-xs bg-[#F8FAFC] text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none"
                         />
                         <button
                           type="button"
                           onClick={() => handleSendComment(d.id)}
-                          className="rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2 font-mono text-xs font-semibold text-[#09111F] flex items-center gap-1.5 cursor-pointer"
+                          className="rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-5 py-2 text-xs font-semibold text-white flex items-center gap-1.5 cursor-pointer transition-colors"
                         >
                           <span>Kirim</span> <Send className="h-3.5 w-3.5" />
                         </button>
@@ -909,7 +912,7 @@ export default function MentoringPage() {
                 ))}
 
                 {discussions.length === 0 && (
-                  <div className="rounded-3xl border border-dashed border-white/20 bg-[#0F1B33]/60 p-8 text-center text-xs font-mono text-white/55">
+                  <div className="rounded-3xl border border-dashed border-[#CBD5E1] bg-white p-8 text-center text-xs font-mono text-[#64748B]">
                     BELUM ADA UTAS DISKUSI TERBUKA
                   </div>
                 )}
@@ -921,11 +924,11 @@ export default function MentoringPage() {
 
       {/* Task Creation Modal */}
       {showTaskModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040914]/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Beri Tugas Mentoring">
-          <div className="w-full max-w-lg rounded-3xl bg-[#0F1B33]/95 backdrop-blur-2xl p-7 shadow-2xl border border-white/18 text-white space-y-4 text-xs">
-            <div className="flex items-center justify-between border-b border-white/12 pb-3">
-              <h3 className="font-mono text-sm font-black uppercase text-white">BERI TUGAS MENTORING</h3>
-              <button type="button" onClick={() => setShowTaskModal(false)} className="text-white/60 hover:text-white cursor-pointer">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#172033]/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Beri Tugas Mentoring">
+          <div className="w-full max-w-lg rounded-3xl bg-white p-6 sm:p-7 shadow-2xl border border-[#E2E8F0] text-[#172033] space-y-4 text-xs">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3.5">
+              <h3 className="text-sm font-bold uppercase text-[#172033]">BERI TUGAS MENTORING</h3>
+              <button type="button" onClick={() => setShowTaskModal(false)} className="text-xs font-semibold text-[#64748B] hover:text-[#172033] cursor-pointer">
                 TUTUP
               </button>
             </div>
@@ -933,7 +936,7 @@ export default function MentoringPage() {
             <select
               value={selectedMenteeId}
               onChange={(e) => setSelectedMenteeId(e.target.value)}
-              className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white focus:border-[#5B83F6] focus:outline-none"
+              className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] focus:bg-white focus:border-[#2563EB] focus:outline-none"
             >
               {mentees.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -947,7 +950,7 @@ export default function MentoringPage() {
               placeholder="Judul Tugas..."
               value={taskTitle}
               onChange={(e) => setTaskTitle(e.target.value)}
-              className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
+              className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none"
             />
 
             <textarea
@@ -955,28 +958,28 @@ export default function MentoringPage() {
               placeholder="Instruksi pengerjaan..."
               value={taskDesc}
               onChange={(e) => setTaskDesc(e.target.value)}
-              className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
+              className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none"
             />
 
             <input
               type="date"
               value={taskDueDate}
               onChange={(e) => setTaskDueDate(e.target.value)}
-              className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white focus:border-[#5B83F6] focus:outline-none"
+              className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] focus:bg-white focus:border-[#2563EB] focus:outline-none"
             />
 
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E8F0]">
               <button
                 type="button"
                 onClick={() => setShowTaskModal(false)}
-                className="rounded-full border border-white/20 bg-white/8 px-4 py-2 font-semibold text-white hover:bg-white/15 cursor-pointer"
+                className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 font-semibold text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
               >
                 Batal
               </button>
               <button
                 type="button"
                 onClick={handleCreateTask}
-                className="rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2 font-semibold text-[#09111F] cursor-pointer"
+                className="rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-5 py-2 font-semibold text-white cursor-pointer"
               >
                 Tugaskan
               </button>
@@ -987,24 +990,24 @@ export default function MentoringPage() {
 
       {/* New Async Discussion Thread Modal */}
       {showNewThreadModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040914]/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Mulai Topik Interaksi Asinkron">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#172033]/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Mulai Topik Interaksi Asinkron">
           <form
             onSubmit={handleCreateThread}
-            className="w-full max-w-lg rounded-3xl bg-[#0F1B33]/95 backdrop-blur-2xl p-7 shadow-2xl border border-white/18 text-white space-y-4 text-xs"
+            className="w-full max-w-lg rounded-3xl bg-white p-6 sm:p-7 shadow-2xl border border-[#E2E8F0] text-[#172033] space-y-4 text-xs"
           >
-            <div className="flex items-center justify-between border-b border-white/12 pb-3">
-              <h3 className="font-mono text-sm font-black uppercase text-white">MULAI TOPIK INTERAKSI ASINKRON</h3>
-              <button type="button" onClick={() => setShowNewThreadModal(false)} className="text-white/60 hover:text-white cursor-pointer">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3.5">
+              <h3 className="text-sm font-bold uppercase text-[#172033]">MULAI TOPIK INTERAKSI ASINKRON</h3>
+              <button type="button" onClick={() => setShowNewThreadModal(false)} className="text-xs font-semibold text-[#64748B] hover:text-[#172033] cursor-pointer">
                 TUTUP
               </button>
             </div>
 
             <div>
-              <label className="font-bold text-white/85 block mb-1">{isMentor ? "Mentee Tujuan" : "Mentor Tujuan"}</label>
+              <label className="font-semibold text-[#172033] block mb-1.5">{isMentor ? "Mentee Tujuan" : "Mentor Tujuan"}</label>
               <select
                 value={threadCounterpartId}
                 onChange={(e) => setThreadCounterpartId(e.target.value)}
-                className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white focus:border-[#5B83F6] focus:outline-none"
+                className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] focus:bg-white focus:border-[#2563EB] focus:outline-none"
               >
                 {(isMentor ? mentees : assignedMentors).map((person) => (
                   <option key={person.id} value={person.id}>
@@ -1016,7 +1019,7 @@ export default function MentoringPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="font-bold text-white/85 block mb-1">Konteks Modul</label>
+                <label className="font-semibold text-[#172033] block mb-1.5">Konteks Modul</label>
                 <select
                   value={threadTargetType}
                   onChange={(e) =>
@@ -1024,7 +1027,7 @@ export default function MentoringPage() {
                       e.target.value as "IDP" | "PORTFOLIO_ITEM" | "EVIDENCE" | "GENERAL"
                     )
                   }
-                  className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white focus:border-[#5B83F6] focus:outline-none"
+                  className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] focus:bg-white focus:border-[#2563EB] focus:outline-none"
                 >
                   <option value="GENERAL">Umum</option>
                   <option value="IDP">IDP (DEVELOP)</option>
@@ -1033,7 +1036,7 @@ export default function MentoringPage() {
                 </select>
               </div>
               <div>
-                <label className="font-bold text-white/85 block mb-1">Kanal Feedback</label>
+                <label className="font-semibold text-[#172033] block mb-1.5">Kanal Feedback</label>
                 <select
                   value={threadChannel}
                   onChange={(e) =>
@@ -1041,7 +1044,7 @@ export default function MentoringPage() {
                       e.target.value as "CHAT" | "DISCUSSION" | "DOCUMENT_FEEDBACK" | "VIDEO_FEEDBACK"
                     )
                   }
-                  className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white focus:border-[#5B83F6] focus:outline-none"
+                  className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] focus:bg-white focus:border-[#2563EB] focus:outline-none"
                 >
                   <option value="CHAT">Async Chat</option>
                   <option value="DISCUSSION">Diskusi Forum</option>
@@ -1057,7 +1060,7 @@ export default function MentoringPage() {
               placeholder="Judul topik diskusi..."
               value={threadTitle}
               onChange={(e) => setThreadTitle(e.target.value)}
-              className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
+              className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none"
             />
 
             {(threadChannel === "DOCUMENT_FEEDBACK" || threadChannel === "VIDEO_FEEDBACK") && (
@@ -1066,7 +1069,7 @@ export default function MentoringPage() {
                 placeholder="https://... (Tautan dokumen review atau video Loom)"
                 value={threadAttachmentUrl}
                 onChange={(e) => setThreadAttachmentUrl(e.target.value)}
-                className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
+                className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none"
               />
             )}
 
@@ -1076,20 +1079,20 @@ export default function MentoringPage() {
               placeholder="Tulis pesan pembuka..."
               value={threadMessage}
               onChange={(e) => setThreadMessage(e.target.value)}
-              className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
+              className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none"
             />
 
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E8F0]">
               <button
                 type="button"
                 onClick={() => setShowNewThreadModal(false)}
-                className="rounded-full border border-white/20 bg-white/8 px-4 py-2 font-semibold text-white hover:bg-white/15 cursor-pointer"
+                className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 font-semibold text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2 font-semibold text-[#09111F] cursor-pointer"
+                className="rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-5 py-2 font-semibold text-white cursor-pointer"
               >
                 Buat Diskusi
               </button>

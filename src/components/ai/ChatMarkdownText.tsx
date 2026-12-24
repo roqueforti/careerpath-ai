@@ -3,7 +3,11 @@
 import React from "react";
 import Link from "next/link";
 
-function renderInlineMarkdown(text: string, keyPrefix: string): React.ReactNode[] {
+function renderInlineMarkdown(
+  text: string,
+  keyPrefix: string,
+  inverse = false
+): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   // Match **bold**, __bold__, `code`, [label](url), *italic*, or _italic_ safely
   const tokenRegex =
@@ -23,15 +27,19 @@ function renderInlineMarkdown(text: string, keyPrefix: string): React.ReactNode[
 
     if ((token.startsWith("**") && token.endsWith("**")) || (token.startsWith("__") && token.endsWith("__"))) {
       nodes.push(
-        <strong key={key} className="font-bold text-white">
-          {renderInlineMarkdown(token.slice(2, -2), `${key}-b`)}
+        <strong key={key} className={`font-bold ${inverse ? "text-white" : "text-[#172033]"}`}>
+          {renderInlineMarkdown(token.slice(2, -2), `${key}-b`, inverse)}
         </strong>
       );
     } else if (token.startsWith("`") && token.endsWith("`")) {
       nodes.push(
         <code
           key={key}
-          className="rounded-md bg-white/12 px-1.5 py-0.5 font-mono text-[0.9em] text-[#FDE68A]"
+          className={`rounded-md px-1.5 py-0.5 font-mono text-[0.9em] ${
+            inverse
+              ? "bg-white/20 text-white"
+              : "bg-[#EFF6FF] border border-[#2563EB]/15 text-[#1E40AF]"
+          }`}
         >
           {token.slice(1, -1)}
         </code>
@@ -40,13 +48,12 @@ function renderInlineMarkdown(text: string, keyPrefix: string): React.ReactNode[
       const linkMatch = token.match(/^\[([^\]\n]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)$/);
       if (linkMatch) {
         const [, label, href] = linkMatch;
+        const linkCls = inverse
+          ? "font-semibold text-white underline underline-offset-2 hover:text-[#DBEAFE]"
+          : "font-semibold text-[#2563EB] underline underline-offset-2 hover:text-[#1E40AF]";
         if (href.startsWith("/")) {
           nodes.push(
-            <Link
-              key={key}
-              href={href}
-              className="font-semibold text-[#93C5FD] underline underline-offset-2 hover:text-white"
-            >
+            <Link key={key} href={href} className={linkCls}>
               {label}
             </Link>
           );
@@ -57,7 +64,7 @@ function renderInlineMarkdown(text: string, keyPrefix: string): React.ReactNode[
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#93C5FD] underline underline-offset-2 hover:text-white"
+              className={linkCls}
             >
               {label}
             </a>
@@ -71,8 +78,8 @@ function renderInlineMarkdown(text: string, keyPrefix: string): React.ReactNode[
       (token.startsWith("_") && token.endsWith("_"))
     ) {
       nodes.push(
-        <em key={key} className="italic text-[#DBEAFE]">
-          {renderInlineMarkdown(token.slice(1, -1), `${key}-i`)}
+        <em key={key} className={`italic ${inverse ? "text-white/95" : "text-[#475569]"}`}>
+          {renderInlineMarkdown(token.slice(1, -1), `${key}-i`, inverse)}
         </em>
       );
     } else {
@@ -92,9 +99,11 @@ function renderInlineMarkdown(text: string, keyPrefix: string): React.ReactNode[
 export function ChatMarkdownText({
   content,
   className = "",
+  inverse = false,
 }: {
   content: string;
   className?: string;
+  inverse?: boolean;
 }) {
   const lines = content.replace(/\r\n/g, "\n").split("\n");
   const blocks: React.ReactNode[] = [];
@@ -121,7 +130,7 @@ export function ChatMarkdownText({
       blocks.push(
         <pre
           key={`code-${idx}`}
-          className="overflow-x-auto rounded-xl border border-white/12 bg-[#09111F]/90 p-3 font-mono text-[11.5px] leading-relaxed text-[#DBEAFE]"
+          className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-[#172554] p-3 font-mono text-[11.5px] leading-relaxed text-[#EFF6FF]"
         >
           <code>{codeLines.join("\n")}</code>
         </pre>
@@ -131,7 +140,9 @@ export function ChatMarkdownText({
 
     // Horizontal rule
     if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
-      blocks.push(<hr key={`hr-${idx}`} className="border-white/14 my-1" />);
+      blocks.push(
+        <hr key={`hr-${idx}`} className={inverse ? "border-white/25 my-1" : "border-[#E2E8F0] my-1"} />
+      );
       idx++;
       continue;
     }
@@ -141,11 +152,14 @@ export function ChatMarkdownText({
     if (headingMatch) {
       const level = headingMatch[1].length;
       const text = headingMatch[2];
-      const sizeClass =
-        level <= 2 ? "text-sm sm:text-base font-bold text-white" : "text-xs sm:text-sm font-bold text-[#DBEAFE]";
+      const sizeClass = inverse
+        ? "text-sm sm:text-base font-bold text-white"
+        : level <= 2
+          ? "text-sm sm:text-base font-bold text-[#172033]"
+          : "text-xs sm:text-sm font-bold text-[#1E40AF]";
       blocks.push(
         <div key={`h-${idx}`} className={`${sizeClass} pt-1`}>
-          {renderInlineMarkdown(text, `h-${idx}`)}
+          {renderInlineMarkdown(text, `h-${idx}`, inverse)}
         </div>
       );
       idx++;
@@ -162,10 +176,14 @@ export function ChatMarkdownText({
       blocks.push(
         <blockquote
           key={`q-${idx}`}
-          className="border-l-2 border-[#93C5FD]/60 bg-white/[0.04] pl-3 py-1.5 rounded-r-lg text-white/85"
+          className={`border-l-2 pl-3 py-1.5 rounded-r-lg ${
+            inverse
+              ? "border-white/70 bg-white/10 text-white"
+              : "border-[#2563EB] bg-[#EFF6FF]/60 text-[#334155]"
+          }`}
         >
           {quoteLines.map((ql, qi) => (
-            <p key={qi}>{renderInlineMarkdown(ql, `q-${idx}-${qi}`)}</p>
+            <p key={qi}>{renderInlineMarkdown(ql, `q-${idx}-${qi}`, inverse)}</p>
           ))}
         </blockquote>
       );
@@ -189,9 +207,14 @@ export function ChatMarkdownText({
               key={ii}
               className={`flex items-start gap-2 ${item.indent > 0 ? "pl-4" : ""}`}
             >
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#93C5FD]" aria-hidden="true" />
+              <span
+                className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
+                  inverse ? "bg-white" : "bg-[#2563EB]"
+                }`}
+                aria-hidden="true"
+              />
               <span className="flex-1 min-w-0">
-                {renderInlineMarkdown(item.text, `ul-${idx}-${ii}`)}
+                {renderInlineMarkdown(item.text, `ul-${idx}-${ii}`, inverse)}
               </span>
             </li>
           ))}
@@ -215,11 +238,15 @@ export function ChatMarkdownText({
         <ol key={`ol-${idx}`} className="space-y-1.5">
           {items.map((item, ii) => (
             <li key={ii} className="flex items-start gap-2">
-              <span className="font-mono text-[11px] font-bold text-[#FDE68A] shrink-0 mt-0.5 tabular-nums">
+              <span
+                className={`font-mono text-[11px] font-bold shrink-0 mt-0.5 tabular-nums ${
+                  inverse ? "text-[#DBEAFE]" : "text-[#2563EB]"
+                }`}
+              >
                 {item.num}
               </span>
               <span className="flex-1 min-w-0">
-                {renderInlineMarkdown(item.text, `ol-${idx}-${ii}`)}
+                {renderInlineMarkdown(item.text, `ol-${idx}-${ii}`, inverse)}
               </span>
             </li>
           ))}
@@ -248,7 +275,7 @@ export function ChatMarkdownText({
         {paraLines.map((pl, pi) => (
           <React.Fragment key={pi}>
             {pi > 0 && <br />}
-            {renderInlineMarkdown(pl, `p-${idx}-${pi}`)}
+            {renderInlineMarkdown(pl, `p-${idx}-${pi}`, inverse)}
           </React.Fragment>
         ))}
       </p>

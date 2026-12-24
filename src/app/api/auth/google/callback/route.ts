@@ -44,11 +44,11 @@ function buildMobileDeepLinkHtml(deepLinkUrl: string, errorMessage?: string): Ne
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kembali ke Kutub</title>
   <style>
-    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#09111F; color:#fff; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
-    .box { max-width:360px; width:100%; text-align:center; }
-    h1 { font-size:20px; font-weight:600; margin:0 0 8px; }
-    p { font-size:13px; color:rgba(255,255,255,0.75); line-height:1.5; margin:0 0 22px; }
-    a.btn { display:inline-block; width:100%; box-sizing:border-box; padding:13px 20px; border-radius:999px; background:#EFF6FF; color:#09111F; font-size:13px; font-weight:700; text-decoration:none; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#F8FAFC; color:#172033; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
+    .box { max-width:360px; width:100%; text-align:center; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:20px; padding:28px 24px; box-shadow:0 4px 20px rgba(23,32,51,0.06); }
+    h1 { font-size:20px; font-weight:700; margin:0 0 8px; color:#172033; }
+    p { font-size:13px; color:#64748B; line-height:1.5; margin:0 0 22px; }
+    a.btn { display:inline-block; width:100%; box-sizing:border-box; padding:13px 20px; border-radius:12px; background:#2563EB; color:#FFFFFF; font-size:13px; font-weight:600; text-decoration:none; }
   </style>
 </head>
 <body>
@@ -108,11 +108,11 @@ function buildWebPopupResultHtml(
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${titleText}</title>
   <style>
-    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#09111F; color:#fff; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
-    .box { max-width:340px; width:100%; text-align:center; }
-    h1 { font-size:18px; font-weight:600; margin:0 0 8px; }
-    p { font-size:13px; color:rgba(255,255,255,0.75); line-height:1.5; margin:0 0 20px; }
-    a.btn { display:inline-block; padding:11px 18px; border-radius:999px; background:#2563EB; color:#fff; font-size:13px; font-weight:600; text-decoration:none; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#F8FAFC; color:#172033; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
+    .box { max-width:340px; width:100%; text-align:center; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:20px; padding:28px 24px; box-shadow:0 4px 20px rgba(23,32,51,0.06); }
+    h1 { font-size:18px; font-weight:700; margin:0 0 8px; color:#172033; }
+    p { font-size:13px; color:#64748B; line-height:1.5; margin:0 0 20px; }
+    a.btn { display:inline-block; padding:11px 18px; border-radius:12px; background:#2563EB; color:#FFFFFF; font-size:13px; font-weight:600; text-decoration:none; }
   </style>
 </head>
 <body>

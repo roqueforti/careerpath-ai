@@ -127,26 +127,26 @@ export default function DashboardPage() {
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-[#09111F] mx-auto max-w-3xl px-4 py-20 text-center space-y-4 text-white">
-        <AlertCircle className="h-10 w-10 text-[#93C5FD] mx-auto" aria-hidden="true" />
-        <h1 className="text-xl font-bold text-white">
+      <div className="min-h-screen bg-[#F8FAFC] mx-auto max-w-3xl px-4 py-20 text-center space-y-4 text-[#172033]">
+        <AlertCircle className="h-10 w-10 text-[#2563EB] mx-auto" aria-hidden="true" />
+        <h1 className="text-xl font-bold text-[#172033]">
           {t("Data Dashboard Belum Dapat Dimuat", "Unable to Load Dashboard")}
         </h1>
-        <p className="text-xs sm:text-sm text-white/65">
+        <p className="text-xs sm:text-sm text-[#64748B]">
           {error || t("Silakan muat ulang atau masuk kembali.", "Please retry or sign in again.")}
         </p>
         <div className="flex items-center justify-center gap-3 pt-2">
           <button
             type="button"
             onClick={() => loadDashboard(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2.5 text-xs font-semibold text-[#09111F] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-5 py-2.5 text-xs font-semibold text-white cursor-pointer transition-colors"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>{t("Coba Muat Ulang", "Retry")}</span>
           </button>
           <Link
             href="/login"
-            className="rounded-full border border-white/20 bg-white/8 px-5 py-2.5 text-xs font-semibold text-white hover:bg-white/15 transition-colors"
+            className="rounded-xl border border-[#E2E8F0] bg-white px-5 py-2.5 text-xs font-semibold text-[#172033] hover:bg-[#F8FAFC] transition-colors"
           >
             {t("Masuk Akun", "Login")}
           </Link>
@@ -282,69 +282,54 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#09111F] text-white font-sans pb-24 lg:pb-12 selection:bg-[#0640E5] selection:text-white">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-8">
-        <KoriCompanionBanner
-          badge={`Kori · ${d.careerStage}`}
-          step={d.careerMaturity === "READY" ? 6 : 3}
-          message={
-            d.assessmentCompleted
-              ? t(
-                  "Progres asesmenmu sudah tercatat. Lanjutkan target IDP dan unggah bukti karya di Skill Passport.",
-                  "Your assessment is recorded. Keep building IDP milestones and Skill Passport artifacts."
-                )
-              : t(
-                  "Halo! Yuk mulai dengan asesmen minat RIASEC supaya Kori bisa menghitung rekomendasi karier terbaikmu.",
-                  "Hi! Start with the RIASEC assessment so Kori can compute your best career matches."
-                )
-          }
-        />
-
-        <section className="relative overflow-hidden rounded-3xl border border-white/25 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/24 to-[#0B1736]/75 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl">
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] font-sans pb-24 lg:pb-12">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-7">
+        {/* 1. Welcome & Profile Header */}
+        <section className="rounded-3xl border border-[#DBEAFE] bg-gradient-to-br from-[#EFF6FF] via-white to-[#F8FAFC] p-6 sm:p-8 shadow-xs">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
-              <div className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden bg-[#09111F] text-white flex items-center justify-center font-extrabold text-xl shrink-0 border border-white/20">
+              <div className="relative h-16 w-16 sm:h-18 sm:w-18 rounded-2xl overflow-hidden bg-[#2563EB] text-white flex items-center justify-center font-extrabold text-xl shrink-0 shadow-xs">
                 {d.avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={d.avatarUrl}
                     alt={d.studentName}
-                    width={80}
-                    height={80}
+                    width={72}
+                    height={72}
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <span>{initials || "CP"}</span>
+                  <span>{initials || "KT"}</span>
                 )}
               </div>
 
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0640E5]/35 border border-[#93C5FD]/35 px-3 py-0.5 text-[11px] font-bold text-[#DBEAFE]">
-                    <PhCompass weight="duotone" className="h-4 w-4 text-[#FDE68A]" aria-hidden="true" />
-                    <span>Career Stage: {d.careerStage}</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#DBEAFE] px-3 py-0.5 text-[11px] font-bold text-[#2563EB]">
+                    <PhCompass weight="duotone" className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Stage: {d.careerStage}</span>
                   </span>
-                  <span className="rounded-full bg-white/10 border border-white/16 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                  <span className="rounded-full bg-[#F1F5F9] border border-[#E2E8F0] px-2.5 py-0.5 text-[11px] font-bold text-[#475569]">
                     {d.educationLevel}
                   </span>
                   <MaturityBadge stage={d.careerMaturity} />
                 </div>
 
-                <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                  {getPersonalizedGreeting(t)}, {d.studentName}
+                <h1 className="text-2xl sm:text-3xl font-bold text-[#172554] tracking-tight">
+                  {getPersonalizedGreeting(t)}, {d.studentName}!
                 </h1>
 
-                <p className="text-xs sm:text-sm text-white/75 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#475569] max-w-2xl leading-relaxed">
                   {d.schoolName
                     ? `${d.schoolName}${d.studyProgram ? ` · ${d.studyProgram}` : ""}${
                         d.graduationYear ? ` (${d.graduationYear})` : ""
                       }. `
                     : ""}
                   {d.careerAspiration
-                    ? t(`Aspirasi: ${d.careerAspiration}`, `Aspiration: ${d.careerAspiration}`)
+                    ? t(`Target Aspirasi: ${d.careerAspiration}`, `Aspiration: ${d.careerAspiration}`)
                     : t(
-                        "Pantau progres asesmen, rencana pengembangan diri, portofolio Skill Passport, dan rekomendasi langkah karier Anda di sini.",
-                        "Track your assessment progress, IDP milestones, Skill Passport evidence, and next career actions here."
+                        "Langkah kecil hari ini untuk masa depan kariermu yang lebih terarah.",
+                        "Small consistent steps today build long-term career readiness."
                       )}
                 </p>
               </div>
@@ -355,15 +340,15 @@ export default function DashboardPage() {
                 type="button"
                 onClick={() => loadDashboard(true)}
                 disabled={refreshing}
-                className="inline-flex items-center gap-2 rounded-full border border-white/22 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/18 transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-xs font-semibold text-[#172033] hover:bg-[#F8FAFC] transition-colors cursor-pointer disabled:opacity-50"
               >
-                <RefreshCw className={`h-3.5 w-3.5 text-[#93C5FD] ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
-                <span>{refreshing ? t("Menyinkronkan…", "Syncing…") : t("Muat Ulang Data", "Refresh")}</span>
+                <RefreshCw className={`h-3.5 w-3.5 text-[#2563EB] ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
+                <span>{refreshing ? t("Menyinkronkan…", "Syncing…") : t("Muat Ulang", "Refresh")}</span>
               </button>
 
               <Link
                 href={!d.onboardingCompleted ? "/onboarding" : "/profile"}
-                className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2.5 text-xs font-semibold text-[#09111F] transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
               >
                 <PhUserCheck weight="duotone" className="h-4 w-4" aria-hidden="true" />
                 <span>
@@ -374,133 +359,30 @@ export default function DashboardPage() {
               </Link>
             </div>
           </div>
+
+          <div className="mt-5 pt-5 border-t border-[#DBEAFE]">
+            <KoriCompanionBanner
+              seamless
+              badge={`Kori · ${d.careerStage}`}
+              step={d.careerMaturity === "READY" ? 6 : 3}
+              message={
+                d.assessmentCompleted
+                  ? t(
+                      "Progres asesmenmu sudah tercatat. Lanjutkan target IDP dan unggah bukti karya di Skill Passport.",
+                      "Your assessment is recorded. Keep building IDP milestones and Skill Passport artifacts."
+                    )
+                  : t(
+                      "Halo! Yuk mulai dengan asesmen minat RIASEC supaya Kori bisa menghitung rekomendasi karier terbaikmu.",
+                      "Hi! Start with the RIASEC assessment so Kori can compute your best career matches."
+                    )
+              }
+            />
+          </div>
         </section>
 
-        {/* ========================================================= */}
-        {/* 2. CAREER JOURNEY & 3. CAREER MATURITY (L1 - L4)          */}
-        {/* ========================================================= */}
+        {/* 2. Career Progress & Recommended Next Steps (Prioritized Top Row) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Card 1: Stepped Vertical Career Route */}
-          <section className="lg:col-span-6 rounded-3xl border border-white/14 bg-[#0D182C]/90 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xl">
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
-                  <PhCompass weight="duotone" className="h-3.5 w-3.5 text-[#FDE68A]" aria-hidden="true" />
-                  <span>{t("Perjalanan Karier", "Career Journey")}</span>
-                </div>
-                <h2 className="text-xl font-bold text-white tracking-tight">
-                  {t("Tahapan Karier Saat Ini", "Current Journey Stage")}
-                </h2>
-              </div>
-              <div className="text-right shrink-0">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-1 text-[11px] font-mono font-bold text-[#09111F]">
-                  <span>0{(activeJourneyIdx >= 0 ? activeJourneyIdx : 0) + 1}/04</span>
-                  <span>·</span>
-                  <span>{d.careerStage}</span>
-                </div>
-                <div className="mt-1 text-[11px] font-mono text-white/55 tabular-nums">
-                  {journeyPercent}% {t("lintasan", "route")}
-                </div>
-              </div>
-            </div>
-
-            <div className="relative flex-1 flex flex-col justify-between space-y-2.5">
-              {journeyStages.map((stage, idx) => {
-                const isCurrent = stage.code === d.careerStage;
-                const isPassed = activeJourneyIdx > idx;
-                const isLast = idx === journeyStages.length - 1;
-                return (
-                  <div key={stage.code} className="relative flex items-stretch gap-3.5">
-                    {/* Vertical connected spine */}
-                    <div className="relative flex flex-col items-center w-7 shrink-0 pt-2">
-                      <span
-                        className={`relative z-10 h-6 w-6 rounded-full flex items-center justify-center text-[10px] font-mono font-bold border transition-all ${
-                          isCurrent
-                            ? "bg-[#FDE68A] text-[#09111F] border-[#FDE68A] ring-4 ring-[#FDE68A]/20"
-                            : isPassed
-                            ? "bg-[#0640E5] text-white border-[#93C5FD]/60"
-                            : "bg-[#09111F] text-white/45 border-white/20"
-                        }`}
-                      >
-                        {isPassed ? (
-                          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                          `0${idx + 1}`
-                        )}
-                      </span>
-                      {!isLast && (
-                        <span
-                          className={`mt-1 w-0.5 flex-1 min-h-[18px] rounded-full ${
-                            isPassed
-                              ? "bg-[#5B83F6]"
-                              : isCurrent
-                              ? "bg-gradient-to-b from-[#FDE68A]/70 to-white/15"
-                              : "border-l border-dashed border-white/20"
-                          }`}
-                          aria-hidden="true"
-                        />
-                      )}
-                    </div>
-
-                    {/* Horizontal milestone bar */}
-                    <div
-                      className={`flex-1 rounded-2xl border px-4 py-3 flex items-center justify-between gap-3 transition-colors ${
-                        isCurrent
-                          ? "bg-gradient-to-r from-[#0640E5]/36 to-[#0F1B33] border-[#93C5FD]/55 shadow-[0_10px_28px_rgba(6,64,229,0.22)]"
-                          : isPassed
-                          ? "bg-white/[0.045] border-[#93C5FD]/22"
-                          : "bg-white/[0.025] border-white/10"
-                      }`}
-                    >
-                      <div className="min-w-0 space-y-0.5">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span
-                            className={`text-xs font-bold tracking-wide ${
-                              isCurrent
-                                ? "text-white"
-                                : isPassed
-                                ? "text-white/90"
-                                : "text-white/60"
-                            }`}
-                          >
-                            {stage.title}
-                          </span>
-                          <span className="text-[11px] font-medium text-white/50">
-                            · {stage.subtitle}
-                          </span>
-                        </div>
-                        <p
-                          className={`text-[11px] leading-snug ${
-                            isCurrent ? "text-[#DBEAFE]/90" : "text-white/55"
-                          }`}
-                        >
-                          {stage.desc}
-                        </p>
-                      </div>
-
-                      <span
-                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                          isCurrent
-                            ? "bg-[#FDE68A] text-[#09111F]"
-                            : isPassed
-                            ? "bg-emerald-500/15 text-emerald-300 border border-emerald-400/25"
-                            : "bg-white/8 text-white/50 border border-white/10"
-                        }`}
-                      >
-                        {isCurrent
-                          ? t("Aktif", "Active")
-                          : isPassed
-                          ? t("Selesai", "Done")
-                          : t("Berikutnya", "Next")}
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Card 2: Quantitative L1-L4 Maturity Calibration & Score Breakdown */}
+          {/* Career Readiness Progress Card */}
           {(() => {
             const score = Math.min(100, Math.max(0, d.careerMaturityScore));
             const r = 30;
@@ -534,37 +416,36 @@ export default function DashboardPage() {
             ];
 
             return (
-              <section className="lg:col-span-6 rounded-3xl border border-white/14 bg-[#0D182C]/90 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xl">
-                <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+              <section className="lg:col-span-6 rounded-2xl border border-[#E2E8F0] bg-white p-6 flex flex-col justify-between space-y-5 shadow-2xs">
+                <div className="flex items-center justify-between gap-4 border-b border-[#F1F5F9] pb-4">
                   <div className="space-y-1.5 min-w-0">
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
-                      <PhTrendUp weight="duotone" className="h-3.5 w-3.5 text-[#FDE68A]" aria-hidden="true" />
-                      <span>{t("Kematangan Karier", "Career Maturity")}</span>
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+                      <PhTrendUp weight="duotone" className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{t("Progres Pengembangan Karier", "Career Readiness Progress")}</span>
                     </div>
                     <div className="flex items-center gap-2.5 flex-wrap">
-                      <h2 className="text-xl font-bold text-white tracking-tight">
-                        {t("Indikator L1–L4", "L1–L4 Calibration")}
+                      <h2 className="text-xl font-bold text-[#172033] tracking-tight">
+                        {t("Indikator Kematangan L1–L4", "L1–L4 Maturity Overview")}
                       </h2>
                       <MaturityBadge stage={d.careerMaturity} />
                     </div>
-                    <p className="text-[11px] text-white/60">
+                    <p className="text-xs text-[#64748B]">
                       {t(
-                        "Dihitung deterministik dari asesmen, target, IDP, dan bukti tervalidasi.",
-                        "Computed deterministically from tests, target, IDP, and verified proof."
+                        "Skor dihitung otomatis dari hasil asesmen, target profesi, IDP, dan Skill Passport.",
+                        "Automatically computed from assessments, career target, IDP progress, and Skill Passport."
                       )}
                     </p>
                   </div>
 
-                  {/* Radial Maturity Meter */}
                   <div className="relative h-20 w-20 shrink-0 flex items-center justify-center">
                     <svg className="h-20 w-20 -rotate-90" viewBox="0 0 72 72" fill="none" aria-hidden="true">
-                      <circle cx="36" cy="36" r={r} stroke="rgba(255,255,255,0.12)" strokeWidth="5.5" />
+                      <circle cx="36" cy="36" r={r} stroke="#E2E8F0" strokeWidth="6" />
                       <circle
                         cx="36"
                         cy="36"
                         r={r}
-                        stroke={score >= 85 ? "#34D399" : "#FDE68A"}
-                        strokeWidth="5.5"
+                        stroke={score >= 85 ? "#0D9488" : "#2563EB"}
+                        strokeWidth="6"
                         strokeLinecap="round"
                         strokeDasharray={c}
                         strokeDashoffset={c - arc}
@@ -572,90 +453,69 @@ export default function DashboardPage() {
                       />
                     </svg>
                     <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-                      <span className="font-mono text-lg font-extrabold text-white tabular-nums">
+                      <span className="font-mono text-lg font-extrabold text-[#172033] tabular-nums">
                         {score}
                       </span>
-                      <span className="font-mono text-[10px] text-white/45 mt-0.5">/100</span>
+                      <span className="font-mono text-[10px] text-[#64748B] mt-0.5">/100</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Segmented L1-L4 Threshold Scale */}
-                <div className="space-y-2.5">
-                  <div className="relative h-2 rounded-full bg-white/8 overflow-hidden flex gap-0.5">
-                    {maturityLevels.map((lvl, i) => {
-                      const active = d.careerMaturity === lvl.stage;
-                      const widthClass = i < 2 ? "w-[30%]" : i === 2 ? "w-[25%]" : "w-[15%]";
-                      return (
-                        <div
-                          key={lvl.tier}
-                          className={`${widthClass} h-full rounded-full transition-colors ${
-                            active
-                              ? "bg-[#FDE68A]"
-                              : score >= Number(lvl.range.split("–")[0])
-                              ? "bg-[#5B83F6]/70"
-                              : "bg-white/10"
-                          }`}
-                        />
-                      );
-                    })}
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {maturityLevels.map((lvl) => {
-                      const active = d.careerMaturity === lvl.stage;
-                      return (
-                        <div
-                          key={lvl.tier}
-                          className={`rounded-xl border px-3 py-2.5 space-y-1 transition-colors ${
-                            active
-                              ? "border-[#FDE68A]/55 bg-[#FDE68A]/10"
-                              : "border-white/10 bg-white/[0.03]"
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-1">
-                            <span
-                              className={`text-[11px] font-bold ${
-                                active ? "text-[#FDE68A]" : "text-white/85"
-                              }`}
-                            >
-                              {lvl.tier}
-                            </span>
-                            <span className="text-[10px] font-mono text-white/55 tabular-nums">
-                              {lvl.range}
-                            </span>
-                          </div>
-                          <div className="text-[10px] font-medium text-white/75 line-clamp-2 leading-snug">
-                            {lvl.criteria}
-                          </div>
+                {/* L1-L4 Band Visual */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {maturityLevels.map((lvl) => {
+                    const active = d.careerMaturity === lvl.stage;
+                    return (
+                      <div
+                        key={lvl.tier}
+                        className={`rounded-xl border px-3 py-2.5 space-y-1 transition-colors ${
+                          active
+                            ? "border-[#2563EB] bg-[#EFF6FF]"
+                            : "border-[#E2E8F0] bg-[#F8FAFC]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-1">
+                          <span
+                            className={`text-[11px] font-bold ${
+                              active ? "text-[#2563EB]" : "text-[#475569]"
+                            }`}
+                          >
+                            {lvl.tier}
+                          </span>
+                          <span className="text-[10px] font-mono text-[#64748B] tabular-nums">
+                            {lvl.range}
+                          </span>
                         </div>
-                      );
-                    })}
-                  </div>
+                        <div className="text-[10.5px] font-medium text-[#64748B] line-clamp-2 leading-snug">
+                          {lvl.criteria}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
 
-                {/* 4 Weighted Contribution Meters with direct deep-links */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-white/10">
+                {/* 4 Pillar Contribution Meters */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#F1F5F9]">
                   {breakdownRows.map((item) => {
                     const pct = Math.min(100, Math.round((item.pts / item.max) * 100));
                     return (
                       <Link
                         key={item.label}
                         href={item.href}
-                        className="group rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#93C5FD]/35 px-3.5 py-2.5 space-y-1.5 transition-colors"
+                        className="group rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB]/40 px-3.5 py-2.5 space-y-1.5 transition-colors"
                       >
                         <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-medium text-white/80 group-hover:text-white transition-colors">
+                          <span className="font-semibold text-[#172033] group-hover:text-[#2563EB]">
                             {item.label}
                           </span>
-                          <span className="font-mono font-bold text-white tabular-nums">
+                          <span className="font-mono font-bold text-[#172033] tabular-nums">
                             {item.pts}
-                            <span className="text-white/45 font-normal">/{item.max}</span>
+                            <span className="text-[#94A3B8] font-normal">/{item.max}</span>
                           </span>
                         </div>
-                        <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                        <div className="h-1.5 w-full rounded-full bg-[#E2E8F0] overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#5B83F6] to-[#FDE68A] transition-[width] duration-500"
+                            className="h-full rounded-full bg-[#2563EB] transition-[width] duration-500"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -666,214 +526,181 @@ export default function DashboardPage() {
               </section>
             );
           })()}
+
+          {/* Recommended Next Actions */}
+          <section className="lg:col-span-6 rounded-2xl border border-[#E2E8F0] bg-white p-6 space-y-5 shadow-2xs flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-4">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+                    {t("Langkah Berikutnya", "Recommended Next Actions")}
+                  </span>
+                  <h2 className="text-xl font-bold text-[#172033] mt-0.5">
+                    {t("Prioritas Aktivitas Personal", "Your Recommended Actions")}
+                  </h2>
+                </div>
+                <span className="rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#2563EB] tabular-nums">
+                  {d.recommendedActivities.length} {t("Aksi", "Actions")}
+                </span>
+              </div>
+
+              {d.recommendedActivities.length > 0 ? (
+                <div className="space-y-3">
+                  {d.recommendedActivities.slice(0, 4).map((rec) => (
+                    <div
+                      key={rec.id}
+                      className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#2563EB]/50 transition-colors"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] border border-[#DBEAFE]">
+                            {rec.pillar}
+                          </span>
+                          <span
+                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                              rec.priority === "HIGH"
+                                ? "bg-[#FEF3C7] text-[#D97706]"
+                                : "bg-[#E2E8F0] text-[#475569]"
+                            }`}
+                          >
+                            {rec.priority}
+                          </span>
+                        </div>
+                        <h3 className="text-sm font-bold text-[#172033]">{rec.title}</h3>
+                        <p className="text-xs text-[#64748B] leading-relaxed">{rec.description}</p>
+                      </div>
+
+                      <Link
+                        href={rec.href}
+                        className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white transition-colors"
+                      >
+                        <span>{rec.ctaLabel}</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-dashed border-[#CBD5E1] p-8 text-center text-xs text-[#64748B]">
+                  <CheckCircle2 className="h-7 w-7 text-[#0D9488] mx-auto mb-2" aria-hidden="true" />
+                  {t("Seluruh tonggak utama karier saat ini sudah terpenuhi.", "All major milestones are currently complete.")}
+                </div>
+              )}
+            </div>
+          </section>
         </div>
 
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-              {t("Ringkasan Progres Nyata", "Progress Overview")}
-            </h2>
-            <span className="text-xs font-medium text-white/55">
-              {t("Seluruh angka dihitung dari catatan database pribadi Anda", "All metrics computed from your live database records")}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="rounded-2xl border border-white/14 bg-gradient-to-br from-[#132447]/90 via-[#0F1B33]/88 to-[#09111F]/92 backdrop-blur-xl p-5 space-y-2.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-white/70">
-                <span>{t("Asesmen Minat", "Assessments")}</span>
-                <span className="kutub-icon-badge h-8 w-8 text-[#93C5FD]">
+        {/* 3. Concise Status & Upcoming Activities / Notifications Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* 4 Essential Status Cards (Reduced Metric Overload) */}
+          <section className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-2 shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+                <span>{t("Status Asesmen", "Assessment Status")}</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
                   <PhTarget weight="duotone" className="h-[18px] w-[18px]" aria-hidden="true" />
                 </span>
               </div>
-              <div className="text-2xl font-extrabold text-white">
-                {d.assessmentCompleted ? t("Selesai", "Completed") : t("Belum Ada", "Pending")}
+              <div className="text-xl font-extrabold text-[#172033]">
+                {d.assessmentCompleted ? t("Sudah Selesai", "Completed") : t("Belum Diambil", "Not Started")}
               </div>
-              <p className="text-[11px] text-white/60 line-clamp-2">
+              <p className="text-xs text-[#64748B] line-clamp-2">
                 {d.assessmentCompleted
                   ? `${d.assessmentCount} hasil · ${d.hollandSummary || "RIASEC"}`
-                  : t("Belum ada percobaan asesmen tercatat.", "No assessment attempts recorded yet.")}
+                  : t("Ikuti asesmen RIASEC untuk mengetahui profil minatmu.", "Take the RIASEC test to discover your trait profile.")}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/14 bg-gradient-to-br from-[#132447]/90 via-[#0F1B33]/88 to-[#09111F]/92 backdrop-blur-xl p-5 space-y-2.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-white/70">
-                <span>{t("Kelengkapan Profil", "Career Profile")}</span>
-                <span className="kutub-icon-badge h-8 w-8 text-[#93C5FD]">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-2 shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+                <span>{t("Kelengkapan Profil", "Profile Readiness")}</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
                   <PhUserCheck weight="duotone" className="h-[18px] w-[18px]" aria-hidden="true" />
                 </span>
               </div>
-              <div className="text-2xl font-extrabold text-white tabular-nums">
+              <div className="text-xl font-extrabold text-[#172033] tabular-nums">
                 {d.profileCompletion}%
               </div>
-              <p className="text-[11px] text-white/60 line-clamp-2">
+              <p className="text-xs text-[#64748B] line-clamp-2">
                 {d.targetCareerTitle
                   ? t(`Target: ${d.targetCareerTitle}`, `Target: ${d.targetCareerTitle}`)
                   : t("Target okupasi belum ditentukan.", "No target occupation set yet.")}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/14 bg-gradient-to-br from-[#132447]/90 via-[#0F1B33]/88 to-[#09111F]/92 backdrop-blur-xl p-5 space-y-2.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-white/70">
-                <span>{t("Progres IDP", "IDP Progress")}</span>
-                <span className="kutub-icon-badge h-8 w-8 text-[#93C5FD]">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-2 shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+                <span>{t("Rencana Aksi IDP", "Action Plan IDP")}</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#CCFBF1] text-[#0D9488]">
                   <PhTrendUp weight="duotone" className="h-[18px] w-[18px]" aria-hidden="true" />
                 </span>
               </div>
-              <div className="text-2xl font-extrabold text-white tabular-nums">
+              <div className="text-xl font-extrabold text-[#172033] tabular-nums">
                 {d.activeIdp ? `${d.activeIdp.progressPercentage}%` : "0%"}
               </div>
-              <p className="text-[11px] text-white/60 line-clamp-2">
+              <p className="text-xs text-[#64748B] line-clamp-2">
                 {d.activeIdp
                   ? `${d.activeIdp.completedCount}/${d.activeIdp.activityCount} aktivitas · ${d.activeIdp.title}`
-                  : t("Belum memiliki rencana pengembangan aktif.", "No active development plan yet.")}
+                  : t("Belum ada target rencana aksi aktif.", "No active IDP milestones yet.")}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/14 bg-gradient-to-br from-[#132447]/90 via-[#0F1B33]/88 to-[#09111F]/92 backdrop-blur-xl p-5 space-y-2.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-white/70">
-                <span>{t("Bukti Portofolio", "Portfolio Evidence")}</span>
-                <span className="kutub-icon-badge h-8 w-8 text-[#93C5FD]">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-2 shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+                <span>Skill Passport</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FEF3C7] text-[#D97706]">
                   <PhSealCheck weight="duotone" className="h-[18px] w-[18px]" aria-hidden="true" />
                 </span>
               </div>
-              <div className="text-2xl font-extrabold text-white tabular-nums">
-                {d.evidenceFilesCount} {t("Bukti", "Files")}
+              <div className="text-xl font-extrabold text-[#172033] tabular-nums">
+                {d.evidenceFilesCount} {t("Bukti", "Items")}
               </div>
-              <p className="text-[11px] text-white/60">
+              <p className="text-xs text-[#64748B]">
                 {d.portfolioItemsCount} item karya · {d.validatedEvidenceCount} tervalidasi mentor
               </p>
             </div>
-
-            <div className="rounded-2xl border border-[#93C5FD]/35 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/26 to-[#0B1736]/65 backdrop-blur-xl p-5 space-y-2.5">
-              <div className="flex items-center justify-between text-xs font-bold text-[#93C5FD]">
-                <span>{t("Kesiapan Karier", "Career Readiness")}</span>
-                <span className="kutub-icon-badge h-8 w-8 text-[#FDE68A]">
-                  <PhMedal weight="duotone" className="h-[18px] w-[18px]" aria-hidden="true" />
-                </span>
-              </div>
-              <div className="text-2xl font-extrabold text-white tabular-nums">
-                {d.careerMaturityScore}/100
-              </div>
-              <p className="text-[11px] text-white/75">
-                {d.skillGapCount > 0
-                  ? `${d.skillGapCount} skill gap teridentifikasi`
-                  : d.skillPassportCounts.mentorValidated > 0
-                  ? `${d.skillPassportCounts.mentorValidated} kompetensi Tier-3`
-                  : t("Kumpulkan bukti untuk naik ke tier siap.", "Add evidence to advance readiness.")}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <section className="lg:col-span-7 rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 sm:p-7 space-y-5 shadow-xl">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <div>
-                <span className="text-xs font-bold text-[#93C5FD]">
-                  {t("Langkah Berikutnya yang Disarankan", "Recommended Next Steps")}
-                </span>
-                <h2 className="text-xl font-bold text-white mt-0.5">
-                  {t("Rekomendasi Aktivitas Personal", "Recommended Activities")}
-                </h2>
-              </div>
-              <span className="text-xs font-mono font-bold text-white/60 tabular-nums">
-                {d.recommendedActivities.length} Aksi
-              </span>
-            </div>
-
-            {d.recommendedActivities.length > 0 ? (
-              <div className="space-y-3">
-                {d.recommendedActivities.map((rec) => (
-                  <div
-                    key={rec.id}
-                    className="rounded-2xl border border-white/12 bg-white/5 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#93C5FD]/40 transition-colors"
-                  >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#0640E5]/30 text-[#DBEAFE] border border-[#93C5FD]/30">
-                          {rec.pillar}
-                        </span>
-                        <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                            rec.priority === "HIGH"
-                              ? "bg-amber-500/20 text-[#FDE68A] border border-amber-400/30"
-                              : "bg-white/10 text-white/70 border border-white/14"
-                          }`}
-                        >
-                          {rec.priority}
-                        </span>
-                      </div>
-                      <h3 className="text-sm font-bold text-white">
-                        {rec.title}
-                      </h3>
-                      <p className="text-xs text-white/70 leading-relaxed">
-                        {rec.description}
-                      </p>
-                      <p className="text-[11px] text-white/50">{rec.reason}</p>
-                    </div>
-
-                    <Link
-                      href={rec.href}
-                      className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#EFF6FF] hover:bg-white px-4 py-2 text-xs font-semibold text-[#09111F] transition-colors"
-                    >
-                      <span>{rec.ctaLabel}</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-2xl border border-dashed border-white/18 p-8 text-center text-xs text-white/60">
-                <CheckCircle2 className="h-7 w-7 text-[#93C5FD] mx-auto mb-2" aria-hidden="true" />
-                {t("Seluruh tonggak utama karier saat ini sudah terpenuhi.", "All major milestones are currently complete.")}
-              </div>
-            )}
           </section>
 
-          <section className="lg:col-span-5 rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xl">
+          {/* Upcoming Activities & Notifications */}
+          <section className="lg:col-span-5 rounded-2xl border border-[#E2E8F0] bg-white p-6 flex flex-col justify-between space-y-4 shadow-2xs">
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3.5">
                 <div className="flex items-center gap-2">
-                  <Bell className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
-                  <h2 className="text-lg font-bold text-white">
-                    {t("Notifikasi Akun & Progres", "Notifications")}
+                  <Bell className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+                  <h2 className="text-base font-bold text-[#172033]">
+                    {t("Aktivitas & Notifikasi", "Activities & Notifications")}
                   </h2>
                 </div>
-                <span className="font-mono text-xs font-bold text-white/60 tabular-nums">
+                <span className="font-mono text-xs font-bold text-[#64748B] tabular-nums">
                   {d.pendingTasksCount} {t("Tugas", "Tasks")}
                 </span>
               </div>
 
               {d.recentNotifications.length > 0 ? (
-                <div className="space-y-3">
-                  {d.recentNotifications.map((notif) => (
+                <div className="space-y-2.5">
+                  {d.recentNotifications.slice(0, 4).map((notif) => (
                     <div
                       key={notif.id}
-                      className={`rounded-2xl border p-3.5 space-y-1.5 transition-colors ${
+                      className={`rounded-xl border p-3 space-y-1 transition-colors ${
                         notif.isRead
-                          ? "border-white/10 bg-white/5"
-                          : "border-[#93C5FD]/35 bg-[#0640E5]/20"
+                          ? "border-[#E2E8F0] bg-[#F8FAFC]"
+                          : "border-[#DBEAFE] bg-[#EFF6FF]"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-xs font-bold text-white">
-                          {notif.title}
-                        </span>
+                        <span className="text-xs font-bold text-[#172033]">{notif.title}</span>
                         {!notif.isRead && (
                           <button
                             type="button"
                             onClick={() => handleMarkNotificationRead(notif.id)}
-                            className="text-[11px] font-bold text-[#93C5FD] hover:text-white hover:underline shrink-0 cursor-pointer"
+                            className="text-[11px] font-semibold text-[#2563EB] hover:underline shrink-0 cursor-pointer"
                           >
                             {t("Tandai Baca", "Mark Read")}
                           </button>
                         )}
                       </div>
-                      <p className="text-[11px] text-white/70 leading-relaxed">
-                        {notif.message}
-                      </p>
-                      <div className="flex items-center justify-between text-[10px] text-white/50 pt-0.5">
+                      <p className="text-[11px] text-[#475569] leading-relaxed">{notif.message}</p>
+                      <div className="flex items-center justify-between text-[10px] text-[#64748B] pt-0.5">
                         <span className="inline-flex items-center gap-1">
                           <Clock className="h-3 w-3" aria-hidden="true" />
                           {new Date(notif.createdAt).toLocaleDateString("id-ID", {
@@ -882,7 +709,7 @@ export default function DashboardPage() {
                           })}
                         </span>
                         {notif.linkUrl && (
-                          <Link href={notif.linkUrl} className="font-bold text-[#93C5FD] hover:text-white hover:underline">
+                          <Link href={notif.linkUrl} className="font-bold text-[#2563EB] hover:underline">
                             {t("Buka", "Open")}
                           </Link>
                         )}
@@ -891,35 +718,37 @@ export default function DashboardPage() {
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-dashed border-white/18 p-8 text-center text-xs text-white/60">
-                  <Bell className="h-6 w-6 text-white/45 mx-auto mb-2" aria-hidden="true" />
+                <div className="rounded-xl border border-dashed border-[#CBD5E1] p-7 text-center text-xs text-[#64748B]">
+                  <Bell className="h-6 w-6 text-[#94A3B8] mx-auto mb-2" aria-hidden="true" />
                   {t(
-                    "Belum ada notifikasi baru. Aktivitas validasi mentor dan tugas bimbingan akan muncul di sini.",
-                    "No new notifications yet. Mentor reviews and task updates will appear here."
+                    "Belum ada notifikasi baru. Tinjauan mentor dan tugas bimbingan akan muncul di sini.",
+                    "No new notifications yet. Mentor reviews and updates appear here."
                   )}
                 </div>
               )}
             </div>
 
-            <div className="pt-4 border-t border-white/10">
+            <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between text-xs">
+              <span className="text-[#64748B]">Stage: <strong className="text-[#172033]">{d.careerStage} ({journeyPercent}%)</strong></span>
               <Link
                 href="/mentoring"
-                className="flex items-center justify-between text-xs font-bold text-[#93C5FD] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 font-semibold text-[#2563EB] hover:underline"
               >
-                <span>{t("Buka Portal Diskusi & Tugas Mentor", "Open Mentoring Portal")}</span>
+                <span>{t("Portal Mentor", "Mentor Portal")}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
           </section>
         </div>
 
+        {/* 4. Quick Access Core Modules */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-              {t("Akses Cepat Modul Kutub", "Quick Access")}
+            <h2 className="text-lg font-bold text-[#172033] tracking-tight">
+              {t("Akses Cepat Modul KUTUB", "Core KUTUB Modules")}
             </h2>
-            <span className="text-xs text-white/55">
-              {t("5 Pilar Resmi + AI Career Mentor", "5 Official Modules + AI Career Mentor")}
+            <span className="text-xs text-[#64748B]">
+              {t("5 Pilar Pengembangan + AI Career Companion", "5 Development Pillars + AI Companion")}
             </span>
           </div>
 
@@ -930,21 +759,21 @@ export default function DashboardPage() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="rounded-2xl border border-white/14 bg-gradient-to-br from-[#132447]/90 via-[#0F1B33]/88 to-[#09111F]/92 backdrop-blur-xl p-4 hover:border-[#93C5FD]/50 transition-all group flex flex-col justify-between gap-3.5"
+                  className="rounded-2xl border border-[#E2E8F0] bg-white p-4 hover:border-[#2563EB] hover:shadow-sm transition-all group flex flex-col justify-between gap-3.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#0640E5]/30 border border-[#93C5FD]/30 text-[#DBEAFE]">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB]">
                       {item.code}
                     </span>
-                    <span className="kutub-icon-badge h-8 w-8 text-[#93C5FD] group-hover:text-[#FDE68A] transition-colors">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F8FAFC] text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white transition-colors">
                       <Icon weight="duotone" className="h-[18px] w-[18px]" aria-hidden="true" />
                     </span>
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-white group-hover:text-[#93C5FD] transition-colors">
+                    <div className="text-sm font-bold text-[#172033] group-hover:text-[#2563EB] transition-colors">
                       {item.name}
                     </div>
-                    <p className="text-[11px] text-white/60 mt-0.5 line-clamp-2">{item.desc}</p>
+                    <p className="text-[11px] text-[#64748B] mt-0.5 line-clamp-2">{item.desc}</p>
                   </div>
                 </Link>
               );

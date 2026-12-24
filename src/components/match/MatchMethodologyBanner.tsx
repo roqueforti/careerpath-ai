@@ -36,17 +36,17 @@ export default function MatchMethodologyBanner({
   if (!methodology) return null;
 
   return (
-    <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5 shadow-xl text-white">
+    <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-sm text-[#172033]">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#93C5FD]/30 bg-[#0640E5]/28 text-[#DBEAFE]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] text-[#2563EB]">
             <Calculator className="h-4 w-4" />
           </div>
           <div>
-            <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#93C5FD]">
+            <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#2563EB]">
               {isEn ? "DOCUMENTED MATCHING METHODOLOGY" : "METODOLOGI PERHITUNGAN KECOCOKAN"}
             </p>
-            <p className="text-xs font-bold text-white font-mono mt-0.5">
+            <p className="text-xs font-semibold text-[#172033] font-mono mt-0.5">
               {methodology.formula}
             </p>
           </div>
@@ -55,49 +55,49 @@ export default function MatchMethodologyBanner({
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/8 hover:bg-white/15 px-3.5 py-1.5 text-[11px] font-bold text-white transition-colors cursor-pointer shrink-0 self-start sm:self-center"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#EFF6FF] hover:border-[#2563EB]/30 px-3.5 py-1.5 text-[11px] font-semibold text-[#172033] transition-colors cursor-pointer shrink-0 self-start sm:self-center"
         >
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
+          <ShieldCheck className="h-3.5 w-3.5 text-[#0D9488]" />
           {expanded
             ? isEn ? "Hide Rules" : "Tutup Rincian"
             : isEn ? "Inspect Weights & Rules" : "Lihat Bobot & Aturan"}
-          {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          {expanded ? <ChevronUp className="h-3.5 w-3.5 text-[#64748B]" /> : <ChevronDown className="h-3.5 w-3.5 text-[#64748B]" />}
         </button>
       </div>
 
       {expanded && (
-        <div className="mt-4 pt-4 border-t border-white/12 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div className="rounded-xl border border-white/12 bg-white/5 p-3.5 space-y-1.5">
-            <p className="font-mono text-[10px] font-bold uppercase text-white/55">
+        <div className="mt-4 pt-4 border-t border-[#E2E8F0] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 space-y-1.5">
+            <p className="font-mono text-[10px] font-bold uppercase text-[#64748B]">
               {isEn ? "COMPONENT WEIGHTS" : "BOBOT KOMPONEN"}
             </p>
-            <ul className="space-y-1 text-[11px] text-white/80">
-              <li>• Competency &amp; PROVE Evidence: <strong className="text-white">{methodology.weights.competencyEvidence * 100}%</strong></li>
-              <li>• Educational Background Fit: <strong className="text-white">{methodology.weights.educationFit * 100}%</strong></li>
-              <li>• Career Goal &amp; Profile Fit: <strong className="text-white">{methodology.weights.careerGoalAlignment * 100}%</strong></li>
-              <li>• Portfolio Evidence Readiness: <strong className="text-white">{methodology.weights.portfolioReadiness * 100}%</strong></li>
+            <ul className="space-y-1 text-[11px] text-[#475569]">
+              <li>• Competency &amp; PROVE Evidence: <strong className="text-[#172033]">{methodology.weights.competencyEvidence * 100}%</strong></li>
+              <li>• Educational Background Fit: <strong className="text-[#172033]">{methodology.weights.educationFit * 100}%</strong></li>
+              <li>• Career Goal &amp; Profile Fit: <strong className="text-[#172033]">{methodology.weights.careerGoalAlignment * 100}%</strong></li>
+              <li>• Portfolio Evidence Readiness: <strong className="text-[#172033]">{methodology.weights.portfolioReadiness * 100}%</strong></li>
             </ul>
           </div>
 
-          <div className="rounded-xl border border-white/12 bg-white/5 p-3.5 space-y-1.5">
-            <p className="font-mono text-[10px] font-bold uppercase text-white/55">
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 space-y-1.5">
+            <p className="font-mono text-[10px] font-bold uppercase text-[#64748B]">
               {isEn ? "PROVE PASSPORT CREDITS" : "KREDIT BUKTI PROVE"}
             </p>
-            <ul className="space-y-1 text-[11px] text-white/80">
-              <li>• Mentor Validated (Tier 3): <strong className="text-emerald-300">{methodology.tierCredits.MENTOR_VALIDATED * 100}%</strong></li>
-              <li>• Evidence-Backed (Tier 2): <strong className="text-[#93C5FD]">{methodology.tierCredits.EVIDENCE_BACKED * 100}%</strong></li>
-              <li>• Self-Claimed (Tier 1): <strong className="text-white">{methodology.tierCredits.CLAIMED * 100}%</strong></li>
-              <li>• Unrecorded: <strong className="text-white/60">0%</strong></li>
+            <ul className="space-y-1 text-[11px] text-[#475569]">
+              <li>• Mentor Validated (Tier 3): <strong className="text-[#0D9488]">{methodology.tierCredits.MENTOR_VALIDATED * 100}%</strong></li>
+              <li>• Evidence-Backed (Tier 2): <strong className="text-[#2563EB]">{methodology.tierCredits.EVIDENCE_BACKED * 100}%</strong></li>
+              <li>• Self-Claimed (Tier 1): <strong className="text-[#172033]">{methodology.tierCredits.CLAIMED * 100}%</strong></li>
+              <li>• Unrecorded: <strong className="text-[#64748B]">0%</strong></li>
             </ul>
           </div>
 
-          <div className="rounded-xl border border-white/12 bg-white/5 p-3.5 space-y-1.5">
-            <p className="font-mono text-[10px] font-bold uppercase text-white/55">
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 space-y-1.5">
+            <p className="font-mono text-[10px] font-bold uppercase text-[#64748B]">
               {isEn ? "ELIGIBILITY THRESHOLDS" : "AMBANG BATAS KELAYAKAN"}
             </p>
-            <ul className="space-y-1 text-[11px] text-white/80">
-              <li><strong className="text-emerald-300">ELIGIBLE:</strong> {methodology.eligibilityThresholds.ELIGIBLE}</li>
-              <li><strong className="text-[#FDE68A]">POTENTIAL:</strong> {methodology.eligibilityThresholds.POTENTIAL_MATCH}</li>
+            <ul className="space-y-1 text-[11px] text-[#475569]">
+              <li><strong className="text-[#0D9488]">ELIGIBLE:</strong> {methodology.eligibilityThresholds.ELIGIBLE}</li>
+              <li><strong className="text-[#D97706]">POTENTIAL:</strong> {methodology.eligibilityThresholds.POTENTIAL_MATCH}</li>
             </ul>
           </div>
         </div>

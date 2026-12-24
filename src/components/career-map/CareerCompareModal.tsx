@@ -138,18 +138,18 @@ export default function CareerCompareModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-4 text-white"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#172554]/35 backdrop-blur-xs p-4 text-[#172033]"
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-3xl border border-white/18 bg-[#0F1B33]/95 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl space-y-6">
-        <div className="flex items-start justify-between gap-4 border-b border-white/12 pb-4">
+      <div className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-3xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-2xl space-y-6">
+        <div className="flex items-start justify-between gap-4 border-b border-[#F1F5F9] pb-4">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-[#93C5FD]">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-[#2563EB]">
               <Scale className="h-3.5 w-3.5" />
               {isEn ? "SIDE-BY-SIDE CAREER COMPARISON" : "PERBANDINGAN JALUR KARIER"}
             </span>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#172033]">
               {isEn
                 ? `Comparing ${entries.length} Career Options`
                 : `Membandingkan ${entries.length} Opsi Profesi`}
@@ -159,7 +159,7 @@ export default function CareerCompareModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-white/18 bg-white/8 p-2 text-white/70 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2 text-[#64748B] hover:bg-[#EFF6FF] hover:text-[#172033] transition-colors cursor-pointer"
             aria-label="Close comparison"
           >
             <X className="h-4 w-4" />
@@ -168,8 +168,8 @@ export default function CareerCompareModal({
 
         {loading ? (
           <div className="py-16 text-center space-y-3">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-[#5B83F6] mx-auto" />
-            <p className="text-xs font-semibold text-white/65">
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#2563EB] mx-auto" />
+            <p className="text-xs font-semibold text-[#64748B]">
               {isEn
                 ? "Loading competencies, study pathways & skill gap metrics..."
                 : "Memuat matriks kompetensi, jalur studi & kesenjangan skill..."}
@@ -177,8 +177,8 @@ export default function CareerCompareModal({
           </div>
         ) : entries.length === 0 ? (
           <div className="py-12 text-center space-y-2">
-            <AlertCircle className="h-6 w-6 text-white/45 mx-auto" />
-            <p className="text-xs text-white/65">
+            <AlertCircle className="h-6 w-6 text-[#94A3B8] mx-auto" />
+            <p className="text-xs text-[#64748B]">
               {isEn
                 ? "Select 2 to 3 careers to compare side-by-side."
                 : "Pilih 2 hingga 3 profesi untuk dibandingkan."}
@@ -197,23 +197,23 @@ export default function CareerCompareModal({
               return (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-white/14 bg-white/6 p-5 flex flex-col justify-between space-y-5"
+                  className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 flex flex-col justify-between space-y-5"
                 >
                   <div className="space-y-4">
                     {/* Card Header */}
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#93C5FD]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#2563EB]">
                           {item.category}
                         </span>
-                        <h3 className="text-lg font-bold text-white leading-snug">
+                        <h3 className="text-lg font-bold text-[#172033] leading-snug">
                           {item.title}
                         </h3>
                       </div>
                       <button
                         type="button"
                         onClick={() => onRemoveSlug(item.slug)}
-                        className="text-white/50 hover:text-red-300 p-1 cursor-pointer"
+                        className="text-[#64748B] hover:text-[#DC2626] p-1 cursor-pointer"
                         title={isEn ? "Remove from comparison" : "Hapus dari perbandingan"}
                       >
                         <X className="h-3.5 w-3.5" />
@@ -221,12 +221,12 @@ export default function CareerCompareModal({
                     </div>
 
                     {/* Score & Metadata Strip */}
-                    <div className="rounded-xl bg-[#09111F]/70 border border-white/12 p-3.5 space-y-2">
+                    <div className="rounded-xl bg-white border border-[#E2E8F0] p-3.5 space-y-2">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-white/65">
+                        <span className="font-semibold text-[#64748B]">
                           {isEn ? "Fit Score" : "Skor Kecocokan"}
                         </span>
-                        <span className="font-black text-[#FDE68A]">
+                        <span className="font-extrabold text-[#2563EB]">
                           {item.matchScore !== null && item.matchScore !== undefined
                             ? `${item.matchScore}%`
                             : isEn ? "Catalog View" : "Login untuk Skor"}
@@ -234,32 +234,32 @@ export default function CareerCompareModal({
                       </div>
 
                       {item.breakdown && (
-                        <div className="grid grid-cols-2 gap-1.5 pt-1 text-[10px] text-white/70 border-t border-white/10">
-                          <span>RIASEC (40%): <strong className="text-white">{item.breakdown.riasecSimilarity}%</strong></span>
-                          <span>Skill (30%): <strong className="text-white">{item.breakdown.skillCoverage}%</strong></span>
-                          <span>Akademik (20%): <strong className="text-white">{item.breakdown.academicAlignment}%</strong></span>
-                          <span>Pengalaman (10%): <strong className="text-white">{item.breakdown.experienceAlignment}%</strong></span>
+                        <div className="grid grid-cols-2 gap-1.5 pt-1 text-[10px] text-[#64748B] border-t border-[#F1F5F9]">
+                          <span>RIASEC (40%): <strong className="text-[#172033]">{item.breakdown.riasecSimilarity}%</strong></span>
+                          <span>Skill (30%): <strong className="text-[#172033]">{item.breakdown.skillCoverage}%</strong></span>
+                          <span>Akademik (20%): <strong className="text-[#172033]">{item.breakdown.academicAlignment}%</strong></span>
+                          <span>Pengalaman (10%): <strong className="text-[#172033]">{item.breakdown.experienceAlignment}%</strong></span>
                         </div>
                       )}
 
-                      <div className="flex items-center justify-between text-xs pt-1 border-t border-white/10">
-                        <span className="text-white/60">Holland Code</span>
-                        <span className="font-mono font-bold text-[#93C5FD]">
+                      <div className="flex items-center justify-between text-xs pt-1 border-t border-[#F1F5F9]">
+                        <span className="text-[#64748B]">Holland Code</span>
+                        <span className="font-mono font-bold text-[#1E40AF]">
                           {item.hollandCode}
                         </span>
                       </div>
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-white/60">Outlook</span>
-                        <span className="font-bold text-emerald-300 flex items-center gap-1">
+                        <span className="text-[#64748B]">Outlook</span>
+                        <span className="font-bold text-[#0D9488] flex items-center gap-1">
                           <TrendingUp className="h-3 w-3" /> {item.outlook}
                         </span>
                       </div>
                       {item.salaryRange && (
                         <div className="flex items-center justify-between text-xs gap-2">
-                          <span className="text-white/60 shrink-0">
+                          <span className="text-[#64748B] shrink-0">
                             {isEn ? "Salary Est." : "Kisaran Gaji"}
                           </span>
-                          <span className="font-semibold text-white text-right">
+                          <span className="font-semibold text-[#172033] text-right">
                             {item.salaryRange}
                           </span>
                         </div>
@@ -268,11 +268,11 @@ export default function CareerCompareModal({
 
                     {/* Study Pathway */}
                     <div className="space-y-1">
-                      <p className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white">
-                        <GraduationCap className="h-3.5 w-3.5 text-[#93C5FD]" />
+                      <p className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#172033]">
+                        <GraduationCap className="h-3.5 w-3.5 text-[#2563EB]" />
                         {isEn ? "Relevant Study Pathways" : "Jalur Pendidikan Relevan"}
                       </p>
-                      <p className="text-[11px] text-white/65 leading-relaxed">
+                      <p className="text-[11px] text-[#475569] leading-relaxed">
                         {item.educationPaths}
                       </p>
                     </div>
@@ -280,11 +280,11 @@ export default function CareerCompareModal({
                     {/* Skill Readiness & Core Competencies */}
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between text-[11px]">
-                        <span className="font-bold text-white">
+                        <span className="font-bold text-[#172033]">
                           {isEn ? "Required Competencies" : "Kompetensi Prasyarat"} ({item.competencies.length})
                         </span>
                         {item.skillGap && (
-                          <span className="font-bold text-emerald-300">
+                          <span className="font-bold text-[#0D9488]">
                             {item.skillGap.completionPercentage}% Ready
                           </span>
                         )}
@@ -295,10 +295,10 @@ export default function CareerCompareModal({
                           return (
                             <span
                               key={c.id}
-                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold border ${
+                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
                                 mastered
-                                  ? "border-emerald-400/30 bg-emerald-500/15 text-emerald-200"
-                                  : "border-white/14 bg-white/6 text-white/75"
+                                  ? "bg-[#CCFBF1] text-[#0F766E]"
+                                  : "bg-white border border-[#E2E8F0] text-[#475569]"
                               }`}
                             >
                               {mastered ? "✓ " : ""}
@@ -311,15 +311,15 @@ export default function CareerCompareModal({
                   </div>
 
                   {/* Card Footer Actions */}
-                  <div className="space-y-2 pt-3 border-t border-white/10">
+                  <div className="space-y-2 pt-3 border-t border-[#E2E8F0]">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => onSetTarget(item.id)}
-                        className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-semibold transition-colors cursor-pointer ${
+                        className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-[11px] font-semibold transition-colors cursor-pointer ${
                           isTarget
-                            ? "bg-emerald-500/20 border border-emerald-400/40 text-emerald-200"
-                            : "bg-[#EFF6FF] text-[#09111F] hover:bg-white"
+                            ? "bg-[#CCFBF1] text-[#0F766E]"
+                            : "bg-[#2563EB] text-white hover:bg-[#1E40AF]"
                         }`}
                       >
                         {isTarget ? (
@@ -336,10 +336,10 @@ export default function CareerCompareModal({
                       <button
                         type="button"
                         onClick={() => onToggleSave(item.id)}
-                        className={`inline-flex items-center justify-center rounded-full border p-2 text-xs transition-colors cursor-pointer ${
+                        className={`inline-flex items-center justify-center rounded-xl border p-2 text-xs transition-colors cursor-pointer ${
                           isSaved
-                            ? "border-amber-400/40 bg-amber-500/20 text-[#FDE68A]"
-                            : "border-white/18 bg-white/8 text-white hover:bg-white/15"
+                            ? "border-[#FDE68A] bg-[#FEF3C7] text-[#D97706]"
+                            : "border-[#E2E8F0] bg-white text-[#172033] hover:bg-[#F8FAFC]"
                         }`}
                         title={isSaved ? (isEn ? "Saved" : "Tersimpan") : isEn ? "Save pathway" : "Simpan jalur"}
                       >
@@ -350,7 +350,7 @@ export default function CareerCompareModal({
                     <Link
                       href={`/career-map/${item.slug}`}
                       onClick={onClose}
-                      className="w-full inline-flex items-center justify-center gap-1 rounded-full border border-white/18 bg-white/8 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-white/15 transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1 rounded-xl border border-[#E2E8F0] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#172033] hover:bg-[#EFF6FF] transition-colors"
                     >
                       {isEn ? "Open Full Profile & Pathways" : "Buka Detail & Jalur Studi"}{" "}
                       <ArrowRight className="h-3 w-3" />

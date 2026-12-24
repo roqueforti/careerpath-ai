@@ -99,7 +99,7 @@ export function GoogleSignInButton({
       try {
         popup.document.open();
         popup.document.write(
-          `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pilih Akun Google - Kutub</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#09111F;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}p{font-size:13px;color:rgba(255,255,255,.78)}</style></head><body><div><p>Membuka pemilihan akun Google…</p></div></body></html>`
+          `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pilih Akun Google - Kutub</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#F8FAFC;color:#172033;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}p{font-size:13px;color:#64748B}</style></head><body><div><p>Membuka pemilihan akun Google…</p></div></body></html>`
         );
         popup.document.close();
       } catch {
@@ -225,7 +225,7 @@ export function GoogleSignInButton({
       type="button"
       onClick={handleClick}
       disabled={redirecting}
-      className="w-full h-11 inline-flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-[#101D36]/90 px-4 text-xs font-semibold text-white hover:bg-[#162747] hover:border-white/35 disabled:opacity-60 transition-colors cursor-pointer"
+      className="w-full h-11 inline-flex items-center justify-center gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 text-xs font-semibold text-[#172033] hover:bg-[#F8FAFC] hover:border-[#CBD5E1] disabled:opacity-60 transition-colors cursor-pointer"
     >
       <GoogleIcon className="h-4 w-4" />
       <span>{redirecting ? "Memilih akun di pop-up Google…" : label}</span>

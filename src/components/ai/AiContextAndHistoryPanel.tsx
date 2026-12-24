@@ -112,17 +112,17 @@ export default function AiContextAndHistoryPanel({
   ];
 
   return (
-    <div className="space-y-5 text-white">
+    <div className="space-y-5 text-[#172033]">
       {/* 1. Guidance Mode Selector */}
-      <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 shadow-xl space-y-3">
-        <div className="flex items-center justify-between border-b border-white/12 pb-2.5">
-          <span className="font-mono text-[10px] font-black uppercase tracking-widest text-white/55">
-            {isEn ? "CAPABILITY MODE" : "MODE MENTORING"}
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm space-y-3">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#64748B]">
+            {isEn ? "CAPABILITY MODE" : "MODE PENDAMPINGAN"}
           </span>
           <button
             type="button"
             onClick={onNewConversation}
-            className="inline-flex items-center gap-1 rounded-full bg-[#EFF6FF] hover:bg-white px-3 py-1 text-[11px] font-semibold text-[#09111F] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-3 py-1.5 text-[11px] font-semibold text-white cursor-pointer transition-colors"
           >
             <Plus className="h-3 w-3" /> {isEn ? "New Chat" : "Sesi Baru"}
           </button>
@@ -137,16 +137,16 @@ export default function AiContextAndHistoryPanel({
                 key={m.id}
                 type="button"
                 onClick={() => onSelectMode(m.id)}
-                className={`w-full text-left p-2.5 rounded-2xl border transition-colors flex items-start gap-2.5 cursor-pointer ${
+                className={`w-full text-left p-2.5 rounded-xl border transition-colors flex items-start gap-2.5 cursor-pointer ${
                   active
-                    ? "border-[#EFF6FF] bg-[#EFF6FF] text-[#09111F]"
-                    : "border-white/12 bg-white/5 text-white hover:bg-white/10 hover:border-white/25"
+                    ? "border-[#2563EB]/30 bg-[#EFF6FF] text-[#1E40AF]"
+                    : "border-[#E2E8F0] bg-[#F8FAFC] text-[#172033] hover:bg-white hover:border-[#CBD5E1]"
                 }`}
               >
-                <Icon className={`h-4 w-4 shrink-0 mt-0.5 ${active ? "text-[#0640E5]" : "text-[#93C5FD]"}`} />
+                <Icon className={`h-4 w-4 shrink-0 mt-0.5 ${active ? "text-[#2563EB]" : "text-[#64748B]"}`} />
                 <div>
                   <p className="text-xs font-bold leading-tight">{m.label}</p>
-                  <p className={`text-[10px] mt-0.5 ${active ? "text-[#09111F]/70" : "text-white/55"}`}>
+                  <p className={`text-[11px] mt-0.5 ${active ? "text-[#2563EB]/85" : "text-[#64748B]"}`}>
                     {m.desc}
                   </p>
                 </div>
@@ -157,10 +157,10 @@ export default function AiContextAndHistoryPanel({
       </div>
 
       {/* 2. Privacy & Authorized Context Controls */}
-      <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 shadow-xl space-y-3">
-        <div className="flex items-center justify-between border-b border-white/12 pb-2">
-          <span className="font-mono text-[10px] font-black uppercase tracking-wider text-white/55 flex items-center gap-1.5">
-            <Lock className="h-3 w-3 text-[#93C5FD]" />
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm space-y-3">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#64748B] flex items-center gap-1.5">
+            <Lock className="h-3 w-3 text-[#2563EB]" />
             {isEn ? "CONTEXT & PRIVACY SCOPE" : "KONTROL KONTEKS & PRIVASI"}
           </span>
         </div>
@@ -174,13 +174,13 @@ export default function AiContextAndHistoryPanel({
           ].map((item) => (
             <label
               key={item.key}
-              className="flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/5 px-2.5 py-2 font-semibold text-white/85 cursor-pointer hover:bg-white/10"
+              className="flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-2 font-semibold text-[#334155] cursor-pointer hover:bg-[#EFF6FF]/60 hover:border-[#2563EB]/30"
             >
               <input
                 type="checkbox"
                 checked={contextPrefs[item.key]}
                 onChange={() => onTogglePref(item.key)}
-                className="rounded border-white/30 bg-[#09111F] text-[#5B83F6]"
+                className="rounded border-[#CBD5E1] text-[#2563EB] accent-[#2563EB]"
               />
               <span className="truncate">{item.label}</span>
             </label>
@@ -188,29 +188,29 @@ export default function AiContextAndHistoryPanel({
         </div>
 
         {contextSummary && (
-          <div className="rounded-2xl bg-white/5 p-3 text-[11px] space-y-1 border border-white/12">
-            <p className="text-white/80 truncate">
-              <strong className="text-white">Target:</strong> {contextSummary.targetCareerTitle}
+          <div className="rounded-xl bg-[#F8FAFC] p-3 text-[11px] space-y-1 border border-[#E2E8F0]">
+            <p className="text-[#475569] truncate">
+              <strong className="text-[#172033]">Target:</strong> {contextSummary.targetCareerTitle}
             </p>
-            <p className="text-white/80">
-              <strong className="text-emerald-300">PROVE Verified:</strong> {contextSummary.verifiedCompetencies.length} ·{" "}
-              <strong className="text-[#FDE68A]">Gaps:</strong> {contextSummary.gapCompetencies.length}
+            <p className="text-[#475569]">
+              <strong className="text-[#0D9488]">PROVE Verified:</strong> {contextSummary.verifiedCompetencies.length} ·{" "}
+              <strong className="text-[#D97706]">Gaps:</strong> {contextSummary.gapCompetencies.length}
             </p>
           </div>
         )}
       </div>
 
       {/* 3. Persistent Conversation History */}
-      <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 shadow-xl space-y-3">
-        <div className="flex items-center justify-between border-b border-white/12 pb-2">
-          <span className="font-mono text-[10px] font-black uppercase tracking-wider text-white/55">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm space-y-3">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
             {isEn ? `SAVED SESSIONS (${conversations.length})` : `RIWAYAT DISKUSI (${conversations.length})`}
           </span>
-          <MessageSquare className="h-3.5 w-3.5 text-[#93C5FD]" />
+          <MessageSquare className="h-3.5 w-3.5 text-[#2563EB]" />
         </div>
 
         {conversations.length === 0 ? (
-          <p className="text-[11px] text-white/55 italic">
+          <p className="text-[11px] text-[#64748B] italic">
             {isEn ? "No saved conversations yet." : "Belum ada sesi percakapan tersimpan."}
           </p>
         ) : (
@@ -222,8 +222,8 @@ export default function AiContextAndHistoryPanel({
                   key={c.id}
                   className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs transition-colors ${
                     isSelected
-                      ? "border-[#93C5FD]/40 bg-[#0640E5]/28"
-                      : "border-white/12 bg-white/5 hover:border-white/25"
+                      ? "border-[#2563EB]/30 bg-[#EFF6FF]"
+                      : "border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#CBD5E1]"
                   }`}
                 >
                   <button
@@ -231,15 +231,17 @@ export default function AiContextAndHistoryPanel({
                     onClick={() => onSelectConversation(c)}
                     className="flex-1 text-left min-w-0 cursor-pointer"
                   >
-                    <p className="font-bold text-white truncate">{c.title}</p>
-                    <p className="text-[10px] font-mono text-white/55 truncate">
+                    <p className={`font-semibold truncate ${isSelected ? "text-[#1E40AF]" : "text-[#172033]"}`}>
+                      {c.title}
+                    </p>
+                    <p className="text-[10px] font-mono text-[#64748B] truncate">
                       {c.contextTopic || "CAREER_GUIDANCE"} · {c.messageCount} msg
                     </p>
                   </button>
                   <button
                     type="button"
                     onClick={() => onDeleteConversation(c.id)}
-                    className="text-white/50 hover:text-red-300 p-1 cursor-pointer shrink-0"
+                    className="text-[#94A3B8] hover:text-[#DC2626] p-1 cursor-pointer shrink-0 transition-colors"
                     title={isEn ? "Delete conversation" : "Hapus percakapan"}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -252,12 +254,12 @@ export default function AiContextAndHistoryPanel({
       </div>
 
       {/* 4. AI Quality & Integrity Promise */}
-      <div className="rounded-2xl bg-white/6 p-4 border border-white/12 text-xs text-white/75 space-y-1">
-        <div className="flex items-center gap-1.5 font-mono text-[10px] font-black uppercase text-white">
-          <ShieldCheck className="h-4 w-4 text-emerald-300" />
+      <div className="rounded-2xl bg-[#EFF6FF] p-4 border border-[#2563EB]/20 text-xs text-[#475569] space-y-1">
+        <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase text-[#1E40AF]">
+          <ShieldCheck className="h-4 w-4 text-[#0D9488]" />
           VERIFIED GROUNDING POLICY
         </div>
-        <p className="text-[11px] leading-relaxed text-white/65">
+        <p className="text-[11px] leading-relaxed text-[#475569]">
           {isEn
             ? "Responses cite verified Kutub records only, separate facts from assumptions, and avoid unsupported guarantees."
             : "AI hanya merujuk data terverifikasi milikmu, membedakan fakta dari asumsi, dan tidak mengarang pencapaian maupun menjanjikan kelulusan."}

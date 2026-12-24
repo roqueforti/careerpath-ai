@@ -112,15 +112,15 @@ export default function MentorDirectorySection({
   }
 
   return (
-    <div className="space-y-8 text-white">
+    <div className="space-y-8 text-[#172033]">
       {/* 1. Mentor Discovery Directory */}
       <section className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-white/12 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#E2E8F0] pb-3.5">
           <div>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#93C5FD]">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#2563EB]">
               {isEn ? "VERIFIED MENTOR ECOSYSTEM" : "DIREKTORI MENTOR TERVERIFIKASI"}
             </span>
-            <h2 className="text-lg font-black text-white">
+            <h2 className="text-lg font-bold text-[#172033] mt-0.5">
               {isEn ? "Discover & Request Mentors" : "Temukan Guru BK, Dosen, Konselor & Praktisi"}
             </h2>
           </div>
@@ -131,10 +131,10 @@ export default function MentorDirectorySection({
                 key={cat}
                 type="button"
                 onClick={() => onChangeCategory(cat)}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold border transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-semibold border transition-colors cursor-pointer ${
                   categoryFilter === cat
-                    ? "border-[#EFF6FF] bg-[#EFF6FF] text-[#09111F]"
-                    : "border-white/18 bg-white/8 text-white/80 hover:bg-white/15"
+                    ? "border-[#2563EB] bg-[#2563EB] text-white shadow-sm"
+                    : "border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#EFF6FF] hover:text-[#172033]"
                 }`}
               >
                 {CATEGORY_LABELS[cat] || cat}
@@ -147,20 +147,20 @@ export default function MentorDirectorySection({
           {mentors.map((m) => (
             <div
               key={m.id}
-              className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 shadow-xl flex flex-col justify-between space-y-4"
+              className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm hover:border-[#2563EB]/35 transition-colors flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#0640E5]/28 border border-[#93C5FD]/30 px-2.5 py-0.5 text-[10px] font-mono font-bold text-[#DBEAFE]">
+                  <span className="rounded-full bg-[#EFF6FF] border border-[#2563EB]/20 px-2.5 py-0.5 text-[10px] font-mono font-bold text-[#2563EB]">
                     {CATEGORY_LABELS[m.mentorCategory] || m.mentorCategory}
                   </span>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[10px] font-mono font-bold border ${
                       m.availabilityStatus === "OPEN"
-                        ? "bg-emerald-500/15 border-emerald-400/30 text-emerald-200"
+                        ? "bg-[#CCFBF1] border-[#0D9488]/25 text-[#0F766E]"
                         : m.availabilityStatus === "LIMITED"
-                          ? "bg-amber-500/15 border-amber-400/30 text-[#FDE68A]"
-                          : "bg-white/8 border-white/15 text-white/55"
+                          ? "bg-[#FEF3C7] border-[#D97706]/25 text-[#B45309]"
+                          : "bg-[#F1F5F9] border-[#CBD5E1] text-[#64748B]"
                     }`}
                   >
                     {m.availabilityStatus} ({m.activeMenteesCount}/{m.maxMentees})
@@ -168,26 +168,26 @@ export default function MentorDirectorySection({
                 </div>
 
                 <div>
-                  <h3 className="text-base font-black text-white">{m.name}</h3>
-                  <p className="text-xs font-semibold text-[#93C5FD]">{m.headline}</p>
-                  <p className="text-[11px] text-white/60 flex items-center gap-1 mt-0.5">
-                    <Briefcase className="h-3 w-3" /> {m.organization} · {m.yearsExperience} thn
+                  <h3 className="text-base font-bold text-[#172033]">{m.name}</h3>
+                  <p className="text-xs font-semibold text-[#2563EB]">{m.headline}</p>
+                  <p className="text-[11px] text-[#64748B] flex items-center gap-1 mt-1">
+                    <Briefcase className="h-3 w-3 text-[#94A3B8]" /> {m.organization} · {m.yearsExperience} thn
                   </p>
                 </div>
 
-                <p className="text-xs text-white/75 leading-relaxed">
-                  <strong className="text-white">{isEn ? "Expertise:" : "Keahlian:"}</strong> {m.expertise}
+                <p className="text-xs text-[#475569] leading-relaxed">
+                  <strong className="text-[#172033]">{isEn ? "Expertise:" : "Keahlian:"}</strong> {m.expertise}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-white/12">
+              <div className="pt-3 border-t border-[#E2E8F0]">
                 {m.relationshipStatus === "ASSIGNED" ? (
-                  <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 py-2 text-xs font-bold text-emerald-200">
+                  <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#CCFBF1] border border-[#0D9488]/25 py-2 text-xs font-semibold text-[#0F766E]">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     {isEn ? "Active Mentor" : "Mentor Aktif Anda"}
                   </span>
                 ) : m.relationshipStatus === "PENDING_REQUEST" ? (
-                  <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 py-2 text-xs font-bold text-[#FDE68A]">
+                  <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#FEF3C7] border border-[#D97706]/25 py-2 text-xs font-semibold text-[#B45309]">
                     <Clock className="h-3.5 w-3.5" />
                     {isEn ? "Request Pending" : "Menunggu Persetujuan"}
                   </span>
@@ -196,7 +196,7 @@ export default function MentorDirectorySection({
                     type="button"
                     disabled={m.availabilityStatus === "CLOSED"}
                     onClick={() => setRequestTargetMentor(m)}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#EFF6FF] hover:bg-white py-2 text-xs font-semibold text-[#09111F] disabled:opacity-40 transition-colors cursor-pointer"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] py-2.5 text-xs font-semibold text-white shadow-sm disabled:opacity-40 transition-colors cursor-pointer"
                   >
                     <UserCheck className="h-3.5 w-3.5" />
                     {isEn ? "Request Mentoring" : "Ajukan Bimbingan"}
@@ -211,35 +211,35 @@ export default function MentorDirectorySection({
       {/* 2. Submitted Mentoring Requests Ledger */}
       {requests.length > 0 && (
         <section className="space-y-3">
-          <h3 className="text-xs font-mono font-black uppercase tracking-wider text-white/55">
+          <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#64748B]">
             {isEn ? `YOUR MENTORING REQUESTS (${requests.length})` : `STATUS PENGAJUAN MENTORING (${requests.length})`}
           </h3>
           <div className="space-y-2.5">
             {requests.map((r) => (
               <div
                 key={r.id}
-                className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs"
+                className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[10px] font-mono font-bold border ${
                         r.status === "APPROVED"
-                          ? "bg-emerald-500/15 text-emerald-200 border-emerald-400/30"
+                          ? "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/25"
                           : r.status === "PENDING"
-                            ? "bg-amber-500/15 text-[#FDE68A] border-amber-400/30"
-                            : "bg-white/8 text-white/75 border-white/16"
+                            ? "bg-[#FEF3C7] text-[#B45309] border-[#D97706]/25"
+                            : "bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]"
                       }`}
                     >
                       {r.status}
                     </span>
-                    <span className="font-mono text-[10px] text-white/55">{r.preferredMode}</span>
+                    <span className="font-mono text-[10px] text-[#64748B]">{r.preferredMode}</span>
                   </div>
-                  <p className="font-bold text-white">
-                    {r.topic} · <span className="text-[#93C5FD]">{r.mentorName}</span>
+                  <p className="font-bold text-[#172033]">
+                    {r.topic} · <span className="text-[#2563EB]">{r.mentorName}</span>
                   </p>
                   {r.mentorResponse && (
-                    <p className="text-[11px] text-white/65 italic">
+                    <p className="text-[11px] text-[#64748B] italic">
                       Respons Mentor: &ldquo;{r.mentorResponse}&rdquo;
                     </p>
                   )}
@@ -249,7 +249,7 @@ export default function MentorDirectorySection({
                   <button
                     type="button"
                     onClick={() => handleWithdrawRequest(r.id)}
-                    className="rounded-full border border-white/18 bg-white/8 px-3.5 py-1.5 text-[11px] font-bold text-white/80 hover:border-red-400/40 hover:text-red-200 cursor-pointer shrink-0"
+                    className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 text-[11px] font-semibold text-[#475569] hover:border-[#DC2626]/30 hover:bg-[#FEE2E2] hover:text-[#DC2626] cursor-pointer shrink-0 transition-colors"
                   >
                     {isEn ? "Withdraw" : "Batalkan"}
                   </button>
@@ -262,44 +262,44 @@ export default function MentorDirectorySection({
 
       {/* Request Modal */}
       {requestTargetMentor && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040914]/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Ajukan Bimbingan Mentor">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#172033]/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Ajukan Bimbingan Mentor">
           <form
             onSubmit={handleSubmitRequest}
-            className="w-full max-w-lg rounded-3xl bg-[#0F1B33]/95 backdrop-blur-2xl p-7 shadow-2xl border border-white/18 text-white space-y-4 text-xs"
+            className="w-full max-w-lg rounded-3xl bg-white p-6 sm:p-7 shadow-2xl border border-[#E2E8F0] text-[#172033] space-y-4 text-xs"
           >
-            <div className="flex items-center justify-between border-b border-white/12 pb-3">
-              <h3 className="font-mono text-sm font-black uppercase text-white">
-                {isEn ? "REQUEST MENTORING" : "AJUKAN BIMBINGAN"} {"//"} {requestTargetMentor.name}
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3.5">
+              <h3 className="text-sm font-bold uppercase text-[#172033]">
+                {isEn ? "REQUEST MENTORING" : "AJUKAN BIMBINGAN"} · {requestTargetMentor.name}
               </h3>
               <button
                 type="button"
                 onClick={() => setRequestTargetMentor(null)}
-                className="text-white/60 hover:text-white cursor-pointer"
+                className="text-[#64748B] hover:text-[#172033] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {errorMsg && (
-              <div className="rounded-xl border border-red-400/35 bg-red-500/15 px-3 py-2 font-semibold text-red-200">
+              <div className="rounded-xl border border-[#DC2626]/25 bg-[#FEE2E2] px-3.5 py-2 font-semibold text-[#DC2626]">
                 {errorMsg}
               </div>
             )}
 
             <div>
-              <label className="font-bold text-white/85 block mb-1">{isEn ? "Mentoring Topic *" : "Topik Bimbingan *"}</label>
+              <label className="font-semibold text-[#172033] block mb-1.5">{isEn ? "Mentoring Topic *" : "Topik Bimbingan *"}</label>
               <input
                 type="text"
                 required
                 placeholder="Misal: Review Portofolio Data Science & Persiapan Magang"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
+                className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="font-bold text-white/85 block mb-1">
+              <label className="font-semibold text-[#172033] block mb-1.5">
                 {isEn ? "Preferred Async Interaction Mode" : "Mekanisme Interaksi Asinkron Pilihan"}
               </label>
               <select
@@ -309,7 +309,7 @@ export default function MentorDirectorySection({
                     e.target.value as "ASYNC_CHAT" | "DOCUMENT_FEEDBACK" | "VIDEO_FEEDBACK" | "DISCUSSION"
                   )
                 }
-                className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white focus:border-[#5B83F6] focus:outline-none"
+                className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] focus:bg-white focus:border-[#2563EB] focus:outline-none"
               >
                 <option value="ASYNC_CHAT">Chat Bimbingan Asinkron</option>
                 <option value="DOCUMENT_FEEDBACK">Feedback Dokumen / CV / IDP</option>
@@ -319,29 +319,29 @@ export default function MentorDirectorySection({
             </div>
 
             <div>
-              <label className="font-bold text-white/85 block mb-1">{isEn ? "Context & Goals *" : "Latar Belakang & Tujuan *"}</label>
+              <label className="font-semibold text-[#172033] block mb-1.5">{isEn ? "Context & Goals *" : "Latar Belakang & Tujuan *"}</label>
               <textarea
                 rows={3}
                 required
                 placeholder="Jelaskan tahap karier Anda saat ini dan masukan apa yang Anda harapkan..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="w-full rounded-[10px] border border-white/18 p-2.5 bg-[#09111F]/75 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
+                className="w-full rounded-xl border border-[#E2E8F0] p-2.5 bg-[#F8FAFC] text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none"
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-white/12">
+            <div className="flex justify-end gap-2 pt-3 border-t border-[#E2E8F0]">
               <button
                 type="button"
                 onClick={() => setRequestTargetMentor(null)}
-                className="rounded-full border border-white/20 bg-white/8 px-4 py-2 font-semibold text-white hover:bg-white/15 cursor-pointer"
+                className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 font-semibold text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
               >
                 {isEn ? "Cancel" : "Batal"}
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2 font-semibold text-[#09111F] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-5 py-2 font-semibold text-white shadow-sm disabled:opacity-50 cursor-pointer"
               >
                 <Send className="h-3.5 w-3.5" />
                 {submitting ? "Mengirim..." : isEn ? "Send Request" : "Kirim Pengajuan"}

@@ -49,9 +49,9 @@ export default function InstitutionPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#09111F] text-white mx-auto px-4 py-20 text-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/15 border-t-[#5B83F6] mx-auto mb-3" />
-        <p className="text-xs font-semibold tracking-tight text-white/60">Memuat data analitik agregat institusi...</p>
+      <div className="min-h-screen bg-[#F8FAFC] text-[#172033] mx-auto px-4 py-20 text-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#2563EB] mx-auto mb-3" />
+        <p className="text-xs font-semibold tracking-tight text-[#64748B]">Memuat data analitik agregat institusi...</p>
       </div>
     );
   }
@@ -78,105 +78,105 @@ export default function InstitutionPage() {
     (d.maturityDistribution.READY || 0) || 1;
 
   return (
-    <div className="min-h-screen bg-[#09111F] text-white py-8 sm:py-10">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] py-8 sm:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-8">
       {/* Header */}
-      <div className="border-b border-white/12 pb-7">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#93C5FD]/30 bg-[#0640E5]/28 px-3.5 py-1 text-xs font-semibold text-[#DBEAFE] mb-3">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#93C5FD]" />
+      <div className="border-b border-[#E2E8F0] pb-6">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-[#EFF6FF] px-3.5 py-1 text-xs font-semibold text-[#2563EB] mb-3">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
           Dashboard Institusi Pendidikan · Mitra
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172033]">
           Analitik Agregat Kesiapan Karier Siswa &amp; Mahasiswa
         </h1>
-        <p className="mt-1.5 text-xs sm:text-sm text-white/70 max-w-2xl leading-relaxed">
+        <p className="mt-1.5 text-xs sm:text-sm text-[#64748B] max-w-2xl leading-relaxed">
           Pemantauan terpadu untuk pimpinan sekolah dan perguruan tinggi mitra. Menampilkan distribusi kematangan karier,
           tren profesi yang diminati, serta kesenjangan kurikulum untuk penyelarasan industri.
         </p>
       </div>
 
       {/* Top 4 Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 shadow-xl">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-white/55">Total Anggota Siswa</span>
-          <p className="text-3xl font-black text-white mt-1.5">{d.totalStudents}</p>
-          <p className="text-[11px] text-white/60 mt-1">Terdaftar aktif di sistem institusi</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Total Anggota Siswa</span>
+          <p className="text-3xl font-extrabold text-[#172033] mt-1.5">{d.totalStudents}</p>
+          <p className="text-[11px] text-[#64748B] mt-1">Terdaftar aktif di sistem institusi</p>
         </div>
 
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 shadow-xl">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-white/55">Mentor Pembimbing</span>
-          <p className="text-3xl font-black text-white mt-1.5">{d.totalMentors}</p>
-          <p className="text-[11px] text-white/60 mt-1">Guru BK, Dosen &amp; Konselor aktif</p>
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Mentor Pembimbing</span>
+          <p className="text-3xl font-extrabold text-[#172033] mt-1.5">{d.totalMentors}</p>
+          <p className="text-[11px] text-[#64748B] mt-1">Guru BK, Dosen &amp; Konselor aktif</p>
         </div>
 
-        <div className="rounded-3xl border border-white/25 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/24 to-[#0B1736]/75 backdrop-blur-2xl p-6 shadow-2xl">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#DBEAFE]">Rata-Rata Progres IDP</span>
-          <p className="text-3xl font-black text-white mt-1.5">{d.averageIdpCompletion}%</p>
-          <p className="text-[11px] text-white/75 mt-1">Penyelesaian aktivitas rencana mandiri</p>
+        <div className="rounded-2xl border border-[#2563EB]/25 bg-[#EFF6FF] p-6 shadow-sm">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">Rata-Rata Progres IDP</span>
+          <p className="text-3xl font-extrabold text-[#1E40AF] mt-1.5">{d.averageIdpCompletion}%</p>
+          <p className="text-[11px] text-[#475569] mt-1">Penyelesaian aktivitas rencana mandiri</p>
         </div>
 
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 shadow-xl">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-white/55">Tingkat Privasi Data</span>
-          <p className="text-3xl font-black text-emerald-300 mt-1.5">k-Anonymity</p>
-          <p className="text-[11px] text-white/60 mt-1">Diagregasi tanpa membocorkan privasi individu</p>
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Tingkat Privasi Data</span>
+          <p className="text-3xl font-extrabold text-[#0D9488] mt-1.5">k-Anonymity</p>
+          <p className="text-[11px] text-[#64748B] mt-1">Diagregasi tanpa membocorkan privasi individu</p>
         </div>
       </div>
 
       {/* Career Maturity Distribution Across L1-L4 */}
-      <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-7 sm:p-8 shadow-xl space-y-5">
-        <div className="flex items-center justify-between border-b border-white/12 pb-4">
-          <h2 className="text-base font-black tracking-tight text-white flex items-center gap-2">
-            <BarChart2 className="h-5 w-5 text-[#93C5FD]" />
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-sm space-y-5">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
+          <h2 className="text-base font-bold tracking-tight text-[#172033] flex items-center gap-2">
+            <BarChart2 className="h-5 w-5 text-[#2563EB]" />
             Distribusi Tahap Kematangan Karier Kohort (L1 - L4)
           </h2>
-          <span className="text-xs text-white/60">Kohort 2026/2027</span>
+          <span className="text-xs font-medium text-[#64748B]">Kohort 2026/2027</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-5 pt-1">
-          <div className="rounded-2xl border border-white/12 bg-white/5 p-5 text-center">
-            <span className="rounded-full border border-white/18 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-white/85">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 text-center">
+            <span className="rounded-full border border-[#CBD5E1] bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#475569]">
               L1: EXPLORE
             </span>
-            <p className="text-3xl font-black text-white mt-2.5">
+            <p className="text-3xl font-extrabold text-[#172033] mt-2.5">
               {d.maturityDistribution.EXPLORE}
             </p>
-            <p className="text-[11px] text-white/60 mt-1">
+            <p className="text-[11px] text-[#64748B] mt-1">
               {Math.round((d.maturityDistribution.EXPLORE / totalMaturity) * 100)}% dari total
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/12 bg-white/5 p-5 text-center">
-            <span className="rounded-full border border-white/18 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-white/85">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 text-center">
+            <span className="rounded-full border border-[#CBD5E1] bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#475569]">
               L2: PLAN
             </span>
-            <p className="text-3xl font-black text-white mt-2.5">
+            <p className="text-3xl font-extrabold text-[#172033] mt-2.5">
               {d.maturityDistribution.PLAN}
             </p>
-            <p className="text-[11px] text-white/60 mt-1">
+            <p className="text-[11px] text-[#64748B] mt-1">
               {Math.round((d.maturityDistribution.PLAN / totalMaturity) * 100)}% dari total
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#93C5FD]/30 bg-[#0640E5]/20 p-5 text-center">
-            <span className="rounded-full border border-[#93C5FD]/35 bg-[#0640E5]/35 px-2.5 py-0.5 text-[10px] font-bold text-[#DBEAFE]">
+          <div className="rounded-2xl border border-[#2563EB]/25 bg-[#EFF6FF] p-5 text-center">
+            <span className="rounded-full border border-[#2563EB]/25 bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#2563EB]">
               L3: DEVELOP
             </span>
-            <p className="text-3xl font-black text-[#93C5FD] mt-2.5">
+            <p className="text-3xl font-extrabold text-[#2563EB] mt-2.5">
               {d.maturityDistribution.DEVELOP}
             </p>
-            <p className="text-[11px] text-white/70 mt-1">
+            <p className="text-[11px] text-[#475569] mt-1">
               {Math.round((d.maturityDistribution.DEVELOP / totalMaturity) * 100)}% dari total
             </p>
           </div>
 
-          <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/15 p-5 text-center">
-            <span className="rounded-full border border-emerald-400/35 bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200">
+          <div className="rounded-2xl border border-[#0D9488]/25 bg-[#CCFBF1]/45 p-5 text-center">
+            <span className="rounded-full border border-[#0D9488]/25 bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#0F766E]">
               L4: READY
             </span>
-            <p className="text-3xl font-black text-emerald-300 mt-2.5">
+            <p className="text-3xl font-extrabold text-[#0D9488] mt-2.5">
               {d.maturityDistribution.READY}
             </p>
-            <p className="text-[11px] text-emerald-100/75 mt-1">
+            <p className="text-[11px] text-[#0F766E] mt-1">
               {Math.round((d.maturityDistribution.READY / totalMaturity) * 100)}% dari total
             </p>
           </div>
@@ -186,18 +186,18 @@ export default function InstitutionPage() {
       {/* Top Targets & Common Skill Gaps Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Top Career Targets */}
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-7 shadow-xl">
-          <h3 className="text-base font-black tracking-tight text-white mb-4 flex items-center gap-2">
-            <Target className="h-4 w-4 text-[#93C5FD]" /> Profesi Paling Diminati Mahasiswa
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+          <h3 className="text-base font-bold tracking-tight text-[#172033] mb-4 flex items-center gap-2">
+            <Target className="h-4 w-4 text-[#2563EB]" /> Profesi Paling Diminati Mahasiswa
           </h3>
 
           <div className="space-y-3">
             {d.topCareerTargets.map((item, idx) => (
-              <div key={item.title} className="flex items-center justify-between text-xs p-3.5 rounded-2xl bg-white/5 border border-white/12">
-                <span className="font-bold text-white">
+              <div key={item.title} className="flex items-center justify-between text-xs p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                <span className="font-semibold text-[#172033]">
                   {idx + 1}. {item.title}
                 </span>
-                <span className="font-black text-[#93C5FD]">
+                <span className="font-bold text-[#2563EB]">
                   {item.count} Mahasiswa
                 </span>
               </div>
@@ -206,18 +206,18 @@ export default function InstitutionPage() {
         </div>
 
         {/* Systemic Skill Gaps */}
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-7 shadow-xl">
-          <h3 className="text-base font-black tracking-tight text-white mb-4 flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-[#93C5FD]" /> Kesenjangan Kompetensi Terbanyak (Skill Gaps)
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+          <h3 className="text-base font-bold tracking-tight text-[#172033] mb-4 flex items-center gap-2">
+            <TrendingUp className="h-4 w-4 text-[#2563EB]" /> Kesenjangan Kompetensi Terbanyak (Skill Gaps)
           </h3>
 
           <div className="space-y-3">
             {d.commonSkillGaps.map((item, idx) => (
-              <div key={item.name} className="flex items-center justify-between text-xs p-3.5 rounded-2xl bg-white/5 border border-white/12">
-                <span className="font-bold text-white">
+              <div key={item.name} className="flex items-center justify-between text-xs p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                <span className="font-semibold text-[#172033]">
                   {idx + 1}. {item.name}
                 </span>
-                <span className="rounded-full border border-amber-400/30 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-[#FDE68A]">
+                <span className="rounded-full border border-[#D97706]/25 bg-[#FEF3C7] px-2.5 py-0.5 text-[10px] font-bold text-[#B45309]">
                   {item.count} Butuh Pelatihan
                 </span>
               </div>

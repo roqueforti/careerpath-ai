@@ -4,12 +4,12 @@ import React, { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  MailCheck,
   AlertCircle,
-  CheckCircle2,
   ArrowLeft,
-  Send,
+  CheckCircle2,
   ExternalLink,
+  MailCheck,
+  Send,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
@@ -100,26 +100,26 @@ function VerifyEmailContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#09111F] py-10 sm:py-16 px-4 text-white">
+    <div className="min-h-screen bg-[#F8FAFC] py-10 sm:py-16 px-4 text-[#172033]">
       <div className="mx-auto max-w-lg space-y-6">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/8 px-4 py-1.5 text-xs font-semibold text-white hover:bg-white/15 transition-colors"
+          className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#172033] hover:bg-[#EFF6FF] transition-colors"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft className="h-3.5 w-3.5 text-[#2563EB]" />
           <span>{t("Ke Dashboard", "Go to Dashboard")}</span>
         </Link>
 
-        <div className="rounded-[24px] border border-white/14 bg-[#0F1B33]/85 backdrop-blur-2xl p-7 sm:p-9 space-y-6 text-center shadow-2xl">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#0640E5]/25 border border-[#93C5FD]/30 text-[#93C5FD]">
+        <div className="rounded-3xl border border-[#E2E8F0] bg-white p-7 sm:p-9 space-y-6 text-center shadow-sm">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
             <MailCheck className="h-6 w-6" />
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold text-white tracking-tight">
+            <h1 className="text-2xl font-bold text-[#172033] tracking-tight">
               {t("Verifikasi Alamat Email", "Email Verification")}
             </h1>
-            <p className="text-xs sm:text-sm text-white/65">
+            <p className="text-xs sm:text-sm text-[#64748B]">
               {t(
                 "Verifikasi email memastikan keamanan pemulihan akun serta notifikasi bimbingan mentor.",
                 "Email verification secures account recovery and mentor notifications."
@@ -129,34 +129,34 @@ function VerifyEmailContent() {
 
           {status === "verifying" && (
             <div className="py-4 space-y-2">
-              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-white/20 border-t-[#5B83F6]" />
-              <p className="text-xs text-white/65">
+              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#2563EB]" />
+              <p className="text-xs text-[#64748B]">
                 {t("Memverifikasi token Anda...", "Verifying your token...")}
               </p>
             </div>
           )}
 
           {status === "verified" && (
-            <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/15 p-4 text-xs font-medium text-emerald-200 flex items-center justify-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" />
+            <div className="rounded-2xl border border-[#99F6E4] bg-[#CCFBF1]/50 p-4 text-xs font-medium text-[#0F766E] flex items-center justify-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-[#0D9488] shrink-0" />
               <span>{message}</span>
             </div>
           )}
 
           {status === "error" && (
-            <div className="rounded-2xl border border-red-400/35 bg-red-500/15 p-4 text-xs font-medium text-red-200 flex items-center justify-center gap-2">
-              <AlertCircle className="h-4 w-4 text-red-300 shrink-0" />
+            <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-4 text-xs font-medium text-[#DC2626] flex items-center justify-center gap-2">
+              <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{message}</span>
             </div>
           )}
 
           {status === "idle" && message && (
-            <div className="rounded-2xl border border-white/14 bg-[#09111F]/70 p-4 text-xs font-medium text-white/85 space-y-2 text-left">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs font-medium text-[#334155] space-y-2 text-left">
               <p>{message}</p>
               {devVerificationUrl && (
                 <Link
                   href={devVerificationUrl}
-                  className="inline-flex items-center gap-1 font-bold text-[#93C5FD] hover:text-white hover:underline break-all"
+                  className="inline-flex items-center gap-1 font-bold text-[#2563EB] hover:underline break-all"
                 >
                   <span>Buka Tautan Verifikasi (Mode Dev)</span>
                   <ExternalLink className="h-3 w-3 shrink-0" />
@@ -171,7 +171,7 @@ function VerifyEmailContent() {
                 type="button"
                 onClick={handleResend}
                 disabled={resending}
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-6 py-2.5 text-xs font-semibold text-[#09111F] cursor-pointer disabled:opacity-50 transition-colors"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-6 py-2.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-50 transition-colors"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>
@@ -184,7 +184,7 @@ function VerifyEmailContent() {
 
             <Link
               href="/onboarding"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/8 px-6 py-3 text-xs font-semibold text-white hover:bg-white/15 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-6 py-3 text-xs font-semibold text-[#172033] hover:bg-[#EFF6FF] transition-colors"
             >
               <span>{t("Lanjutkan ke Onboarding", "Continue to Onboarding")}</span>
             </Link>
@@ -197,7 +197,7 @@ function VerifyEmailContent() {
 
 export default function VerifyEmailPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F8FAFC]" />}>
       <VerifyEmailContent />
     </Suspense>
   );
