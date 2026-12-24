@@ -20,7 +20,7 @@ import {
   Star,
 } from "lucide-react";
 import { MaturityBadge } from "@/components/MaturityBadge";
-import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
+import { KoriLoadingView } from "@/components/KoriMascot";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import MentorDirectorySection, {
   MentorDirectoryEntry,
@@ -337,178 +337,147 @@ export default function MentoringPage() {
   const pendingReqCount = requests.filter((r) => r.status === "PENDING").length;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] selection:bg-[#2563EB] selection:text-white pb-16 font-sans">
-      <div className="border-b border-[#E2E8F0] bg-white px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
-        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-5 text-xs font-medium text-[#64748B] items-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-0.5 text-[11px] font-semibold text-[#2563EB] border border-[#2563EB]/20">
-            <Radio className="h-3.5 w-3.5 text-[#2563EB]" />
-            Portal Mentor &amp; Kolaborasi Asinkron
-          </span>
-          <span className="text-[#CBD5E1]">|</span>
-          <span>Guru BK · Dosen · Alumni · Praktisi · Konselor</span>
-          <span className="text-[#CBD5E1]">|</span>
-          <span>Chat · Diskusi · Umpan Balik Dokumen &amp; Video · Tugas</span>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-7 space-y-8">
-        <KoriCompanionBanner
-          badge="Kori · Mentoring"
-          step={5}
-          message={
-            isEn
-              ? "Consult counselors, lecturers, or industry practitioners here for async portfolio and IDP reviews."
-              : "Konsultasikan portofolio maupun rencana IDP-mu bersama guru BK, dosen, dan praktisi industri tervalidasi."
-          }
-        />
-
-        <section className="rounded-3xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#E2E8F0] pb-6 lg:pb-0 lg:pr-8 space-y-5">
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider bg-[#EFF6FF] border border-[#2563EB]/20 text-[#2563EB] px-3 py-1 rounded-full">
-                    GUIDANCE · {isMentor ? "MENTOR DESK" : "MENTEE WORKSPACE"}
-                  </span>
-                  <span className="text-[11px] font-semibold text-[#0D9488] bg-[#CCFBF1]/70 border border-[#0D9488]/20 px-3 py-1 rounded-full">
-                    VERIFIED HUMAN FEEDBACK
-                  </span>
-                </div>
-
-                <div>
-                  <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172033]">
-                    {isMentor ? "Ruang Pembimbing &" : "Portal Mentor &"}{" "}
-                    <span className="text-[#2563EB]">
-                      {isMentor ? "Validasi Mentee" : "Bimbingan Terarah"}
-                    </span>
-                  </h1>
-                  <p className="mt-2.5 text-sm text-[#64748B] max-w-xl leading-relaxed">
-                    {isMentor
-                      ? isEn
-                        ? "Review authorized mentees, evaluate PROVE evidence, deliver IDP & asynchronous document/video feedback, and track assigned tasks."
-                        : "Kelola pengajuan bimbingan, tinjau progres mentee terotorisasi, validasi bukti PROVE, dan kirim umpan balik asinkron pada IDP maupun portofolio."
-                      : isEn
-                        ? "Discover verified counselors, lecturers, alumni, and practitioners, submit mentoring requests, and collaborate asynchronously."
-                        : "Temukan Guru BK, Dosen, Alumni, Konselor, dan Praktisi Industri; ajukan bimbingan; dan berkolaborasi secara asinkron melalui chat, diskusi, dokumen, serta video feedback."}
-                  </p>
-                </div>
-
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center font-bold shrink-0">
-                      <UserCheck className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-[#64748B] block">
-                        {isEn ? "ACTIVE MENTORING STATUS" : "STATUS BIMBINGAN AKTIF"}
-                      </span>
-                      <span className="font-semibold text-xs text-[#172033]">
-                        {isMentor
-                          ? `${mentees.length} Mentee Aktif · ${pendingReqCount} Pengajuan Pending`
-                          : assignedMentors.length > 0
-                            ? `Terhubung dengan: ${assignedMentors.map((m) => m.name).join(", ")}`
-                            : "Belum terhubung - pilih mentor di direktori di bawah"}
-                      </span>
-                    </div>
-                  </div>
-
-                  {isMentor && mentees.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setShowTaskModal(true)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white shadow-sm cursor-pointer transition-colors"
-                    >
-                      <Plus className="h-4 w-4" /> {isEn ? "Assign Task" : "Beri Tugas"}
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 flex flex-col justify-center">
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 sm:p-6 space-y-5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-                    ASYNC HUMAN-IN-THE-LOOP
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CCFBF1] border border-[#0D9488]/25 px-2.5 py-0.5 text-[10px] font-bold text-[#0F766E]">
-                    <ShieldCheck className="h-3.5 w-3.5" /> RBAC GUARDED
-                  </span>
-                </div>
-
-                <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-[#64748B]">
-                    TASKS &amp; THREADS
-                  </span>
-                  <div className="text-2xl font-extrabold text-[#172033] tabular-nums">
-                    {tasks.length} Tugas · {discussions.length} Diskusi
-                  </div>
-                </div>
-
-                <div className="divide-y divide-[#E2E8F0] border-t border-[#E2E8F0] pt-1 text-xs">
-                  <div className="py-2.5 flex items-center justify-between">
-                    <span className="font-medium text-[#64748B]">Kanal Interaksi Resmi</span>
-                    <span className="font-semibold text-[#2563EB]">Chat · Forum · Tugas</span>
-                  </div>
-                  <div className="py-2.5 flex items-center justify-between">
-                    <span className="font-medium text-[#64748B]">Tinjauan Artefak</span>
-                    <span className="font-semibold text-[#0D9488]">Dokumen &amp; Video Feedback</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <div className="min-h-screen text-[#172033] selection:bg-[#2563EB] selection:text-white pb-24 lg:pb-16 font-sans">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-7">
+        {/* Clean Frame 18 Header + Top-Right Primary Action */}
+        <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554]">
+              {isMentor
+                ? isEn ? "Mentor Workspace" : "Portal Mentor"
+                : isEn ? "Mentor Portal" : "Portal Mentor"}
+            </h1>
+            <p className="text-xs sm:text-sm text-[#64748B] max-w-2xl leading-relaxed">
+              {isMentor
+                ? isEn
+                  ? "Manage mentoring sessions, evaluate student evidence, and deliver feedback."
+                  : "Kelola bimbingan dan dampingi lebih banyak siswa secara asinkron."
+                : isEn
+                  ? "Schedule guidance sessions, collaborate asynchronously, and review feedback from verified mentors."
+                  : "Ajukan bimbingan terarah dan kelola diskusi bersama Guru BK, dosen, serta praktisi industri."}
+            </p>
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (isMentor && mentees.length > 0) {
+                setShowTaskModal(true);
+              } else {
+                setActiveTab(activeTab === "DISCOVER_OR_ROSTER" ? "TASKS_AND_ASYNC" : "DISCOVER_OR_ROSTER");
+              }
+            }}
+            className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors cursor-pointer"
+          >
+            <Plus className="h-4 w-4" />
+            <span>
+              {isMentor
+                ? isEn ? "Assign Task" : "Beri Tugas"
+                : isEn ? "Schedule Session" : "Jadwalkan Sesi"}
+            </span>
+          </button>
         </section>
 
-        {/* 3. Navigation Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-[#E2E8F0] pb-3">
-          <button
-            type="button"
-            onClick={() => setActiveTab("DISCOVER_OR_ROSTER")}
-            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold border cursor-pointer transition-colors ${
-              activeTab === "DISCOVER_OR_ROSTER"
-                ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
-                : "bg-white text-[#475569] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#172033]"
-            }`}
-          >
-            <Users className={`h-3.5 w-3.5 ${activeTab === "DISCOVER_OR_ROSTER" ? "text-white" : "text-[#2563EB]"}`} />
-            {isMentor
-              ? isEn ? `Mentees & Requests (${mentees.length})` : `Mentee & Pengajuan (${mentees.length})`
-              : isEn ? "Discover Mentors & Requests" : "Direktori Mentor & Pengajuan"}
-          </button>
+        {/* Frame 18 Daftar Bimbingan Summary Card */}
+        <section className="kutub-card p-6 sm:p-7 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#EDF3FC] pb-4">
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-[#172554]">
+                {isEn ? "Mentoring Sessions" : "Daftar Bimbingan"}
+              </h2>
+              <p className="text-xs text-[#64748B] mt-0.5">
+                {isMentor
+                  ? `${mentees.length} ${isEn ? "Active Mentees" : "Mentee Aktif"} · ${pendingReqCount} Pending`
+                  : assignedMentors.length > 0
+                    ? `${isEn ? "Connected with" : "Pembimbing aktif"}: ${assignedMentors.map((m) => m.name).join(", ")}`
+                    : isEn ? "Choose a mentor in the directory below to start guidance." : "Pilih pembimbing di direktori untuk memulai sesi bimbingan."}
+              </p>
+            </div>
 
-          <button
-            type="button"
-            onClick={() => setActiveTab("TASKS_AND_ASYNC")}
-            className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold border cursor-pointer transition-colors ${
-              activeTab === "TASKS_AND_ASYNC"
-                ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
-                : "bg-white text-[#475569] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#172033]"
-            }`}
-          >
-            <MessageSquare className={`h-3.5 w-3.5 ${activeTab === "TASKS_AND_ASYNC" ? "text-white" : "text-[#2563EB]"}`} />
-            {isEn
-              ? `Async Chat, Tasks & Feedback (${discussions.length + tasks.length})`
-              : `Tugas & Diskusi Asinkron (${discussions.length + tasks.length})`}
-          </button>
+            {/* Clean Aktif / Riwayat Navigation Pills (Frame 18) */}
+            <div className="inline-flex items-center gap-1 rounded-xl bg-[#F4F8FF] border border-[#DCE7F7] p-1 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setActiveTab("DISCOVER_OR_ROSTER")}
+                className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  activeTab === "DISCOVER_OR_ROSTER"
+                    ? "bg-[#2563EB] text-white shadow-2xs"
+                    : "text-[#64748B] hover:text-[#172554]"
+                }`}
+              >
+                {isMentor
+                  ? `Aktif (${mentees.length})`
+                  : isEn ? `Active (${assignedMentors.length + requests.length})` : `Aktif (${assignedMentors.length + requests.length})`}
+              </button>
 
-          {!isMentor && (
-            <button
-              type="button"
-              onClick={() => setActiveTab("FEEDBACK_HISTORY")}
-              className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold border cursor-pointer transition-colors ${
-                activeTab === "FEEDBACK_HISTORY"
-                  ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
-                  : "bg-white text-[#475569] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#172033]"
-              }`}
-            >
-              <History className={`h-3.5 w-3.5 ${activeTab === "FEEDBACK_HISTORY" ? "text-white" : "text-[#2563EB]"}`} />
-              {isEn
-                ? `Feedback History (${feedbackHistory.length})`
-                : `Riwayat Feedback (${feedbackHistory.length})`}
-            </button>
-          )}
-        </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab("TASKS_AND_ASYNC")}
+                className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  activeTab === "TASKS_AND_ASYNC"
+                    ? "bg-[#2563EB] text-white shadow-2xs"
+                    : "text-[#64748B] hover:text-[#172554]"
+                }`}
+              >
+                {isEn ? `Threads & Tasks (${discussions.length + tasks.length})` : `Diskusi & Tugas (${discussions.length + tasks.length})`}
+              </button>
+
+              {!isMentor && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("FEEDBACK_HISTORY")}
+                  className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    activeTab === "FEEDBACK_HISTORY"
+                      ? "bg-[#2563EB] text-white shadow-2xs"
+                      : "text-[#64748B] hover:text-[#172554]"
+                  }`}
+                >
+                  {isEn ? `History (${feedbackHistory.length})` : `Riwayat (${feedbackHistory.length})`}
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Dated Session Rows matching Frame 18 */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {(isMentor ? mentees.slice(0, 2) : assignedMentors.slice(0, 2)).map((person) => (
+              <div
+                key={person.id}
+                className="rounded-2xl border border-[#DCE7F7] bg-[#F4F8FF] p-4 flex items-center justify-between gap-4"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="h-10 w-10 rounded-xl bg-white border border-[#DCE7F7] text-[#2563EB] flex items-center justify-center shrink-0">
+                    <UserCheck className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-[#172554] truncate">
+                      {isMentor ? "Bimbingan Karier" : "Sesi Bimbingan Terhubung"}
+                    </div>
+                    <div className="text-xs text-[#64748B] truncate">
+                      {isMentor ? `Siswa: ${person.name}` : `Mentor: ${person.name}`}
+                    </div>
+                  </div>
+                </div>
+                <span className="text-[11px] font-semibold text-[#2563EB] shrink-0">
+                  {tasks.length} Tugas · {discussions.length} Thread
+                </span>
+              </div>
+            ))}
+
+            {!isMentor && assignedMentors.length === 0 && (
+              <div className="md:col-span-2 rounded-2xl border border-dashed border-[#CBD5E1] bg-[#F4F8FF] p-4 flex items-center justify-between gap-4 text-xs text-[#64748B]">
+                <span>
+                  {isEn
+                    ? "No active mentor session yet. Pick a mentor below to submit your first guidance request."
+                    : "Belum ada sesi aktif terhubung. Pilih mentor dari direktori di bawah untuk mengajukan bimbingan."}
+                </span>
+                <span className="font-semibold text-[#2563EB] shrink-0">
+                  {directoryMentors.length} Mentor Siap
+                </span>
+              </div>
+            )}
+          </div>
+        </section>
 
         {/* 4. Tab Body */}
         {activeTab === "DISCOVER_OR_ROSTER" ? (

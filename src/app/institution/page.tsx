@@ -49,7 +49,7 @@ export default function InstitutionPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] text-[#172033] mx-auto px-4 py-20 text-center">
+      <div className="min-h-screen text-[#172033] mx-auto px-4 py-20 text-center">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#2563EB] mx-auto mb-3" />
         <p className="text-xs font-semibold tracking-tight text-[#64748B]">Memuat data analitik agregat institusi...</p>
       </div>
@@ -78,7 +78,7 @@ export default function InstitutionPage() {
     (d.maturityDistribution.READY || 0) || 1;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] py-8 sm:py-10">
+    <div className="min-h-screen text-[#172033] py-8 sm:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-8">
       {/* Header */}
       <div className="border-b border-[#E2E8F0] pb-6">

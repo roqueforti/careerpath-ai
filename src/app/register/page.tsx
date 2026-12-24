@@ -13,13 +13,11 @@ import {
   Lock,
   Mail,
   Phone,
-  ShieldCheck,
   User,
 } from "lucide-react";
 import { GoogleSignInButton, mapGoogleOAuthErrorParam } from "@/components/GoogleAuthModal";
-import { KoriCompanionBanner } from "@/components/KoriMascot";
 import { KutubLogoMark } from "@/components/KutubLogoMark";
-import { IllustrationMentorPair } from "@/components/ui/KutubIllustrations";
+import { IllustrationAuthStudent } from "@/components/ui/KutubIllustrations";
 
 function RegisterFormContent() {
   const router = useRouter();
@@ -99,43 +97,27 @@ function RegisterFormContent() {
   }
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#F8FAFC] text-[#172033] font-sans overflow-x-clip">
-      <div className="hidden lg:flex lg:col-span-5 bg-[#EFF6FF] border-r border-[#DBEAFE] p-10 xl:p-12 flex-col justify-between">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#EEF5FE] text-[#172033] font-sans overflow-x-clip">
+      <div className="hidden lg:flex lg:col-span-5 bg-gradient-to-b from-[#EAF2FF] via-[#EBF3FE] to-[#DCEBFE] border-r border-[#DCE7F7] p-10 xl:p-14 flex-col justify-between">
         <Link href="/" className="group/logo inline-flex items-center gap-2.5 w-fit">
           <KutubLogoMark size={32} variant="light" decorative />
-          <span className="text-base font-bold tracking-tight text-[#172554]">KUTUB</span>
+          <span className="text-lg font-extrabold tracking-tight text-[#172554]">KUTUB</span>
         </Link>
 
-        <div className="space-y-5 max-w-md">
-          <IllustrationMentorPair className="w-full h-44 rounded-2xl border border-[#DBEAFE] bg-white p-2 shadow-2xs" />
+        <div className="space-y-6 max-w-sm mx-auto text-center">
           <div className="space-y-2">
-            <h2 className="text-2xl font-bold tracking-tight text-[#172554]">
+            <h2 className="text-3xl font-extrabold tracking-tight text-[#172554]">
               Bergabung dengan KUTUB
             </h2>
             <p className="text-sm text-[#475569] leading-relaxed">
-              Mulai perjalanan pengembangan karier dari jenjang pendidikanmu saat ini dengan bimbingan terstruktur.
+              Mulai perjalanan kariermu sekarang juga!
             </p>
           </div>
-          <KoriCompanionBanner
-            badge="Kori · Navigator"
-            step={1}
-            message="Daftar dalam hitungan detik! Setelah masuk, Kori akan memandumu mengisi profil awal langkah demi langkah."
-          />
-
-          <div className="rounded-2xl border border-[#DBEAFE] bg-white p-4 space-y-2.5 text-xs">
-            <div className="font-bold text-[#172554]">Klasifikasi Awal Career Stage</div>
-            <div className="grid grid-cols-2 gap-2 text-[#475569]">
-              <div>SMP / MTs → <span className="font-mono font-bold text-[#2563EB]">EXPLORE</span></div>
-              <div>SMA / SMK / MA → <span className="font-mono font-bold text-[#2563EB]">PLAN</span></div>
-              <div>Mahasiswa → <span className="font-mono font-bold text-[#0D9488]">DEVELOP</span></div>
-              <div>Tingkat Akhir → <span className="font-mono font-bold text-[#D97706]">TRANSITION</span></div>
-            </div>
-          </div>
+          <IllustrationAuthStudent className="w-full max-w-[300px] mx-auto" />
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-[#64748B]">
-          <ShieldCheck className="h-4 w-4 text-[#2563EB] shrink-0" aria-hidden="true" />
-          <span>Data terenkripsi &amp; kontrol akses RBAC</span>
+        <div className="font-mono text-[11px] text-[#64748B] text-center">
+          O*NET v31.0 · KBJI 2026 · RBAC Protected
         </div>
       </div>
 
@@ -157,24 +139,15 @@ function RegisterFormContent() {
             </span>
           </div>
 
-          <div className="space-y-1">
-            <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#172033]">
-              Daftar Akun Baru
-            </h1>
-            <p className="text-xs sm:text-sm text-[#64748B]">
-              Aktifkan asesmen minat RIASEC, peta okupasi, IDP, dan Skill Passport terverifikasi.
-            </p>
-          </div>
-
-          <div className="lg:hidden">
-            <KoriCompanionBanner
-              badge="Kori · Navigator"
-              step={1}
-              message="Daftar dalam hitungan detik! Kori akan memandumu mengisi profil awal."
-            />
-          </div>
-
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 shadow-sm space-y-4">
+          <div className="rounded-3xl border border-[#DCE7F7] bg-white p-6 sm:p-8 shadow-[0_14px_40px_-14px_rgba(37,99,235,0.16)] space-y-4">
+            <div className="space-y-1">
+              <h1 className="text-2xl font-extrabold tracking-tight text-[#172554]">
+                Daftar Akun
+              </h1>
+              <p className="text-xs sm:text-sm text-[#64748B]">
+                Aktifkan asesmen RIASEC, peta okupasi, dan Skill Passport terverifikasi.
+              </p>
+            </div>
             {error && (
               <div
                 role="alert"
@@ -420,7 +393,7 @@ function RegisterFormContent() {
 
 export default function RegisterPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F8FAFC]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#EEF5FE]" />}>
       <RegisterFormContent />
     </Suspense>
   );

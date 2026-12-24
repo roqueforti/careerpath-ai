@@ -66,9 +66,9 @@ export function Card({
   padding?: "none" | "sm" | "md" | "lg";
 }) {
   const surfaces = {
-    white: "bg-white border border-[#E2E8F0] shadow-[0_1px_2px_rgba(15,23,42,0.04)]",
+    white: "bg-white border border-[#DCE7F7] shadow-[0_8px_24px_-10px_rgba(37,99,235,0.1)]",
     secondary: "bg-[#EFF6FF] border border-[#DBEAFE]",
-    subtle: "bg-[#F8FAFC] border border-[#E2E8F0]",
+    subtle: "bg-[#F4F8FF] border border-[#E2E8F0]",
   };
   const paddings = {
     none: "",

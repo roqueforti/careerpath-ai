@@ -56,33 +56,33 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-10 sm:py-16 px-4 text-[#172033]">
+    <div className="min-h-screen bg-[#EEF5FE] py-10 sm:py-16 px-4 text-[#172033]">
       <div className="mx-auto max-w-md space-y-6">
         <div className="flex items-center justify-between">
           <Link
             href="/login"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#172033] hover:bg-[#EFF6FF] transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#DCE7F7] bg-white px-4 py-2 text-xs font-semibold text-[#172033] hover:bg-[#EFF6FF] transition-colors shadow-2xs"
           >
             <ArrowLeft className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
             <span>{t("Kembali ke Masuk", "Back to Login")}</span>
           </Link>
           <Link href="/" className="inline-flex items-center gap-2">
             <KutubLogoMark size={26} variant="light" decorative />
-            <span className="text-sm font-bold text-[#172554]">KUTUB</span>
+            <span className="text-sm font-extrabold text-[#172554]">KUTUB</span>
           </Link>
         </div>
 
-        <div className="rounded-3xl border border-[#E2E8F0] bg-white p-7 sm:p-8 space-y-6 shadow-sm">
-          <IllustrationForgotMail className="w-full h-36 rounded-2xl border border-[#EFF6FF]" />
+        <div className="rounded-3xl border border-[#DCE7F7] bg-white p-7 sm:p-9 space-y-6 shadow-[0_14px_40px_-14px_rgba(37,99,235,0.16)]">
+          <IllustrationForgotMail className="w-28 h-28 mx-auto" />
 
           <div className="space-y-1.5 text-center">
-            <h1 className="text-2xl font-bold text-[#172033] tracking-tight">
+            <h1 className="text-2xl font-extrabold text-[#172554] tracking-tight">
               {t("Lupa Kata Sandi?", "Forgot Password?")}
             </h1>
             <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
               {t(
-                "Masukkan alamat email akun KUTUB Anda untuk menerima tautan pengaturan ulang kata sandi.",
-                "Enter your KUTUB account email to receive a secure one-time password reset link."
+                "Masukkan emailmu untuk menerima tautan reset password.",
+                "Enter your email address to receive a password reset link."
               )}
             </p>
           </div>

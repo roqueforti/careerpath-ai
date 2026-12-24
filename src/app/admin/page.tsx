@@ -111,7 +111,7 @@ export default function AdminDashboardPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] w-full">
+    <div className="min-h-screen text-[#172033] w-full">
     <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7 font-sans text-[#172033]">
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-[#E2E8F0] pb-6">
         <div>

@@ -22,9 +22,11 @@ import {
   ArrowRight,
   Compass,
   SlidersHorizontal,
+  ChevronRight,
 } from "lucide-react";
-import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
+import { KoriLoadingView } from "@/components/KoriMascot";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { IllustrationPassportSeal } from "@/components/ui/KutubIllustrations";
 import {
   AttachEvidenceModal,
   CompetencyOption,
@@ -317,9 +319,11 @@ export default function PortfolioPage() {
     (passport?.evidenceBackedCompetencies.length || 0) +
     (passport?.mentorValidatedCompetencies.length || 0);
 
+  const [passportTab, setPassportTab] = useState<"SKILLS" | "CERTIFICATES" | "PROJECTS">("SKILLS");
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] font-sans pb-24 lg:pb-16 selection:bg-[#2563EB] selection:text-white">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-8">
+    <div className="min-h-screen text-[#172033] font-sans pb-24 lg:pb-16 selection:bg-[#2563EB] selection:text-white">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-7">
         {statusBanner && (
           <div role="status" aria-live="polite" className="rounded-2xl border border-[#DBEAFE] bg-[#EFF6FF] px-5 py-3 text-xs font-semibold text-[#1E40AF] flex items-center justify-between">
             <span>{statusBanner}</span>
@@ -329,202 +333,270 @@ export default function PortfolioPage() {
           </div>
         )}
 
-        {/* Top Hero & Skill Passport Summary */}
-        <div className="rounded-3xl border border-[#DBEAFE] bg-gradient-to-br from-[#EFF6FF] via-white to-[#F8FAFC] p-6 sm:p-8 shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] bg-white px-3 py-1 rounded-full border border-[#DBEAFE]">
-                    04 PROVE · SKILL PASSPORT &amp; PORTFOLIO
-                  </span>
-                  <span className="text-xs font-semibold text-[#64748B]">
-                    {totalCompetencies} {isEn ? "Credentials" : "Kredensial"} · {portfolio?.items.length || 0} {isEn ? "Entries" : "Karya"}
-                  </span>
-                </div>
+        {/* Clean Frame 15 Header */}
+        <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554]">
+              {isEn ? "Skill Passport" : "Skill Passport"}
+            </h1>
+            <p className="text-xs sm:text-sm text-[#64748B] max-w-xl leading-relaxed">
+              {isEn
+                ? `Collect and demonstrate competency evidence (${totalCompetencies} credentials · ${portfolio?.items.length || 0} artifacts).`
+                : `Kumpulkan dan tunjukkan bukti keterampilanmu (${totalCompetencies} kredensial · ${portfolio?.items.length || 0} karya).`}
+            </p>
+          </div>
 
-                <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#172554]">
-                  {isEn ? "Digital Skill Passport & Portfolio" : "Skill Passport & Portofolio Karya"}
-                </h1>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setPreviewOpen(true)}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#DCE7F7] bg-white hover:bg-[#EFF6FF] px-4 py-2 text-xs font-semibold text-[#172554] transition-colors cursor-pointer"
+            >
+              <Eye className="h-3.5 w-3.5 text-[#2563EB]" />
+              <span>{isEn ? "Preview" : "Pratinjau"}</span>
+            </button>
 
-                <p className="text-xs sm:text-sm text-[#475569] max-w-xl leading-relaxed">
-                  {isEn
-                    ? "Document skills, certifications, and projects backed by secure uploads, earn mentor validation, and unlock verified career matches."
-                    : "Kumpulkan bukti keterampilan, proyek terapan, dan sertifikat kompetensi yang siap ditinjau mentor untuk membuka peluang kerja maupun beasiswa."}
-                </p>
+            <button
+              type="button"
+              onClick={handleAiReviewPortfolio}
+              disabled={aiReviewLoading}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#DCE7F7] bg-white hover:bg-[#EFF6FF] px-4 py-2 text-xs font-semibold text-[#172554] transition-colors cursor-pointer disabled:opacity-50"
+            >
+              <Bot className="h-3.5 w-3.5 text-[#2563EB]" />
+              <span>{aiReviewLoading ? "Menganalisis..." : "AI Review"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowInterviewModal(true)}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#DCE7F7] bg-white hover:bg-[#EFF6FF] px-4 py-2 text-xs font-semibold text-[#172554] transition-colors cursor-pointer"
+            >
+              <MessageSquare className="h-3.5 w-3.5 text-[#0D9488]" />
+              <span>{isEn ? "Interview Sim" : "Simulasi"}</span>
+            </button>
+          </div>
+        </section>
+
+        {/* Frame 15 Signature Skill Passport Card (Tabs + Proficiency List + Seal Illustration + Tambah Bukti CTA) */}
+        <section className="kutub-card p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EDF3FC] pb-4">
+            <div className="inline-flex items-center gap-1 rounded-xl bg-[#F4F8FF] border border-[#DCE7F7] p-1">
+              {[
+                { id: "SKILLS" as const, label: isEn ? "Core Skills" : "Skill Utama" },
+                { id: "CERTIFICATES" as const, label: isEn ? "Certificates" : "Sertifikat" },
+                { id: "PROJECTS" as const, label: isEn ? "Projects" : "Proyek" },
+              ].map((tItem) => (
+                <button
+                  key={tItem.id}
+                  type="button"
+                  onClick={() => setPassportTab(tItem.id)}
+                  className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    passportTab === tItem.id
+                      ? "bg-[#2563EB] text-white shadow-2xs"
+                      : "text-[#64748B] hover:text-[#172554]"
+                  }`}
+                >
+                  {tItem.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2 text-[11px] font-mono text-[#64748B]">
+              <button
+                type="button"
+                onClick={() => setEditingSettings(!editingSettings)}
+                className="inline-flex items-center gap-1 font-semibold text-[#2563EB] hover:underline cursor-pointer"
+              >
+                <SlidersHorizontal className="h-3 w-3" /> {isEn ? "Passport Settings" : "Pengaturan Paspor"}
+              </button>
+            </div>
+          </div>
+
+          {editingSettings && (
+            <form onSubmit={handleSaveSettings} className="rounded-2xl border border-[#DCE7F7] bg-[#F4F8FF] p-4 space-y-2.5 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input
+                  type="text"
+                  value={settingsTitle}
+                  onChange={(e) => setSettingsTitle(e.target.value)}
+                  className="w-full rounded-xl bg-white border border-[#DCE7F7] px-3 py-2 text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                  placeholder="Judul Portofolio"
+                />
+                <label className="flex items-center gap-2 text-xs text-[#475569] cursor-pointer px-2">
+                  <input
+                    type="checkbox"
+                    checked={settingsPublic}
+                    onChange={(e) => setSettingsPublic(e.target.checked)}
+                  />
+                  {isEn ? "Public Preview Enabled" : "Aktifkan Mode Pratinjau Publik"}
+                </label>
               </div>
+              <textarea
+                rows={2}
+                value={settingsSummary}
+                onChange={(e) => setSettingsSummary(e.target.value)}
+                className="w-full rounded-xl bg-white border border-[#DCE7F7] px-3 py-2 text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                placeholder="Ringkasan Portofolio"
+              />
+              <div className="flex gap-2">
+                <button type="submit" className="rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-1.5 font-semibold text-white cursor-pointer">
+                  {isEn ? "Save" : "Simpan"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEditingSettings(false)}
+                  className="rounded-xl border border-[#DCE7F7] bg-white px-3 py-1.5 text-[#475569] cursor-pointer"
+                >
+                  {isEn ? "Cancel" : "Batal"}
+                </button>
+              </div>
+            </form>
+          )}
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+            <div className="lg:col-span-7 space-y-3">
+              {passportTab === "SKILLS" ? (
+                (() => {
+                  const combinedSkills = [
+                    ...(passport?.mentorValidatedCompetencies || []).map((c) => ({
+                      id: c.id,
+                      name: c.name,
+                      level: isEn ? "Advanced · Mentor Verified" : "Advanced · Tervalidasi",
+                      tone: "bg-[#CCFBF1] text-[#0D9488]",
+                    })),
+                    ...(passport?.evidenceBackedCompetencies || []).map((c) => ({
+                      id: c.id,
+                      name: c.name,
+                      level: isEn ? "Intermediate · Evidence Backed" : "Intermediate · Ada Bukti",
+                      tone: "bg-[#DBEAFE] text-[#2563EB]",
+                    })),
+                    ...(passport?.claimedCompetencies || []).map((c) => ({
+                      id: c.id,
+                      name: c.name,
+                      level: isEn ? "Foundational · Claimed" : "Dasar · Klaim Awal",
+                      tone: "bg-[#F1F5F9] text-[#475569]",
+                    })),
+                  ];
+
+                  if (combinedSkills.length === 0) {
+                    return (
+                      <div className="rounded-2xl border border-dashed border-[#CBD5E1] bg-[#F4F8FF] p-6 text-center text-xs text-[#64748B]">
+                        {isEn
+                          ? "Claim a competency below or upload project evidence to populate your Skill Passport."
+                          : "Klaim kompetensi di bawah atau unggah bukti proyek untuk mengisi Skill Passport."}
+                      </div>
+                    );
+                  }
+
+                  return combinedSkills.slice(0, 4).map((skill) => (
+                    <a
+                      key={skill.id}
+                      href="#ledger"
+                      className="flex items-center justify-between gap-4 rounded-2xl border border-[#DCE7F7] bg-[#F4F8FF] hover:border-[#2563EB]/60 px-4 py-3.5 transition-colors"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className={`h-8 w-8 rounded-xl flex items-center justify-center shrink-0 ${skill.tone}`}>
+                          <Award className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-sm font-bold text-[#172554] truncate">{skill.name}</div>
+                          <div className="text-xs text-[#64748B] truncate">{skill.level}</div>
+                        </div>
+                      </div>
+                      <ChevronRight className="h-4 w-4 text-[#64748B] shrink-0" aria-hidden="true" />
+                    </a>
+                  ));
+                })()
+              ) : (
+                (() => {
+                  const filtered = (portfolio?.items || []).filter((item) =>
+                    passportTab === "CERTIFICATES"
+                      ? item.category === "CERTIFICATE"
+                      : item.category !== "CERTIFICATE"
+                  );
+                  if (filtered.length === 0) {
+                    return (
+                      <div className="rounded-2xl border border-dashed border-[#CBD5E1] bg-[#F4F8FF] p-6 text-center text-xs text-[#64748B]">
+                        {passportTab === "CERTIFICATES"
+                          ? isEn ? "No certificates uploaded yet." : "Belum ada sertifikat yang diunggah."
+                          : isEn ? "No projects uploaded yet." : "Belum ada proyek yang diunggah."}
+                      </div>
+                    );
+                  }
+                  return filtered.slice(0, 4).map((item) => (
+                    <a
+                      key={item.id}
+                      href="#portfolio-items"
+                      className="flex items-center justify-between gap-4 rounded-2xl border border-[#DCE7F7] bg-[#F4F8FF] hover:border-[#2563EB]/60 px-4 py-3.5 transition-colors"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="h-8 w-8 rounded-xl bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
+                          <FileCheck className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-sm font-bold text-[#172554] truncate">{item.title}</div>
+                          <div className="text-xs text-[#64748B] truncate">
+                            {item.category} · {item.evidence.length} {isEn ? "evidence" : "bukti"}
+                          </div>
+                        </div>
+                      </div>
+                      <ChevronRight className="h-4 w-4 text-[#64748B] shrink-0" aria-hidden="true" />
+                    </a>
+                  ));
+                })()
+              )}
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => {
                     setEditingItem(null);
                     setItemModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-5 py-2.5 text-xs font-semibold text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer shadow-xs"
                 >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>{isEn ? "Add Entry & Evidence" : "Tambah Karya & Bukti"}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPreviewOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#EFF6FF] px-4 py-2.5 text-xs font-semibold text-[#172033] transition-colors cursor-pointer"
-                >
-                  <Eye className="h-3.5 w-3.5 text-[#2563EB]" />
-                  <span>{isEn ? "Preview Portfolio" : "Pratinjau Portofolio"}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleAiReviewPortfolio}
-                  disabled={aiReviewLoading}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#EFF6FF] px-4 py-2.5 text-xs font-semibold text-[#172033] transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  <Bot className="h-3.5 w-3.5 text-[#2563EB]" />
-                  <span>{aiReviewLoading ? "Menganalisis..." : "AI Review"}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setShowInterviewModal(true)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#EFF6FF] px-4 py-2.5 text-xs font-semibold text-[#172033] transition-colors cursor-pointer"
-                >
-                  <MessageSquare className="h-3.5 w-3.5 text-[#0D9488]" />
-                  <span>{isEn ? "Interview Sim" : "Simulasi Wawancara"}</span>
+                  <span>{isEn ? "Add Evidence" : "Tambah Bukti"}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
 
                 <Link
                   href="/opportunities"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:underline px-2 py-2"
                 >
-                  <Compass className="h-3.5 w-3.5" /> Peluang Karier <ArrowRight className="h-3.5 w-3.5" />
+                  <span>Peluang Karier</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            {/* Right Passport Card */}
-            <div className="lg:col-span-5 flex flex-col">
-              <div className="rounded-2xl border border-[#E2E8F0] bg-white shadow-2xs p-6 h-full flex flex-col justify-between space-y-5 relative overflow-hidden">
-                <div>
-                  <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3.5">
-                    <div className="flex items-center gap-2">
-                      <Award className="h-4 w-4 text-[#2563EB]" />
-                      <span className="font-mono text-xs font-bold tracking-wider text-[#172554]">
-                        OFFICIAL SKILL PASSPORT
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setEditingSettings(!editingSettings)}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#64748B] hover:text-[#2563EB] cursor-pointer"
-                    >
-                      <SlidersHorizontal className="h-3 w-3" /> {isEn ? "Edit" : "Ubah"}
-                    </button>
-                  </div>
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <div className="rounded-2xl bg-[#F4F8FF] border border-[#DCE7F7] p-4 flex items-center justify-center">
+                <IllustrationPassportSeal className="w-full h-44 sm:h-48" />
+              </div>
 
-                  {editingSettings ? (
-                    <form onSubmit={handleSaveSettings} className="mt-4 space-y-2.5 text-xs">
-                      <input
-                        type="text"
-                        value={settingsTitle}
-                        onChange={(e) => setSettingsTitle(e.target.value)}
-                        className="w-full rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-[#172033] focus:border-[#2563EB] focus:bg-white focus:outline-none"
-                        placeholder="Judul Portofolio"
-                      />
-                      <textarea
-                        rows={2}
-                        value={settingsSummary}
-                        onChange={(e) => setSettingsSummary(e.target.value)}
-                        className="w-full rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-[#172033] focus:border-[#2563EB] focus:bg-white focus:outline-none"
-                        placeholder="Ringkasan Portofolio"
-                      />
-                      <label className="flex items-center gap-2 text-[11px] text-[#475569] cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={settingsPublic}
-                          onChange={(e) => setSettingsPublic(e.target.checked)}
-                        />
-                        {isEn ? "Public Preview Enabled" : "Aktifkan Mode Pratinjau Publik"}
-                      </label>
-                      <div className="flex gap-2">
-                        <button type="submit" className="rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-1.5 font-semibold text-white cursor-pointer">
-                          {isEn ? "Save" : "Simpan"}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditingSettings(false)}
-                          className="rounded-xl border border-[#E2E8F0] bg-white px-3 py-1.5 text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
-                        >
-                          {isEn ? "Cancel" : "Batal"}
-                        </button>
-                      </div>
-                    </form>
-                  ) : (
-                    <div className="mt-4 space-y-1.5">
-                      <div className="flex items-center justify-between text-[11px] font-mono text-[#64748B]">
-                        <span>PASSPORT HOLDER</span>
-                        <span className="inline-flex items-center gap-1 font-semibold">
-                          {portfolio?.isPublic ? (
-                            <Globe className="h-3 w-3 text-[#0D9488]" />
-                          ) : (
-                            <Lock className="h-3 w-3 text-[#D97706]" />
-                          )}
-                          {portfolio?.isPublic ? "PUBLIC" : "PRIVATE"}
-                        </span>
-                      </div>
-                      <p className="text-lg sm:text-xl font-bold text-[#172033] tracking-tight">
-                        {portfolio?.title || "Portofolio KUTUB"}
-                      </p>
-                      <p className="text-xs text-[#64748B] leading-relaxed">
-                        {portfolio?.summary ||
-                          "Rekam jejak kompetensi terverifikasi untuk peluang magang, beasiswa, dan rekrutmen."}
-                      </p>
-                    </div>
-                  )}
+              <div className="grid grid-cols-3 gap-2.5 text-center">
+                <div className="rounded-xl bg-[#F4F8FF] border border-[#DCE7F7] p-2.5">
+                  <span className="font-mono text-[9px] uppercase font-bold text-[#64748B] block">KLAIM</span>
+                  <p className="text-lg font-extrabold text-[#172554] mt-0.5 tabular-nums">
+                    {passport?.claimedCompetencies.length || 0}
+                  </p>
                 </div>
-
-                <div className="grid grid-cols-3 gap-2.5 border-t border-[#F1F5F9] pt-4 text-center">
-                  <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-2.5">
-                    <span className="font-mono text-[9px] uppercase font-bold text-[#64748B] block">
-                      TIER 1 (KLAIM)
-                    </span>
-                    <p className="text-xl font-extrabold text-[#172033] mt-0.5">
-                      {passport?.claimedCompetencies.length || 0}
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] p-2.5">
-                    <span className="font-mono text-[9px] uppercase font-bold text-[#2563EB] block">
-                      TIER 2 (BUKTI)
-                    </span>
-                    <p className="text-xl font-extrabold text-[#172554] mt-0.5">
-                      {passport?.evidenceBackedCompetencies.length || 0}
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-[#CCFBF1]/50 border border-[#99F6E4] p-2.5">
-                    <span className="font-mono text-[9px] uppercase font-bold text-[#0F766E] block">
-                      TIER 3 (MENTOR)
-                    </span>
-                    <p className="text-xl font-extrabold text-[#0D9488] mt-0.5">
-                      {passport?.mentorValidatedCompetencies.length || 0}
-                    </p>
-                  </div>
+                <div className="rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] p-2.5">
+                  <span className="font-mono text-[9px] uppercase font-bold text-[#2563EB] block">BUKTI</span>
+                  <p className="text-lg font-extrabold text-[#172554] mt-0.5 tabular-nums">
+                    {passport?.evidenceBackedCompetencies.length || 0}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-[#F0FDFA] border border-[#CCFBF1] p-2.5">
+                  <span className="font-mono text-[9px] uppercase font-bold text-[#0F766E] block">VALID</span>
+                  <p className="text-lg font-extrabold text-[#0D9488] mt-0.5 tabular-nums">
+                    {passport?.mentorValidatedCompetencies.length || 0}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <KoriCompanionBanner
-          badge="Kori · PROVE"
-          step={5}
-          message={
-            isEn
-              ? "Attach project artifacts or certificates here so mentors can verify them and raise your Skill Passport readiness."
-              : "Unggah proyek maupun sertifikat di sini agar mentor dapat memvalidasinya dan menaikkan skor Skill Passport-mu."
-          }
-        />
+        </section>
 
         {aiReviewResult && (
           <div className="rounded-2xl border border-[#DBEAFE] bg-[#EFF6FF] p-6">
@@ -549,7 +621,7 @@ export default function PortfolioPage() {
         )}
 
         {/* 3. Three-Tier Skill Passport + Development History */}
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 shadow-2xs space-y-6">
+        <div id="ledger" className="kutub-card p-6 sm:p-7 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F1F5F9] pb-4">
             <div>
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#2563EB]">
@@ -729,7 +801,7 @@ export default function PortfolioPage() {
         </div>
 
         {/* 4. Portfolio Items & Evidence Gallery */}
-        <div className="space-y-6">
+        <div id="portfolio-items" className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
             <div>
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#2563EB]">

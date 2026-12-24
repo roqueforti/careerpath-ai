@@ -13,7 +13,7 @@ import {
   History,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
+import { KoriLoadingView } from "@/components/KoriMascot";
 import { IllustrationRiasecExploration } from "@/components/ui/KutubIllustrations";
 
 interface AssessmentItem {
@@ -101,53 +101,104 @@ export default function AssessmentsPage() {
 
   const totalQuestions = assessments.reduce((sum, item) => sum + item.questionCount, 0);
 
+  const primaryAssessment = assessments[0];
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] font-sans pb-24 lg:pb-12">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-8">
-        {/* Header Hero */}
-        <div className="rounded-3xl border border-[#DBEAFE] bg-gradient-to-br from-[#EFF6FF] via-white to-[#F8FAFC] p-6 sm:p-8 shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#DBEAFE] px-3 py-1 text-xs font-bold text-[#2563EB]">
-                <span>01 ASSESS · {assessments.length} {t("Instrumen", "Instruments")} · {totalQuestions} {t("Soal", "Items")}</span>
-              </div>
+    <div className="min-h-screen text-[#172033] font-sans pb-24 lg:pb-12">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 pt-7 sm:pt-9 space-y-8">
+        {/* Centered Header + 5-Step Progress Indicator (Frame 12) */}
+        <header className="text-center max-w-2xl mx-auto space-y-3">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554]">
+            {t("Assessment RIASEC", "RIASEC Assessment")}
+          </h1>
+          <p className="text-sm text-[#64748B]">
+            {t(
+              "Temukan tipe kepribadian dan kecenderungan kariermu. Hasil terhubung langsung ke Peta Eksplorasi.",
+              "Discover your Holland personality type and career inclinations connected to Career Map."
+            )}
+          </p>
 
-              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#172554]">
-                {t("Asesmen Minat RIASEC & Potensi", "RIASEC Interest & Readiness Assessment")}
-              </h1>
-
-              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-xl">
-                {t(
-                  "Temukan tipe kepribadian karier Holland RIASEC, kesiapan kompetensi, dan nilai kerjamu. Hasil asesmen langsung terhubung ke rekomendasi profesi di Peta Eksplorasi.",
-                  "Discover your Holland RIASEC trait code, baseline skills, and work values. Results connect automatically to career recommendations."
-                )}
-              </p>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
-                {riasecDimensions.map((dim) => (
+          {/* 5-Step Horizontal Stepper matching Frame 12 */}
+          <div className="pt-2 flex items-center justify-center gap-0 max-w-md mx-auto">
+            {[1, 2, 3, 4, 5].map((num, idx) => {
+              const completed = history.length > idx;
+              const active = idx === Math.min(history.length, 4);
+              return (
+                <div key={num} className="flex items-center flex-1 last:flex-none">
                   <div
-                    key={dim.code}
-                    className="flex items-center gap-2.5 rounded-xl bg-white border border-[#E2E8F0] p-2.5 shadow-2xs"
+                    className={`h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
+                      active
+                        ? "bg-[#2563EB] text-white shadow-xs ring-4 ring-[#DBEAFE]"
+                        : completed
+                          ? "bg-[#0D9488] text-white"
+                          : "bg-white border border-[#DCE7F7] text-[#64748B]"
+                    }`}
                   >
-                    <div
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-bold ${dim.badge}`}
-                    >
-                      {dim.code}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#172033] truncate">{dim.name}</p>
-                      <p className="text-[11px] text-[#64748B] truncate">{dim.label}</p>
-                    </div>
+                    {num}
                   </div>
-                ))}
-              </div>
-            </div>
+                  {idx < 4 && (
+                    <div
+                      className={`h-0.5 flex-1 mx-1.5 rounded-full ${
+                        completed ? "bg-[#0D9488]" : "bg-[#DCE7F7]"
+                      }`}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </header>
 
-            <div className="lg:col-span-5">
-              <IllustrationRiasecExploration className="w-full h-56 rounded-2xl border border-[#DBEAFE] bg-white p-2 shadow-2xs" />
+        {/* Central Elevated RIASEC Highlight Card (Frame 12) */}
+        <section className="kutub-card p-6 sm:p-8 max-w-3xl mx-auto space-y-6">
+          <div className="rounded-2xl bg-[#F4F8FF] border border-[#DCE7F7] p-4 sm:p-5 flex items-center justify-center">
+            <IllustrationRiasecExploration className="w-full max-w-md h-52 sm:h-60" />
+          </div>
+
+          <div className="text-center space-y-3">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#172554]">
+              {t(
+                "Pilih aktivitas yang paling menggambarkan dirimu",
+                "Select activities that best represent you"
+              )}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#64748B] max-w-lg mx-auto">
+              {t(
+                `${assessments.length} instrumen aktif · ${totalQuestions} butir pertanyaan terstandar Holland RIASEC & kesiapan kompetensi.`,
+                `${assessments.length} active instruments · ${totalQuestions} standardized Holland RIASEC & readiness questions.`
+              )}
+            </p>
+            <div className="pt-1">
+              <Link
+                href={primaryAssessment ? `/assessments/${primaryAssessment.slug}` : "#instruments"}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-7 py-3 text-sm font-semibold text-white shadow-xs transition-colors"
+              >
+                <span>{t("Lanjutkan", "Continue")}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
-        </div>
+
+          {/* 6 Holland Dimensions Reference Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-4 border-t border-[#EDF3FC]">
+            {riasecDimensions.map((dim) => (
+              <div
+                key={dim.code}
+                className="flex items-center gap-2 rounded-xl bg-[#F4F8FF] border border-[#DCE7F7] p-2"
+              >
+                <div
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-bold ${dim.badge}`}
+                >
+                  {dim.code}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold text-[#172554] truncate">{dim.name}</p>
+                  <p className="text-[10px] text-[#64748B] truncate">{dim.label}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {error && (
           <div role="alert" aria-live="polite" className="flex items-center gap-2 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-4 text-xs font-medium text-[#DC2626]">
@@ -156,21 +207,12 @@ export default function AssessmentsPage() {
           </div>
         )}
 
-        <KoriCompanionBanner
-          badge="Kori · ASSESS"
-          step={3}
-          message={t(
-            "Jawab setiap pernyataan sesuai kebiasaan aslimu supaya Kori bisa membaca kecenderungan minat RIASEC-mu secara akurat.",
-            "Answer each item honestly based on your habits so Kori can map your RIASEC profile accurately."
-          )}
-        />
-
         {/* Assessment Categories & Grid */}
-        <div className="space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
+        <div id="instruments" className="space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DCE7F7] pb-4">
             <div className="flex items-center gap-2">
               <Filter className="h-4 w-4 text-[#2563EB]" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#172033]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#172554]">
                 {t("Pilih Instrumen Asesmen", "Select Assessment Instrument")} ({filteredAssessments.length})
               </span>
             </div>
@@ -184,7 +226,7 @@ export default function AssessmentsPage() {
                   className={`rounded-xl px-4 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                     selectedCategory === cat.id
                       ? "bg-[#2563EB] border-[#2563EB] text-white"
-                      : "bg-white border-[#E2E8F0] text-[#475569] hover:border-[#2563EB] hover:text-[#172033]"
+                      : "bg-white border-[#DCE7F7] text-[#475569] hover:border-[#2563EB] hover:text-[#172554]"
                   }`}
                 >
                   {cat.label}
@@ -200,7 +242,7 @@ export default function AssessmentsPage() {
               subtitle={t("Menyiapkan butir soal terstandar.", "Preparing standardized questions.")}
             />
           ) : filteredAssessments.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center text-xs text-[#64748B]">
+            <div className="kutub-card border-dashed p-10 text-center text-xs text-[#64748B]">
               {t("Tidak ada instrumen aktif pada kategori ini.", "No active instruments in this category.")}
             </div>
           ) : (
@@ -208,19 +250,19 @@ export default function AssessmentsPage() {
               {filteredAssessments.map((a, idx) => (
                 <div
                   key={a.id}
-                  className="rounded-2xl border border-[#E2E8F0] bg-white p-6 hover:border-[#2563EB] transition-colors flex flex-col justify-between space-y-5 shadow-2xs"
+                  className="kutub-card p-6 hover:border-[#2563EB] transition-colors flex flex-col justify-between space-y-5"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs font-bold text-[#2563EB]">
-                        INSTRUMENT // {String(idx + 1).padStart(2, "0")}
+                        INSTRUMEN {String(idx + 1).padStart(2, "0")}
                       </span>
                       <span className="rounded-full bg-[#EFF6FF] border border-[#DBEAFE] px-2.5 py-0.5 text-[10px] font-bold text-[#1E40AF]">
                         {a.assessmentType}
                       </span>
                     </div>
 
-                    <h2 className="text-lg font-bold tracking-tight text-[#172033] leading-snug">
+                    <h2 className="text-lg font-bold tracking-tight text-[#172554] leading-snug">
                       {a.title}
                     </h2>
 
@@ -229,7 +271,7 @@ export default function AssessmentsPage() {
                     </p>
 
                     <div className="flex flex-wrap items-center gap-3 text-xs text-[#64748B] pt-1">
-                      <span className="flex items-center gap-1.5 font-semibold text-[#172033]">
+                      <span className="flex items-center gap-1.5 font-semibold text-[#172554]">
                         <BookOpen className="h-3.5 w-3.5 text-[#2563EB]" />
                         {a.questionCount} {t("Pertanyaan", "Questions")}
                       </span>
@@ -241,7 +283,7 @@ export default function AssessmentsPage() {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-[#F1F5F9]">
+                  <div className="pt-4 border-t border-[#EDF3FC]">
                     <Link
                       href={`/assessments/${a.slug}`}
                       className="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-[#2563EB] py-3 text-xs font-semibold text-white hover:bg-[#1E40AF] transition-colors cursor-pointer"
@@ -257,7 +299,7 @@ export default function AssessmentsPage() {
         </div>
 
         {/* Assessment History */}
-        <section id="history" className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
+        <section id="history" className="kutub-card p-6 sm:p-7 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F1F5F9] pb-4">
             <div className="flex items-center gap-2.5">
               <History className="h-5 w-5 text-[#2563EB]" />

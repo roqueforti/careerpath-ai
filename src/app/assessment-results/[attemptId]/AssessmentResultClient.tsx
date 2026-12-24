@@ -112,7 +112,7 @@ export default function AssessmentResultClient({ attemptId }: { attemptId: strin
       </div>
 
       {/* Top Header Card */}
-      <div className="rounded-3xl border border-[#DBEAFE] bg-gradient-to-br from-[#EFF6FF] via-white to-[#F8FAFC] p-7 sm:p-8 shadow-xs">
+      <div className="kutub-card p-7 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div className="space-y-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#DBEAFE] bg-white px-3.5 py-1 text-xs font-bold text-[#2563EB]">

@@ -18,7 +18,7 @@ import {
   Plus,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
+import { KoriLoadingView } from "@/components/KoriMascot";
 import MatchMethodologyBanner, {
   MatchMethodologyInfo,
 } from "@/components/match/MatchMethodologyBanner";
@@ -192,214 +192,137 @@ export default function OpportunitiesPage() {
   const isAdmin = userRole === "PLATFORM_ADMIN" || userRole === "INSTITUTION_ADMIN";
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] selection:bg-[#2563EB] selection:text-white pb-16 font-sans">
-      <div className="border-b border-[#E2E8F0] bg-white px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
-        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-5 text-xs font-medium text-[#64748B] items-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-0.5 text-[11px] font-semibold text-[#2563EB] border border-[#2563EB]/20">
-            <Radio className="h-3.5 w-3.5 text-[#2563EB]" />
-            MODUL 05 · PELUANG KARIER
-          </span>
-          <span>{isEn ? "Internships · Scholarships · Entry Roles" : "Magang · Beasiswa · Karier"}</span>
-          <span className="text-[#CBD5E1]">|</span>
-          <span className="text-[#172033] font-semibold">
-            {isEn ? "Open Opportunities:" : "Peluang Terbuka:"} {opportunities.length}
-          </span>
-          <span className="text-[#CBD5E1]">|</span>
-          <span>
-            {isEn ? "Saved:" : "Tersimpan:"} <strong className="text-[#172033]">{savedCount}</strong>
-          </span>
-        </div>
-      </div>
+    <div className="min-h-screen text-[#172033] selection:bg-[#2563EB] selection:text-white pb-24 lg:pb-16 font-sans">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-7">
+        {/* Clean Frame 16 Header */}
+        <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554]">
+              {isEn ? "Career Opportunities" : "Peluang Karier"}
+            </h1>
+            <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
+              {isEn
+                ? `Discover ${opportunities.length} internships, scholarships, and career roles matched to your Skill Passport.`
+                : `Temukan peluang seperti magang, beasiswa, pelatihan, dan pekerjaan (${opportunities.length} peluang terbuka).`}
+            </p>
+          </div>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-7 space-y-8">
-        <section className="rounded-3xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#E2E8F0] pb-6 lg:pb-0 lg:pr-8 space-y-5">
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider bg-[#EFF6FF] border border-[#2563EB]/20 text-[#2563EB] px-3 py-1 rounded-full">
-                      MATCH ENGINE · 2026
-                    </span>
-                    <span className="text-[11px] font-semibold text-[#0D9488] bg-[#CCFBF1]/70 border border-[#0D9488]/20 px-3 py-1 rounded-full">
-                      COMPETENCY &amp; PROVE MATCHING
-                    </span>
-                  </div>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE7F7] bg-white hover:bg-[#EFF6FF] px-4 py-2 text-xs font-semibold text-[#172554] transition-colors"
+            >
+              <span>Skill Passport</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#2563EB]" />
+            </Link>
 
-                  {isAdmin && (
-                    <button
-                      type="button"
-                      onClick={() => setShowCreateModal(true)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors cursor-pointer"
-                    >
-                      <Plus className="h-3.5 w-3.5" />
-                      {isEn ? "Publish Opportunity" : "Tambah Peluang"}
-                    </button>
-                  )}
-                </div>
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => setShowCreateModal(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                {isEn ? "Publish Opportunity" : "Tambah Peluang"}
+              </button>
+            )}
+          </div>
+        </section>
 
-                <div>
-                  <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172033]">
-                    {isEn ? "Career Opportunities &" : "Peluang Karier &"}{" "}
-                    <span className="text-[#2563EB]">
-                      {isEn ? "Scholarship Radar" : "Beasiswa Terpadu"}
-                    </span>
-                  </h1>
-                  <p className="mt-2.5 text-sm text-[#64748B] max-w-xl leading-relaxed">
-                    {isEn
-                      ? "Discover internships, scholarships, training, and employment matched objectively against your Career Profile, Skill Passport evidence, and academic qualifications."
-                      : "Temukan peluang magang, beasiswa, pelatihan, dan karier kerja yang dicocokkan secara transparan terhadap profil karier, Paspor Kompetensi PROVE, dan jenjang pendidikanmu."}
-                  </p>
-                </div>
-
-                <div className="space-y-2 pt-1">
-                  <span className="text-[11px] uppercase font-bold text-[#64748B] tracking-wider block">
-                    {isEn ? "OPPORTUNITY CATEGORY" : "KATEGORI PELUANG"}
-                  </span>
-                  <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap">
-                    {types.map((t) => (
-                      <button
-                        key={t.val}
-                        type="button"
-                        onClick={() => setTypeFilter(t.val)}
-                        className={`shrink-0 text-xs px-3.5 py-1.5 rounded-full transition-colors cursor-pointer font-semibold border ${
-                          typeFilter === t.val
-                            ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
-                            : "bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#172033]"
-                        }`}
-                      >
-                        {t.label}
-                      </button>
-                    ))}
-
-                    {isAuthenticated && (
-                      <button
-                        type="button"
-                        onClick={() => setSavedOnly(!savedOnly)}
-                        className={`shrink-0 inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-full transition-colors cursor-pointer font-semibold border ${
-                          savedOnly
-                            ? "bg-[#172554] text-white border-[#172554]"
-                            : "bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#172033]"
-                        }`}
-                      >
-                        <Bookmark className={`h-3 w-3 ${savedOnly ? "fill-white" : ""}`} />
-                        {isEn ? `SAVED (${savedCount})` : `TERSIMPAN (${savedCount})`}
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                <div className="space-y-2.5 pt-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {eduLevels.map((e) => (
-                      <button
-                        key={e}
-                        type="button"
-                        onClick={() => setEduFilter(e)}
-                        className={`shrink-0 text-[11px] px-3 py-1.5 rounded-full transition-colors cursor-pointer font-semibold border ${
-                          eduFilter === e
-                            ? "bg-[#EFF6FF] text-[#2563EB] border-[#2563EB]/30"
-                            : "bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#CBD5E1] hover:text-[#172033]"
-                        }`}
-                      >
-                        {e === "SEMUA" ? (isEn ? "ALL LEVELS" : "SEMUA JENJANG") : e}
-                      </button>
-                    ))}
-
-                    <select
-                      aria-label={isEn ? "Filter work mode" : "Filter mode kerja"}
-                      value={workTypeFilter}
-                      onChange={(e) => setWorkTypeFilter(e.target.value)}
-                      className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#172033] cursor-pointer focus:bg-white focus:border-[#2563EB] focus:outline-none"
-                    >
-                      <option value="ALL">{isEn ? "All Modes" : "Semua Mode"}</option>
-                      <option value="REMOTE">REMOTE</option>
-                      <option value="HYBRID">HYBRID</option>
-                      <option value="ON_SITE">ON_SITE</option>
-                    </select>
-
-                    {isAuthenticated && (
-                      <select
-                        aria-label={isEn ? "Sort opportunities" : "Urutkan peluang"}
-                        value={sortBy}
-                        onChange={(e) => setSortBy(e.target.value as "MATCH" | "DEADLINE")}
-                        className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#172033] cursor-pointer focus:bg-white focus:border-[#2563EB] focus:outline-none"
-                      >
-                        <option value="MATCH">{isEn ? "Sort: Match Score" : "Urut: Kecocokan"}</option>
-                        <option value="DEADLINE">{isEn ? "Sort: Deadline" : "Urut: Tenggat"}</option>
-                      </select>
-                    )}
-                  </div>
-
-                  <div className="relative">
-                    <Search className="absolute left-3.5 top-3 h-4 w-4 text-[#94A3B8]" />
-                    <input
-                      type="text"
-                      aria-label={isEn ? "Search opportunities" : "Cari peluang"}
-                      placeholder={
-                        isEn
-                          ? "Search position, organization, location, or skill..."
-                          : "Cari posisi, penyelenggara, lokasi, atau kualifikasi..."
-                      }
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                      className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] pl-10 pr-4 py-2.5 text-xs font-medium text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none"
-                    />
-                  </div>
-                </div>
-              </div>
+        {/* Frame 16 Unified Search & Filter Toolbar */}
+        <section className="kutub-card p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="relative flex-1 min-w-0">
+              <Search className="absolute left-3.5 top-3 h-4 w-4 text-[#94A3B8]" />
+              <input
+                type="text"
+                aria-label={isEn ? "Search opportunities" : "Cari peluang"}
+                placeholder={
+                  isEn
+                    ? "Search opportunities, organizations, or skills..."
+                    : "Cari peluang, penyelenggara, lokasi, atau kualifikasi..."
+                }
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] pl-10 pr-4 py-2.5 text-xs font-medium text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none"
+              />
             </div>
 
-            <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 sm:p-6 space-y-5 h-full flex flex-col justify-between">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-                    {isEn ? "OPPORTUNITIES IN RADAR" : "RINGKASAN RADAR PELUANG"}
-                  </span>
-                  <span className="rounded-full bg-[#CCFBF1] border border-[#0D9488]/20 px-2.5 py-0.5 text-[10px] font-bold text-[#0F766E]">
-                    {isAuthenticated ? "PERSONALIZED MATCHING" : "PUBLIC CATALOG"}
-                  </span>
-                </div>
+            <select
+              aria-label={isEn ? "Filter opportunity category" : "Filter jenis peluang"}
+              value={typeFilter}
+              onChange={(e) => setTypeFilter(e.target.value)}
+              className="rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-4 py-2.5 text-xs font-semibold text-[#172554] cursor-pointer focus:bg-white focus:border-[#2563EB] focus:outline-none"
+            >
+              {types.map((t) => (
+                <option key={t.val} value={t.val}>
+                  {t.val === "ALL" ? (isEn ? "All Types" : "Semua Jenis") : t.label}
+                </option>
+              ))}
+            </select>
 
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <div className="text-3xl font-extrabold text-[#172033] flex items-baseline gap-2 tabular-nums">
-                      {sortedOpportunities.length}
-                      <span className="text-xs font-bold text-[#2563EB] uppercase">
-                        {isEn ? "VERIFIED ITEMS" : "PELUANG AKTIF"}
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
-                      {isEn
-                        ? "Deterministic scoring connected to PROVE Skill Passport."
-                        : "Skoring kesesuaian terhubung langsung ke Skill Passport PROVE."}
-                    </p>
-                  </div>
-                  <Link
-                    href="/portfolio"
-                    className="shrink-0 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors"
-                  >
-                    Skill Passport
-                  </Link>
-                </div>
+            <select
+              aria-label={isEn ? "Filter work mode" : "Filter mode kerja"}
+              value={workTypeFilter}
+              onChange={(e) => setWorkTypeFilter(e.target.value)}
+              className="rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-4 py-2.5 text-xs font-semibold text-[#172554] cursor-pointer focus:bg-white focus:border-[#2563EB] focus:outline-none"
+            >
+              <option value="ALL">{isEn ? "All Modes" : "Semua Mode"}</option>
+              <option value="REMOTE">Remote</option>
+              <option value="HYBRID">Hybrid</option>
+              <option value="ON_SITE">On-Site</option>
+            </select>
 
-                <div className="grid grid-cols-3 gap-3 text-center pt-1">
-                  <div className="rounded-xl border border-[#E2E8F0] bg-white p-3">
-                    <span className="font-mono text-[10px] font-semibold text-[#64748B] block uppercase">OPEN</span>
-                    <span className="text-xl font-extrabold text-[#172033] tabular-nums">
-                      {opportunities.length}
-                    </span>
-                  </div>
-                  <div className="rounded-xl border border-[#0D9488]/25 bg-[#CCFBF1]/45 p-3">
-                    <span className="font-mono text-[10px] font-semibold text-[#0F766E] block uppercase">ELIGIBLE</span>
-                    <span className="text-xl font-extrabold text-[#0D9488] tabular-nums">{eligibleCount}</span>
-                  </div>
-                  <div className="rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] p-3">
-                    <span className="font-mono text-[10px] font-semibold text-[#2563EB] block uppercase">SAVED</span>
-                    <span className="text-xl font-extrabold text-[#1E40AF] tabular-nums">{savedCount}</span>
-                  </div>
-                </div>
-              </div>
+            {isAuthenticated && (
+              <select
+                aria-label={isEn ? "Sort opportunities" : "Urutkan peluang"}
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as "MATCH" | "DEADLINE")}
+                className="rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-4 py-2.5 text-xs font-semibold text-[#172554] cursor-pointer focus:bg-white focus:border-[#2563EB] focus:outline-none"
+              >
+                <option value="MATCH">{isEn ? "Sort: Match Score" : "Urut: Kecocokan"}</option>
+                <option value="DEADLINE">{isEn ? "Sort: Deadline" : "Urut: Tenggat"}</option>
+              </select>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#EDF3FC]">
+            <div className="flex flex-wrap items-center gap-2">
+              {eduLevels.map((e) => (
+                <button
+                  key={e}
+                  type="button"
+                  onClick={() => setEduFilter(e)}
+                  className={`shrink-0 text-[11px] px-3 py-1 rounded-full transition-colors cursor-pointer font-semibold border ${
+                    eduFilter === e
+                      ? "bg-[#EFF6FF] text-[#2563EB] border-[#2563EB]/40"
+                      : "bg-white text-[#64748B] border-[#DCE7F7] hover:text-[#172554]"
+                  }`}
+                >
+                  {e === "SEMUA" ? (isEn ? "All Levels" : "Semua Jenjang") : e}
+                </button>
+              ))}
+
+              {isAuthenticated && (
+                <button
+                  type="button"
+                  onClick={() => setSavedOnly(!savedOnly)}
+                  className={`shrink-0 inline-flex items-center gap-1.5 text-[11px] px-3 py-1 rounded-full transition-colors cursor-pointer font-semibold border ${
+                    savedOnly
+                      ? "bg-[#172554] text-white border-[#172554]"
+                      : "bg-white text-[#475569] border-[#DCE7F7] hover:bg-[#EFF6FF]"
+                  }`}
+                >
+                  <Bookmark className={`h-3 w-3 ${savedOnly ? "fill-white" : ""}`} />
+                  {isEn ? `Saved (${savedCount})` : `Tersimpan (${savedCount})`}
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-3 text-xs text-[#64748B]">
+              <span>{sortedOpportunities.length} {isEn ? "shown" : "ditampilkan"}</span>
+              <span>·</span>
+              <span className="font-semibold text-[#0D9488]">{eligibleCount} Eligible</span>
             </div>
           </div>
         </section>
@@ -409,30 +332,6 @@ export default function OpportunitiesPage() {
 
         {/* 3. Opportunity Ledger */}
         <section className="space-y-4">
-          <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 bg-[#2563EB] rounded-full" />
-              <h2 className="text-sm font-bold uppercase tracking-wider text-[#172033]">
-                {isEn ? `OPPORTUNITY CATALOG (${sortedOpportunities.length})` : `KATALOG PELUANG (${sortedOpportunities.length})`}
-              </h2>
-            </div>
-            <span className="font-mono text-[11px] font-medium text-[#64748B]">
-              TRANSPARENT MULTI-FACTOR MATCHING
-            </span>
-          </div>
-
-          <div className="mb-4">
-            <KoriCompanionBanner
-              badge="Kori · MATCH"
-              step={6}
-              message={
-                isEn
-                  ? "Kori ranks scholarships, internships, and entry roles using your verified competencies and Skill Passport."
-                  : "Kori memeringkat beasiswa, magang, dan lowongan kerja berdasarkan bukti kompetensi dan Skill Passport milikmu."
-              }
-            />
-          </div>
-
           {loading ? (
             <KoriLoadingView
               compact
@@ -444,109 +343,103 @@ export default function OpportunitiesPage() {
               {sortedOpportunities.map((opp, idx) => (
                 <div
                   key={opp.id}
-                  className="rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-sm hover:border-[#2563EB]/40 hover:shadow-md transition-all relative overflow-hidden group"
+                  className="kutub-card p-5 sm:p-6 hover:border-[#2563EB]/50 transition-all relative overflow-hidden group"
                 >
-                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#E2E8F0] group-hover:bg-[#2563EB] transition-colors" />
-
-                  <div className="pl-2 sm:pl-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-                    <div className="space-y-2.5 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[10px] font-bold uppercase text-[#64748B]">
-                          #{String(idx + 1).padStart(2, "0")}
-                        </span>
-                        <span
-                          className={`font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
-                            opp.type === "INTERNSHIP"
-                              ? "bg-[#EFF6FF] text-[#2563EB] border-[#2563EB]/25"
-                              : opp.type === "SCHOLARSHIP"
-                                ? "bg-[#FEF3C7] text-[#B45309] border-[#D97706]/25"
-                                : opp.type === "TRAINING"
-                                  ? "bg-[#E0E7FF] text-[#1E40AF] border-[#1E40AF]/25"
-                                  : "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/25"
-                          }`}
-                        >
-                          {opp.type === "JOB" ? "EMPLOYMENT" : opp.type}
-                        </span>
-                        <span className="font-mono text-[10px] font-semibold bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] px-2.5 py-0.5 rounded-full">
-                          {opp.workType}
-                        </span>
-                        <span className="font-mono text-[10px] font-medium text-[#64748B]">
-                          {opp.educationLevel}
-                        </span>
-                        {opp.proveMatchScore !== null && opp.proveMatchScore !== undefined && (
+                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                    <div className="flex items-start gap-4 flex-1 min-w-0">
+                      <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EFF6FF] border border-[#DCE7F7] text-[#2563EB] font-bold">
+                        <Briefcase className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <div className="space-y-2 flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-[10px] font-bold uppercase text-[#64748B]">
+                            #{String(idx + 1).padStart(2, "0")}
+                          </span>
                           <span
                             className={`font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
-                              opp.matchStatus === "ELIGIBLE"
-                                ? "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/30"
-                                : opp.matchStatus === "POTENTIAL_MATCH"
-                                  ? "bg-[#FEF3C7] text-[#B45309] border-[#D97706]/30"
-                                  : "bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]"
+                              opp.type === "INTERNSHIP"
+                                ? "bg-[#EFF6FF] text-[#2563EB] border-[#2563EB]/25"
+                                : opp.type === "SCHOLARSHIP"
+                                  ? "bg-[#FEF3C7] text-[#B45309] border-[#D97706]/25"
+                                  : opp.type === "TRAINING"
+                                    ? "bg-[#E0E7FF] text-[#1E40AF] border-[#1E40AF]/25"
+                                    : "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/25"
                             }`}
                           >
-                            MATCH: {opp.proveMatchScore}% ({opp.matchStatus})
+                            {opp.type === "JOB" ? "KARIER" : opp.type}
                           </span>
-                        )}
-                      </div>
-
-                      <div>
-                        <Link
-                          href={`/opportunities/${opp.id}`}
-                          className="text-lg sm:text-xl font-bold tracking-tight text-[#172033] group-hover:text-[#2563EB] transition-colors"
-                        >
-                          {opp.title}
-                        </Link>
-                        <p className="text-xs font-semibold text-[#2563EB] uppercase tracking-wider mt-0.5">
-                          {opp.organization}
-                        </p>
-                      </div>
-
-                      <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed max-w-4xl line-clamp-2">
-                        {opp.description}
-                      </p>
-
-                      {opp.compatibilityExplanation && (
-                        <p className="text-xs font-medium text-[#172033] bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-3.5 py-2">
-                          {opp.compatibilityExplanation}
-                        </p>
-                      )}
-
-                      {((opp.matchedCompetencies?.length || 0) > 0 ||
-                        (opp.missingCompetencies?.length || 0) > 0) && (
-                        <div className="flex flex-wrap gap-1.5">
-                          {opp.matchedCompetencies?.map((c) => (
+                          <span className="font-mono text-[10px] font-semibold bg-[#F4F8FF] border border-[#DCE7F7] text-[#475569] px-2.5 py-0.5 rounded-full">
+                            {opp.workType}
+                          </span>
+                          <span className="font-mono text-[10px] font-medium text-[#64748B]">
+                            {opp.educationLevel}
+                          </span>
+                          {opp.proveMatchScore !== null && opp.proveMatchScore !== undefined && (
                             <span
-                              key={c}
-                              className="rounded-full bg-[#CCFBF1] border border-[#0D9488]/25 px-2.5 py-0.5 text-[10px] font-semibold text-[#0F766E]"
+                              className={`font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
+                                opp.matchStatus === "ELIGIBLE"
+                                  ? "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/30"
+                                  : opp.matchStatus === "POTENTIAL_MATCH"
+                                    ? "bg-[#FEF3C7] text-[#B45309] border-[#D97706]/30"
+                                    : "bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]"
+                              }`}
                             >
-                              ✓ {c}
+                              {opp.proveMatchScore}% MATCH
                             </span>
-                          ))}
-                          {opp.missingCompetencies?.map((c) => (
-                            <span
-                              key={c}
-                              className="rounded-full bg-[#FEF3C7] border border-[#D97706]/25 px-2.5 py-0.5 text-[10px] font-semibold text-[#B45309]"
-                            >
-                              Gap: {c}
-                            </span>
-                          ))}
+                          )}
                         </div>
-                      )}
 
-                      <div className="flex flex-wrap items-center gap-4 text-xs text-[#64748B] pt-1">
-                        <span className="flex items-center gap-1">
-                          <MapPin className="h-3.5 w-3.5 text-[#94A3B8]" /> {opp.location}
-                        </span>
+                        <div>
+                          <Link
+                            href={`/opportunities/${opp.id}`}
+                            className="text-lg sm:text-xl font-bold tracking-tight text-[#172554] group-hover:text-[#2563EB] transition-colors"
+                          >
+                            {opp.title}
+                          </Link>
+                          <p className="text-xs font-semibold text-[#64748B] mt-0.5">
+                            {opp.organization} · {opp.location}
+                          </p>
+                        </div>
+
+                        <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-4xl line-clamp-2">
+                          {opp.description}
+                        </p>
+
+                        {((opp.matchedCompetencies?.length || 0) > 0 ||
+                          (opp.missingCompetencies?.length || 0) > 0) && (
+                          <div className="flex flex-wrap gap-1.5">
+                            {opp.matchedCompetencies?.map((c) => (
+                              <span
+                                key={c}
+                                className="rounded-full bg-[#CCFBF1] border border-[#0D9488]/25 px-2.5 py-0.5 text-[10px] font-semibold text-[#0F766E]"
+                              >
+                                ✓ {c}
+                              </span>
+                            ))}
+                            {opp.missingCompetencies?.map((c) => (
+                              <span
+                                key={c}
+                                className="rounded-full bg-[#FEF3C7] border border-[#D97706]/25 px-2.5 py-0.5 text-[10px] font-semibold text-[#B45309]"
+                              >
+                                Gap: {c}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
                         {opp.deadline && (
-                          <span className="flex items-center gap-1 text-[#2563EB] font-semibold">
+                          <div className="flex items-center gap-1.5 text-xs text-[#2563EB] font-semibold pt-0.5">
                             <Calendar className="h-3.5 w-3.5" />
-                            {isEn ? "DEADLINE:" : "TENGGAT:"} {opp.deadline} ({opp.availabilityStatus})
-                          </span>
+                            <span>
+                              {isEn ? "Deadline:" : "Tenggat:"} {opp.deadline} ({opp.availabilityStatus})
+                            </span>
+                          </div>
                         )}
                       </div>
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="flex flex-wrap lg:flex-col items-stretch lg:items-end gap-2 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-[#E2E8F0]">
+                    <div className="flex flex-wrap lg:flex-col items-stretch lg:items-end gap-2 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-[#EDF3FC]">
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
@@ -555,7 +448,7 @@ export default function OpportunitiesPage() {
                           className={`h-9 w-9 flex items-center justify-center rounded-xl border transition-colors cursor-pointer ${
                             opp.isSaved
                               ? "bg-[#EFF6FF] border-[#2563EB]/30 text-[#2563EB]"
-                              : "bg-white border-[#E2E8F0] text-[#64748B] hover:text-[#172033] hover:bg-[#F8FAFC]"
+                              : "bg-white border-[#DCE7F7] text-[#64748B] hover:text-[#172554] hover:bg-[#F4F8FF]"
                           }`}
                         >
                           <Bookmark className={`h-4 w-4 ${opp.isSaved ? "fill-[#2563EB]" : ""}`} />
@@ -564,7 +457,7 @@ export default function OpportunitiesPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenDiagnosis(opp)}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
                         >
                           <Bot className="h-3.5 w-3.5" />
                           {isEn ? "Analyze Fit" : "Audit Kelayakan"}
@@ -574,9 +467,9 @@ export default function OpportunitiesPage() {
                       <div className="flex items-center gap-2">
                         <Link
                           href={`/opportunities/${opp.id}`}
-                          className="inline-flex items-center gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#EFF6FF] hover:border-[#2563EB]/30 px-3.5 py-2 text-xs font-semibold text-[#172033] transition-colors"
+                          className="inline-flex items-center gap-1 rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] hover:bg-[#EFF6FF] hover:border-[#2563EB]/40 px-3.5 py-2 text-xs font-semibold text-[#172554] transition-colors"
                         >
-                          {isEn ? "Details" : "Lihat Detail"} <ArrowRight className="h-3.5 w-3.5" />
+                          {isEn ? "Lihat Detail" : "Lihat Detail"} <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                         <a
                           href={opp.url}

@@ -298,7 +298,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     ];
 
     return (
-      <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col font-sans antialiased bg-[#F8FAFC] text-[#172033]">
+      <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col font-sans antialiased bg-[#EEF5FE] text-[#172033]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
@@ -495,7 +495,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen flex bg-[#F8FAFC] text-[#172033] font-sans antialiased">
+    <div className="min-h-screen flex bg-[#EEF5FE] text-[#172033] font-sans antialiased">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"

@@ -27,7 +27,7 @@ export default function OutputPage() {
 
   if (hasResult === null) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#2563EB]" />
       </div>
     );
@@ -35,7 +35,7 @@ export default function OutputPage() {
 
   if (!hasResult) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] text-[#172033] font-sans flex items-center justify-center p-4">
+      <div className="min-h-screen text-[#172033] font-sans flex items-center justify-center p-4">
         <div className="max-w-md w-full rounded-3xl border border-[#E2E8F0] bg-white p-8 text-center space-y-5 shadow-sm">
           <div className="h-14 w-14 rounded-2xl bg-[#EFF6FF] border border-[#2563EB]/20 text-[#2563EB] flex items-center justify-center mx-auto">
             <Compass className="h-7 w-7" />
@@ -68,7 +68,7 @@ export default function OutputPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] font-sans pb-12 selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen text-[#172033] font-sans pb-12 selection:bg-[#2563EB] selection:text-white">
       <CareerSimulator initialTab="overview" />
     </div>
   );

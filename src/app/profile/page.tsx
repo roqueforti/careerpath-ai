@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import AccountHistoryTab from "@/components/profile/AccountHistoryTab";
 import AccountSettingsTab from "@/components/profile/AccountSettingsTab";
-import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
+import { KoriLoadingView } from "@/components/KoriMascot";
 
 interface ProfileData {
   id: string;
@@ -358,136 +358,141 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-65px)] bg-[#F8FAFC] text-[#172033] font-sans selection:bg-[#2563EB] selection:text-white py-8 sm:py-10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="mb-6">
-        <KoriCompanionBanner
-          badge="Kori · Akun"
-          step={6}
-          message="Jaga data pendidikan, preferensi AI Mentor, dan pengaturan notifikasimu tetap akurat di sini."
-        />
-      </div>
-      {/* Top Breadcrumb & Actions */}
-      <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="min-h-[calc(100vh-65px)] text-[#172033] font-sans selection:bg-[#2563EB] selection:text-white py-8 sm:py-10 pb-24 lg:pb-12">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
+      {/* Clean Frame 19 Header */}
+      <div className="mb-7 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-medium text-[#64748B]">
-            <Link href="/dashboard" className="hover:text-[#2563EB]">
-              Dashboard
-            </Link>
-            <span>/</span>
-            <span className="text-[#172033] font-semibold">Profil &amp; Pengaturan Akun</span>
-          </div>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172033]">
-            Profil &amp; Pengaturan Akun
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554]">
+            Profil &amp; Pengaturan
           </h1>
+          <p className="mt-1 text-xs sm:text-sm text-[#64748B]">
+            Kelola informasi akun, profil pendidikan, dan preferensimu.
+          </p>
         </div>
 
         <div className="flex items-center gap-2.5">
           <Link
-            href="/dashboard"
-            className="rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] px-4 py-2 text-xs font-semibold text-[#172033] shadow-sm transition-colors"
+            href="/onboarding"
+            className="rounded-xl border border-[#DCE7F7] bg-white hover:bg-[#EFF6FF] px-4 py-2 text-xs font-semibold text-[#172554] transition-colors"
           >
-            Kembali ke Dashboard
+            Wizard Onboarding
           </Link>
           <button
-            onClick={handleLogout}
+            type="button"
+            onClick={() => setLogoutConfirmOpen(true)}
             className="inline-flex items-center gap-1.5 rounded-xl border border-[#DC2626]/25 bg-[#FEE2E2] px-4 py-2 text-xs font-semibold text-[#DC2626] hover:bg-[#FECACA] transition-colors cursor-pointer"
           >
             <LogOut className="h-3.5 w-3.5" />
-            <span>Keluar Akun</span>
+            <span>Keluar</span>
           </button>
         </div>
       </div>
 
-      {/* Profile Header Hero Card */}
-      <div className="mb-8 rounded-3xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-6">
-          <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#2563EB]/20 bg-[#EFF6FF] text-[#2563EB] font-extrabold text-2xl">
-            {profile.avatar_url && /^https?:\/\//i.test(profile.avatar_url) ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={profile.avatar_url}
-                alt={`Foto profil ${profile.full_name}`}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              profile.full_name
-                .split(" ")
-                .map((n) => n[0])
-                .slice(0, 2)
-                .join("")
-                .toUpperCase()
-            )}
-            <div className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full border-2 border-white bg-[#0D9488]" />
+      {/* Frame 19 Two Signature Top Cards: Informasi Profil + Pengaturan Akun */}
+      <div className="mb-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Informasi Profil Card */}
+        <section className="lg:col-span-7 kutub-card p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-base font-bold text-[#172554]">Informasi Profil</h2>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("profile");
+                document.getElementById("profile-editor-form")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="rounded-full bg-[#EFF6FF] border border-[#DBEAFE] hover:bg-[#DBEAFE] px-4 py-1.5 text-xs font-semibold text-[#2563EB] transition-colors cursor-pointer"
+            >
+              Ubah Profil
+            </button>
           </div>
 
-          <div className="flex-1 space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#172033]">
-                {profile.full_name}
-              </h2>
-              <span className="rounded-full bg-[#EFF6FF] border border-[#2563EB]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#2563EB]">
-                {roleLabels[profile.role] || profile.role}
-              </span>
-              {profile.education_level && (
-                <span className="rounded-full bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#475569]">
-                  {eduLabels[profile.education_level] || profile.education_level}
-                </span>
+          <div className="flex items-center gap-4">
+            <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#DCE7F7] bg-[#EFF6FF] text-[#2563EB] font-extrabold text-xl">
+              {profile.avatar_url && /^https?:\/\//i.test(profile.avatar_url) ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={profile.avatar_url}
+                  alt={`Foto profil ${profile.full_name}`}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                profile.full_name
+                  .split(" ")
+                  .map((n) => n[0])
+                  .slice(0, 2)
+                  .join("")
+                  .toUpperCase()
               )}
+              <div className="absolute bottom-0 right-0 h-4 w-4 rounded-full border-2 border-white bg-[#0D9488]" />
             </div>
 
-            <p className="text-xs text-[#64748B]">
-              {profile.email} • Terdaftar sejak{" "}
-              {new Date(profile.created_at).toLocaleDateString("id-ID", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
-            </p>
-
-            {profile.bio && (
-              <p className="text-xs text-[#475569] max-w-2xl leading-relaxed pt-1">
-                {profile.bio}
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-lg font-bold text-[#172554] truncate">{profile.full_name}</h3>
+                <span className="rounded-full bg-[#EFF6FF] border border-[#DBEAFE] px-2.5 py-0.5 text-[10px] font-bold text-[#2563EB]">
+                  {roleLabels[profile.role] || profile.role}
+                </span>
+              </div>
+              <p className="text-xs text-[#64748B] truncate">{profile.email}</p>
+              <p className="text-[11px] text-[#64748B]">
+                {profile.education_level ? eduLabels[profile.education_level] || profile.education_level : "Pelajar"} · Stage {profile.career_stage || "EXPLORE"}
               </p>
-            )}
+            </div>
+          </div>
+        </section>
+
+        {/* Pengaturan Akun Quick Summary Card (Frame 19) */}
+        <section className="lg:col-span-5 kutub-card p-6 sm:p-7 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold text-[#172554]">Pengaturan Akun</h2>
+            <button
+              type="button"
+              onClick={() => setActiveTab("settings")}
+              className="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer"
+            >
+              Semua Pengaturan →
+            </button>
           </div>
 
-          {/* Quick Metrics */}
-          {profile.role === "STUDENT" && (
-            <div className="flex flex-wrap items-center gap-3 sm:border-l sm:border-[#E2E8F0] sm:pl-6">
-              <div className="text-center rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3">
-                <span className="text-[10px] uppercase font-bold text-[#64748B] block tracking-wider">
-                  Career Stage
-                </span>
-                <span className="text-base font-extrabold text-[#172033] block">
-                  {profile.career_stage || "EXPLORE"}
-                </span>
-                <span className="text-[10px] text-[#64748B] font-mono">
-                  Profil: {profile.profile_completion ?? 0}%
-                </span>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-4 py-3">
+              <div>
+                <div className="text-xs font-bold text-[#172554]">Visibilitas Portofolio</div>
+                <div className="text-[11px] text-[#64748B]">Tampilkan pratinjau publik</div>
               </div>
-
-              <div className="text-center rounded-2xl bg-[#EFF6FF] border border-[#2563EB]/20 p-3">
-                <span className="text-[10px] uppercase font-bold text-[#2563EB] block tracking-wider">
-                  Maturity (Bukti)
-                </span>
-                <span className="text-base font-extrabold text-[#172033] block">
-                  {profile.career_maturity || "EXPLORE"}
-                </span>
-                <span className="text-[10px] text-[#2563EB] font-mono">
-                  Skor: {profile.career_maturity_score || 0}%
-                </span>
-              </div>
-
-              <Link
-                href="/onboarding"
-                className="rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#EFF6FF] hover:border-[#2563EB]/30 px-4 py-2 text-[11px] font-semibold text-[#172033] transition-colors"
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isPublic}
+                onClick={() => setActiveTab("settings")}
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                  isPublic ? "bg-[#2563EB]" : "bg-[#CBD5E1]"
+                }`}
               >
-                Wizard Onboarding
-              </Link>
+                <span
+                  className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
+                    isPublic ? "translate-x-6" : "translate-x-1"
+                  }`}
+                />
+              </button>
             </div>
-          )}
-        </div>
+
+            <div className="flex items-center justify-between rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-4 py-3">
+              <div>
+                <div className="text-xs font-bold text-[#172554]">Notifikasi &amp; Privasi</div>
+                <div className="text-[11px] text-[#64748B]">Kematangan: {profile.career_maturity || "EXPLORE"} ({profile.career_maturity_score || 0}%)</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab("settings")}
+                className="rounded-lg bg-white border border-[#DCE7F7] hover:border-[#2563EB] px-3 py-1.5 text-[11px] font-semibold text-[#2563EB] cursor-pointer"
+              >
+                Atur
+              </button>
+            </div>
+          </div>
+        </section>
       </div>
 
       {/* Notification Alerts */}
@@ -549,7 +554,7 @@ export default function ProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Profile Form (2 cols) */}
         <div className="lg:col-span-2 space-y-8">
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-sm">
+          <div id="profile-editor-form" className="kutub-card p-6 sm:p-8">
             <div className="flex items-center gap-2.5 pb-5 border-b border-[#E2E8F0] mb-6">
               <User className="h-5 w-5 text-[#2563EB]" />
               <div>

@@ -79,93 +79,57 @@ export default function ArchitecturePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] font-sans pb-16">
-      {/* Masthead */}
-      <section className="relative border-b border-[#E2E8F0] bg-white pt-10 pb-10">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-3 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#DBEAFE] bg-[#EFF6FF] text-[#2563EB] text-xs font-bold uppercase tracking-wider">
-                <Layers className="h-3.5 w-3.5" />
-                <span>
-                  {t(
-                    "Dokumen Arsitektur Sistem & Metodologi Ilmiah",
-                    "System Architecture & Scientific Methodology"
-                  )}
-                </span>
-              </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#172554] leading-tight">
-                {language === "en" ? (
-                  <>
-                    How <span className="text-[#2563EB]">KUTUB</span> Maps Careers End-to-End
-                  </>
-                ) : (
-                  <>
-                    Bagaimana <span className="text-[#2563EB]">KUTUB</span> Memetakan Karier dari Hulu ke Hilir
-                  </>
-                )}
-              </h1>
-              <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-                {t(
-                  "KUTUB memadukan standar ketenagakerjaan baku O*NET v31.0, KBJI 2026, SKKNI, algoritma deterministik Skill Gap, dan penalaran AI terarah dalam arsitektur yang dapat diaudit.",
-                  "KUTUB integrates standardized O*NET v31.0, KBJI 2026, SKKNI national curricula, deterministic Skill Gap math, and grounded AI reasoning inside an auditable architecture."
-                )}
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] flex items-center gap-4 shrink-0">
-              <CuteStudentAvatar className="w-12 h-12 shrink-0" showBadge />
-              <div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#2563EB]">
-                  {t("Standar & Referensi Sistem", "System Standards")}
-                </div>
-                <div className="font-bold text-sm text-[#172554]">
-                  {t("Arsitektur Karier Nasional", "National Career Architecture")}
-                </div>
-                <div className="text-xs text-[#64748B]">O*NET v31.0 · KBJI · KBLI · SKKNI</div>
-                <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0D9488] mt-1">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  <span>{t("Integrasi Kampus, Sekolah & Industri", "Education & Industry Ready")}</span>
-                </div>
-              </div>
-            </div>
+    <div className="min-h-screen bg-[#EEF5FE] text-[#172033] font-sans pb-16">
+      {/* Masthead mirroring Reference Frame 7 */}
+      <section className="relative border-b border-[#DCE7F7] bg-gradient-to-b from-[#EFF6FF] to-[#EEF5FE] pt-10 pb-10">
+        <div className="max-w-[1140px] mx-auto px-5 sm:px-8 space-y-8">
+          <div className="text-center max-w-2xl mx-auto space-y-2.5">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#172554]">
+              {t("Arsitektur Sistem", "System Architecture")}
+            </h1>
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+              {t(
+                "KUTUB memadukan antarmuka pelajar, mesin rekomendasi deterministik & AI, serta basis data taksonomi O*NET, KBJI, dan SKKNI yang dapat diaudit.",
+                "KUTUB connects modern student interfaces, deterministic & AI reasoning engines, and O*NET, KBJI, and SKKNI data services."
+              )}
+            </p>
           </div>
 
-          {/* 3-Layer High-Level Visual Architecture Flow */}
-          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 sm:p-6">
+          {/* 3-Layer High-Level Visual Architecture Flow Card (Frame 7 centerpiece) */}
+          <div className="rounded-3xl border border-[#DCE7F7] bg-white p-6 sm:p-10 shadow-[0_14px_36px_-14px_rgba(37,99,235,0.14)]">
             <div className="grid grid-cols-1 md:grid-cols-5 items-center gap-4 text-center">
-              <div className="rounded-2xl bg-white border border-[#E2E8F0] p-4 shadow-2xs space-y-1">
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
-                  <Globe className="h-5 w-5" />
+              <div className="rounded-2xl bg-[#F4F8FF] border border-[#DBEAFE] p-6 space-y-2.5">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
+                  <Globe className="h-6 w-6" />
                 </div>
-                <div className="text-xs font-bold text-[#172033]">Frontend Web App</div>
-                <div className="text-[11px] text-[#64748B]">Next.js App Router · UI Pelajar & Mentor</div>
+                <div className="text-sm font-bold text-[#172554]">Frontend Web App</div>
+                <div className="text-xs text-[#64748B]">Next.js App Router · UI Pelajar &amp; Mentor</div>
               </div>
-              <div className="hidden md:flex justify-center text-[#94A3B8]">
-                <ArrowRight className="h-5 w-5" />
+              <div className="hidden md:flex justify-center text-[#60A5FA]">
+                <ArrowRight className="h-6 w-6" />
               </div>
-              <div className="rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] p-4 shadow-2xs space-y-1">
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#2563EB] text-white">
-                  <Cpu className="h-5 w-5" />
+              <div className="rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] p-6 space-y-2.5">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2563EB] text-white shadow-xs">
+                  <Cpu className="h-6 w-6" />
                 </div>
-                <div className="text-xs font-bold text-[#172554]">AI Engine & Scoring</div>
-                <div className="text-[11px] text-[#1E40AF]">Deterministic Fit Formula + Kori Reasoning</div>
+                <div className="text-sm font-bold text-[#172554]">AI Engine &amp; Data</div>
+                <div className="text-xs text-[#1E40AF]">Deterministic Fit Formula + Kori AI</div>
               </div>
-              <div className="hidden md:flex justify-center text-[#94A3B8]">
-                <ArrowRight className="h-5 w-5" />
+              <div className="hidden md:flex justify-center text-[#60A5FA]">
+                <ArrowRight className="h-6 w-6" />
               </div>
-              <div className="rounded-2xl bg-white border border-[#E2E8F0] p-4 shadow-2xs space-y-1">
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#CCFBF1] text-[#0D9488]">
-                  <Database className="h-5 w-5" />
+              <div className="rounded-2xl bg-[#F4F8FF] border border-[#DBEAFE] p-6 space-y-2.5">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#CCFBF1] text-[#0D9488] border border-[#99F6E4]">
+                  <Database className="h-6 w-6" />
                 </div>
-                <div className="text-xs font-bold text-[#172033]">Database & Services</div>
-                <div className="text-[11px] text-[#64748B]">PostgreSQL · RBAC Audit · O*NET Taxonomy</div>
+                <div className="text-sm font-bold text-[#172554]">Database &amp; Services</div>
+                <div className="text-xs text-[#64748B]">PostgreSQL · RBAC Audit · O*NET v31.0</div>
               </div>
             </div>
           </div>
 
           {/* Interactive Step Bar */}
-          <div className="pt-2 border-t border-[#E2E8F0]">
+          <div className="pt-2 border-t border-[#DCE7F7]">
             <div className="flex items-center gap-2 overflow-x-auto pb-2 text-xs font-bold">
               {steps.map((s) => (
                 <a
@@ -175,7 +139,7 @@ export default function ArchitecturePage() {
                   className={`px-3.5 py-2 rounded-xl transition-colors flex items-center gap-2 shrink-0 ${
                     activeStep === s.num
                       ? "bg-[#2563EB] text-white shadow-xs"
-                      : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] hover:border-[#2563EB] hover:text-[#172033]"
+                      : "bg-white border border-[#DCE7F7] text-[#475569] hover:border-[#2563EB] hover:text-[#172033]"
                   }`}
                 >
                   <span
@@ -190,12 +154,12 @@ export default function ArchitecturePage() {
               ))}
 
               <div className="flex items-center gap-2 ml-auto shrink-0 pl-2">
-                <div className="flex items-center p-0.5 rounded-full bg-[#F1F5F9] border border-[#E2E8F0]">
+                <div className="flex items-center p-0.5 rounded-full bg-white border border-[#DCE7F7]">
                   <button
                     type="button"
                     onClick={() => setLanguage("id")}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
-                      language === "id" ? "bg-white text-[#172554] shadow-xs" : "text-[#64748B]"
+                      language === "id" ? "bg-[#EFF6FF] text-[#2563EB]" : "text-[#64748B]"
                     }`}
                   >
                     ID
@@ -204,7 +168,7 @@ export default function ArchitecturePage() {
                     type="button"
                     onClick={() => setLanguage("en")}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
-                      language === "en" ? "bg-white text-[#172554] shadow-xs" : "text-[#64748B]"
+                      language === "en" ? "bg-[#EFF6FF] text-[#2563EB]" : "text-[#64748B]"
                     }`}
                   >
                     EN
@@ -214,7 +178,7 @@ export default function ArchitecturePage() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#EFF6FF] text-[#172033] text-xs font-semibold transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl border border-[#DCE7F7] bg-white hover:bg-[#EFF6FF] text-[#172033] text-xs font-semibold transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
                 >
                   <Printer className="h-3.5 w-3.5 text-[#2563EB]" />
                   <span>{t("Cetak PDF", "Print PDF")}</span>

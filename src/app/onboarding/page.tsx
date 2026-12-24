@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import {
   User,
@@ -20,13 +19,14 @@ import {
   Check,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { KutubAtmosphere } from "@/components/KutubAtmosphere";
 import {
   DropdownWithCustom,
   MultiSkillChips,
   OnboardingMascotGuide,
 } from "@/components/onboarding/GuidedControls";
 import { KoriLoadingView } from "@/components/KoriMascot";
+import { KutubLogoMark } from "@/components/KutubLogoMark";
+import { IllustrationOnboardingStudent } from "@/components/ui/KutubIllustrations";
 
 type EduLevel =
   | "SMP"
@@ -62,6 +62,7 @@ function OnboardingWizardContent() {
   const verifyPending = searchParams.get("verifyPending") === "1";
 
   const [loading, setLoading] = useState(true);
+  const [showWelcomeHero, setShowWelcomeHero] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [careers, setCareers] = useState<CareerOption[]>([]);
@@ -478,8 +479,67 @@ function OnboardingWizardContent() {
   ].filter((v) => v.trim().length > 0).length;
   const liveCompletion = Math.max(profileCompletion, Math.round((filledProfileCount / 12) * 100));
 
+  if (showWelcomeHero) {
+    return (
+      <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-[#EAF2FF] via-[#EEF5FE] to-[#DCEBFE] text-[#172033] flex flex-col justify-between px-5 sm:px-10 py-8">
+        <div className="mx-auto w-full max-w-[1140px] flex items-center justify-between">
+          <Link href="/" className="inline-flex items-center gap-2.5">
+            <KutubLogoMark size={30} variant="light" decorative />
+            <span className="text-lg font-extrabold tracking-tight text-[#172554]">KUTUB</span>
+          </Link>
+          <span className="text-xs font-bold text-[#64748B]">1 / 6</span>
+        </div>
+
+        <div className="mx-auto w-full max-w-[1140px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-8">
+          <div className="lg:col-span-6 space-y-6">
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#172554] leading-[1.12]">
+              {t("Selamat Datang", "Welcome")}
+              <br />
+              {t("di KUTUB!", "to KUTUB!")}
+            </h1>
+            <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-md">
+              {t(
+                "Yuk, kenali lebih jauh tentang dirimu untuk memulai perjalanan karier.",
+                "Let us learn a bit about you to start mapping your personalized career journey."
+              )}
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowWelcomeHero(false);
+                  setStep(1);
+                }}
+                className="h-12 px-7 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] text-white text-sm font-semibold inline-flex items-center gap-2 shadow-sm cursor-pointer transition-colors"
+              >
+                <span>{t("Mulai Onboarding →", "Start Onboarding →")}</span>
+              </button>
+              <Link
+                href="/dashboard"
+                className="h-12 px-5 rounded-xl border border-[#DCE7F7] bg-white hover:bg-[#EFF6FF] text-[#172554] text-sm font-semibold inline-flex items-center transition-colors"
+              >
+                {t("Ke Dashboard", "Go to Dashboard")}
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 flex justify-center">
+            <div className="rounded-3xl bg-white/65 border border-white p-6 shadow-[0_18px_46px_-16px_rgba(37,99,235,0.18)]">
+              <IllustrationOnboardingStudent className="w-72 sm:w-80 h-auto" />
+            </div>
+          </div>
+        </div>
+
+        <div className="mx-auto w-full max-w-[1140px] flex items-center justify-between text-xs text-[#64748B]">
+          <span className="font-bold text-[#172554]">1 / 6</span>
+          <span>Stage aktif: {careerStage}</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] py-8 sm:py-12 px-4">
+    <div className="min-h-screen bg-[#EEF5FE] text-[#172033] py-8 sm:py-12 px-4">
       <div className="mx-auto max-w-4xl space-y-6">
         {/* Header Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

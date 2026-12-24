@@ -30,10 +30,10 @@ export function KutubAtmosphere({
       aria-hidden="true"
     >
       <div
-        className="absolute inset-x-0 top-0 h-56"
+        className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(239, 246, 255, 0.72) 0%, rgba(248, 250, 252, 0) 100%)",
+            "radial-gradient(circle at 90% 10%, rgba(191, 219, 254, 0.55) 0%, rgba(238, 245, 254, 0) 45%), radial-gradient(circle at 12% 88%, rgba(219, 234, 254, 0.5) 0%, rgba(238, 245, 254, 0) 40%)",
         }}
       />
     </div>

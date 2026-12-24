@@ -17,12 +17,17 @@ import {
   Trash2,
   Briefcase,
   AlertCircle,
+  Monitor,
+  FlaskConical,
+  Palette,
+  HeartPulse,
+  Wrench,
 } from "lucide-react";
 import CareerExplorerGraph from "@/components/CareerExplorerGraph";
 import CareerProfilePanel, { CareerProfileData } from "@/components/career-map/CareerProfilePanel";
 import CareerCompareModal from "@/components/career-map/CareerCompareModal";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
+import { KoriLoadingView } from "@/components/KoriMascot";
 
 interface ScoreBreakdown {
   riasecSimilarity: number;
@@ -96,6 +101,7 @@ export default function CareerMapPage() {
   const [isGuest, setIsGuest] = useState(false);
 
   const [category, setCategory] = useState("ALL");
+  const [clusterTile, setClusterTile] = useState<string>("ALL");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [recalculating, setRecalculating] = useState(false);
@@ -177,10 +183,97 @@ export default function CareerMapPage() {
     return ["ALL", ...unique];
   }, [occupations]);
 
+  const explorationClusters = useMemo(
+    () => [
+      {
+        id: "tech",
+        label: isEn ? "Tech & Digital" : "Teknologi & Digital",
+        keywords: ["tech", "teknologi", "software", "data", "it", "digital", "computer", "engineer", "developer", "ai", "cyber"],
+        icon: Monitor,
+        bg: "bg-[#EFF6FF]",
+        iconBg: "bg-[#DBEAFE]",
+        iconColor: "text-[#2563EB]",
+      },
+      {
+        id: "science",
+        label: isEn ? "Science & Research" : "Sains & Penelitian",
+        keywords: ["science", "sains", "research", "riset", "penelitian", "bio", "chem", "lab", "statis"],
+        icon: FlaskConical,
+        bg: "bg-[#F0FDFA]",
+        iconBg: "bg-[#CCFBF1]",
+        iconColor: "text-[#0D9488]",
+      },
+      {
+        id: "business",
+        label: isEn ? "Business & Management" : "Bisnis & Manajemen",
+        keywords: ["business", "bisnis", "manajemen", "management", "finance", "keuangan", "marketing", "product", "ekonomi"],
+        icon: Briefcase,
+        bg: "bg-[#FFFBEB]",
+        iconBg: "bg-[#FEF3C7]",
+        iconColor: "text-[#D97706]",
+      },
+      {
+        id: "creative",
+        label: isEn ? "Creative & Design" : "Kreatif & Desain",
+        keywords: ["design", "desain", "kreatif", "creative", "ui", "ux", "media", "art", "komunikasi"],
+        icon: Palette,
+        bg: "bg-[#FDF2F8]",
+        iconBg: "bg-[#FCE7F3]",
+        iconColor: "text-[#DB2777]",
+      },
+      {
+        id: "social",
+        label: isEn ? "Social & Education" : "Sosial & Pendidikan",
+        keywords: ["education", "pendidikan", "social", "sosial", "ajar", "guru", "psikolog", "counsel", "hukum", "public"],
+        icon: GraduationCap,
+        bg: "bg-[#EEF2FF]",
+        iconBg: "bg-[#E0E7FF]",
+        iconColor: "text-[#4F46E5]",
+      },
+      {
+        id: "health",
+        label: isEn ? "Health & Medical" : "Kesehatan & Medis",
+        keywords: ["health", "kesehatan", "medis", "medical", "dokter", "nurse", "farmasi", "gizi"],
+        icon: HeartPulse,
+        bg: "bg-[#FEF2F2]",
+        iconBg: "bg-[#FEE2E2]",
+        iconColor: "text-[#DC2626]",
+      },
+      {
+        id: "engineering",
+        label: isEn ? "Engineering & Industry" : "Teknik & Rekayasa",
+        keywords: ["engineering", "teknik", "rekayasa", "industri", "sipil", "mesin", "elektro", "naval", "maritim", "manufactur"],
+        icon: Wrench,
+        bg: "bg-[#F0F9FF]",
+        iconBg: "bg-[#E0F2FE]",
+        iconColor: "text-[#0284C7]",
+      },
+      {
+        id: "other",
+        label: isEn ? "All Fields" : "Semua Bidang",
+        keywords: [],
+        icon: Compass,
+        bg: "bg-[#F8FAFC]",
+        iconBg: "bg-[#E2E8F0]",
+        iconColor: "text-[#475569]",
+      },
+    ],
+    [isEn]
+  );
+
+  const matchesClusterTile = (catText: string, titleText: string, sectorText?: string | null) => {
+    if (clusterTile === "ALL" || clusterTile === "other") return true;
+    const found = explorationClusters.find((c) => c.id === clusterTile);
+    if (!found || found.keywords.length === 0) return true;
+    const haystack = `${catText} ${titleText} ${sectorText || ""}`.toLowerCase();
+    return found.keywords.some((kw) => haystack.includes(kw));
+  };
+
   const filteredOccupations = useMemo(() => {
     const q = search.trim().toLowerCase();
     return occupations.filter((o) => {
       if (category !== "ALL" && o.category !== category) return false;
+      if (!matchesClusterTile(o.category, o.title, o.industrySector)) return false;
       if (!q) return true;
       return (
         o.title.toLowerCase().includes(q) ||
@@ -189,12 +282,13 @@ export default function CareerMapPage() {
         o.category.toLowerCase().includes(q)
       );
     });
-  }, [occupations, category, search]);
+  }, [occupations, category, clusterTile, search]);
 
   const filteredRecommendations = useMemo(() => {
     const q = search.trim().toLowerCase();
     return recommendations.filter((r) => {
       if (category !== "ALL" && r.category !== category) return false;
+      if (!matchesClusterTile(r.category, r.title, r.industrySector)) return false;
       if (!q) return true;
       return (
         r.title.toLowerCase().includes(q) ||
@@ -202,7 +296,7 @@ export default function CareerMapPage() {
         (r.educationPaths || "").toLowerCase().includes(q)
       );
     });
-  }, [recommendations, category, search]);
+  }, [recommendations, category, clusterTile, search]);
 
   function notifyTransient(msg: string) {
     setFeedbackBanner(msg);
@@ -326,8 +420,8 @@ export default function CareerMapPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] font-sans pb-24 lg:pb-12">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-8">
+    <div className="min-h-screen text-[#172033] font-sans pb-24 lg:pb-12">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-7">
         {feedbackBanner && (
           <div role="status" aria-live="polite" className="rounded-2xl border border-[#DBEAFE] bg-[#EFF6FF] px-5 py-3 text-xs font-semibold text-[#1E40AF] flex items-center justify-between gap-3">
             <span>{feedbackBanner}</span>
@@ -341,128 +435,130 @@ export default function CareerMapPage() {
           </div>
         )}
 
-        {/* Header & Controls */}
-        <section className="rounded-3xl border border-[#DBEAFE] bg-gradient-to-br from-[#EFF6FF] via-white to-[#F8FAFC] p-6 sm:p-8 shadow-xs space-y-6">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-2.5 max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#DBEAFE] px-3 py-1 text-xs font-bold text-[#2563EB]">
-                <span>02 MAP · {occupations.length} {isEn ? "Occupations" : "Okupasi O*NET & KBJI"}</span>
-              </div>
-              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#172554]">
-                {isEn ? "Career Exploration Map" : "Peta Eksplorasi Karier"}
-              </h1>
-              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                {isEn
-                  ? "Every recommendation is calculated deterministically from your RIASEC vector (40%), skill coverage (30%), academic fit (20%), and experience (10%). Compare up to 3 careers side-by-side."
-                  : "Jelajahi berbagai bidang profesi O*NET & KBJI sesuai profil minat RIASEC, kompetensi, dan studimu. Bandingkan hingga 3 profesi dan tetapkan target utama."}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 w-full lg:w-80 space-y-2 shadow-2xs shrink-0">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-                {isEn ? "Match Scoring Formula" : "Bobot Perhitungan Kecocokan"}
-              </div>
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-1.5 flex justify-between">
-                  <span className="text-[#64748B]">RIASEC</span>
-                  <strong className="text-[#172033]">40%</strong>
-                </div>
-                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-1.5 flex justify-between">
-                  <span className="text-[#64748B]">Skills</span>
-                  <strong className="text-[#172033]">30%</strong>
-                </div>
-                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-1.5 flex justify-between">
-                  <span className="text-[#64748B]">{isEn ? "Study" : "Studi"}</span>
-                  <strong className="text-[#172033]">20%</strong>
-                </div>
-                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-1.5 flex justify-between">
-                  <span className="text-[#64748B]">{isEn ? "Proof" : "Bukti"}</span>
-                  <strong className="text-[#172033]">10%</strong>
-                </div>
-              </div>
-            </div>
+        {/* Clean Frame 13 Header */}
+        <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="space-y-1.5 max-w-2xl">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554]">
+              {isEn ? "Career Exploration Map" : "Peta Eksplorasi Karier"}
+            </h1>
+            <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
+              {isEn
+                ? `Explore ${occupations.length} O*NET & KBJI occupations matched by RIASEC (40%), skills (30%), study (20%), and proof (10%).`
+                : `Jelajahi ${occupations.length} bidang karier O*NET & KBJI sesuai kecocokan minat RIASEC, kompetensi, dan studimu.`}
+            </p>
           </div>
 
-          <div className="space-y-3 pt-2 border-t border-[#DBEAFE]">
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
-              <button
-                type="button"
-                onClick={() => setActiveTab("RECOMMENDED")}
-                className={`shrink-0 inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors border cursor-pointer ${
-                  activeTab === "RECOMMENDED"
-                    ? "bg-[#2563EB] text-white border-[#2563EB]"
-                    : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#2563EB]"
-                }`}
-              >
-                <span>
-                  {isEn ? `Recommended (${recommendations.length})` : `Rekomendasi Personal (${recommendations.length})`}
-                </span>
-              </button>
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 shrink-0">
+            <button
+              type="button"
+              onClick={() => setActiveTab("RECOMMENDED")}
+              className={`shrink-0 inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors border cursor-pointer ${
+                activeTab === "RECOMMENDED"
+                  ? "bg-[#2563EB] text-white border-[#2563EB]"
+                  : "bg-white text-[#475569] border-[#DCE7F7] hover:border-[#2563EB]"
+              }`}
+            >
+              <span>
+                {isEn ? `Recommended (${recommendations.length})` : `Rekomendasi (${recommendations.length})`}
+              </span>
+            </button>
 
-              <button
-                type="button"
-                onClick={() => setActiveTab("ALL")}
-                className={`shrink-0 inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors border cursor-pointer ${
-                  activeTab === "ALL"
-                    ? "bg-[#2563EB] text-white border-[#2563EB]"
-                    : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#2563EB]"
-                }`}
-              >
-                <Compass className="h-3.5 w-3.5" />
-                <span>
-                  {isEn ? `All Occupations (${occupations.length})` : `Katalog Okupasi (${occupations.length})`}
-                </span>
-              </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("ALL")}
+              className={`shrink-0 inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors border cursor-pointer ${
+                activeTab === "ALL"
+                  ? "bg-[#2563EB] text-white border-[#2563EB]"
+                  : "bg-white text-[#475569] border-[#DCE7F7] hover:border-[#2563EB]"
+              }`}
+            >
+              <Compass className="h-3.5 w-3.5" />
+              <span>
+                {isEn ? `All (${occupations.length})` : `Katalog (${occupations.length})`}
+              </span>
+            </button>
 
-              <button
-                type="button"
-                onClick={() => setActiveTab("GOALS")}
-                className={`shrink-0 inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors border cursor-pointer ${
-                  activeTab === "GOALS"
-                    ? "bg-[#2563EB] text-white border-[#2563EB]"
-                    : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#2563EB]"
-                }`}
-              >
-                <BookmarkCheck className="h-3.5 w-3.5" />
-                <span>
-                  {isEn ? `Saved & Goals (${savedCareers.length})` : `Tersimpan & Target (${savedCareers.length})`}
-                </span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab("GOALS")}
+              className={`shrink-0 inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors border cursor-pointer ${
+                activeTab === "GOALS"
+                  ? "bg-[#2563EB] text-white border-[#2563EB]"
+                  : "bg-white text-[#475569] border-[#DCE7F7] hover:border-[#2563EB]"
+              }`}
+            >
+              <BookmarkCheck className="h-3.5 w-3.5" />
+              <span>
+                {isEn ? `Saved (${savedCareers.length})` : `Target (${savedCareers.length})`}
+              </span>
+            </button>
+          </div>
+        </section>
 
-            {activeTab !== "GOALS" && (
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
-                <select
-                  aria-label={isEn ? "Filter by career cluster" : "Filter klaster bidang karier"}
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className="w-full sm:w-auto rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-xs font-semibold text-[#172033] focus:border-[#2563EB] focus:outline-none cursor-pointer"
+        {/* Frame 13 Signature 4x2 Career Exploration Cluster Grid */}
+        <section className="kutub-card p-5 sm:p-6 space-y-5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            {explorationClusters.map((tile) => {
+              const Icon = tile.icon;
+              const isSelected = clusterTile === tile.id || (tile.id === "other" && clusterTile === "ALL");
+              return (
+                <button
+                  key={tile.id}
+                  type="button"
+                  onClick={() => {
+                    const next = tile.id === "other" ? "ALL" : clusterTile === tile.id ? "ALL" : tile.id;
+                    setClusterTile(next);
+                    if (activeTab === "GOALS") setActiveTab("ALL");
+                  }}
+                  className={`group rounded-2xl border p-4 text-center flex flex-col items-center justify-center gap-2.5 transition-all cursor-pointer ${
+                    isSelected
+                      ? "border-[#2563EB] bg-[#EFF6FF] shadow-xs ring-2 ring-[#DBEAFE]"
+                      : "border-[#DCE7F7] bg-white hover:border-[#2563EB]/60 hover:bg-[#F8FBFF]"
+                  }`}
                 >
-                  {categories.map((c) => (
-                    <option key={c} value={c}>
-                      {c === "ALL" ? (isEn ? "All Career Clusters" : "Semua Klaster Bidang") : c}
-                    </option>
-                  ))}
-                </select>
-
-                <div className="relative flex-1 min-w-0">
-                  <Search className="absolute left-3.5 top-3 h-3.5 w-3.5 text-[#94A3B8]" />
-                  <input
-                    type="text"
-                    aria-label={isEn ? "Search occupations" : "Cari profesi"}
-                    placeholder={
-                      isEn
-                        ? "Search occupation, skill, or study pathway..."
-                        : "Cari nama profesi, bidang, atau jalur pendidikan..."
-                    }
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-white pl-9 pr-4 py-2.5 text-xs font-medium text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
-                  />
-                </div>
-              </div>
-            )}
+                  <div className={`h-11 w-11 rounded-2xl flex items-center justify-center ${tile.iconBg} ${tile.iconColor}`}>
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <span className="text-xs font-bold text-[#172554] leading-snug">
+                    {tile.label}
+                  </span>
+                </button>
+              );
+            })}
           </div>
+
+          {activeTab !== "GOALS" && (
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 pt-2 border-t border-[#EDF3FC]">
+              <select
+                aria-label={isEn ? "Filter by career cluster" : "Filter klaster bidang karier"}
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="w-full sm:w-auto rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-4 py-2.5 text-xs font-semibold text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none cursor-pointer"
+              >
+                {categories.map((c) => (
+                  <option key={c} value={c}>
+                    {c === "ALL" ? (isEn ? "All Career Clusters" : "Semua Klaster Bidang") : c}
+                  </option>
+                ))}
+              </select>
+
+              <div className="relative flex-1 min-w-0">
+                <Search className="absolute left-3.5 top-3 h-3.5 w-3.5 text-[#94A3B8]" />
+                <input
+                  type="text"
+                  aria-label={isEn ? "Search occupations" : "Cari profesi"}
+                  placeholder={
+                    isEn
+                      ? "Search occupation, skill, or study pathway..."
+                      : "Cari nama profesi, bidang, atau jalur pendidikan..."
+                  }
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="w-full rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] pl-9 pr-4 py-2.5 text-xs font-medium text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                />
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Personal Career Profile Synthesis Panel */}
@@ -473,17 +569,6 @@ export default function CareerMapPage() {
           recalculating={recalculating}
           onRecalculate={handleRecalculate}
           onOpenGoalsTab={() => setActiveTab("GOALS")}
-        />
-
-        {/* Kori Guidance */}
-        <KoriCompanionBanner
-          badge="Kori · MAP"
-          step={3}
-          message={
-            isEn
-              ? "Compare cosine-similarity fit, O*NET requirements, and study pathways before choosing your primary target career."
-              : "Bandingkan kecocokan kosinus RIASEC, syarat kompetensi O*NET, dan jalur studi sebelum menentukan target utama."
-          }
         />
 
         {loading ? (
