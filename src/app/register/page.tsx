@@ -107,7 +107,7 @@ function RegisterFormContent() {
       <KutubAtmosphere forcedKind="orbital-trajectory" labelOverride="KUTUB · NEW NAVIGATOR" />
       <div className="hidden lg:flex lg:col-span-5 relative overflow-hidden bg-[#071024] border-r border-white/10 text-white p-12 flex-col justify-between">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-25 pointer-events-none"
+          className="absolute inset-0 bg-cover bg-center opacity-55 pointer-events-none"
           style={{ backgroundImage: "url('/bg-register-campus.jpg')" }}
           aria-hidden="true"
         />
@@ -115,7 +115,7 @@ function RegisterFormContent() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(155deg, rgba(6, 64, 229, 0.34) 0%, rgba(9, 17, 31, 0.88) 60%, rgba(9, 17, 31, 0.96) 100%)",
+              "linear-gradient(155deg, rgba(6, 64, 229, 0.28) 0%, rgba(9, 17, 31, 0.72) 55%, rgba(9, 17, 31, 0.90) 100%)",
           }}
           aria-hidden="true"
         />

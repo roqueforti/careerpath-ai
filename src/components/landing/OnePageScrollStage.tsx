@@ -567,6 +567,8 @@ export function OnePageScrollStage({
               alt={t("Pelajar Kutub di ruang belajar modern", "Kutub student in modern study studio")}
               fill
               priority
+              loading="eager"
+              unoptimized
               sizes="100vw"
               className="object-cover object-center select-none"
               style={{
@@ -708,6 +710,9 @@ export function OnePageScrollStage({
               src="/bg-orbit-atrium.jpg"
               alt={t("Atrium bimbingan karier malam hari", "Evening career guidance atrium")}
               fill
+              priority
+              loading="eager"
+              unoptimized
               sizes="100vw"
               className="object-cover object-center select-none"
               style={{
@@ -915,6 +920,9 @@ export function OnePageScrollStage({
               src="/stage-workbench-bg.jpg"
               alt={t("Meja kerja studio malam Kutub", "Evening architectural career studio")}
               fill
+              priority
+              loading="eager"
+              unoptimized
               sizes="100vw"
               className="object-cover object-center select-none"
             />
@@ -1110,6 +1118,9 @@ export function OnePageScrollStage({
               src="/bg-dial-studio.jpg"
               alt={t("Ruang evaluasi kesiapan karier", "Career maturity evaluation space")}
               fill
+              priority
+              loading="eager"
+              unoptimized
               sizes="100vw"
               className="object-cover object-right select-none"
               style={{
@@ -1322,6 +1333,9 @@ export function OnePageScrollStage({
               src="/stage-mentor-bg.jpg"
               alt={t("Ekosistem mentoring dosen dan guru BK", "Academic mentoring and advising space")}
               fill
+              priority
+              loading="eager"
+              unoptimized
               sizes="100vw"
               className="object-cover object-center select-none"
               style={{
@@ -1428,17 +1442,19 @@ export function OnePageScrollStage({
           >
             <Image
               src="/bg-closing-horizon.jpg"
-              alt=""
+              alt={t("Panorama cakrawala malam Kutub", "Kutub night horizon skyline")}
               fill
+              priority
+              loading="eager"
+              unoptimized
               sizes="100vw"
-              className="object-cover object-center opacity-35 select-none"
+              className="object-cover object-center opacity-60 select-none"
               style={{
                 transform: `scale(${1.05 - ch6Play * 0.05})`,
               }}
-              aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09111F] via-[#09111F]/78 to-[#09111F]/88"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09111F]/90 via-[#09111F]/50 to-[#09111F]/68"
               aria-hidden="true"
             />
 
@@ -1515,6 +1531,8 @@ export function OnePageScrollStage({
             alt={t("Pelajar Kutub di ruang belajar modern", "Kutub student in study studio")}
             fill
             priority
+            loading="eager"
+            unoptimized
             sizes="100vw"
             className="object-cover object-center select-none"
           />
@@ -1567,8 +1585,15 @@ export function OnePageScrollStage({
             src="/stage-workbench-bg.jpg"
             alt=""
             fill
+            priority
+            loading="eager"
+            unoptimized
             sizes="100vw"
-            className="object-cover object-center opacity-35 select-none"
+            className="object-cover object-center opacity-45 select-none"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09111F]/80 via-[#09111F]/55 to-[#09111F]/88"
             aria-hidden="true"
           />
           <div className="relative z-10 space-y-4">
@@ -1598,7 +1623,23 @@ export function OnePageScrollStage({
           </div>
         </section>
 
-        <section className="snap-start px-5 py-10 space-y-4 border-t border-white/10 bg-[#09111F]">
+        <section className="snap-start relative overflow-hidden px-5 py-10 space-y-4 border-t border-white/10 bg-[#09111F]">
+          <Image
+            src="/bg-dial-studio.jpg"
+            alt=""
+            fill
+            priority
+            loading="eager"
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-right opacity-45 select-none"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09111F]/82 via-[#09111F]/58 to-[#09111F]/90"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 space-y-4">
           <h2 className="text-xl font-medium text-white">{t("Kematangan L1–L4", "L1–L4 Maturity")}</h2>
           <div className="flex gap-1.5 overflow-x-auto pb-1">
             {dialStages.map((st, idx) => (
@@ -1624,14 +1665,32 @@ export function OnePageScrollStage({
             <div className="text-base font-medium text-white">{dialStages[mobileDialIdx]?.title}</div>
             <p className="text-xs text-white/80 leading-relaxed">{dialStages[mobileDialIdx]?.desc}</p>
           </div>
+          </div>
         </section>
 
-        <section className="snap-start bg-[#09111F] border-t border-white/10 text-white px-5 py-10 pb-28 space-y-4">
+        <section className="snap-start relative overflow-hidden bg-[#09111F] border-t border-white/10 text-white px-5 py-10 pb-28 space-y-4">
+          <Image
+            src="/bg-closing-horizon.jpg"
+            alt=""
+            fill
+            priority
+            loading="eager"
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-center opacity-50 select-none"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09111F] via-[#09111F]/62 to-[#09111F]/80"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 space-y-4">
           <h2 className="text-2xl font-medium">{t("Susun portofolio Anda hari ini.", "Build your career today.")}</h2>
           <div>
             <Link href={isAuthenticated ? "/dashboard" : "/register"} className="w-full h-11 rounded-xl bg-[#0640E5] border border-[#93C5FD]/35 text-white text-xs font-semibold inline-flex items-center justify-center">
               {isAuthenticated ? t("Buka Dashboard", "Dashboard") : t("Buat akun gratis", "Create free account")}
             </Link>
+          </div>
           </div>
         </section>
       </div>

@@ -43,6 +43,7 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   async function loadDashboard(isManualRefresh = false) {
     if (isManualRefresh) setRefreshing(true);
@@ -304,13 +305,15 @@ export default function DashboardPage() {
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
               <div className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden bg-[#09111F] text-white flex items-center justify-center font-extrabold text-xl shrink-0 border border-white/20">
-                {d.avatarUrl ? (
+                {d.avatarUrl && !avatarFailed ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={d.avatarUrl}
                     alt={d.studentName}
                     width={80}
                     height={80}
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarFailed(true)}
                     className="h-full w-full object-cover"
                   />
                 ) : (

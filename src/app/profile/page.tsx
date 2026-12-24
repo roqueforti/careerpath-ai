@@ -91,6 +91,7 @@ export default function ProfilePage() {
   // Form states
   const [fullName, setFullName] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
   const [bio, setBio] = useState("");
@@ -141,6 +142,7 @@ export default function ProfilePage() {
             setProfile(data.profile);
             setFullName(data.profile.full_name || "");
             setAvatarUrl(data.profile.avatar_url || "");
+            setAvatarFailed(false);
             setPhone(data.profile.phone || "");
             setLocation(data.profile.location || "");
             setBio(data.profile.bio || "");
@@ -242,6 +244,7 @@ export default function ProfilePage() {
       if (res.ok && data.success) {
         setSuccessMsg("Profil akun berhasil diperbarui.");
         setProfile(data.profile);
+        setAvatarFailed(false);
         setTimeout(() => setSuccessMsg(null), 4000);
       } else {
         setErrorMsg(data.error || "Gagal memperbarui profil akun.");
@@ -403,11 +406,13 @@ export default function ProfilePage() {
       <div className="mb-8 rounded-3xl border border-white/25 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/24 to-[#0B1736]/75 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center gap-6">
           <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/20 bg-[#09111F]/80 text-white font-bold text-2xl">
-            {profile.avatar_url && /^https?:\/\//i.test(profile.avatar_url) ? (
+            {profile.avatar_url && /^https?:\/\//i.test(profile.avatar_url) && !avatarFailed ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={profile.avatar_url}
                 alt={`Foto profil ${profile.full_name}`}
+                referrerPolicy="no-referrer"
+                onError={() => setAvatarFailed(true)}
                 className="h-full w-full object-cover"
               />
             ) : (
