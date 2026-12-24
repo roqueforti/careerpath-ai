@@ -567,8 +567,6 @@ export function OnePageScrollStage({
               alt={t("Pelajar Kutub di ruang belajar modern", "Kutub student in modern study studio")}
               fill
               priority
-              loading="eager"
-              unoptimized
               sizes="100vw"
               className="object-cover object-center select-none"
               style={{
@@ -710,9 +708,7 @@ export function OnePageScrollStage({
               src="/bg-orbit-atrium.jpg"
               alt={t("Atrium bimbingan karier malam hari", "Evening career guidance atrium")}
               fill
-              priority
               loading="eager"
-              unoptimized
               sizes="100vw"
               className="object-cover object-center select-none"
               style={{
@@ -920,9 +916,7 @@ export function OnePageScrollStage({
               src="/stage-workbench-bg.jpg"
               alt={t("Meja kerja studio malam Kutub", "Evening architectural career studio")}
               fill
-              priority
               loading="eager"
-              unoptimized
               sizes="100vw"
               className="object-cover object-center select-none"
             />
@@ -1118,9 +1112,7 @@ export function OnePageScrollStage({
               src="/bg-dial-studio.jpg"
               alt={t("Ruang evaluasi kesiapan karier", "Career maturity evaluation space")}
               fill
-              priority
               loading="eager"
-              unoptimized
               sizes="100vw"
               className="object-cover object-right select-none"
               style={{
@@ -1333,9 +1325,7 @@ export function OnePageScrollStage({
               src="/stage-mentor-bg.jpg"
               alt={t("Ekosistem mentoring dosen dan guru BK", "Academic mentoring and advising space")}
               fill
-              priority
               loading="eager"
-              unoptimized
               sizes="100vw"
               className="object-cover object-center select-none"
               style={{
@@ -1444,9 +1434,7 @@ export function OnePageScrollStage({
               src="/bg-closing-horizon.jpg"
               alt={t("Panorama cakrawala malam Kutub", "Kutub night horizon skyline")}
               fill
-              priority
               loading="eager"
-              unoptimized
               sizes="100vw"
               className="object-cover object-center opacity-60 select-none"
               style={{
@@ -1531,8 +1519,6 @@ export function OnePageScrollStage({
             alt={t("Pelajar Kutub di ruang belajar modern", "Kutub student in study studio")}
             fill
             priority
-            loading="eager"
-            unoptimized
             sizes="100vw"
             className="object-cover object-center select-none"
           />
@@ -1585,9 +1571,7 @@ export function OnePageScrollStage({
             src="/stage-workbench-bg.jpg"
             alt=""
             fill
-            priority
             loading="eager"
-            unoptimized
             sizes="100vw"
             className="object-cover object-center opacity-45 select-none"
             aria-hidden="true"
@@ -1628,9 +1612,7 @@ export function OnePageScrollStage({
             src="/bg-dial-studio.jpg"
             alt=""
             fill
-            priority
             loading="eager"
-            unoptimized
             sizes="100vw"
             className="object-cover object-right opacity-45 select-none"
             aria-hidden="true"
@@ -1673,9 +1655,7 @@ export function OnePageScrollStage({
             src="/bg-closing-horizon.jpg"
             alt=""
             fill
-            priority
             loading="eager"
-            unoptimized
             sizes="100vw"
             className="object-cover object-center opacity-50 select-none"
             aria-hidden="true"

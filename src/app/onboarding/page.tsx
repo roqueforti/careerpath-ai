@@ -496,8 +496,6 @@ function OnboardingWizardContent() {
         alt=""
         fill
         priority
-        loading="eager"
-        unoptimized
         sizes="100vw"
         className="pointer-events-none object-cover object-center opacity-50 select-none transition-opacity duration-500"
         aria-hidden="true"
