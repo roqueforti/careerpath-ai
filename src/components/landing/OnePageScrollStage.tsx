@@ -17,7 +17,9 @@ import {
 } from "@phosphor-icons/react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type {
+  PublicMentorPreview,
   PublicOccupationPreview,
+  PublicOpportunityPreview,
   PublicPlatformStats,
 } from "@/lib/services/public-content.service";
 import {
@@ -33,31 +35,31 @@ import { KutubLogoMark } from "@/components/KutubLogoMark";
 
 const HERO_CARD_STAGES = [
   {
-    code: "L1",
+    code: "01",
     score: 28,
-    roleId: "Eksplorasi Minat",
-    roleEn: "Interest Discovery",
+    roleId: "Kenali Minatmu",
+    roleEn: "Discover Strengths",
     axes: [0.54, 0.72, 0.46, 0.68, 0.42, 0.50],
   },
   {
-    code: "L2",
+    code: "02",
     score: 54,
-    roleId: "Perencanaan Jalur",
-    roleEn: "Pathway Planning",
+    roleId: "Pilih Jalur Masuk",
+    roleEn: "Pick Entry Track",
     axes: [0.64, 0.84, 0.52, 0.70, 0.56, 0.68],
   },
   {
-    code: "L3",
+    code: "03",
     score: 76,
     roleId: "Data Engineer",
     roleEn: "Data Engineer",
     axes: [0.76, 0.94, 0.48, 0.60, 0.66, 0.84],
   },
   {
-    code: "L4",
+    code: "04",
     score: 91,
-    roleId: "Siap Rekrutmen",
-    roleEn: "Industry Ready",
+    roleId: "Siap Masuk Kerja",
+    roleEn: "Hire & Intern Ready",
     axes: [0.84, 0.96, 0.58, 0.74, 0.76, 0.90],
   },
 ];
@@ -130,10 +132,10 @@ function HeroShowcaseCard({
         <div className="flex items-baseline justify-between gap-3">
           <div>
             <h3 className="text-base font-medium tracking-tight text-white">
-              {isIndonesian ? "Peta Potensi" : "Potential Map"}
+              {isIndonesian ? "Jalur Masuk Kariermu" : "Your Entry Roadmap"}
             </h3>
             <p className="text-xs text-white/60 mt-0.5">
-              O*NET 15-2051 · Holland RIASEC
+              {isIndonesian ? "Dari nol → portofolio siap lamar" : "Zero to job-ready proof"}
             </p>
           </div>
           <div className="text-right tabular-nums shrink-0">
@@ -254,7 +256,7 @@ function HeroShowcaseCard({
         </div>
 
         <p className="text-xs text-white/60 text-center pt-0.5">
-          {isIndonesian ? "Terhubung ke O*NET dan KBJI" : "Aligned with O*NET and KBJI"}
+          {isIndonesian ? "Terhubung ke peran nyata & mentor industri" : "Matched to real industry tracks & mentors"}
         </p>
       </div>
     </div>
@@ -264,10 +266,14 @@ function HeroShowcaseCard({
 export function OnePageScrollStage({
   stats,
   featuredOccupations,
+  featuredMentors = [],
+  featuredOpportunities = [],
   isAuthenticated = false,
 }: {
   stats: PublicPlatformStats;
   featuredOccupations: PublicOccupationPreview[];
+  featuredMentors?: PublicMentorPreview[];
+  featuredOpportunities?: PublicOpportunityPreview[];
   isAuthenticated?: boolean;
 }) {
   const { language, t } = useLanguage();
@@ -320,61 +326,61 @@ export function OnePageScrollStage({
   const moduleCards = [
     {
       step: "01",
-      name: "Assess",
+      name: t("Kenali Minat", "Discover Fit"),
       icon: PhCompass,
-      title: t("Asesmen Minat & Potensi", "Interest & Competency Testing"),
-      metric: t("6 Dimensi RIASEC", "6 RIASEC Axes"),
+      title: t("Temukan Peran Paling Cocok", "Find Roles Built For You"),
+      metric: t("5 Menit · Tanpa Tebak", "5 Min · Real Profiling"),
       desc: t(
-        "Skoring psikometri deterministik dengan simpan draf otomatis dan riwayat lengkap.",
-        "Validated psychometric scoring with draft persistence and attempt history."
+        "Tes singkat untuk melihat gaya kerja alamimu agar tidak salah pilih jurusan atau track belajar.",
+        "Pinpoint your natural strengths and working style before picking a learning track."
       ),
       href: "/assessments",
     },
     {
       step: "02",
-      name: "Map",
+      name: t("Pilih Tujuan", "Pick Track"),
       icon: PhMapTrifold,
-      title: t("Peta Okupasi Baku", "Standard Occupation Map"),
-      metric: `${stats.occupationsCount}+ O*NET`,
+      title: t("Lihat Jalan Masuk & Prospek", "Compare Paths & Demand"),
+      metric: `${stats.occupationsCount}+ ${t("Karier Nyata", "Career Tracks")}`,
       desc: t(
-        "Bandingkan kecocokan profesi dari minat, skill, riwayat akademik, dan portofolio.",
-        "Rank occupation fit across interests, skills, academics, and verified proof."
+        "Bandingkan posisi populer—dari gaji pasar, skill wajib, sampai seberapa dekat posisimu sekarang.",
+        "Compare salaries, required competencies, and how close you are to real roles."
       ),
       href: "/career-map",
     },
     {
       step: "03",
-      name: "Develop",
+      name: t("Tutup Gap", "Build Skills"),
       icon: PhTarget,
-      title: t("Rencana Aksi IDP", "Individual Development Plan"),
-      metric: t("Analisis Celah Skill", "Skill-Gap Plan"),
+      title: t("Kejar Skill yang Dicari HR", "Master What Recruiters Seek"),
+      metric: t("Roadmap Mingguan", "Weekly Study Plan"),
       desc: t(
-        "Ubah celah kompetensi menjadi target belajar mingguan yang terukur jelas.",
-        "Turn competency gaps into scheduled weekly milestones with clear targets."
+        "Susun target belajar mingguan hanya pada skill yang belum kamu kuasai—anti belajar muter-muter.",
+        "Turn competency gaps into clear weekly study goals without wasting effort."
       ),
       href: "/development-plans",
     },
     {
       step: "04",
-      name: "Prove",
+      name: t("Bukti Karya", "Show Proof"),
       icon: PhMedal,
-      title: t("Digital Skill Passport", "Digital Skill Passport"),
-      metric: t("Validasi Pembimbing", "Advisor Verified"),
+      title: t("Bangun Portofolio Terkurasi", "Build Verified Portfolio"),
+      metric: t("Direview Mentor Asli", "Human Mentor Check"),
       desc: t(
-        "Unggah bukti proyek dan sertifikat dengan pemeriksaan keamanan dan tinjauan mentor.",
-        "Upload project artifacts and credentials with advisor verification."
+        "Unggah proyek nyata, studi kasus, dan sertifikatmu untuk dicek langsung oleh mentor pembimbing.",
+        "Submit real projects and credentials to be reviewed directly by career mentors."
       ),
       href: "/portfolio",
     },
     {
       step: "05",
-      name: "Match",
+      name: t("Masuk Kerja", "Enter Role"),
       icon: PhBriefcase,
-      title: t("Peluang Magang & Beasiswa", "Internships & Scholarships"),
-      metric: `${stats.opportunitiesCount}+ ${t("Peluang", "Roles")}`,
+      title: t("Siap Lamar Magang & Kerja", "Unlock Intern & Entry Roles"),
+      metric: `${stats.opportunitiesCount}+ ${t("Peluang Aktif", "Live Roles")}`,
       desc: t(
-        "Rekomendasi peluang yang dihitung langsung dari bukti Skill Passport Anda.",
-        "Opportunity recommendations powered directly by your verified Skill Passport."
+        "Akses lowongan magang, beasiswa, dan junior role yang langsung nyambung dengan portofoliomu.",
+        "Discover internships, scholarships, and junior roles matched to your proof."
       ),
       href: "/opportunities",
     },
@@ -390,63 +396,63 @@ export function OnePageScrollStage({
   const dialStages = [
     {
       step: "01",
-      code: "L1 Explore",
+      code: "01 · Mulai Nol",
       value: "0 - 29",
-      label: "SMP / MTs",
-      title: t("Pengenalan minat awal", "Early interest discovery"),
+      label: "Pemula / Siswa",
+      title: t("Nggak harus jago dulu untuk mulai", "Every career starts at step one"),
       desc: t(
-        "Menuntaskan asesmen Holland RIASEC dan mencatat minimal tiga profesi pada Peta Okupasi.",
-        "Finish baseline RIASEC testing and explore three candidate occupations."
+        "Selesaikan cek minat awal dan lihat 3+ rekomendasi bidang karier yang cocok dengan gaya belajarmu.",
+        "Finish your 5-minute baseline profile and discover candidate roles built for you."
       ),
-      gate: t("Asesmen selesai", "Assessment done"),
+      gate: t("Langkah 1 · Profil siap", "Step 1 · Baseline set"),
     },
     {
       step: "02",
-      code: "L2 Plan",
+      code: "02 · Punya Target",
       value: "30 - 59",
-      label: "SMA / SMK",
-      title: t("Penentuan target dan jalur studi", "Career target & study plan"),
+      label: "Pilih Peran",
+      title: t("Jelas mau jadi apa & skill apa yang kurang", "Know your target role & skill gaps"),
       desc: t(
-        "Memilih sasaran profesi di Map, membandingkan prodi, dan memetakan celah keahlian.",
-        "Set occupation targets in Map, compare study pathways, and identify skill gaps."
+        "Kunci 1 peran tujuanmu—mulai dari Data Engineer sampai UI/UX—dan lihat daftar skill yang perlu dikejar.",
+        "Lock your target career and see the exact competencies required for entry-level."
       ),
-      gate: t("Target karier dipilih", "Target saved"),
+      gate: t("Target peran terkunci", "Target track locked"),
     },
     {
       step: "03",
-      code: "L3 Develop",
+      code: "03 · Bikin Karya",
       value: "60 - 84",
-      label: "Mahasiswa",
-      title: t("Eksekusi IDP dan dokumentasi karya", "IDP sprints & proof"),
+      label: "Portofolio Awal",
+      title: t("Belajar sambil menghasilkan karya nyata", "Learn by shipping real projects"),
       desc: t(
-        "Menyelesaikan minimal separuh aktivitas IDP serta mengunggah artefak awal ke Skill Passport.",
-        "Complete at least 50% of IDP milestones and attach initial artifacts."
+        "Kerjakan target belajar mingguan dan kumpulkan studi kasus pertamamu ke Skill Passport.",
+        "Complete weekly milestones and upload real projects into your Skill Passport."
       ),
-      gate: t("Progres IDP >= 50%", "IDP >= 50% + proof"),
+      gate: t("Karya pertama terunggah", "First project shipped"),
     },
     {
       step: "04",
-      code: "L4 Ready",
+      code: "04 · Cek Mentor",
       value: "85 - 100",
-      label: "Tingkat Akhir",
-      title: t("Validasi penuh Skill Passport", "Advisor-verified passport"),
+      label: "Lolos Kurasi",
+      title: t("Karyamu dicek mentor, siap dilihat perekrut", "Reviewed by mentors, trusted by HR"),
       desc: t(
-        "Portofolio disetujui pembimbing dengan progres IDP melampaui 80% dan siap melamar.",
-        "Portfolio verified by human advisors alongside over 80% IDP progress."
+        "Pembimbing dan praktisi meninjau portofoliomu sehingga rekruter melihat bukti nyata—bukan sekadar CV.",
+        "Human mentors validate your work so recruiters see verified proof of skill."
       ),
-      gate: t("2+ bukti disetujui", "2+ verified proofs"),
+      gate: t("Tervalidasi pembimbing", "Mentor approved"),
     },
     {
       step: "05",
-      code: "Match Ready",
-      value: "89% Fit",
-      label: "Industri",
-      title: t("Pencocokan peluang terukur", "Evidence-ranked matching"),
+      code: "05 · Masuk Dunia Kerja",
+      value: "Siap",
+      label: "Entry & Magang",
+      title: t("Masuk ke magang & entry-level lebih percaya diri", "Apply for entry-level with confidence"),
       desc: t(
-        "Kelayakan ke magang, beasiswa, dan rekrutmen dihitung transparan dari Skill Passport.",
-        "Eligibility for internships, scholarships, and roles calculated from verified proof."
+        "Lamar magang, beasiswa, dan junior role yang kecocokannya dihitung jujur dari portofolio nyatamu.",
+        "Apply to internships, scholarships, and entry roles tailored to your proven skills."
       ),
-      gate: t("Terhubung ke Match", "Connected to Match"),
+      gate: t("Siap masuk peluang", "Open to entry roles"),
     },
   ];
 
@@ -459,40 +465,40 @@ export function OnePageScrollStage({
   const faqs = [
     {
       q: t(
-        "Bagaimana kenaikan tahap L1 sampai L4 dihitung?",
-        "How are L1 through L4 career maturity levels calculated?"
+        "Aku mulai dari nol atau beda jurusan, apa masih punya jalan masuk?",
+        "Can I break into my dream role if I start from zero?"
       ),
       a: t(
-        "Kematangan dihitung nyata dari hasil asesmen, target karier terpilih, penyelesaian IDP, serta bukti karya yang divalidasi pembimbing.",
-        "Maturity computes strictly from completed assessments, saved targets, IDP milestones, and advisor-verified artifacts."
+        "Bisa. Kutub mulai dari mengenali kekuatan alamimu, lalu menunjukkan skill apa saja yang masih kurang dan proyek apa yang perlu kamu bangun bertahap.",
+        "Yes. Kutub starts by mapping your natural strengths, then shows the exact skill gaps and projects to bridge step by step."
       ),
     },
     {
       q: t(
-        "Apakah AI Career Mentor mengarang pengalaman pengguna?",
-        "Does AI Career Mentor invent user achievements?"
+        "Gimana caranya biar portofolio di Kutub dilirik saat lamar magang atau kerja?",
+        "How does Kutub help my portfolio stand out to recruiters?"
       ),
       a: t(
-        "Tidak. AI hanya merujuk pada profil, skor RIASEC, progres IDP, dan berkas portofolio sah milik akun Anda.",
-        "No. AI strictly reads your authorized profile, RIASEC scores, IDP progress, and verified portfolio records."
+        "Proyek dan sertifikatmu dikumpulkan dalam Skill Passport yang bisa direview langsung oleh pembimbing / mentor manusia—bukan sekadar klaim di CV.",
+        "Your projects live inside a Skill Passport reviewed by real mentors, giving employers verified proof beyond a plain resume."
       ),
     },
     {
       q: t(
-        "Bagaimana keamanan berkas Skill Passport dijaga?",
-        "How are Skill Passport documents protected?"
+        "Apakah Kori AI hanya memberi motivasi kosong atau saran berbasis data?",
+        "Does Kori AI invent achievements or give generic tips?"
       ),
       a: t(
-        "Berkas lolos pemeriksaan tipe file dan batas ukuran, disimpan privat, serta hanya dapat dibuka pemilik akun dan pembimbing terkait.",
-        "Uploaded artifacts undergo file-type and size checks, live in private storage, and stay scoped to authorized owners and advisors."
+        "Tidak pernah mengarang. Kori membaca progres asesmen, roadmap belajar, dan portofolio nyatamu agar setiap latihan interview dan saran terasa jujur dan relevan.",
+        "Never. Kori grounds every recommendation and interview prep strictly in your verified profile, gaps, and real artifacts."
       ),
     },
   ];
 
   const orbitNodes = [
-    { code: "01", label: t("Asesmen RIASEC", "RIASEC Testing"), at: 0.12 },
-    { code: "02", label: t("Peta dan IDP", "Career Map & IDP"), at: 0.42 },
-    { code: "03", label: t("Skill Passport", "Skill Passport"), at: 0.72 },
+    { code: "01", label: t("Kenali dirimu", "Discover fit"), at: 0.12 },
+    { code: "02", label: t("Bangun skill", "Build real skills"), at: 0.42 },
+    { code: "03", label: t("Masuk karier", "Break into career"), at: 0.72 },
   ];
 
   const activeOrbitIndex = useManualOrbit
@@ -506,10 +512,10 @@ export function OnePageScrollStage({
 
   const chapterRailLabels = [
     t("Beranda", "Intro"),
-    t("Misi", "Mission"),
-    t("Modul", "Modules"),
-    t("Tahap L1-L4", "Maturity"),
-    t("Ekosistem", "Ecosystem"),
+    t("Konsep", "Approach"),
+    t("Jalan Masuk", "Roadmap"),
+    t("Tangga Karier", "Entry Path"),
+    t("Mentor", "Mentors"),
     t("Mulai", "Start"),
   ];
 
@@ -592,17 +598,19 @@ export function OnePageScrollStage({
               >
                 <div>
                   <div className="text-3xl font-medium tracking-tight text-white">5</div>
-                  <div className="text-xs text-white/75 mt-1">{t("Alur terpadu", "Core modules")}</div>
+                  <div className="text-xs text-white/75 mt-1">{t("Langkah siap kerja", "Steps to entry")}</div>
                 </div>
                 <div>
                   <div className="text-3xl font-medium tracking-tight text-white tabular-nums">
                     {stats.occupationsCount.toLocaleString("id-ID")}+
                   </div>
-                  <div className="text-xs text-white/75 mt-1">{t("Okupasi O*NET", "O*NET roles")}</div>
+                  <div className="text-xs text-white/75 mt-1">{t("Jalur karier nyata", "Real career tracks")}</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-medium tracking-tight text-[#FDE68A]">L1–L4</div>
-                  <div className="text-xs text-white/75 mt-1">{t("Tingkat kesiapan", "Maturity tiers")}</div>
+                  <div className="text-3xl font-medium tracking-tight text-[#FDE68A] tabular-nums">
+                    {stats.opportunitiesCount.toLocaleString("id-ID")}+
+                  </div>
+                  <div className="text-xs text-white/75 mt-1">{t("Peluang magang & kerja", "Live opportunities")}</div>
                 </div>
               </div>
 
@@ -612,18 +620,18 @@ export function OnePageScrollStage({
                   transform: `translateY(${Math.round((1 - ch1Play) * 14)}px)`,
                 }}
               >
-                <h1 className="text-[3.75rem] xl:text-[4.65rem] font-medium tracking-[-0.035em] leading-[1.1] text-white overflow-visible">
+                <h1 className="text-[3.55rem] xl:text-[4.45rem] font-medium tracking-[-0.035em] leading-[1.08] text-white overflow-visible">
                   <span className="block kutub-word-reveal" style={{ animationDelay: "40ms" }}>
-                    {t("Bangun", "Shape your")}
+                    {t("Temukan jalan ke", "Find your path to")}
                   </span>
                   <span className="block kutub-word-reveal" style={{ animationDelay: "140ms" }}>
-                    {t("kesiapan karier", "verified")}
+                    {t("karier impianmu", "your dream career")}
                   </span>
                   <span
                     className="block kutub-text-shimmer"
                     style={{ animationDelay: "250ms" }}
                   >
-                    {t("yang nyata", "career path")}
+                    {t("dari langkah awal", "starting today")}
                   </span>
                 </h1>
 
@@ -634,14 +642,14 @@ export function OnePageScrollStage({
                         href="/dashboard"
                         className="h-12 px-8 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-sm font-semibold inline-flex items-center gap-2 shadow-[0_14px_36px_rgba(9,17,31,0.45)] transition-colors"
                       >
-                        <span>{t("Buka dashboard saya", "Open dashboard")}</span>
+                        <span>{t("Lanjut perjalanan karierku", "Continue my path")}</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
                       <Link
                         href="/assessments"
                         className="h-12 px-6 rounded-full border border-white/30 bg-[#09111F]/40 hover:bg-[#09111F]/70 backdrop-blur-md text-white text-sm font-medium inline-flex items-center transition-colors"
                       >
-                        {t("Asesmen minat", "Assessments")}
+                        {t("Cek minat & skill", "Check fit & skills")}
                       </Link>
                     </>
                   ) : (
@@ -650,7 +658,7 @@ export function OnePageScrollStage({
                         href="/register"
                         className="h-11 px-7 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-white text-sm font-semibold inline-flex items-center shadow-[0_14px_36px_rgba(6,64,229,0.35)] transition-colors"
                       >
-                        {t("Mulai sekarang", "Get started")}
+                        {t("Mulai cek jalur karierku", "Find my career track")}
                       </Link>
                       <a
                         href="#ch-orbit"
@@ -660,7 +668,7 @@ export function OnePageScrollStage({
                         }}
                         className="h-11 px-5 rounded-xl border border-white/25 bg-[#101D36]/80 hover:bg-[#101D36] backdrop-blur-md text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
                       >
-                        <span>{t("Jelajahi alur", "Explore flow")}</span>
+                        <span>{t("Lihat jalan masuknya", "See how it works")}</span>
                         <ArrowRight className="h-3.5 w-3.5 text-[#93C5FD]" aria-hidden="true" />
                       </a>
                     </>
@@ -670,11 +678,11 @@ export function OnePageScrollStage({
                 <div className="max-w-md pt-1">
                   <KoriCompanionBanner
                     seamless
-                    badge="Kori · Navigator"
+                    badge="Kori · Teman Karier"
                     step={6}
                     message={t(
-                      "Asesmen RIASEC, peta okupasi O*NET & KBJI, hingga Skill Passport dalam satu alur.",
-                      "RIASEC assessments, O*NET & KBJI mapping, and Skill Passport in one guided path."
+                      "Bingung mulai dari nol? Bareng Kori & mentor praktisi, kita petakan skill sampai kamu punya portofolio siap dilamar.",
+                      "Starting from zero? With Kori and real mentors, we guide your skills into an industry-ready portfolio."
                     )}
                   />
                 </div>
@@ -747,16 +755,16 @@ export function OnePageScrollStage({
               </div>
 
               <div className="col-span-7 xl:col-span-6 space-y-6">
-                <h2 className="text-[3.25rem] xl:text-[4.15rem] font-medium tracking-[-0.035em] leading-[1.02] text-white">
-                  <span className="block">{t("Bukan menebak", "No guesswork.")}</span>
-                  <span className="block">{t("jurusan, melainkan", "Every milestone")}</span>
-                  <span className="block text-[#DBEAFE]">{t("bukti kesiapan.", "proves growth.")}</span>
+                <h2 className="text-[3.15rem] xl:text-[4rem] font-medium tracking-[-0.035em] leading-[1.03] text-white">
+                  <span className="block">{t("Mulai dari nol.", "Start from zero.")}</span>
+                  <span className="block">{t("Punya arah jelas.", "Build real skills.")}</span>
+                  <span className="block text-[#DBEAFE]">{t("Tembus dunia kerja.", "Enter your field.")}</span>
                 </h2>
 
-                <p className="text-sm sm:text-base text-white/80 max-w-md leading-relaxed">
+                <p className="text-sm sm:text-base text-white/82 max-w-md leading-relaxed">
                   {t(
-                    "Setiap asesmen, sasaran profesi, rencana belajar, dan unggahan portofolio mengalir dalam satu catatan kemajuan yang utuh.",
-                    "Every assessment, target career, study sprint, and verified artifact stays connected inside one continuous record."
+                    "Kamu nggak perlu langsung jago. Kutub menunjukkan peran yang cocok denganmu, skill apa yang dicari industri, hingga karya nyata yang bikin lamaranmu menonjol.",
+                    "No guesswork required. Kutub reveals your best-fit roles, exact skill gaps recruiters expect, and portfolio projects that get you noticed."
                   )}
                 </p>
 
@@ -792,10 +800,10 @@ export function OnePageScrollStage({
                     <div className="flex items-baseline justify-between gap-3">
                       <div>
                         <h3 className="text-base font-medium tracking-tight text-white">
-                          {t("Lingkar Kesiapan", "Readiness Loop")}
+                          {t("Jembatan ke Industri", "Career Entry Loop")}
                         </h3>
                         <p className="text-xs text-white/60 mt-0.5">
-                          {t("Sinkronisasi Lintas Modul", "Cross-Module Telemetry")}
+                          {t("Dari Nol ke Siap Lamar", "From Beginner to Hireable")}
                         </p>
                       </div>
                       <div className="text-right tabular-nums shrink-0">
@@ -895,7 +903,7 @@ export function OnePageScrollStage({
                     </div>
 
                     <p className="text-xs text-white/60 text-center pt-0.5">
-                      {t("Minat → Peta → Aksi → Bukti", "Interest → Map → Sprint → Proof")}
+                      {t("Kenali → Latih → Bukti → Masuk", "Discover → Skill Up → Prove → Enter")}
                     </p>
                   </div>
                 </div>
@@ -929,9 +937,9 @@ export function OnePageScrollStage({
               <div className="flex items-end justify-between gap-6">
                 <div className="space-y-2 max-w-2xl">
                   <h2 className="text-[2.75rem] xl:text-[3.4rem] font-medium text-white tracking-[-0.03em] leading-[1.04]">
-                    {t("Lima tahap berurutan.", "Five connected stages.")}
+                    {t("Lima langkah pasti.", "Five clear milestones.")}
                     <span className="block text-[#DBEAFE]">
-                      {t("Dari potensi hingga peluang.", "From insight to placement.")}
+                      {t("Dari bingung sampai siap kerja.", "From curious to career-ready.")}
                     </span>
                   </h2>
                 </div>
@@ -1072,24 +1080,24 @@ export function OnePageScrollStage({
               </div>
 
               <div className="flex items-center justify-between gap-4 text-xs sm:text-sm text-white/90 pt-1">
-                <div className="flex flex-wrap items-center gap-6">
+                <div className="flex flex-wrap items-center gap-4">
                   <span className="rounded-full bg-[#0B1426]/75 border border-white/15 px-3.5 py-1.5">
                     <strong className="text-white font-semibold mr-1.5">
                       {stats.occupationsCount.toLocaleString("id-ID")}+
                     </strong>
-                    {t("Okupasi O*NET & KBJI", "O*NET & KBJI occupations")}
+                    {t("Pilihan karier", "Career tracks")}
                   </span>
                   <span className="rounded-full bg-[#0B1426]/75 border border-white/15 px-3.5 py-1.5">
                     <strong className="text-white font-semibold mr-1.5">
                       {stats.competenciesCount.toLocaleString("id-ID")}+
                     </strong>
-                    {t("Unit kompetensi", "Competency units")}
+                    {t("Skill industri", "Industry skills")}
                   </span>
                   <span className="rounded-full bg-[#0B1426]/75 border border-white/15 px-3.5 py-1.5">
                     <strong className="text-[#FDE68A] font-semibold mr-1.5">
                       {stats.opportunitiesCount.toLocaleString("id-ID")}+
                     </strong>
-                    {t("Peluang terbuka", "Active opportunities")}
+                    {t("Magang & entry role", "Intern & entry roles")}
                   </span>
                 </div>
                 <span className="text-xs text-white/70 hidden xl:inline">
@@ -1200,7 +1208,7 @@ export function OnePageScrollStage({
 
                 {featuredOccupations.length > 0 && (
                   <div className="max-w-lg divide-y divide-white/15 border-y border-white/15">
-                    {featuredOccupations.slice(0, 2).map((occ) => {
+                    {featuredOccupations.slice(0, 3).map((occ) => {
                       const open = expandedOccSlug === occ.slug;
                       return (
                         <div key={occ.id}>
@@ -1209,11 +1217,13 @@ export function OnePageScrollStage({
                             onClick={() => setExpandedOccSlug(open ? null : occ.slug)}
                             className="w-full py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer"
                           >
-                            <span className="text-xs font-medium text-white">
-                              {occ.title}{" "}
-                              <span className="text-white/55 font-mono ml-1.5">
-                                {occ.onetCode || occ.category}
-                              </span>
+                            <span className="text-xs font-medium text-white flex flex-wrap items-center gap-2">
+                              <span>{occ.title}</span>
+                              {occ.salaryRange && (
+                                <span className="rounded-full bg-[#0640E5]/30 border border-[#93C5FD]/30 px-2 py-0.5 text-[10px] font-mono text-[#DBEAFE]">
+                                  {occ.salaryRange}
+                                </span>
+                              )}
                             </span>
                             {open ? (
                               <Minus className="h-3.5 w-3.5 text-[#FDE68A] shrink-0" />
@@ -1223,12 +1233,12 @@ export function OnePageScrollStage({
                           </button>
                           {open && (
                             <div className="pb-2.5 flex items-center justify-between gap-3">
-                              <span className="text-xs text-white/75 line-clamp-1">{occ.description}</span>
+                              <span className="text-xs text-white/75 line-clamp-2">{occ.description}</span>
                               <Link
-                                href={isAuthenticated ? `/career-map/${occ.slug}` : "/architecture"}
-                                className="shrink-0 text-xs font-semibold text-[#EFF6FF] hover:underline"
+                                href={isAuthenticated ? `/career-map/${occ.slug}` : "/register"}
+                                className="shrink-0 text-xs font-semibold text-[#FDE68A] hover:underline"
                               >
-                                {isAuthenticated ? t("Lihat", "Inspect") : t("Pelajari", "Details")}
+                                {isAuthenticated ? t("Buka jalur", "Explore track") : t("Cek jalur ini", "Try this track")}
                               </Link>
                             </div>
                           )}
@@ -1250,10 +1260,10 @@ export function OnePageScrollStage({
                     <div className="flex items-baseline justify-between gap-3">
                       <div>
                         <h3 className="text-base font-medium tracking-tight text-white">
-                          {t("Kematangan L1–L4", "L1–L4 Maturity")}
+                          {t("Tangga Siap Kerja", "Entry Readiness")}
                         </h3>
                         <p className="text-xs text-white/60 mt-0.5">
-                          {t("Skoring Berbasis Bukti", "Deterministic Proof Scoring")}
+                          {t("Progres Menuju Entry-Level", "Real Step-by-Step Progress")}
                         </p>
                       </div>
                       <div className="text-right tabular-nums shrink-0">
@@ -1345,9 +1355,9 @@ export function OnePageScrollStage({
               }}
             >
               <div className="col-span-6 space-y-7">
-                <h2 className="text-[3.1rem] xl:text-[3.9rem] font-medium text-white tracking-[-0.035em] leading-[1.03]">
-                  <span className="block">{t("Didampingi AI.", "Guided by AI.")}</span>
-                  <span className="block text-[#DBEAFE]">{t("Disahkan mentor.", "Verified by mentors.")}</span>
+                <h2 className="text-[3rem] xl:text-[3.75rem] font-medium text-white tracking-[-0.035em] leading-[1.04]">
+                  <span className="block">{t("Belajar nggak sendirian.", "You never learn alone.")}</span>
+                  <span className="block text-[#DBEAFE]">{t("Ada mentor & Kori.", "Mentors & Kori walk with you.")}</span>
                 </h2>
 
                 <div className="divide-y divide-white/15 border-y border-white/15">
@@ -1377,44 +1387,76 @@ export function OnePageScrollStage({
                 </div>
               </div>
 
-              <div className="col-span-6 grid grid-cols-1 gap-5">
-                <div className="rounded-[26px] bg-[#09111F]/65 backdrop-blur-xl border border-white/20 p-7 flex items-center justify-between gap-6">
-                  <div className="space-y-1.5">
-                    <h3 className="text-xl font-medium text-white">
-                      {t("AI Career Mentor & IDP", "AI Career Mentor & IDP")}
-                    </h3>
-                    <p className="text-xs text-white/75 leading-relaxed max-w-xs">
-                      {t(
-                        "Latihan wawancara, ulasan CV terarah, dan penyusunan langkah belajar mingguan.",
-                        "Interview prep, CV reviews, and weekly action plans grounded in your profile."
-                      )}
-                    </p>
+              <div className="col-span-6 grid grid-cols-1 gap-4">
+                <div className="rounded-[24px] bg-[#0B1426]/84 backdrop-blur-xl border border-[#93C5FD]/35 p-6 space-y-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <h3 className="text-lg font-medium text-white">
+                        {t("Didampingi Pembimbing & Praktisi Nyata", "Guided by Verified Human Mentors")}
+                      </h3>
+                      <p className="text-xs text-white/75 mt-0.5">
+                        {t(
+                          "Konsultasi arah karier, bedah Skill Passport, dan umpan balik proyek oleh mentor aktif.",
+                          "Direct feedback on your career roadmap and Skill Passport artifacts."
+                        )}
+                      </p>
+                    </div>
+                    <Link
+                      href={isAuthenticated ? "/mentoring" : "/register"}
+                      className="shrink-0 h-10 px-4 rounded-full bg-white hover:bg-[#EFF6FF] text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>{isAuthenticated ? t("Buka Portal", "Open Portal") : t("Temui mentor", "Meet mentors")}</span>
+                    </Link>
                   </div>
-                  <Link
-                    href={isAuthenticated ? "/ai-mentor" : "/architecture"}
-                    className="shrink-0 h-11 px-5 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
-                  >
-                    <span>{isAuthenticated ? t("Buka AI Mentor", "Open Mentor") : t("Cara kerja AI", "How AI works")}</span>
-                  </Link>
+
+                  {featuredMentors.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                      {featuredMentors.slice(0, 2).map((mentor) => {
+                        const initials = mentor.name
+                          .split(" ")
+                          .filter(Boolean)
+                          .slice(0, 2)
+                          .map((w) => w[0]?.toUpperCase() || "")
+                          .join("");
+                        return (
+                          <div
+                            key={mentor.id}
+                            className="rounded-xl border border-white/14 bg-white/[0.04] p-3 flex items-start gap-3"
+                          >
+                            <div className="h-9 w-9 rounded-full bg-gradient-to-br from-[#2563EB] to-[#0B2475] border border-[#93C5FD]/40 text-xs font-bold text-white flex items-center justify-center shrink-0">
+                              {initials || "MN"}
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-xs font-semibold text-white truncate">{mentor.name}</div>
+                              <div className="text-[11px] text-[#93C5FD] truncate">{mentor.headline}</div>
+                              <div className="text-[10px] text-white/60 truncate mt-0.5">
+                                {mentor.organization || "Kutub Mentor"} · {mentor.yearsExperience} thn
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
 
-                <div className="rounded-[22px] bg-[#0B1426]/82 backdrop-blur-xl border border-[#93C5FD]/35 p-7 flex items-center justify-between gap-6">
+                <div className="rounded-[24px] bg-[#09111F]/70 backdrop-blur-xl border border-white/20 p-6 flex items-center justify-between gap-6">
                   <div className="space-y-1.5">
-                    <h3 className="text-xl font-medium text-white">
-                      {t("Portal Pembimbing & Institusi", "Advisor & Institution Portal")}
+                    <h3 className="text-lg font-medium text-white">
+                      {t("Latihan Wawancara & Review CV bareng Kori", "Interview Prep & CV Coach with Kori")}
                     </h3>
-                    <p className="text-xs text-white/85 leading-relaxed max-w-xs">
+                    <p className="text-xs text-white/75 leading-relaxed max-w-sm">
                       {t(
-                        "Validasi bukti Skill Passport dan tinjauan kesiapan mahasiswa oleh guru BK maupun dosen.",
-                        "Advisor validation of Skill Passports and cohort readiness insights."
+                        "Tanya kapan saja saat bingung memilih skill, menyusun langkah mingguan, atau simulasi tanya jawab HR.",
+                        "Ask anytime when choosing skills, planning study weeks, or practicing mock interviews."
                       )}
                     </p>
                   </div>
                   <Link
-                    href={isAuthenticated ? "/mentoring" : "/architecture"}
-                    className="shrink-0 h-11 px-5 rounded-full bg-white hover:bg-[#EFF6FF] text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                    href={isAuthenticated ? "/ai-mentor" : "/register"}
+                    className="shrink-0 h-10 px-4 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                   >
-                    <span>{isAuthenticated ? t("Buka Portal", "Open Portal") : t("Skema mentoring", "Mentoring model")}</span>
+                    <span>{isAuthenticated ? t("Chat Kori", "Ask Kori") : t("Coba gratis", "Try free")}</span>
                   </Link>
                 </div>
               </div>
@@ -1454,13 +1496,34 @@ export function OnePageScrollStage({
               }}
             >
               <div className="grid grid-cols-12 gap-8 items-start border-b border-white/15 pb-10">
-                <div className="col-span-6 space-y-6">
-                  <h2 className="text-[3.1rem] xl:text-[4rem] font-medium tracking-[-0.035em] text-white leading-[1.01]">
+                <div className="col-span-6 space-y-5">
+                  <h2 className="text-[2.95rem] xl:text-[3.75rem] font-medium tracking-[-0.035em] text-white leading-[1.03]">
                     {t(
-                      "Susun portofolio karier Anda hari ini.",
-                      "Start building your verified career today."
+                      "Jalan ke karier impianmu dimulai hari ini.",
+                      "Your path into your dream career starts today."
                     )}
                   </h2>
+                  <p className="text-sm text-white/80 max-w-md leading-relaxed">
+                    {t(
+                      "Gratis untuk cek minat, lihat skill yang dicari industri, dan susun portofolio pertamamu bareng Kori & mentor Kutub.",
+                      "Free to explore roles, identify recruiter skills, and ship your first mentor-reviewed portfolio."
+                    )}
+                  </p>
+                  {featuredOpportunities.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {featuredOpportunities.slice(0, 2).map((opp) => (
+                        <Link
+                          key={opp.id}
+                          href={isAuthenticated ? `/opportunities/${opp.id}` : "/register"}
+                          className="rounded-full border border-white/20 bg-[#0B1426]/80 hover:bg-[#101D36] px-3.5 py-1.5 text-[11px] text-[#DBEAFE] inline-flex items-center gap-1.5 transition-colors"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#FDE68A]" />
+                          <span className="font-medium text-white">{opp.title}</span>
+                          <span className="text-white/55">· {opp.organization}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                   <div className="flex items-center gap-3 pt-1">
                     <Link
                       href={isAuthenticated ? "/dashboard" : "/register"}
@@ -1468,7 +1531,7 @@ export function OnePageScrollStage({
                     >
                       {isAuthenticated
                         ? t("Lanjut ke dashboard", "Go to dashboard")
-                        : t("Mulai sekarang gratis", "Create free account")}
+                        : t("Mulai perjalanan karierku", "Start my career path")}
                     </Link>
                   </div>
                 </div>
@@ -1528,8 +1591,8 @@ export function OnePageScrollStage({
           />
 
           <div className="relative z-10 space-y-5">
-            <h1 className="text-[2.45rem] font-medium tracking-[-0.03em] text-white leading-[1.12]">
-              {t("Bangun kesiapan karier yang nyata", "Shape your verified career path")}
+            <h1 className="text-[2.35rem] font-medium tracking-[-0.03em] text-white leading-[1.12]">
+              {t("Temukan jalan ke karier impianmu", "Find your path to your dream career")}
             </h1>
 
             <div className="flex flex-wrap gap-3">
@@ -1537,13 +1600,13 @@ export function OnePageScrollStage({
                 href={isAuthenticated ? "/dashboard" : "/register"}
                 className="h-11 px-6 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-white text-xs font-semibold inline-flex items-center transition-colors"
               >
-                {isAuthenticated ? t("Buka dashboard", "Open dashboard") : t("Mulai sekarang", "Get started")}
+                {isAuthenticated ? t("Buka dashboard", "Open dashboard") : t("Cek jalur karierku", "Find my track")}
               </Link>
               <a
                 href="#mobile-stages"
                 className="h-11 px-5 rounded-xl border border-white/22 bg-[#101D36]/85 text-xs font-medium text-white inline-flex items-center gap-1.5"
               >
-                <span>{t("Pelajari alur", "Explore flow")}</span>
+                <span>{t("Lihat jalan masuknya", "See how it works")}</span>
                 <ArrowRight className="h-3.5 w-3.5 text-[#93C5FD]" aria-hidden="true" />
               </a>
             </div>
@@ -1551,11 +1614,11 @@ export function OnePageScrollStage({
             <div className="pt-1">
               <KoriCompanionBanner
                 seamless
-                badge="Kori · Navigator"
+                badge="Kori · Teman Karier"
                 step={6}
                 message={t(
-                  "Hai! Aku Kori. Mulai langkahmu dari asesmen minat hingga Skill Passport.",
-                  "Hi! I am Kori. Start your journey from RIASEC testing to Skill Passport."
+                  "Hai! Bingung mulai dari nol? Bareng Kori & mentor, kita susun skill sampai portofoliomu siap dilamar.",
+                  "Hi! Starting from zero? With Kori & mentors, build real skills into a job-ready portfolio."
                 )}
               />
             </div>
@@ -1582,7 +1645,7 @@ export function OnePageScrollStage({
           />
           <div className="relative z-10 space-y-4">
             <h2 className="text-2xl font-medium text-white">
-              {t("Lima tahap berurutan", "Five connected stages")}
+              {t("Lima langkah pasti menuju karier", "Five clear steps to enter")}
             </h2>
             <div className="space-y-3">
               {moduleCards.map((c, idx) => (
@@ -1622,7 +1685,7 @@ export function OnePageScrollStage({
             aria-hidden="true"
           />
           <div className="relative z-10 space-y-4">
-          <h2 className="text-xl font-medium text-white">{t("Kematangan L1–L4", "L1–L4 Maturity")}</h2>
+          <h2 className="text-xl font-medium text-white">{t("Tangga Siap Kerja", "Entry Readiness")}</h2>
           <div className="flex gap-1.5 overflow-x-auto pb-1">
             {dialStages.map((st, idx) => (
               <button
@@ -1665,10 +1728,16 @@ export function OnePageScrollStage({
             aria-hidden="true"
           />
           <div className="relative z-10 space-y-4">
-          <h2 className="text-2xl font-medium">{t("Susun portofolio Anda hari ini.", "Build your career today.")}</h2>
+          <h2 className="text-2xl font-medium">{t("Jalan ke karier impianmu dimulai hari ini.", "Your path into your dream career starts today.")}</h2>
+          <p className="text-xs text-white/75 leading-relaxed">
+            {t(
+              "Mulai gratis bareng Kori & mentor untuk cek minat, tutup celah skill, dan buka peluang magang.",
+              "Start free with Kori & mentors to map skills and unlock internships."
+            )}
+          </p>
           <div>
             <Link href={isAuthenticated ? "/dashboard" : "/register"} className="w-full h-11 rounded-xl bg-[#0640E5] border border-[#93C5FD]/35 text-white text-xs font-semibold inline-flex items-center justify-center">
-              {isAuthenticated ? t("Buka Dashboard", "Dashboard") : t("Buat akun gratis", "Create free account")}
+              {isAuthenticated ? t("Buka Dashboard", "Dashboard") : t("Mulai perjalanan karierku", "Start my career path")}
             </Link>
           </div>
           </div>

@@ -127,15 +127,15 @@ function RegisterFormContent() {
         <div className="relative z-10 space-y-6 max-w-md">
           <KoriCompanionBanner
             seamless
-            badge="Kori · Navigator"
+            badge="Kori · Teman Kariermu"
             step={1}
-            message="Daftar dalam hitungan detik! Setelah masuk, Kori akan memandumu mengisi profil awal langkah demi langkah."
+            message="Mulai dari nol atau pindah jalur? Daftar sebentar yuk, biar Kori bantu susun roadmap masuk ke peran yang kamu tuju."
           />
           <h2 className="text-3xl font-semibold tracking-tight leading-snug text-white">
-            Mulai perjalanan karier berbasis bukti dari jenjang pendidikan Anda saat ini.
+            Bangun jalan masuk yang jelas ke karier impian dari jenjangmu sekarang.
           </h2>
           <p className="text-sm text-[#DBEAFE]/85 leading-relaxed">
-            Setelah mendaftar, alur onboarding menetapkan tahap awal karier dan membuka akses penuh ke asesmen RIASEC, pemetaan O*NET, serta rencana IDP.
+            Dalam beberapa menit, kamu langsung tahu minat terkuatmu, skill apa yang perlu dikejar, dan peluang magang atau entry role yang cocok.
           </p>
 
           <div className="rounded-xl border border-white/16 bg-[#0F1B33]/75 backdrop-blur-md p-5 space-y-3 text-xs">

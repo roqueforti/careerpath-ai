@@ -291,12 +291,12 @@ export default function DashboardPage() {
           message={
             d.assessmentCompleted
               ? t(
-                  "Progres asesmenmu sudah tercatat. Lanjutkan target IDP dan unggah bukti karya di Skill Passport.",
-                  "Your assessment is recorded. Keep building IDP milestones and Skill Passport artifacts."
+                  "Keren! Potensimu sudah terbaca. Yuk tutup celah skill lewat IDP dan kumpulkan bukti proyek biar siap dilirik mentor & perekrut.",
+                  "Nice! Your strengths are mapped. Close your skill gaps in IDP and ship portfolio proof for mentors and employers."
                 )
               : t(
-                  "Halo! Yuk mulai dengan asesmen minat RIASEC supaya Kori bisa menghitung rekomendasi karier terbaikmu.",
-                  "Hi! Start with the RIASEC assessment so Kori can compute your best career matches."
+                  "Halo! Yuk mulai cek minat 5 menit dulu biar Kori bisa bukakan jalur masuk ke karier yang paling pas buatmu.",
+                  "Hi! Take the 5-minute interest check so Kori can map the clearest path into your target career."
                 )
           }
         />

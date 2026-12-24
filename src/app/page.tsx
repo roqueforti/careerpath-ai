@@ -23,6 +23,8 @@ export default async function HomePage() {
       <OnePageScrollStage
         stats={landingData.stats}
         featuredOccupations={landingData.featuredOccupations}
+        featuredMentors={landingData.featuredMentors}
+        featuredOpportunities={landingData.featuredOpportunities}
         isAuthenticated={isAuthenticated}
       />
     </div>

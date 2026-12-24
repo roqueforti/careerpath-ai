@@ -323,10 +323,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             >
               {[
                 { chapter: 0, href: "/#home", target: LANDING_CHAPTER_TARGETS[0], label: t("Beranda", "Intro") },
-                { chapter: 1, href: "/#ch-orbit", target: LANDING_CHAPTER_TARGETS[1], label: t("Misi", "Mission") },
-                { chapter: 2, href: "/#ch-pipeline", target: LANDING_CHAPTER_TARGETS[2], label: t("Modul", "Modules") },
-                { chapter: 3, href: "/#ch-dial", target: LANDING_CHAPTER_TARGETS[3], label: t("Tahap L1-L4", "Maturity") },
-                { chapter: 4, href: "/#ch-ecosystem", target: LANDING_CHAPTER_TARGETS[4], label: t("Ekosistem", "Ecosystem") },
+                { chapter: 1, href: "/#ch-orbit", target: LANDING_CHAPTER_TARGETS[1], label: t("Konsep", "Approach") },
+                { chapter: 2, href: "/#ch-pipeline", target: LANDING_CHAPTER_TARGETS[2], label: t("Jalan Masuk", "Roadmap") },
+                { chapter: 3, href: "/#ch-dial", target: LANDING_CHAPTER_TARGETS[3], label: t("Tangga Karier", "Entry Path") },
+                { chapter: 4, href: "/#ch-ecosystem", target: LANDING_CHAPTER_TARGETS[4], label: t("Mentor", "Mentors") },
                 { chapter: 5, href: "/#ch-closing", target: LANDING_CHAPTER_TARGETS[5], label: t("Mulai", "Start") },
               ].map((sec) => {
                 const isSecActive = isDarkLanding && activeChapter === sec.chapter;

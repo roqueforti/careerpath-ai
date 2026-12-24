@@ -117,15 +117,15 @@ function LoginFormContent() {
         <div className="relative z-10 space-y-6 max-w-md">
           <KoriCompanionBanner
             seamless
-            badge="Kori · Welcome Back"
+            badge="Kori · Senang Ketemu Lagi"
             step={6}
-            message="Senang melihatmu lagi! Masuk pakai email atau akun Google untuk melanjutkan progres bersama Kori."
+            message="Masuk pakai email atau Google yuk—progres belajar, portofolio, dan catatan mentormu menunggu di dalam."
           />
           <h2 className="text-3xl font-semibold tracking-tight leading-snug text-white">
-            Satu profil untuk seluruh progres asesmen, rencana IDP, dan Skill Passport.
+            Lanjutkan langkahmu menuju karier impian, satu progres nyata setiap hari.
           </h2>
           <p className="text-sm text-[#DBEAFE]/85 leading-relaxed">
-            Setiap hasil psikometri dan artefak karya tersimpan aman dengan kepemilikan akun dan tinjauan pembimbing berwenang.
+            Setiap hasil asesmen, roadmap skill, dan bukti proyekmu tersimpan aman dan siap direview langsung oleh mentor pembimbing.
           </p>
           <div className="space-y-3 border-t border-white/14 pt-5 text-xs text-[#DBEAFE]/85">
             <div className="flex items-center gap-2.5">
