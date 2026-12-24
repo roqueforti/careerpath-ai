@@ -22,12 +22,12 @@ export function CuteStudentAvatar({
 }) {
   return (
     <div
-      className={`relative inline-flex items-center justify-center rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] shrink-0 ${className}`}
+      className={`relative inline-flex items-center justify-center rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#0640E5] shrink-0 ${className}`}
     >
       <User className="h-[52%] w-[52%]" strokeWidth={1.75} aria-hidden="true" />
       {showBadge && (
         <span
-          className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#0D9488] ring-2 ring-white"
+          className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#047857] ring-2 ring-white"
           aria-hidden="true"
         />
       )}
@@ -38,7 +38,7 @@ export function CuteStudentAvatar({
 export function CuteMentorAvatar({ className = "w-10 h-10" }: { className?: string }) {
   return (
     <div
-      className={`inline-flex items-center justify-center rounded-xl bg-[#172554] text-[#DBEAFE] shrink-0 ${className}`}
+      className={`inline-flex items-center justify-center rounded-xl bg-[#081C54] text-[#DBEAFE] shrink-0 ${className}`}
     >
       <UserCheck className="h-[52%] w-[52%]" strokeWidth={1.75} aria-hidden="true" />
     </div>
@@ -48,7 +48,7 @@ export function CuteMentorAvatar({ className = "w-10 h-10" }: { className?: stri
 export function CuteBotMascot({ className = "w-10 h-10" }: { className?: string }) {
   return (
     <div
-      className={`inline-flex items-center justify-center rounded-xl bg-[#2563EB] text-white shrink-0 ${className}`}
+      className={`inline-flex items-center justify-center rounded-xl bg-[#0640E5] text-white shrink-0 ${className}`}
     >
       <Bot className="h-[52%] w-[52%]" strokeWidth={1.75} aria-hidden="true" />
     </div>

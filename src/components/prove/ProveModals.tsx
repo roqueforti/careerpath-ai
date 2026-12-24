@@ -134,13 +134,13 @@ export function PortfolioItemModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#172554]/35 backdrop-blur-xs font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040914]/80 backdrop-blur-sm font-sans">
       <form
         onSubmit={handleSubmit}
-        className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-2xl text-[#172033] space-y-5"
+        className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-3xl border border-white/18 bg-[#0F1B33]/95 backdrop-blur-2xl p-7 shadow-2xl text-white space-y-5"
       >
-        <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3">
-          <h3 className="text-base font-bold text-[#172033]">
+        <div className="flex items-center justify-between border-b border-white/12 pb-3">
+          <h3 className="text-base font-black text-white">
             {isEdit
               ? isEn ? "Edit Portfolio Entry" : "Edit Entri Portofolio"
               : isEn ? "Create Portfolio Entry & Upload Evidence" : "Tambah Karya & Unggah Bukti Kompetensi"}
@@ -148,21 +148,21 @@ export function PortfolioItemModal({
           <button
             type="button"
             onClick={onClose}
-            className="text-[#64748B] hover:text-[#172033] cursor-pointer"
+            className="text-white/60 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {errorMsg && (
-          <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs font-semibold text-[#DC2626]">
+          <div className="rounded-xl border border-red-400/35 bg-red-500/15 px-4 py-2.5 text-xs font-semibold text-red-200">
             {errorMsg}
           </div>
         )}
 
         <div className="space-y-4 text-xs">
           <div>
-            <label className="block font-bold text-[#172033] mb-1">
+            <label className="block font-bold text-white/85 mb-1">
               {isEn ? "Entry / Project Title *" : "Judul Karya / Proyek *"}
             </label>
             <input
@@ -171,19 +171,19 @@ export function PortfolioItemModal({
               placeholder="Contoh: Aplikasi Analisis Prediksi Sentimen Pelanggan"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+              className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 px-4 py-2.5 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-[#172033] mb-1">
+              <label className="block font-bold text-white/85 mb-1">
                 {isEn ? "Category *" : "Kategori *"}
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as EditablePortfolioItem["category"])}
-                className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none cursor-pointer"
+                className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 px-4 py-2.5 text-xs text-white focus:border-[#5B83F6] focus:outline-none cursor-pointer"
               >
                 <option value="PROJECT">PROJECT: Proyek Mandiri / Tim</option>
                 <option value="CERTIFICATE">CERTIFICATE: Sertifikat & Lisensi</option>
@@ -194,7 +194,7 @@ export function PortfolioItemModal({
             </div>
 
             <div>
-              <label className="block font-bold text-[#172033] mb-1">
+              <label className="block font-bold text-white/85 mb-1">
                 {isEn ? "Role & Responsibilities" : "Peran & Tanggung Jawab"}
               </label>
               <input
@@ -202,38 +202,38 @@ export function PortfolioItemModal({
                 placeholder="Contoh: Lead Backend Engineer"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 px-4 py-2.5 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-[#172033] mb-1">
+              <label className="block font-bold text-white/85 mb-1">
                 {isEn ? "Start Date" : "Tanggal Mulai"}
               </label>
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 px-4 py-2.5 text-xs text-white focus:border-[#5B83F6] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block font-bold text-[#172033] mb-1">
+              <label className="block font-bold text-white/85 mb-1">
                 {isEn ? "End Date" : "Tanggal Selesai"}
               </label>
               <input
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 px-4 py-2.5 text-xs text-white focus:border-[#5B83F6] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-bold text-[#172033] mb-1">
+            <label className="block font-bold text-white/85 mb-1">
               {isEn ? "Description & Measurable Impact *" : "Deskripsi & Dampak Karya *"}
             </label>
             <textarea
@@ -242,13 +242,13 @@ export function PortfolioItemModal({
               placeholder="Jelaskan permasalahan, metode yang digunakan, dan capaian terukur..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+              className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 p-3 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-[#172033] mb-1">
+              <label className="block font-bold text-white/85 mb-1">
                 {isEn ? "Tools / Stack (comma-separated)" : "Tools / Teknologi (pisahkan koma)"}
               </label>
               <input
@@ -256,12 +256,12 @@ export function PortfolioItemModal({
                 placeholder="Python, SQL, Next.js, Figma"
                 value={toolsUsed}
                 onChange={(e) => setToolsUsed(e.target.value)}
-                className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 px-4 py-2.5 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-[#172033] mb-1">
+              <label className="block font-bold text-white/85 mb-1">
                 {isEn ? "External Repository / Project URL" : "Tautan Repositori / Karya Eksternal"}
               </label>
               <input
@@ -269,31 +269,31 @@ export function PortfolioItemModal({
                 placeholder="https://github.com/username/project"
                 value={projectUrl}
                 onChange={(e) => setProjectUrl(e.target.value)}
-                className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 px-4 py-2.5 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
               />
             </div>
           </div>
 
           {!isEdit && (
-            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-3">
+            <div className="rounded-2xl border border-white/14 bg-white/5 p-4 space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#2563EB]">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#93C5FD]">
                   {isEn
                     ? "SUPPORTING EVIDENCE & COMPETENCY LINK"
                     : "UNGGAH BUKTI DOKUMEN & KAITKAN KOMPETENSI"}
                 </span>
-                <span className="text-[10px] text-[#64748B]">PDF, PNG, JPG, WEBP, DOCX, MD (Max 5MB)</span>
+                <span className="text-[10px] text-white/55">PDF, PNG, JPG, WEBP, DOCX, MD (Max 5MB)</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-[#172033] mb-1">
+                  <label className="block font-bold text-white/80 mb-1">
                     {isEn ? "Connected Competency" : "Kompetensi Terkait (Skill Passport)"}
                   </label>
                   <select
                     value={competencyId}
                     onChange={(e) => setCompetencyId(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 px-3 py-2 text-xs text-white focus:border-[#5B83F6] focus:outline-none"
                   >
                     <option value="">{isEn ? "-- Optional Competency --" : "-- Opsional: Pilih Kompetensi --"}</option>
                     {competencies.map((c) => (
@@ -305,13 +305,13 @@ export function PortfolioItemModal({
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#172033] mb-1">
+                  <label className="block font-bold text-white/80 mb-1">
                     {isEn ? "Evidence Category" : "Kategori Bukti"}
                   </label>
                   <select
                     value={evidenceCategory}
                     onChange={(e) => setEvidenceCategory(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 px-3 py-2 text-xs text-white focus:border-[#5B83F6] focus:outline-none"
                   >
                     <option value="PROJECT_ARTIFACT">PROJECT_ARTIFACT (Artefak Proyek)</option>
                     <option value="CERTIFICATE">CERTIFICATE (Sertifikat Resmi)</option>
@@ -322,7 +322,7 @@ export function PortfolioItemModal({
               </div>
 
               <div>
-                <label className="block font-bold text-[#172033] mb-1">
+                <label className="block font-bold text-white/80 mb-1">
                   {isEn ? "Evidence Document Title" : "Judul Dokumen Bukti"}
                 </label>
                 <input
@@ -330,22 +330,22 @@ export function PortfolioItemModal({
                   placeholder="Misal: Sertifikat Kelulusan / Dokumentasi Arsitektur PDF"
                   value={evidenceTitle}
                   onChange={(e) => setEvidenceTitle(e.target.value)}
-                  className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
+                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 px-3 py-2 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-[#172033] mb-1">
+                <label className="block font-bold text-white/80 mb-1">
                   {isEn ? "Upload Secure Evidence File" : "Unggah Berkas Bukti (Penyimpanan Privat)"}
                 </label>
                 <input
                   type="file"
                   accept=".pdf,.png,.jpg,.jpeg,.webp,.docx,.txt,.md"
                   onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
-                  className="w-full rounded-xl border border-dashed border-[#CBD5E1] bg-white px-3 py-2 text-xs text-[#475569] file:mr-3 file:rounded-lg file:border-0 file:bg-[#EFF6FF] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#2563EB]"
+                  className="w-full rounded-[10px] border border-dashed border-white/25 bg-[#09111F]/65 px-3 py-2 text-xs text-white/80 file:mr-3 file:rounded-full file:border-0 file:bg-white/15 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-white"
                 />
                 {selectedFile && (
-                  <p className="text-[11px] text-[#0D9488] font-semibold mt-1">
+                  <p className="text-[11px] text-emerald-300 font-semibold mt-1">
                     ✓ {selectedFile.name} ({Math.round(selectedFile.size / 1024)} KB)
                   </p>
                 )}
@@ -353,12 +353,12 @@ export function PortfolioItemModal({
             </div>
           )}
 
-          <label className="flex items-center gap-2 text-xs font-semibold text-[#475569] cursor-pointer">
+          <label className="flex items-center gap-2 text-xs font-semibold text-white/80 cursor-pointer">
             <input
               type="checkbox"
               checked={isPublic}
               onChange={(e) => setIsPublic(e.target.checked)}
-              className="rounded border-[#CBD5E1] text-[#2563EB]"
+              className="rounded border-white/30 bg-[#09111F] text-[#5B83F6]"
             />
             {isEn
               ? "Include in Public Portfolio Preview (uncheck to keep private)"
@@ -366,18 +366,18 @@ export function PortfolioItemModal({
           </label>
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#F1F5F9]">
+        <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/12">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-[#E2E8F0] bg-white px-5 py-2 text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
+            className="rounded-full border border-white/20 bg-white/8 px-5 py-2 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer"
           >
             {isEn ? "Cancel" : "Batal"}
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-6 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-6 py-2 text-xs font-semibold text-[#09111F] hover:bg-white disabled:opacity-50 cursor-pointer"
           >
             <Save className="h-3.5 w-3.5" />
             {submitting
@@ -476,29 +476,29 @@ export function AttachEvidenceModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#172554]/35 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040914]/80 backdrop-blur-sm">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-lg rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-2xl text-[#172033] space-y-4 text-xs"
+        className="w-full max-w-lg rounded-3xl border border-white/18 bg-[#0F1B33]/95 backdrop-blur-2xl p-7 shadow-2xl text-white space-y-4 text-xs"
       >
-        <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3">
+        <div className="flex items-center justify-between border-b border-white/12 pb-3">
           <div className="flex items-center gap-2">
-            <UploadCloud className="h-4 w-4 text-[#2563EB]" />
-            <h3 className="text-sm font-bold text-[#172033]">
+            <UploadCloud className="h-4 w-4 text-[#93C5FD]" />
+            <h3 className="text-sm font-black text-white">
               {isEn ? "Upload Supporting Evidence" : "Unggah Bukti Pendukung"}
             </h3>
           </div>
-          <button type="button" onClick={onClose} className="text-[#64748B] hover:text-[#172033] cursor-pointer">
+          <button type="button" onClick={onClose} className="text-white/60 hover:text-white cursor-pointer">
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] p-3 font-bold text-[#172554]">
+        <p className="rounded-xl bg-white/6 border border-white/12 p-3 font-bold text-white">
           {portfolioItem.title}
         </p>
 
         {errorMsg && (
-          <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 font-semibold text-[#DC2626]">
+          <div className="rounded-xl border border-red-400/35 bg-red-500/15 px-3 py-2 font-semibold text-red-200">
             {errorMsg}
           </div>
         )}
@@ -507,10 +507,10 @@ export function AttachEvidenceModal({
           <button
             type="button"
             onClick={() => setMode("FILE")}
-            className={`flex-1 rounded-xl py-2 font-bold border cursor-pointer transition-colors ${
+            className={`flex-1 rounded-full py-2 font-bold border cursor-pointer transition-colors ${
               mode === "FILE"
-                ? "border-[#2563EB] bg-[#2563EB] text-white"
-                : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:bg-[#EFF6FF]"
+                ? "border-[#EFF6FF] bg-[#EFF6FF] text-[#09111F]"
+                : "border-white/18 bg-white/6 text-white/75 hover:bg-white/12"
             }`}
           >
             <UploadCloud className="inline h-3.5 w-3.5 mr-1" />
@@ -519,10 +519,10 @@ export function AttachEvidenceModal({
           <button
             type="button"
             onClick={() => setMode("URL")}
-            className={`flex-1 rounded-xl py-2 font-bold border cursor-pointer transition-colors ${
+            className={`flex-1 rounded-full py-2 font-bold border cursor-pointer transition-colors ${
               mode === "URL"
-                ? "border-[#2563EB] bg-[#2563EB] text-white"
-                : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:bg-[#EFF6FF]"
+                ? "border-[#EFF6FF] bg-[#EFF6FF] text-[#09111F]"
+                : "border-white/18 bg-white/6 text-white/75 hover:bg-white/12"
             }`}
           >
             <Link2 className="inline h-3.5 w-3.5 mr-1" />
@@ -531,24 +531,24 @@ export function AttachEvidenceModal({
         </div>
 
         <div>
-          <label className="block font-bold text-[#172033] mb-1">{isEn ? "Document Title *" : "Judul Dokumen *"}</label>
+          <label className="block font-bold text-white/85 mb-1">{isEn ? "Document Title *" : "Judul Dokumen *"}</label>
           <input
             type="text"
             required
             placeholder="Misal: Sertifikat TensorFlow Developer"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+            className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 p-2.5 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block font-bold text-[#172033] mb-1">{isEn ? "Evidence Category" : "Kategori Bukti"}</label>
+            <label className="block font-bold text-white/85 mb-1">{isEn ? "Evidence Category" : "Kategori Bukti"}</label>
             <select
               value={evidenceCategory}
               onChange={(e) => setEvidenceCategory(e.target.value)}
-              className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 text-[#172033] focus:border-[#2563EB] focus:outline-none"
+              className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 p-2.5 text-white focus:border-[#5B83F6] focus:outline-none"
             >
               <option value="CERTIFICATE">CERTIFICATE</option>
               <option value="DOCUMENT">DOCUMENT</option>
@@ -557,11 +557,11 @@ export function AttachEvidenceModal({
             </select>
           </div>
           <div>
-            <label className="block font-bold text-[#172033] mb-1">{isEn ? "Link Competency" : "Kompetensi"}</label>
+            <label className="block font-bold text-white/85 mb-1">{isEn ? "Link Competency" : "Kompetensi"}</label>
             <select
               value={competencyId}
               onChange={(e) => setCompetencyId(e.target.value)}
-              className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 text-[#172033] focus:border-[#2563EB] focus:outline-none"
+              className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 p-2.5 text-white focus:border-[#5B83F6] focus:outline-none"
             >
               <option value="">{isEn ? "-- Optional --" : "-- Opsional --"}</option>
               {competencies.map((c) => (
@@ -575,41 +575,41 @@ export function AttachEvidenceModal({
 
         {mode === "FILE" ? (
           <div>
-            <label className="block font-bold text-[#172033] mb-1">
+            <label className="block font-bold text-white/85 mb-1">
               {isEn ? "Select File (PDF, PNG, JPG, WEBP, DOCX, TXT, MD · Max 5MB)" : "Pilih File (PDF, PNG, JPG, WEBP, DOCX, TXT, MD · Maks 5MB)"}
             </label>
             <input
               type="file"
               accept=".pdf,.png,.jpg,.jpeg,.webp,.docx,.txt,.md"
               onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
-              className="w-full rounded-xl border border-dashed border-[#CBD5E1] p-3 bg-[#F8FAFC] text-[#475569] file:mr-3 file:rounded-lg file:border-0 file:bg-[#EFF6FF] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#2563EB]"
+              className="w-full rounded-[10px] border border-dashed border-white/25 p-3 bg-[#09111F]/65 text-white/80 file:mr-3 file:rounded-full file:border-0 file:bg-white/15 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-white"
             />
           </div>
         ) : (
           <div>
-            <label className="block font-bold text-[#172033] mb-1">URL Dokumen / Repositori *</label>
+            <label className="block font-bold text-white/85 mb-1">URL Dokumen / Repositori *</label>
             <input
               type="url"
               placeholder="https://..."
               value={externalUrl}
               onChange={(e) => setExternalUrl(e.target.value)}
-              className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+              className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 p-2.5 text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
             />
           </div>
         )}
 
-        <div className="flex justify-end gap-2 pt-3 border-t border-[#F1F5F9]">
+        <div className="flex justify-end gap-2 pt-3 border-t border-white/12">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 font-semibold text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
+            className="rounded-full border border-white/20 bg-white/8 px-4 py-2 font-semibold text-white hover:bg-white/15 cursor-pointer"
           >
             {isEn ? "Cancel" : "Batal"}
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-5 py-2 font-semibold text-white hover:bg-[#1E40AF] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-5 py-2 font-semibold text-[#09111F] hover:bg-white disabled:opacity-50 cursor-pointer"
           >
             <ShieldCheck className="h-3.5 w-3.5" />
             {submitting ? (isEn ? "Uploading..." : "Mengunggah...") : isEn ? "Save Evidence" : "Simpan Bukti"}

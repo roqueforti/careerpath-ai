@@ -80,20 +80,20 @@ export function OnboardingMascotGuide({
     <div className="flex flex-col sm:flex-row items-start gap-4">
       <KoriPenguinSvg
         step={step}
-        size={76}
+        size={82}
         waveKey={step}
         onClick={() => setShowTip((v) => !v)}
       />
 
-      <div className="flex-1 rounded-2xl rounded-tl-md border border-[#DBEAFE] bg-[#EFF6FF]/90 p-4 space-y-2">
+      <div className="flex-1 rounded-2xl rounded-tl-md border border-[#93C5FD]/30 bg-[#0B1426]/85 p-4 space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-md bg-[#2563EB]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#2563EB]">
+          <span className="inline-flex items-center rounded-md bg-[#0640E5]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#93C5FD]">
             Kori · Navigator
           </span>
           <button
             type="button"
             onClick={() => setShowTip((v) => !v)}
-            className="text-[11px] font-semibold text-[#D97706] hover:underline cursor-pointer"
+            className="text-[11px] font-semibold text-[#FDE68A] hover:underline cursor-pointer"
           >
             {showTip
               ? isIndonesian
@@ -105,11 +105,11 @@ export function OnboardingMascotGuide({
           </button>
         </div>
 
-        <h3 className="text-sm font-bold text-[#172554]">{g.title}</h3>
-        <p className="text-xs leading-relaxed text-[#475569]">{g.message}</p>
+        <h3 className="text-sm font-bold text-white">{g.title}</h3>
+        <p className="text-xs leading-relaxed text-white/80">{g.message}</p>
 
         {showTip && (
-          <div className="rounded-xl border border-[#DBEAFE] bg-white p-3 text-xs leading-relaxed text-[#1E40AF]">
+          <div className="rounded-xl border border-white/12 bg-[#09111F] p-3 text-xs leading-relaxed text-[#DBEAFE]">
             {g.tip}
           </div>
         )}
@@ -144,7 +144,7 @@ export function DropdownWithCustom({
 
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-xs font-semibold text-[#172033]">
+      <label htmlFor={id} className="block text-xs font-semibold text-white/85">
         {label}
       </label>
       <select
@@ -160,7 +160,7 @@ export function DropdownWithCustom({
             onChange(val);
           }
         }}
-        className="w-full min-h-[42px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-3.5 text-xs text-[#172033] focus:border-[#2563EB] focus:bg-white focus:outline-none cursor-pointer"
+        className="w-full min-h-[44px] rounded-[10px] border border-white/18 bg-[#09111F]/80 py-2.5 px-3.5 text-xs text-white focus:border-[#5B83F6] focus:bg-[#09111F] cursor-pointer"
       >
         <option value="">-- {selectPlaceholder} --</option>
         {options.map((opt) => (
@@ -177,7 +177,7 @@ export function DropdownWithCustom({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={customPlaceholder}
-          className="w-full min-h-[42px] rounded-xl border border-[#2563EB]/40 bg-white py-2.5 px-3.5 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
+          className="w-full min-h-[42px] rounded-[10px] border border-[#93C5FD]/35 bg-[#09111F]/90 py-2.5 px-3.5 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
         />
       )}
     </div>
@@ -226,7 +226,7 @@ export function MultiSkillChips({
 
   return (
     <div className="space-y-3">
-      <label className="block text-xs font-semibold text-[#172033]">{label}</label>
+      <label className="block text-xs font-semibold text-white/85">{label}</label>
       <div className="flex flex-wrap gap-2">
         {presets.map((skill) => {
           const active = selected.some((s) => s.toLowerCase() === skill.toLowerCase());
@@ -235,10 +235,10 @@ export function MultiSkillChips({
               key={skill}
               type="button"
               onClick={() => toggleSkill(skill)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                 active
-                  ? "bg-[#2563EB] text-white border-[#2563EB]"
-                  : "bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:border-[#2563EB]"
+                  ? "bg-[#EFF6FF] text-[#09111F] border-white font-semibold"
+                  : "bg-white/5 text-white/80 border-white/16 hover:border-white/35"
               }`}
             >
               {skill}
@@ -250,7 +250,7 @@ export function MultiSkillChips({
             key={skill}
             type="button"
             onClick={() => toggleSkill(skill)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] px-3 py-1.5 text-xs font-semibold text-[#2563EB] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#0640E5]/45 border border-[#93C5FD]/50 px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
           >
             <span>{skill}</span>
             <X className="h-3 w-3" aria-hidden="true" />
@@ -270,14 +270,14 @@ export function MultiSkillChips({
             }
           }}
           placeholder={customPlaceholder}
-          className="flex-1 min-h-[42px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2 px-3.5 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+          className="flex-1 min-h-[42px] rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2 px-3.5 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6]"
         />
         <button
           type="button"
           onClick={addCustomSkill}
-          className="h-[42px] px-4 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#EFF6FF] text-xs font-semibold text-[#172033] inline-flex items-center gap-1 cursor-pointer transition-colors"
+          className="h-[42px] px-4 rounded-[10px] border border-white/20 bg-white/10 hover:bg-white/18 text-xs font-semibold text-white inline-flex items-center gap-1 cursor-pointer"
         >
-          <Plus className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
+          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Tambah</span>
         </button>
       </div>

@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import AccountHistoryTab from "@/components/profile/AccountHistoryTab";
 import AccountSettingsTab from "@/components/profile/AccountSettingsTab";
-import { KoriLoadingView } from "@/components/KoriMascot";
+import { KoriCompanionBanner, KoriLoadingView } from "@/components/KoriMascot";
 
 interface ProfileData {
   id: string;
@@ -326,13 +326,13 @@ export default function ProfilePage() {
 
   if (!profile) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] text-[#172033] mx-auto px-4 py-20 sm:px-6 font-sans text-center">
-        <AlertCircle className="mx-auto h-12 w-12 text-[#DC2626]" />
-        <h2 className="mt-4 text-lg font-bold text-[#172033]">Sesi Akun Tidak Ditemukan</h2>
-        <p className="mt-2 text-xs text-[#64748B]">Silakan masuk ke akun Anda terlebih dahulu.</p>
+      <div className="min-h-screen bg-[#09111F] text-white mx-auto px-4 py-20 sm:px-6 font-sans text-center">
+        <AlertCircle className="mx-auto h-12 w-12 text-red-400" />
+        <h2 className="mt-4 text-lg font-bold text-white">Sesi Akun Tidak Ditemukan</h2>
+        <p className="mt-2 text-xs text-white/60">Silakan masuk ke akun Anda terlebih dahulu.</p>
         <Link
           href="/login"
-          className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-5 py-2.5 text-xs font-semibold text-white shadow-sm"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2.5 text-xs font-semibold text-[#09111F]"
         >
           Masuk ke Akun
         </Link>
@@ -358,154 +358,149 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-65px)] text-[#172033] font-sans selection:bg-[#2563EB] selection:text-white py-5 sm:py-6 pb-24 lg:pb-12">
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-      {/* Clean Frame 19 Header */}
-      <div className="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+    <div className="min-h-[calc(100vh-65px)] bg-[#09111F] text-white font-sans selection:bg-[#0640E5] selection:text-white py-8 sm:py-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mb-6">
+        <KoriCompanionBanner
+          badge="Kori · Akun"
+          step={6}
+          message="Jaga data pendidikan, preferensi AI Mentor, dan pengaturan notifikasimu tetap akurat di sini."
+        />
+      </div>
+      {/* Top Breadcrumb & Actions */}
+      <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172554]">
-            Profil &amp; Pengaturan
+          <div className="flex items-center gap-2 text-xs font-semibold text-white/55">
+            <Link href="/dashboard" className="hover:text-[#93C5FD]">
+              Dashboard
+            </Link>
+            <span>/</span>
+            <span className="text-white font-bold">Profil &amp; Pengaturan Akun</span>
+          </div>
+          <h1 className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-white">
+            Pengaturan Akun Pengguna
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-[#64748B]">
-            Kelola informasi akun, profil pendidikan, dan preferensimu.
-          </p>
         </div>
 
         <div className="flex items-center gap-2.5">
           <Link
-            href="/onboarding"
-            className="rounded-xl border border-[#DCE7F7] bg-white hover:bg-[#EFF6FF] px-4 py-2 text-xs font-semibold text-[#172554] transition-colors"
+            href="/dashboard"
+            className="rounded-full border border-white/20 bg-white/8 hover:bg-white/15 px-4 py-2 text-xs font-bold text-white transition-colors"
           >
-            Wizard Onboarding
+            Kembali ke Dashboard
           </Link>
           <button
-            type="button"
-            onClick={() => setLogoutConfirmOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DC2626]/25 bg-[#FEE2E2] px-4 py-2 text-xs font-semibold text-[#DC2626] hover:bg-[#FECACA] transition-colors cursor-pointer"
+            onClick={handleLogout}
+            className="inline-flex items-center gap-1.5 rounded-full border border-red-400/35 bg-red-500/15 px-4 py-2 text-xs font-bold text-red-200 hover:bg-red-500/25 transition-colors cursor-pointer"
           >
             <LogOut className="h-3.5 w-3.5" />
-            <span>Keluar</span>
+            <span>Keluar Akun</span>
           </button>
         </div>
       </div>
 
-      {/* Frame 19 Two Signature Top Cards: Informasi Profil + Pengaturan Akun */}
-      <div className="mb-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Informasi Profil Card */}
-        <section className="lg:col-span-7 kutub-card p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="text-base font-bold text-[#172554]">Informasi Profil</h2>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("profile");
-                document.getElementById("profile-editor-form")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="rounded-full bg-[#EFF6FF] border border-[#DBEAFE] hover:bg-[#DBEAFE] px-4 py-1.5 text-xs font-semibold text-[#2563EB] transition-colors cursor-pointer"
-            >
-              Ubah Profil
-            </button>
+      {/* Profile Header Hero Card */}
+      <div className="mb-8 rounded-3xl border border-white/25 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/24 to-[#0B1736]/75 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-6">
+          <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/20 bg-[#09111F]/80 text-white font-bold text-2xl">
+            {profile.avatar_url && /^https?:\/\//i.test(profile.avatar_url) ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={profile.avatar_url}
+                alt={`Foto profil ${profile.full_name}`}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              profile.full_name
+                .split(" ")
+                .map((n) => n[0])
+                .slice(0, 2)
+                .join("")
+                .toUpperCase()
+            )}
+            <div className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full border-2 border-[#09111F] bg-emerald-400" />
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#DCE7F7] bg-[#EFF6FF] text-[#2563EB] font-extrabold text-xl">
-              {profile.avatar_url && /^https?:\/\//i.test(profile.avatar_url) ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={profile.avatar_url}
-                  alt={`Foto profil ${profile.full_name}`}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                profile.full_name
-                  .split(" ")
-                  .map((n) => n[0])
-                  .slice(0, 2)
-                  .join("")
-                  .toUpperCase()
+          <div className="flex-1 space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-black text-white">
+                {profile.full_name}
+              </h2>
+              <span className="rounded-full bg-[#0640E5]/35 border border-[#93C5FD]/35 px-2.5 py-0.5 text-[11px] font-bold text-[#DBEAFE]">
+                {roleLabels[profile.role] || profile.role}
+              </span>
+              {profile.education_level && (
+                <span className="rounded-full bg-white/10 border border-white/16 px-2.5 py-0.5 text-[11px] font-bold text-white/85">
+                  {eduLabels[profile.education_level] || profile.education_level}
+                </span>
               )}
-              <div className="absolute bottom-0 right-0 h-4 w-4 rounded-full border-2 border-white bg-[#0D9488]" />
             </div>
 
-            <div className="min-w-0 space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-lg font-bold text-[#172554] truncate">{profile.full_name}</h3>
-                <span className="rounded-full bg-[#EFF6FF] border border-[#DBEAFE] px-2.5 py-0.5 text-[10px] font-bold text-[#2563EB]">
-                  {roleLabels[profile.role] || profile.role}
+            <p className="text-xs text-white/65">
+              {profile.email} • Terdaftar sejak{" "}
+              {new Date(profile.created_at).toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </p>
+
+            {profile.bio && (
+              <p className="text-xs text-white/80 max-w-2xl leading-relaxed pt-1">
+                {profile.bio}
+              </p>
+            )}
+          </div>
+
+          {/* Quick Metrics */}
+          {profile.role === "STUDENT" && (
+            <div className="flex flex-wrap items-center gap-3 sm:border-l sm:border-white/15 sm:pl-6">
+              <div className="text-center rounded-2xl bg-white/8 border border-white/14 p-3">
+                <span className="text-[10px] uppercase font-bold text-white/60 block tracking-wider">
+                  Career Stage
+                </span>
+                <span className="text-base font-black text-white block">
+                  {profile.career_stage || "EXPLORE"}
+                </span>
+                <span className="text-[10px] text-white/65 font-mono">
+                  Profil: {profile.profile_completion ?? 0}%
                 </span>
               </div>
-              <p className="text-xs text-[#64748B] truncate">{profile.email}</p>
-              <p className="text-[11px] text-[#64748B]">
-                {profile.education_level ? eduLabels[profile.education_level] || profile.education_level : "Pelajar"} · Stage {profile.career_stage || "EXPLORE"}
-              </p>
-            </div>
-          </div>
-        </section>
 
-        {/* Pengaturan Akun Quick Summary Card (Frame 19) */}
-        <section className="lg:col-span-5 kutub-card p-6 sm:p-7 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#172554]">Pengaturan Akun</h2>
-            <button
-              type="button"
-              onClick={() => setActiveTab("settings")}
-              className="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer"
-            >
-              Semua Pengaturan →
-            </button>
-          </div>
-
-          <div className="space-y-3">
-            <div className="flex items-center justify-between rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-4 py-3">
-              <div>
-                <div className="text-xs font-bold text-[#172554]">Visibilitas Portofolio</div>
-                <div className="text-[11px] text-[#64748B]">Tampilkan pratinjau publik</div>
+              <div className="text-center rounded-2xl bg-[#0640E5]/30 border border-[#93C5FD]/35 p-3">
+                <span className="text-[10px] uppercase font-bold text-[#DBEAFE] block tracking-wider">
+                  Maturity (Bukti)
+                </span>
+                <span className="text-base font-black text-white block">
+                  {profile.career_maturity || "EXPLORE"}
+                </span>
+                <span className="text-[10px] text-[#93C5FD] font-mono">
+                  Skor: {profile.career_maturity_score || 0}%
+                </span>
               </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isPublic}
-                onClick={() => setActiveTab("settings")}
-                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
-                  isPublic ? "bg-[#2563EB]" : "bg-[#CBD5E1]"
-                }`}
-              >
-                <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
-                    isPublic ? "translate-x-6" : "translate-x-1"
-                  }`}
-                />
-              </button>
-            </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-4 py-3">
-              <div>
-                <div className="text-xs font-bold text-[#172554]">Notifikasi &amp; Privasi</div>
-                <div className="text-[11px] text-[#64748B]">Kematangan: {profile.career_maturity || "EXPLORE"} ({profile.career_maturity_score || 0}%)</div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveTab("settings")}
-                className="rounded-lg bg-white border border-[#DCE7F7] hover:border-[#2563EB] px-3 py-1.5 text-[11px] font-semibold text-[#2563EB] cursor-pointer"
+              <Link
+                href="/onboarding"
+                className="rounded-full border border-white/20 bg-white/10 hover:bg-white/20 px-4 py-2 text-[11px] font-bold text-white transition-colors"
               >
-                Atur
-              </button>
+                Wizard Onboarding
+              </Link>
             </div>
-          </div>
-        </section>
+          )}
+        </div>
       </div>
 
       {/* Notification Alerts */}
       {successMsg && (
-        <div className="mb-6 flex items-center gap-2.5 rounded-2xl border border-[#0D9488]/25 bg-[#CCFBF1] p-4 text-xs font-semibold text-[#0F766E]">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0D9488]" />
+        <div className="mb-6 flex items-center gap-2.5 rounded-2xl border border-emerald-400/30 bg-emerald-500/15 p-4 text-xs font-semibold text-emerald-200">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {errorMsg && (
-        <div className="mb-6 flex items-center gap-2.5 rounded-2xl border border-[#DC2626]/25 bg-[#FEE2E2] p-4 text-xs font-semibold text-[#DC2626]">
-          <AlertCircle className="h-4 w-4 shrink-0 text-[#DC2626]" />
+        <div className="mb-6 flex items-center gap-2.5 rounded-2xl border border-red-400/35 bg-red-500/15 p-4 text-xs font-semibold text-red-200">
+          <AlertCircle className="h-4 w-4 shrink-0 text-red-300" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -514,7 +509,7 @@ export default function ProfilePage() {
       <div
         role="tablist"
         aria-label="Bagian Pengelolaan Akun"
-        className="mb-6 flex flex-wrap items-center gap-2 border-b border-[#E2E8F0] pb-3"
+        className="mb-6 flex flex-wrap items-center gap-2 border-b border-white/12 pb-3"
       >
         {[
           { id: "profile" as const, label: "Profil & Edukasi", icon: User },
@@ -530,10 +525,10 @@ export default function ProfilePage() {
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveTab(tab.id)}
-              className={`min-h-[44px] inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`min-h-[44px] inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold transition-colors cursor-pointer ${
                 selected
-                  ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
-                  : "bg-white text-[#475569] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#172033]"
+                  ? "bg-[#EFF6FF] text-[#09111F]"
+                  : "bg-white/6 text-white/80 border border-white/16 hover:bg-white/12"
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -554,14 +549,14 @@ export default function ProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Profile Form (2 cols) */}
         <div className="lg:col-span-2 space-y-8">
-          <div id="profile-editor-form" className="kutub-card p-6 sm:p-8">
-            <div className="flex items-center gap-2.5 pb-5 border-b border-[#E2E8F0] mb-6">
-              <User className="h-5 w-5 text-[#2563EB]" />
+          <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-7 sm:p-8 shadow-xl">
+            <div className="flex items-center gap-2.5 pb-5 border-b border-white/12 mb-6">
+              <User className="h-5 w-5 text-[#93C5FD]" />
               <div>
-                <h3 className="text-base font-bold text-[#172033]">
+                <h3 className="text-base font-bold text-white">
                   Informasi Profil Pengguna
                 </h3>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-white/55">
                   Perbarui identitas, kontak, dan bio deskripsi diri Anda.
                 </p>
               </div>
@@ -570,7 +565,7 @@ export default function ProfilePage() {
             <form onSubmit={handleProfileSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Nama Lengkap
                   </label>
                   <input
@@ -578,26 +573,26 @@ export default function ProfilePage() {
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Alamat Email (Akun Terverifikasi)
                   </label>
                   <input
                     type="email"
                     disabled
                     value={profile.email}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] py-2.5 px-4 text-xs text-[#64748B] cursor-not-allowed"
+                    className="w-full rounded-[10px] border border-white/12 bg-white/5 py-2.5 px-4 text-xs text-white/50 cursor-not-allowed"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Nomor WhatsApp / Telepon
                   </label>
                   <input
@@ -605,18 +600,18 @@ export default function ProfilePage() {
                     placeholder="Contoh: 08123456789"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Jenjang Pendidikan
                   </label>
                   <select
                     value={educationLevel}
                     onChange={(e) => setEducationLevel(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors cursor-pointer"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white focus:border-[#5B83F6] focus:outline-none transition-colors cursor-pointer"
                   >
                     <option value="SMP">SMP / MTs (Eksplorasi Awal)</option>
                     <option value="SMA">SMA / MA (Peminatan Akademik)</option>
@@ -630,7 +625,7 @@ export default function ProfilePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Kota / Domisili
                   </label>
                   <input
@@ -638,12 +633,12 @@ export default function ProfilePage() {
                     placeholder="Contoh: Malang, Jawa Timur"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     URL Foto Profil (Opsional)
                   </label>
                   <input
@@ -651,14 +646,14 @@ export default function ProfilePage() {
                     placeholder="https://..."
                     value={avatarUrl}
                     onChange={(e) => setAvatarUrl(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Sekolah / Universitas
                   </label>
                   <input
@@ -666,12 +661,12 @@ export default function ProfilePage() {
                     placeholder="Nama sekolah / kampus"
                     value={schoolName}
                     onChange={(e) => setSchoolName(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Program Studi / Jurusan
                   </label>
                   <input
@@ -679,12 +674,12 @@ export default function ProfilePage() {
                     placeholder="Contoh: Informatika / IPA"
                     value={studyProgram}
                     onChange={(e) => setStudyProgram(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Tahun / Target Lulus
                   </label>
                   <input
@@ -694,13 +689,13 @@ export default function ProfilePage() {
                     placeholder="2027"
                     value={graduationYear}
                     onChange={(e) => setGraduationYear(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                <label className="block text-xs font-bold text-white/85 mb-1.5">
                   Klasifikasi Tahapan Karier (Career Stage)
                 </label>
                 <select
@@ -708,7 +703,7 @@ export default function ProfilePage() {
                   onChange={(e) =>
                     setCareerStage(e.target.value as "EXPLORE" | "PLAN" | "DEVELOP" | "TRANSITION")
                   }
-                  className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors cursor-pointer"
+                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white focus:border-[#5B83F6] focus:outline-none transition-colors cursor-pointer"
                 >
                   <option value="EXPLORE">EXPLORE: Eksplorasi Minat &amp; Profesi</option>
                   <option value="PLAN">PLAN: Pilihan Studi &amp; Target Karier</option>
@@ -718,7 +713,7 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                <label className="block text-xs font-bold text-white/85 mb-1.5">
                   Bio / Deskripsi Singkat Diri
                 </label>
                 <textarea
@@ -726,12 +721,12 @@ export default function ProfilePage() {
                   placeholder="Ceritakan latar belakang minat, keahlian, atau tujuan karier Anda..."
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
-                  className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 p-3.5 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                <label className="block text-xs font-bold text-white/85 mb-1.5">
                   Minat &amp; Kata Kunci Karier (Pisahkan dengan koma)
                 </label>
                 <input
@@ -739,13 +734,13 @@ export default function ProfilePage() {
                   placeholder="Contoh: Machine Learning, Cloud Architecture, Data Analytics, Fintech"
                   value={interests}
                   onChange={(e) => setInterests(e.target.value)}
-                  className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Bidang Profesi yang Diminati
                   </label>
                   <input
@@ -753,12 +748,12 @@ export default function ProfilePage() {
                     placeholder="Contoh: Software Engineering, Data Science"
                     value={preferredFields}
                     onChange={(e) => setPreferredFields(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Ketertarikan Karier Awal
                   </label>
                   <input
@@ -766,14 +761,14 @@ export default function ProfilePage() {
                     placeholder="Catatan eksplorasi awal"
                     value={initialCareerInterests}
                     onChange={(e) => setInitialCareerInterests(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Tujuan Studi
                   </label>
                   <input
@@ -781,12 +776,12 @@ export default function ProfilePage() {
                     placeholder="Target studi lanjut / kelulusan"
                     value={studyGoal}
                     onChange={(e) => setStudyGoal(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Aspirasi Karier Utama
                   </label>
                   <input
@@ -794,12 +789,12 @@ export default function ProfilePage() {
                     placeholder="Profesi / dampak karier yang dituju"
                     value={careerAspiration}
                     onChange={(e) => setCareerAspiration(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Target Jangka Pendek
                   </label>
                   <input
@@ -807,12 +802,12 @@ export default function ProfilePage() {
                     placeholder="Target 3–6 bulan ke depan"
                     value={shortTermGoal}
                     onChange={(e) => setShortTermGoal(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Target Jangka Panjang
                   </label>
                   <input
@@ -820,14 +815,14 @@ export default function ProfilePage() {
                     placeholder="Target 1–3 tahun ke depan"
                     value={longTermGoal}
                     onChange={(e) => setLongTermGoal(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Keahlian Saat Ini
                   </label>
                   <input
@@ -835,12 +830,12 @@ export default function ProfilePage() {
                     placeholder="Contoh: Python, SQL, Figma"
                     value={existingSkills}
                     onChange={(e) => setExistingSkills(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Sertifikasi (Jika Tersedia)
                   </label>
                   <input
@@ -848,12 +843,12 @@ export default function ProfilePage() {
                     placeholder="Contoh: BNSP Web Developer"
                     value={certificationsSummary}
                     onChange={(e) => setCertificationsSummary(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Ringkasan Proyek
                   </label>
                   <textarea
@@ -861,12 +856,12 @@ export default function ProfilePage() {
                     placeholder="Proyek yang pernah dikerjakan"
                     value={projectsSummary}
                     onChange={(e) => setProjectsSummary(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 p-3 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Pengalaman Relevan
                   </label>
                   <textarea
@@ -874,19 +869,19 @@ export default function ProfilePage() {
                     placeholder="Organisasi, magang, atau perlombaan"
                     value={experienceSummary}
                     onChange={(e) => setExperienceSummary(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 p-3 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                <label className="block text-xs font-bold text-white/85 mb-1.5">
                   Target Okupasi / Karier Idaman
                 </label>
                 <select
                   value={targetCareerId}
                   onChange={(e) => setTargetCareerId(e.target.value)}
-                  className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors cursor-pointer"
+                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white focus:border-[#5B83F6] focus:outline-none transition-colors cursor-pointer"
                 >
                   <option value="">-- Belum Memilih Target Karier --</option>
                   {careers.map((c) => (
@@ -900,7 +895,7 @@ export default function ProfilePage() {
               {/* Institution link input if not attached */}
               {!profile.institution && (
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Hubungkan ke Institusi / Kampus (Kode Institusi)
                   </label>
                   <input
@@ -908,9 +903,9 @@ export default function ProfilePage() {
                     placeholder="Contoh: ITB-CDC atau SMAN1-JKT"
                     value={institutionCode}
                     onChange={(e) => setInstitutionCode(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
-                  <p className="mt-1 text-[11px] text-[#64748B]">
+                  <p className="mt-1 text-[11px] text-white/55">
                     Masukkan kode resmi dari sekolah/universitas Anda untuk mengaktifkan pemantauan karier oleh pembimbing.
                   </p>
                 </div>
@@ -922,9 +917,9 @@ export default function ProfilePage() {
                   id="isPublic"
                   checked={isPublic}
                   onChange={(e) => setIsPublic(e.target.checked)}
-                  className="rounded border-[#CBD5E1] accent-[#2563EB]"
+                  className="rounded border-white/30 bg-[#09111F] text-[#5B83F6]"
                 />
-                <label htmlFor="isPublic" className="text-xs text-[#475569] cursor-pointer">
+                <label htmlFor="isPublic" className="text-xs text-white/80 cursor-pointer">
                   Izinkan profil portofolio dan lencana kompetensi saya dapat dilihat oleh perekrut publik.
                 </label>
               </div>
@@ -933,7 +928,7 @@ export default function ProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-6 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-6 py-2.5 text-xs font-semibold text-[#09111F] transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   <Save className="h-4 w-4" />
                   <span>{saving ? "Menyimpan Perubahan..." : "Simpan Pembaruan Profil"}</span>
@@ -943,14 +938,14 @@ export default function ProfilePage() {
           </div>
 
           {/* Change Password Card */}
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-sm">
-            <div className="flex items-center gap-2.5 pb-5 border-b border-[#E2E8F0] mb-6">
-              <KeyRound className="h-5 w-5 text-[#2563EB]" />
+          <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-7 sm:p-8 shadow-xl">
+            <div className="flex items-center gap-2.5 pb-5 border-b border-white/12 mb-6">
+              <KeyRound className="h-5 w-5 text-[#93C5FD]" />
               <div>
-                <h3 className="text-base font-bold text-[#172033]">
+                <h3 className="text-base font-bold text-white">
                   Ganti Kata Sandi
                 </h3>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-white/55">
                   Pastikan akun Anda menggunakan kombinasi sandi yang kuat dan aman.
                 </p>
               </div>
@@ -960,14 +955,14 @@ export default function ProfilePage() {
               <div
                 className={`mb-5 flex items-center gap-2.5 rounded-2xl border p-3.5 text-xs font-semibold ${
                   passwordMsg.isError
-                    ? "border-[#DC2626]/25 bg-[#FEE2E2] text-[#DC2626]"
-                    : "border-[#0D9488]/25 bg-[#CCFBF1] text-[#0F766E]"
+                    ? "border-red-400/35 bg-red-500/15 text-red-200"
+                    : "border-emerald-400/30 bg-emerald-500/15 text-emerald-200"
                 }`}
               >
                 {passwordMsg.isError ? (
-                  <AlertCircle className="h-4 w-4 shrink-0 text-[#DC2626]" />
+                  <AlertCircle className="h-4 w-4 shrink-0 text-red-300" />
                 ) : (
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0D9488]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" />
                 )}
                 <span>{passwordMsg.text}</span>
               </div>
@@ -975,7 +970,7 @@ export default function ProfilePage() {
 
             <form onSubmit={handlePasswordChange} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                <label className="block text-xs font-bold text-white/85 mb-1.5">
                   Kata Sandi Saat Ini
                 </label>
                 <input
@@ -984,13 +979,13 @@ export default function ProfilePage() {
                   placeholder="••••••••"
                   value={oldPassword}
                   onChange={(e) => setOldPassword(e.target.value)}
-                  className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                  className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Kata Sandi Baru
                   </label>
                   <input
@@ -999,12 +994,12 @@ export default function ProfilePage() {
                     placeholder="Minimal 8 karakter (huruf & angka)"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#172033] mb-1.5">
+                  <label className="block text-xs font-bold text-white/85 mb-1.5">
                     Konfirmasi Kata Sandi Baru
                   </label>
                   <input
@@ -1013,7 +1008,7 @@ export default function ProfilePage() {
                     placeholder="Ulangi kata sandi baru"
                     value={confirmNewPassword}
                     onChange={(e) => setConfirmNewPassword(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 px-4 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -1022,9 +1017,9 @@ export default function ProfilePage() {
                 <button
                   type="submit"
                   disabled={passwordSaving}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#EFF6FF] hover:border-[#2563EB]/30 px-5 py-2.5 text-xs font-semibold text-[#172033] transition-colors disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 px-5 py-2.5 text-xs font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
                 >
-                  <Lock className="h-3.5 w-3.5 text-[#2563EB]" />
+                  <Lock className="h-3.5 w-3.5" />
                   <span>{passwordSaving ? "Memperbarui..." : "Perbarui Kata Sandi"}</span>
                 </button>
               </div>
@@ -1035,23 +1030,23 @@ export default function ProfilePage() {
         {/* Right Sidebar Details (1 col) */}
         <div className="space-y-6">
           {/* Target Career Status Card */}
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#172033] mb-3">
-              <Target className="h-4 w-4 text-[#2563EB]" />
+          <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 shadow-xl">
+            <div className="flex items-center gap-2 text-xs font-bold text-white mb-3">
+              <Target className="h-4 w-4 text-[#93C5FD]" />
               <span>Target Okupasi Aktif</span>
             </div>
             {profile.target_career_title ? (
-              <div className="rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] p-4">
-                <h4 className="text-sm font-bold text-[#172033]">
+              <div className="rounded-2xl border border-[#93C5FD]/30 bg-[#0640E5]/20 p-4">
+                <h4 className="text-sm font-black text-white">
                   {profile.target_career_title}
                 </h4>
-                <p className="text-[11px] text-[#475569] font-medium">
+                <p className="text-[11px] text-white/65 font-medium">
                   Bidang: {profile.target_career_category}
                 </p>
                 <div className="mt-3 flex items-center justify-between">
                   <Link
                     href={`/career-map`}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2563EB] hover:text-[#1E40AF]"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#93C5FD] hover:text-white"
                   >
                     <span>Lihat Peta Karier</span>
                     <ArrowRight className="h-3 w-3" />
@@ -1059,13 +1054,13 @@ export default function ProfilePage() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-4 text-center">
-                <p className="text-xs text-[#64748B] mb-2">Belum ada target karier yang dipilih.</p>
+              <div className="rounded-2xl border border-dashed border-white/20 p-4 text-center">
+                <p className="text-xs text-white/60 mb-2">Belum ada target karier yang dipilih.</p>
                 <Link
                   href="/assessments"
-                  className="inline-flex items-center gap-1 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] px-3 py-1.5 text-[11px] font-semibold text-[#2563EB] transition-colors"
+                  className="inline-flex items-center gap-1 rounded-full bg-white/10 hover:bg-white/20 px-3 py-1.5 text-[11px] font-bold text-white transition-colors"
                 >
-                  <Bot className="h-3 w-3" />
+                  <Bot className="h-3 w-3 text-[#93C5FD]" />
                   <span>Ikuti Asesmen RIASEC</span>
                 </Link>
               </div>
@@ -1073,32 +1068,32 @@ export default function ProfilePage() {
           </div>
 
           {/* Institution Membership Card */}
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#172033] mb-3">
-              <Building className="h-4 w-4 text-[#2563EB]" />
+          <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 shadow-xl">
+            <div className="flex items-center gap-2 text-xs font-bold text-white mb-3">
+              <Building className="h-4 w-4 text-[#93C5FD]" />
               <span>Afiliasi Institusi Kampus / Sekolah</span>
             </div>
 
             {profile.institution ? (
-              <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2">
+              <div className="rounded-2xl border border-white/12 bg-white/5 p-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase bg-[#EFF6FF] border border-[#2563EB]/20 text-[#2563EB] px-2 py-0.5 rounded-full font-bold">
+                  <span className="text-[10px] font-mono uppercase bg-[#0640E5]/28 border border-[#93C5FD]/30 text-[#DBEAFE] px-2 py-0.5 rounded-full font-bold">
                     {profile.institution.institution_code}
                   </span>
-                  <span className="text-[10px] text-[#64748B]">
+                  <span className="text-[10px] text-white/55">
                     {profile.institution.institution_type}
                   </span>
                 </div>
-                <h4 className="text-xs font-bold text-[#172033] leading-tight">
+                <h4 className="text-xs font-bold text-white leading-tight">
                   {profile.institution.institution_name}
                 </h4>
-                <p className="text-[11px] text-[#64748B]">
-                  Peran: <strong className="text-[#172033]">{profile.institution.member_role}</strong>
+                <p className="text-[11px] text-white/65">
+                  Peran: <strong className="text-white">{profile.institution.member_role}</strong>
                 </p>
               </div>
             ) : (
-              <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-center">
-                <p className="text-xs text-[#64748B]">
+              <div className="rounded-2xl border border-white/12 bg-white/5 p-4 text-center">
+                <p className="text-xs text-white/60">
                   Akun Anda belum terhubung ke institusi pendidikan formal.
                 </p>
               </div>
@@ -1106,9 +1101,9 @@ export default function ProfilePage() {
           </div>
 
           {/* Security & Audit Activity */}
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#172033] mb-3">
-              <History className="h-4 w-4 text-[#2563EB]" />
+          <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 shadow-xl">
+            <div className="flex items-center gap-2 text-xs font-bold text-white mb-3">
+              <History className="h-4 w-4 text-[#93C5FD]" />
               <span>Riwayat Aktivitas Keamanan</span>
             </div>
 
@@ -1117,15 +1112,15 @@ export default function ProfilePage() {
                 {profile.recentActivity.map((act, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start justify-between border-b border-[#E2E8F0] pb-2 text-[11px]"
+                    className="flex items-start justify-between border-b border-white/10 pb-2 text-[11px]"
                   >
                     <div>
-                      <p className="font-semibold text-[#172033] font-mono">
+                      <p className="font-semibold text-white font-mono">
                         {act.action}
                       </p>
-                      <p className="text-[10px] text-[#64748B]">Target: {act.resource}</p>
+                      <p className="text-[10px] text-white/55">Target: {act.resource}</p>
                     </div>
-                    <span className="text-[10px] text-[#64748B] shrink-0 font-mono">
+                    <span className="text-[10px] text-white/55 shrink-0 font-mono">
                       {new Date(act.created_at).toLocaleDateString("id-ID", {
                         day: "numeric",
                         month: "short",
@@ -1135,7 +1130,7 @@ export default function ProfilePage() {
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-[#64748B]">Belum ada catatan aktivitas keamanan.</p>
+              <p className="text-xs text-white/55">Belum ada catatan aktivitas keamanan.</p>
             )}
           </div>
         </div>
@@ -1145,17 +1140,17 @@ export default function ProfilePage() {
 
       {logoutConfirmOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#172033]/50 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040914]/80 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="profile-logout-title"
         >
-          <div className="w-full max-w-sm rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-2xl text-[#172033] space-y-4">
+          <div className="w-full max-w-sm rounded-3xl border border-white/18 bg-[#0F1B33]/95 backdrop-blur-2xl p-6 shadow-2xl text-white space-y-4">
             <div className="space-y-1">
-              <h3 id="profile-logout-title" className="text-base font-bold text-[#172033]">
+              <h3 id="profile-logout-title" className="text-base font-black text-white">
                 Konfirmasi Keluar Akun
               </h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">
+              <p className="text-xs text-white/75 leading-relaxed">
                 Sesi akun akan diakhiri di server dan Anda akan diarahkan kembali ke halaman beranda publik.
               </p>
             </div>
@@ -1164,7 +1159,7 @@ export default function ProfilePage() {
                 type="button"
                 disabled={loggingOut}
                 onClick={() => setLogoutConfirmOpen(false)}
-                className="min-h-[40px] px-4 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
+                className="min-h-[40px] px-4 py-2 rounded-full border border-white/20 bg-white/8 text-xs font-bold text-white hover:bg-white/15 cursor-pointer"
               >
                 Batal
               </button>
@@ -1172,7 +1167,7 @@ export default function ProfilePage() {
                 type="button"
                 disabled={loggingOut}
                 onClick={confirmLogout}
-                className="min-h-[40px] px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+                className="min-h-[40px] px-4 py-2 rounded-full bg-red-500/25 border border-red-400/40 hover:bg-red-500/35 text-xs font-bold text-red-100 cursor-pointer disabled:opacity-50"
               >
                 {loggingOut ? "Memproses..." : "Ya, Keluar"}
               </button>

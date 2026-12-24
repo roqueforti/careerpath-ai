@@ -111,17 +111,17 @@ export default function AdminDashboardPage() {
   });
 
   return (
-    <div className="min-h-screen text-[#172033] w-full">
-    <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7 font-sans text-[#172033]">
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-[#E2E8F0] pb-6">
+    <div className="min-h-screen bg-[#09111F] text-white w-full">
+    <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7 font-sans text-white">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-white/12 pb-6">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-1">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#93C5FD] mb-1">
             Platform Admin Control Center · Tata Kelola &amp; Keamanan Sistem
           </p>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172033]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
             Pusat Kendali &amp; Audit Integritas Data Nasional
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-[#64748B] max-w-4xl leading-relaxed">
+          <p className="mt-1 text-xs sm:text-sm text-white/70 max-w-4xl leading-relaxed">
             Pemantauan kepatuhan privasi, otorisasi RBAC berjenjang, rekam jejak operasi sistem immutable, dan manajemen katalog profesi O*NET.
           </p>
         </div>
@@ -131,7 +131,7 @@ export default function AdminDashboardPage() {
             type="button"
             onClick={loadData}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] text-white px-5 py-2.5 text-xs font-semibold shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] px-5 py-2.5 text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`} aria-hidden="true" />
             <span>Perbarui Data Real-Time</span>
@@ -140,43 +140,43 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm flex items-start gap-4">
-          <div className="rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] p-3 text-[#2563EB] shrink-0">
+        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 flex items-start gap-4">
+          <div className="rounded-xl border border-[#93C5FD]/30 bg-[#0640E5]/28 p-3 text-[#DBEAFE] shrink-0">
             <Lock className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-[#172033]">
+            <h4 className="text-sm font-bold text-white">
               Otorisasi Server-Side (RBAC Least-Privilege)
             </h4>
-            <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
+            <p className="text-xs text-white/65 mt-1 leading-relaxed">
               Penegakan izin akses di layer API route dan relasi PostgreSQL. Dosen &amp; Mentor hanya memiliki hak baca pada mentee yang ditugaskan secara sah.
             </p>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm flex items-start gap-4">
-          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-[#2563EB] shrink-0">
+        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 flex items-start gap-4">
+          <div className="rounded-xl border border-white/16 bg-white/8 p-3 text-[#93C5FD] shrink-0">
             <Database className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-[#172033]">
+            <h4 className="text-sm font-bold text-white">
               Penyimpanan Relasional Persisten
             </h4>
-            <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
+            <p className="text-xs text-white/65 mt-1 leading-relaxed">
               Skema PostgreSQL ternormalisasi dengan foreign keys, log audit persisten, serta akun peserta dan pembimbing terdaftar.
             </p>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm flex items-start gap-4">
-          <div className="rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] p-3 text-[#2563EB] shrink-0">
+        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 flex items-start gap-4">
+          <div className="rounded-xl border border-[#93C5FD]/30 bg-[#0640E5]/28 p-3 text-[#DBEAFE] shrink-0">
             <Cpu className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-[#172033]">
+            <h4 className="text-sm font-bold text-white">
               AI Inferensi Server-Side &amp; Fallback Deterministik
             </h4>
-            <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
+            <p className="text-xs text-white/65 mt-1 leading-relaxed">
               Integrasi AI berbasis server dengan fallback diagnostik deterministik agar konsultasi tetap berjalan saat kuota atau penyedia eksternal terganggu.
             </p>
           </div>
@@ -184,76 +184,76 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-sm">
-          <div className="flex items-center justify-between text-[#64748B] mb-1.5">
-            <span className="text-[11px] font-bold text-[#64748B]">Total Pengguna</span>
-            <Users className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5">
+          <div className="flex items-center justify-between text-white/60 mb-1.5">
+            <span className="text-[11px] font-bold text-white/60">Total Pengguna</span>
+            <Users className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#172033] tabular-nums">
+          <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
             {stats ? stats.totalUsers : "--"}
           </div>
-          <div className="mt-1 text-[11px] text-[#64748B]">
+          <div className="mt-1 text-[11px] text-white/55">
             {stats ? `${stats.totalStudents} Siswa · ${stats.totalMentors} Mentor` : "Memuat metrik…"}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-sm">
-          <div className="flex items-center justify-between text-[#64748B] mb-1.5">
-            <span className="text-[11px] font-bold text-[#64748B]">Katalog Profesi</span>
-            <Compass className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5">
+          <div className="flex items-center justify-between text-white/60 mb-1.5">
+            <span className="text-[11px] font-bold text-white/60">Katalog Profesi</span>
+            <Compass className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#172033] tabular-nums">
+          <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
             {stats ? stats.totalOccupations : "--"}
           </div>
-          <div className="mt-1 text-[11px] text-[#64748B]">
+          <div className="mt-1 text-[11px] text-white/55">
             {stats ? `${stats.totalCompetencies} Kompetensi O*NET` : "Memuat katalog…"}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-sm">
-          <div className="flex items-center justify-between text-[#64748B] mb-1.5">
-            <span className="text-[11px] font-bold text-[#64748B]">Asesmen Aktif</span>
-            <BookOpen className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5">
+          <div className="flex items-center justify-between text-white/60 mb-1.5">
+            <span className="text-[11px] font-bold text-white/60">Asesmen Aktif</span>
+            <BookOpen className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#172033] tabular-nums">
+          <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
             {stats ? stats.totalAssessments : "--"}
           </div>
-          <div className="mt-1 text-[11px] text-[#64748B]">Holland RIASEC</div>
+          <div className="mt-1 text-[11px] text-white/55">Holland RIASEC</div>
         </div>
 
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-sm">
-          <div className="flex items-center justify-between text-[#64748B] mb-1.5">
-            <span className="text-[11px] font-bold text-[#64748B]">Peluang Loker</span>
-            <Briefcase className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5">
+          <div className="flex items-center justify-between text-white/60 mb-1.5">
+            <span className="text-[11px] font-bold text-white/60">Peluang Loker</span>
+            <Briefcase className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#172033] tabular-nums">
+          <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
             {stats ? stats.totalOpportunities : "--"}
           </div>
-          <div className="mt-1 text-[11px] text-[#64748B]">Lowongan, Magang &amp; Beasiswa</div>
+          <div className="mt-1 text-[11px] text-white/55">Lowongan, Magang &amp; Beasiswa</div>
         </div>
 
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-sm">
-          <div className="flex items-center justify-between text-[#64748B] mb-1.5">
-            <span className="text-[11px] font-bold text-[#64748B]">IDP &amp; Bukti</span>
-            <FileCheck2 className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
+        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5">
+          <div className="flex items-center justify-between text-white/60 mb-1.5">
+            <span className="text-[11px] font-bold text-white/60">IDP &amp; Bukti</span>
+            <FileCheck2 className="h-4 w-4 text-emerald-300" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#172033] tabular-nums">
+          <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
             {stats ? stats.totalIdps : "--"}
           </div>
-          <div className="mt-1 text-[11px] text-[#64748B]">
+          <div className="mt-1 text-[11px] text-white/55">
             {stats ? `${stats.totalEvidences} Bukti Aktif` : "Memuat bukti…"}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-sm">
-          <div className="flex items-center justify-between text-[#64748B] mb-1.5">
-            <span className="text-[11px] font-bold text-[#64748B]">Interaksi AI</span>
-            <Bot className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5">
+          <div className="flex items-center justify-between text-white/60 mb-1.5">
+            <span className="text-[11px] font-bold text-white/60">Interaksi AI</span>
+            <Bot className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#172033] tabular-nums">
+          <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
             {stats ? stats.totalAiMessages : "--"}
           </div>
-          <div className="mt-1 text-[11px] text-[#64748B]">Pesan Sesi AI Mentor</div>
+          <div className="mt-1 text-[11px] text-white/55">Pesan Sesi AI Mentor</div>
         </div>
       </div>
 
@@ -261,93 +261,93 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
           href="/career-map"
-          className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm hover:border-[#2563EB]/40 transition-colors"
+          className="group rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 hover:border-white/30 transition-colors"
         >
           <div className="flex items-center justify-between mb-2.5">
-            <div className="rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] p-2.5 text-[#2563EB]">
+            <div className="rounded-xl border border-[#93C5FD]/30 bg-[#0640E5]/28 p-2.5 text-[#DBEAFE]">
               <Compass className="h-4 w-4" />
             </div>
-            <ArrowRight className="h-4 w-4 text-[#94A3B8] group-hover:text-[#2563EB] group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-white/50 group-hover:text-[#93C5FD] group-hover:translate-x-1 transition-all" />
           </div>
-          <h3 className="text-sm font-bold text-[#172033]">Katalog Profesi &amp; Jalur O*NET</h3>
-          <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
+          <h3 className="text-sm font-bold text-white">Katalog Profesi &amp; Jalur O*NET</h3>
+          <p className="text-xs text-white/65 mt-1 leading-relaxed">
             Kelola taksonomi profesi acuan, prasyarat kompetensi, dan matriks level keahlian.
           </p>
         </Link>
 
         <Link
           href="/assessments"
-          className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm hover:border-[#2563EB]/40 transition-colors"
+          className="group rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 hover:border-white/30 transition-colors"
         >
           <div className="flex items-center justify-between mb-2.5">
-            <div className="rounded-xl bg-[#F8FAFC] p-2.5 text-[#2563EB] border border-[#E2E8F0]">
+            <div className="rounded-xl bg-white/8 p-2.5 text-[#93C5FD] border border-white/16">
               <BookOpen className="h-4 w-4" />
             </div>
-            <ArrowRight className="h-4 w-4 text-[#94A3B8] group-hover:text-[#2563EB] group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-white/50 group-hover:text-[#93C5FD] group-hover:translate-x-1 transition-all" />
           </div>
-          <h3 className="text-sm font-bold text-[#172033]">Definisi &amp; Instrumen Asesmen</h3>
-          <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
+          <h3 className="text-sm font-bold text-white">Definisi &amp; Instrumen Asesmen</h3>
+          <p className="text-xs text-white/65 mt-1 leading-relaxed">
             Instrumen terstandar Holland RIASEC, item pertanyaan tervalidasi, dan formula pembobotan.
           </p>
         </Link>
 
         <Link
           href="/opportunities"
-          className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm hover:border-[#2563EB]/40 transition-colors"
+          className="group rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 hover:border-white/30 transition-colors"
         >
           <div className="flex items-center justify-between mb-2.5">
-            <div className="rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] p-2.5 text-[#2563EB]">
+            <div className="rounded-xl border border-[#93C5FD]/30 bg-[#0640E5]/28 p-2.5 text-[#DBEAFE]">
               <Briefcase className="h-4 w-4" />
             </div>
-            <ArrowRight className="h-4 w-4 text-[#94A3B8] group-hover:text-[#2563EB] group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-white/50 group-hover:text-[#93C5FD] group-hover:translate-x-1 transition-all" />
           </div>
-          <h3 className="text-sm font-bold text-[#172033]">Katalog Peluang Magang/Studi</h3>
-          <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
+          <h3 className="text-sm font-bold text-white">Katalog Peluang Magang/Studi</h3>
+          <p className="text-xs text-white/65 mt-1 leading-relaxed">
             Kurasi bursa kerja industri, program magang nasional, dan kriteria diagnosis kelayakan.
           </p>
         </Link>
 
         <Link
           href="/institution"
-          className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm hover:border-[#2563EB]/40 transition-colors"
+          className="group rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 hover:border-white/30 transition-colors"
         >
           <div className="flex items-center justify-between mb-2.5">
-            <div className="rounded-xl bg-[#F8FAFC] p-2.5 text-[#2563EB] border border-[#E2E8F0]">
+            <div className="rounded-xl bg-white/8 p-2.5 text-[#93C5FD] border border-white/16">
               <Building2 className="h-4 w-4" />
             </div>
-            <ArrowRight className="h-4 w-4 text-[#94A3B8] group-hover:text-[#2563EB] group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="h-4 w-4 text-white/50 group-hover:text-[#93C5FD] group-hover:translate-x-1 transition-all" />
           </div>
-          <h3 className="text-sm font-bold text-[#172033]">Institusi Pendidikan &amp; Mitra</h3>
-          <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
+          <h3 className="text-sm font-bold text-white">Institusi Pendidikan &amp; Mitra</h3>
+          <p className="text-xs text-white/65 mt-1 leading-relaxed">
             Pantau institusi pendidikan mitra, keanggotaan peserta didik, dan penugasan mentor.
           </p>
         </Link>
       </div>
 
-      <div className="rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden shadow-sm">
-        <div className="p-5 border-b border-[#E2E8F0] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl overflow-hidden shadow-xl">
+        <div className="p-5 border-b border-white/12 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <Activity className="h-5 w-5 text-[#2563EB]" aria-hidden="true" />
-              <h2 className="text-base font-bold tracking-tight text-[#172033]">
+              <Activity className="h-5 w-5 text-[#93C5FD]" aria-hidden="true" />
+              <h2 className="text-base font-extrabold tracking-tight text-white">
                 Log Audit &amp; Rekam Jejak Sistem Immutable
               </h2>
             </div>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-white/60 mt-0.5">
               Catatan operasi sensitif (autentikasi, perubahan IDP, asesmen Holland, verifikasi portofolio mentor, seed)
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative">
-              <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-[#94A3B8]" aria-hidden="true" />
+              <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-white/45" aria-hidden="true" />
               <input
                 type="text"
                 aria-label="Cari catatan audit"
                 placeholder="Cari aksi, user, resource..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2 pl-8 pr-3 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-colors w-64"
+                className="rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2 pl-8 pr-3 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors w-64"
               />
             </div>
 
@@ -355,7 +355,7 @@ export default function AdminDashboardPage() {
               aria-label="Filter jenis aksi audit"
               value={selectedAction}
               onChange={(e) => setSelectedAction(e.target.value)}
-              className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2 px-3 text-xs font-semibold text-[#172033] focus:bg-white focus:border-[#2563EB] focus:outline-none"
+              className="rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2 px-3 text-xs font-bold text-white focus:border-[#5B83F6] focus:outline-none"
             >
               <option value="ALL">Semua Aksi</option>
               <option value="LOGIN">LOGIN</option>
@@ -371,7 +371,7 @@ export default function AdminDashboardPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#F8FAFC] text-[#64748B] border-b border-[#E2E8F0] font-bold uppercase tracking-wider text-[11px]">
+            <thead className="bg-white/6 text-white/65 border-b border-white/12 font-bold uppercase tracking-wider text-[11px]">
               <tr>
                 <th className="py-3 px-5">Waktu &amp; IP Address</th>
                 <th className="py-3 px-5">Aktor / User</th>
@@ -380,37 +380,37 @@ export default function AdminDashboardPage() {
                 <th className="py-3 px-5">Detail Parameter Operasi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0] text-[#172033]">
+            <tbody className="divide-y divide-white/10 text-white/90">
               {filteredLogs.length > 0 ? (
                 filteredLogs.map((log) => {
                   const actionUpper = log.action.toUpperCase();
                   const badgeColor = actionUpper.includes("LOGIN") || actionUpper.includes("AUTH")
-                    ? "bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]"
+                    ? "bg-white/10 text-white/85 border-white/18"
                     : actionUpper.includes("CREATE") || actionUpper.includes("SEED")
-                    ? "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/25"
+                    ? "bg-emerald-500/15 text-emerald-200 border-emerald-400/30"
                     : actionUpper.includes("UPDATE") || actionUpper.includes("REVIEW")
-                    ? "bg-[#EFF6FF] text-[#2563EB] border-[#2563EB]/25"
-                    : "bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]";
+                    ? "bg-[#0640E5]/28 text-[#DBEAFE] border-[#93C5FD]/30"
+                    : "bg-white/8 text-white/70 border-white/14";
 
                   return (
-                    <tr key={log.id} className="hover:bg-[#F8FAFC] transition-colors">
+                    <tr key={log.id} className="hover:bg-white/5 transition-colors">
                       <td className="py-3.5 px-5 whitespace-nowrap">
-                        <div className="font-mono text-[11px] font-bold text-[#172033]">
+                        <div className="font-mono text-[11px] font-bold text-white">
                           {new Date(log.created_at).toLocaleString("id-ID", {
                             dateStyle: "short",
                             timeStyle: "medium",
                           })}
                         </div>
-                        <div className="text-[10px] text-[#64748B] font-mono">
+                        <div className="text-[10px] text-white/50 font-mono">
                           {log.ip_address || "-"}
                         </div>
                       </td>
 
                       <td className="py-3.5 px-5">
-                        <div className="font-bold text-[#172033]">
+                        <div className="font-bold text-white">
                           {log.user_name || "System"}
                         </div>
-                        <div className="text-[10px] text-[#64748B] font-mono">
+                        <div className="text-[10px] text-white/55 font-mono">
                           {log.user_email || log.user_id || "SYSTEM_DAEMON"}
                         </div>
                       </td>
@@ -424,17 +424,17 @@ export default function AdminDashboardPage() {
                       </td>
 
                       <td className="py-3.5 px-5 whitespace-nowrap">
-                        <span className="font-mono text-[#172033] font-medium">
+                        <span className="font-mono text-white font-medium">
                           {log.resource}
                         </span>
                         {log.resource_id && (
-                          <div className="text-[10px] text-[#64748B] font-mono">
+                          <div className="text-[10px] text-white/50 font-mono">
                             ID: {log.resource_id.substring(0, 16)}...
                           </div>
                         )}
                       </td>
 
-                      <td className="py-3.5 px-5 max-w-md truncate font-mono text-[11px] text-[#64748B]">
+                      <td className="py-3.5 px-5 max-w-md truncate font-mono text-[11px] text-white/60">
                         {log.details_json ? log.details_json : "-"}
                       </td>
                     </tr>
@@ -442,8 +442,8 @@ export default function AdminDashboardPage() {
                 })
               ) : (
                 <tr>
-                  <td colSpan={5} className="py-10 text-center text-[#64748B] text-xs">
-                    {loading ? "Memuat catatan audit..." : "Tidak ada catatan audit yang cocok dengan filter pencarian."}
+                  <td colSpan={5} className="py-10 text-center text-white/55 text-xs">
+                    Tidak ada catatan audit yang cocok dengan filter pencarian.
                   </td>
                 </tr>
               )}

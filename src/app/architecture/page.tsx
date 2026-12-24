@@ -3,29 +3,44 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
+  Compass,
   ArrowRight,
-  Award,
-  BarChart3,
   Bot,
-  Building2,
-  CheckCircle2,
-  Code2,
-  Cpu,
-  Database,
-  Globe,
   Layers,
-  Lock,
-  Printer,
-  ShieldCheck,
-  Sliders,
+  Database,
+  Cpu,
   Target,
+  GraduationCap,
+  FileCheck,
+  Briefcase,
+  ShieldCheck,
+  Award,
+  CheckCircle2,
+  TrendingUp,
+  Building2,
+  Sliders,
+  Code2,
   Workflow,
+  Search,
+  BookOpen,
+  Printer,
+  ChevronRight,
+  ExternalLink,
+  Lock,
+  BarChart3,
+  Check,
+  Globe,
 } from "lucide-react";
 import {
-  CuteMentorAvatar,
   CuteStudentAvatar,
-  IconCoolAI,
+  CuteMentorAvatar,
+  CuteBotMascot,
+  IconCoolRocket,
   IconCoolCompass,
+  IconCoolShip,
+  IconCoolPassport,
+  IconCoolTarget,
+  IconCoolAI,
 } from "@/components/CustomIcons";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
@@ -79,108 +94,124 @@ export default function ArchitecturePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#EEF5FE] text-[#172033] font-sans pb-16">
-      {/* Masthead mirroring Reference Frame 7 */}
-      <section className="relative border-b border-[#DCE7F7] bg-gradient-to-b from-[#EFF6FF] to-[#EEF5FE] pt-10 pb-10">
-        <div className="max-w-[1140px] mx-auto px-5 sm:px-8 space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2.5">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#172554]">
-              {t("Arsitektur Sistem", "System Architecture")}
-            </h1>
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-              {t(
-                "KUTUB memadukan antarmuka pelajar, mesin rekomendasi deterministik & AI, serta basis data taksonomi O*NET, KBJI, dan SKKNI yang dapat diaudit.",
-                "KUTUB connects modern student interfaces, deterministic & AI reasoning engines, and O*NET, KBJI, and SKKNI data services."
-              )}
-            </p>
-          </div>
+    <div className="min-h-screen bg-[#09111F] text-white font-sans pb-12">
+      {/* 1. Presentation Hero Masthead */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#071024] pt-10 pb-12">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle at 20% 20%, rgba(6, 64, 229, 0.25), transparent 50%)",
+          }}
+          aria-hidden="true"
+        />
+        <div className="relative z-10 max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-4xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#93C5FD]/30 bg-[#0640E5]/28 text-[#DBEAFE] text-xs font-bold uppercase tracking-wider">
+                <Layers className="h-3.5 w-3.5 text-[#93C5FD]" />
+                <span>
+                  {t(
+                    "Dokumen Presentasi Arsitektur Sistem & Metodologi AI",
+                    "System Architecture & AI Methodology Presentation Document"
+                  )}
+                </span>
+              </div>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+                {language === "en" ? (
+                  <>
+                    How <span className="text-[#93C5FD]">Kutub</span> Maps Vocational Careers End-to-End
+                  </>
+                ) : (
+                  <>
+                    Bagaimana <span className="text-[#93C5FD]">Kutub</span> Memetakan Karier dari Hulu ke Hilir
+                  </>
+                )}
+              </h1>
+              <p className="text-sm sm:text-base text-white/70 leading-relaxed font-medium">
+                {t(
+                  "Alur pemrosesan menyeluruh berbasis data baku O*NET v31.0, KBJI 2026, kurikulum SKKNI, algoritma kalkulasi Skill Gap, hingga orkestrasi Reasoning AI untuk integrasi industri nasional dan global.",
+                  "Comprehensive processing pipeline grounded in official O*NET v31.0, KBJI 2026, SKKNI national curricula, mathematical Skill Gap formulation, and AI Counseling Reasoning orchestrated for multi-sectoral national and global industry integration."
+                )}
+              </p>
+            </div>
 
-          {/* 3-Layer High-Level Visual Architecture Flow Card (Frame 7 centerpiece) */}
-          <div className="rounded-3xl border border-[#DCE7F7] bg-white p-6 sm:p-10 shadow-[0_14px_36px_-14px_rgba(37,99,235,0.14)]">
-            <div className="grid grid-cols-1 md:grid-cols-5 items-center gap-4 text-center">
-              <div className="rounded-2xl bg-[#F4F8FF] border border-[#DBEAFE] p-6 space-y-2.5">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
-                  <Globe className="h-6 w-6" />
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <div className="p-4 rounded-2xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-2xl flex items-center gap-4 shrink-0">
+                <CuteStudentAvatar className="w-14 h-14" showBadge={true} />
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#93C5FD]">
+                    {t("Standar & Referensi Sistem", "System Standards & Governance")}
+                  </div>
+                  <div className="font-bold text-sm text-white">
+                    {t("Arsitektur Karier Nasional", "National Career Architecture")}
+                  </div>
+                  <div className="text-xs text-white/65">
+                    {t("O*NET v31.0 · KBJI · KBLI · SKKNI", "O*NET v31.0 · KBJI · KBLI · SKKNI")}
+                  </div>
+                  <div className="inline-flex items-center gap-1 text-[10px] font-bold text-[#FDE68A] mt-1">
+                    <CheckCircle2 className="h-3 w-3" />
+                    <span>{t("Kemitraan: Pendidikan Tinggi & Industri Nasional", "Partnership: Higher Education & National Industry")}</span>
+                  </div>
                 </div>
-                <div className="text-sm font-bold text-[#172554]">Frontend Web App</div>
-                <div className="text-xs text-[#64748B]">Next.js App Router · UI Pelajar &amp; Mentor</div>
-              </div>
-              <div className="hidden md:flex justify-center text-[#60A5FA]">
-                <ArrowRight className="h-6 w-6" />
-              </div>
-              <div className="rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] p-6 space-y-2.5">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2563EB] text-white shadow-xs">
-                  <Cpu className="h-6 w-6" />
-                </div>
-                <div className="text-sm font-bold text-[#172554]">AI Engine &amp; Data</div>
-                <div className="text-xs text-[#1E40AF]">Deterministic Fit Formula + Kori AI</div>
-              </div>
-              <div className="hidden md:flex justify-center text-[#60A5FA]">
-                <ArrowRight className="h-6 w-6" />
-              </div>
-              <div className="rounded-2xl bg-[#F4F8FF] border border-[#DBEAFE] p-6 space-y-2.5">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#CCFBF1] text-[#0D9488] border border-[#99F6E4]">
-                  <Database className="h-6 w-6" />
-                </div>
-                <div className="text-sm font-bold text-[#172554]">Database &amp; Services</div>
-                <div className="text-xs text-[#64748B]">PostgreSQL · RBAC Audit · O*NET v31.0</div>
               </div>
             </div>
           </div>
 
-          {/* Interactive Step Bar */}
-          <div className="pt-2 border-t border-[#DCE7F7]">
+          <div className="pt-6 border-t border-white/10">
             <div className="flex items-center gap-2 overflow-x-auto pb-2 text-xs font-bold">
               {steps.map((s) => (
                 <a
                   key={s.num}
                   href={`#step-${s.num}`}
                   onClick={() => setActiveStep(s.num)}
-                  className={`px-3.5 py-2 rounded-xl transition-colors flex items-center gap-2 shrink-0 ${
+                  className={`px-3.5 py-2 rounded-full transition-colors flex items-center gap-2 shrink-0 ${
                     activeStep === s.num
-                      ? "bg-[#2563EB] text-white shadow-xs"
-                      : "bg-white border border-[#DCE7F7] text-[#475569] hover:border-[#2563EB] hover:text-[#172033]"
+                      ? "bg-[#EFF6FF] text-[#09111F] font-bold"
+                      : "bg-[#0F1B33]/80 border border-white/14 text-white/75 hover:border-white/30 hover:text-white"
                   }`}
                 >
-                  <span
-                    className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
-                      activeStep === s.num ? "bg-white/20 text-white" : "bg-[#EFF6FF] text-[#2563EB]"
-                    }`}
-                  >
+                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${activeStep === s.num ? "bg-[#0640E5]/15 text-[#0640E5]" : "bg-white/10 text-white"}`}>
                     0{s.num}
                   </span>
                   <span>{s.title}</span>
                 </a>
               ))}
 
-              <div className="flex items-center gap-2 ml-auto shrink-0 pl-2">
-                <div className="flex items-center p-0.5 rounded-full bg-white border border-[#DCE7F7]">
+              <div className="flex items-center gap-2 ml-auto shrink-0">
+                {/* Language Switch Pill in Presentation Masthead */}
+                <div className="flex items-center p-0.5 rounded-full bg-white/8 border border-white/14">
                   <button
                     type="button"
                     onClick={() => setLanguage("id")}
-                    className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
-                      language === "id" ? "bg-[#EFF6FF] text-[#2563EB]" : "text-[#64748B]"
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                      language === "id"
+                        ? "bg-[#EFF6FF] text-[#09111F]"
+                        : "text-white/70 hover:text-white"
                     }`}
                   >
-                    ID
+                    <span>🇮🇩</span>
+                    <span>Indonesia</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setLanguage("en")}
-                    className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
-                      language === "en" ? "bg-[#EFF6FF] text-[#2563EB]" : "text-[#64748B]"
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                      language === "en"
+                        ? "bg-[#EFF6FF] text-[#09111F]"
+                        : "text-white/70 hover:text-white"
                     }`}
                   >
-                    EN
+                    <span>🇬🇧</span>
+                    <span>English</span>
                   </button>
                 </div>
 
                 <button
-                  type="button"
                   onClick={() => window.print()}
-                  className="px-3.5 py-2 rounded-xl border border-[#DCE7F7] bg-white hover:bg-[#EFF6FF] text-[#172033] text-xs font-semibold transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
+                  className="px-3.5 py-2 rounded-full border border-white/20 bg-white/8 hover:bg-white/15 text-white text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
                 >
-                  <Printer className="h-3.5 w-3.5 text-[#2563EB]" />
+                  <Printer className="h-3.5 w-3.5" />
                   <span>{t("Cetak PDF", "Print PDF")}</span>
                 </button>
               </div>
@@ -189,419 +220,650 @@ export default function ArchitecturePage() {
         </div>
       </section>
 
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 pt-10 space-y-16">
-        {/* Step 01 */}
+      <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-16">
         <section id="step-1" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563EB] text-white font-bold text-base shrink-0">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0640E5] text-white font-black text-lg shrink-0">
               01
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                {t("Tahap Pertama · Input & Profiling", "Phase 1 · Input & Ingestion")}
+              <div className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+                {t("Tahap Pertama // Input & Ingestion", "Phase 1 // Input & Ingestion")}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#172033] mt-0.5">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-0.5">
                 {t(
-                  "Input Data Profil, Minat & Psikometri Holland RIASEC",
+                  "Input Data Profil, Minat, dan Psikometri Holland RIASEC",
                   "User Profiling, Vocational Interests & Holland RIASEC Psychometrics"
                 )}
               </h2>
-              <p className="text-xs sm:text-sm text-[#64748B] mt-1 max-w-3xl">
+              <p className="text-xs sm:text-sm text-white/65 mt-1 max-w-3xl">
                 {t(
-                  "Sistem mengumpulkan parameter multi-dimensi peserta didik berdasarkan kerangka kematangan karier terukur.",
-                  "The engine ingests multi-dimensional student parameters anchored in recognized vocational maturity benchmarks."
+                  "Sistem tidak memulai dari asumsi kosong, melainkan mengumpulkan parameter multi-dimensi peserta didik berdasarkan kerangka kematangan karier vokasi.",
+                  "The engine avoids arbitrary cold starts by ingesting multi-dimensional student parameters anchored in recognized vocational maturity benchmarks."
                 )}
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs space-y-3">
-              <div className="flex items-center gap-2 text-[#2563EB] font-bold text-sm">
+            <div className="p-6 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+              <div className="flex items-center gap-2.5 text-[#93C5FD] font-bold text-sm">
                 <Target className="h-5 w-5" />
-                <span>{t("1. Jenjang & Kematangan (L1 - L4)", "1. Maturity Framework (L1 - L4)")}</span>
+                <span>{t("1. Jenjang & Kematangan (L1 - L4)", "1. Maturity Level Framework (L1 - L4)")}</span>
               </div>
-              <p className="text-xs text-[#64748B] leading-relaxed">
-                {t("Mengidentifikasi tahap perkembangan peserta:", "Categorizes maturity into developmental stages:")}
+              <p className="text-xs text-white/70 leading-relaxed">
+                {t("Mengidentifikasi tahap perkembangan peserta:", "Categorizes candidate maturity into targeted developmental stages:")}
               </p>
-              <ul className="text-xs text-[#334155] space-y-1.5 pl-3 border-l-2 border-[#2563EB]">
-                <li><strong>L1: EXPLORE (SMP/MTs)</strong> – {t("Eksplorasi minat dasar.", "Foundational exploration.")}</li>
-                <li><strong>L2: PLAN (SMA/SMK/MA)</strong> – {t("Pemilihan peminatan studi.", "High school / major planning.")}</li>
-                <li><strong>L3: DEVELOP (Mahasiswa)</strong> – {t("Portofolio & proyek terapan.", "Portfolio & project building.")}</li>
-                <li><strong>L4: READY (Mahasiswa Akhir)</strong> – {t("Kesiapan seleksi industri.", "Industry readiness.")}</li>
+              <ul className="text-xs text-white/85 space-y-1.5 pl-2.5 border-l-2 border-[#5B83F6]">
+                <li>
+                  <strong>L1: EXPLORE (SMP/MTs)</strong> – {t("Eksplorasi minat dasar.", "Foundational interest exploration.")}
+                </li>
+                <li>
+                  <strong>L2: PLAN (SMA/SMK/MA)</strong> – {t("Pemilihan peminatan studi & vokasi.", "High school / vocational major planning.")}
+                </li>
+                <li>
+                  <strong>L3: DEVELOP (Mahasiswa Awal)</strong> – {t("Portofolio, magang awal & proyek.", "Early collegiate project & portfolio building.")}
+                </li>
+                <li>
+                  <strong>L4: READY (Mahasiswa Akhir)</strong> – {t("Kesiapan seleksi rekrutmen industri (Trainee & Associate).", "Final-year industry recruitment readiness (Trainee & Associate).")}
+                </li>
               </ul>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs space-y-3">
-              <div className="flex items-center gap-2 text-[#2563EB] font-bold text-sm">
+            <div className="p-6 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+              <div className="flex items-center gap-2.5 text-[#93C5FD] font-bold text-sm">
                 <Bot className="h-5 w-5" />
-                <span>{t("2. Vektor Holland RIASEC (6D)", "2. Holland RIASEC Vector (6D)")}</span>
+                <span>{t("2. Vektor Holland RIASEC (6 Dimensi)", "2. Holland RIASEC Hexagonal Vector (6D)")}</span>
               </div>
-              <p className="text-xs text-[#64748B] leading-relaxed">
-                {t("Asesmen minat vokasional John Holland dengan skor 1–100:", "Standardized vocational personality profiling scored 1–100:")}
+              <p className="text-xs text-white/70 leading-relaxed">
+                {t(
+                  "Asesmen minat vokasional terstandar John Holland dengan scoring 1-100:",
+                  "Standardized vocational personality profiling scored along 6 vectors (1-100):"
+                )}
               </p>
-              <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-[#172033]">
-                <div className="p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"><strong className="text-[#2563EB]">(R)</strong> Realistic</div>
-                <div className="p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"><strong className="text-[#2563EB]">(I)</strong> Investigative</div>
-                <div className="p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"><strong className="text-[#2563EB]">(A)</strong> Artistic</div>
-                <div className="p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"><strong className="text-[#2563EB]">(S)</strong> Social</div>
-                <div className="p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"><strong className="text-[#2563EB]">(E)</strong> Enterprising</div>
-                <div className="p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"><strong className="text-[#2563EB]">(C)</strong> Conventional</div>
+              <div className="grid grid-cols-2 gap-2 text-[11px] font-semibold text-white/85">
+                <div className="p-2 rounded-xl bg-white/6 border border-white/10">
+                  <strong className="text-[#FDE68A]">(R)</strong> Realistic
+                </div>
+                <div className="p-2 rounded-xl bg-white/6 border border-white/10">
+                  <strong className="text-[#FDE68A]">(I)</strong> Investigative
+                </div>
+                <div className="p-2 rounded-xl bg-white/6 border border-white/10">
+                  <strong className="text-[#FDE68A]">(A)</strong> Artistic
+                </div>
+                <div className="p-2 rounded-xl bg-white/6 border border-white/10">
+                  <strong className="text-[#FDE68A]">(S)</strong> Social
+                </div>
+                <div className="p-2 rounded-xl bg-white/6 border border-white/10">
+                  <strong className="text-[#FDE68A]">(E)</strong> Enterprising
+                </div>
+                <div className="p-2 rounded-xl bg-white/6 border border-white/10">
+                  <strong className="text-[#FDE68A]">(C)</strong> Conventional
+                </div>
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs space-y-3">
-              <div className="flex items-center gap-2 text-[#2563EB] font-bold text-sm">
+            <div className="p-6 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+              <div className="flex items-center gap-2.5 text-[#93C5FD] font-bold text-sm">
                 <Code2 className="h-5 w-5" />
-                <span>{t("3. Modal Keahlian & Portofolio", "3. Prior Competencies & Evidence")}</span>
+                <span>{t("3. Modal Keahlian & Portofolio Awal", "3. Prior Technical Competencies & Evidence")}</span>
               </div>
-              <p className="text-xs text-[#64748B] leading-relaxed">
-                {t("Inventarisasi keahlian teknis yang telah dibuktikan melalui karya nyata:", "Cataloging verified proficiencies and artifact evidence:")}
+              <p className="text-xs text-white/70 leading-relaxed">
+                {t(
+                  "Inventarisasi keahlian teknis nyata yang telah dibuktikan melalui karya nyata:",
+                  "Cataloging candidate verified proficiencies and artifact evidence:"
+                )}
               </p>
               <div className="flex flex-wrap gap-1.5 pt-1">
-                {["Next.js & React", "TypeScript", "Python", "PostgreSQL", "Docker"].map((tag) => (
-                  <span key={tag} className="px-2.5 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#1E40AF] text-[11px] font-semibold">
-                    {tag}
-                  </span>
-                ))}
+                <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/12 text-white text-[11px] font-semibold">Next.js &amp; React</span>
+                <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/12 text-white text-[11px] font-semibold">TypeScript</span>
+                <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/12 text-white text-[11px] font-semibold">Laravel &amp; PHP</span>
+                <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/12 text-white text-[11px] font-semibold">PostgreSQL</span>
+                <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/12 text-white text-[11px] font-semibold">Docker</span>
               </div>
-              <p className="text-[11px] text-[#64748B] pt-1">
-                {t("Didukung tautan repositori GitHub & sertifikat kompetensi SKKNI.", "Backed by live repositories and accredited BNSP certificates.")}
+              <p className="text-[11px] text-white/55 pt-1">
+                {t(
+                  "Disertai bukti link repositori GitHub & sertifikat kompetensi.",
+                  "Backed by live GitHub repositories and accredited BNSP competency credentials."
+                )}
               </p>
             </div>
           </div>
         </section>
 
-        {/* Step 02 */}
         <section id="step-2" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563EB] text-white font-bold text-base shrink-0">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0640E5] text-white font-black text-lg shrink-0">
               02
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                {t("Tahap Kedua · Knowledge Base", "Phase 2 · Knowledge Base")}
+              <div className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+                {t("Tahap Kedua // Knowledge Base", "Phase 2 // Knowledge Base")}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#172033] mt-0.5">
-                {t("Basis Data Taksonomi Baku: O*NET, KBJI, KBLI & SKKNI", "Standardized Taxonomies: O*NET, KBJI, KBLI & SKKNI")}
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+                {t(
+                  "Basis Data Taksonomi Baku: O*NET, KBJI, KBLI & SKKNI",
+                  "Standardized Taxonomy Knowledge Base: O*NET, KBJI, KBLI & SKKNI"
+                )}
               </h2>
-              <p className="text-xs sm:text-sm text-[#64748B] mt-1 max-w-3xl">
-                {t("Seluruh okupasi mengacu pada standar ketenagakerjaan resmi internasional dan nasional di PostgreSQL.", "Every occupation anchors to official international and Indonesian labor codes in PostgreSQL.")}
+              <p className="text-xs sm:text-sm text-white/65 mt-1 max-w-3xl">
+                {t(
+                  "Sistem tidak menggunakan label karier acak, melainkan mereferensikan standar ketenagakerjaan resmi internasional dan nasional di PostgreSQL.",
+                  "The platform rejects unverified job labels, anchoring each occupation to rigorous international and Indonesian statutory labor codes in PostgreSQL."
+                )}
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              {
-                badge: "Global Standard",
-                badgeCls: "bg-[#EFF6FF] text-[#2563EB]",
-                icon: Globe,
-                title: "O*NET v31.0 Database",
-                desc: t("Diterbitkan U.S. Dept. of Labor. Memuat okupasi terstandar, skor RIASEC, dan unit keahlian.", "Published by U.S. Dept. of Labor with empirical RIASEC vectors and generic skills."),
-                code: "SOC 15-1252.00 (Software Dev)",
-              },
-              {
-                badge: t("Nasional RI", "National RI"),
-                badgeCls: "bg-[#CCFBF1] text-[#0D9488]",
-                icon: Building2,
-                title: "KBJI 2026 & 2014",
-                desc: t("Klasifikasi Baku Jabatan Indonesia (BPS & Kemenaker RI, turunan ILO ISCO-08).", "Indonesian Standard Classification of Occupations (ILO ISCO-08 compliant)."),
-                code: "KBJI 2512 (Pengembang Perangkat)",
-              },
-              {
-                badge: t("Unit Kompetensi", "Competency Units"),
-                badgeCls: "bg-[#FEF3C7] text-[#D97706]",
-                icon: Award,
-                title: "SKKNI & DigComp 2.2",
-                desc: t("Standar Kompetensi Kerja Nasional Indonesia (BNSP) dan DigComp 2.2 untuk uji kompetensi.", "National Work Competency Standards (BNSP) & European DigComp 2.2."),
-                code: "SKKNI J.620100.004.01",
-              },
-              {
-                badge: t("Sektor Industri", "Industry Sectors"),
-                badgeCls: "bg-[#E0E7FF] text-[#1E40AF]",
-                icon: Building2,
-                title: "KBLI 2020 & Industri",
-                desc: t("Klasifikasi Baku Lapangan Usaha Indonesia untuk pemetaan sektor pekerjaan.", "Standard Industrial Classification mapping real industrial sectors."),
-                code: "KBLI 6201 (Pemrograman)",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="p-5 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${item.badgeCls}`}>
-                      {item.badge}
-                    </span>
-                    <Icon className="h-4 w-4 text-[#64748B]" />
-                  </div>
-                  <h3 className="font-bold text-[#172033] text-base">{item.title}</h3>
-                  <p className="text-xs text-[#64748B] leading-relaxed">{item.desc}</p>
-                  <div className="text-[11px] font-mono text-[#1E40AF] bg-[#F8FAFC] p-2.5 rounded-xl border border-[#E2E8F0]">
-                    {item.code}
-                  </div>
-                </div>
-              );
-            })}
+            <div className="p-5 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#0640E5]/28 text-[#DBEAFE] border border-[#93C5FD]/30">
+                  Global Standard
+                </span>
+                <Globe className="h-4 w-4 text-[#93C5FD]" />
+              </div>
+              <h3 className="font-bold text-white text-base">O*NET v31.0 Database</h3>
+              <p className="text-xs text-white/70 leading-relaxed">
+                {t(
+                  "Diterbitkan oleh U.S. Department of Labor (USDOL/ETA). Memuat 1.016+ okupasi terstandar, skor empiris Holland RIASEC, dan 35 keahlian generik.",
+                  "Published by the U.S. Department of Labor. Features 1,016+ standardized occupations, empirical RIASEC vectors, and 35 generic skills."
+                )}
+              </p>
+              <div className="text-[11px] font-mono text-[#93C5FD] bg-[#09111F]/70 p-2 rounded-xl border border-white/10">
+                SOC 15-1252.00 (Software Developers)
+              </div>
+            </div>
+
+            <div className="p-5 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                  {t("Nasional RI", "National Standard")}
+                </span>
+                <Building2 className="h-4 w-4 text-emerald-300" />
+              </div>
+              <h3 className="font-bold text-white text-base">KBJI 2026 &amp; 2014</h3>
+              <p className="text-xs text-white/70 leading-relaxed">
+                {t(
+                  "Klasifikasi Baku Jabatan Indonesia (BPS & Kemenaker RI, turunan ILO ISCO-08). Memastikan legalitas profesi di sistem nasional.",
+                  "Indonesian Standard Classification of Occupations (BPS & MoM, ILO ISCO-08 compliant), ensuring statutory recognition in Indonesia."
+                )}
+              </p>
+              <div className="text-[11px] font-mono text-[#93C5FD] bg-[#09111F]/70 p-2 rounded-xl border border-white/10">
+                KBJI 2512 (Pengembang Perangkat Lunak)
+              </div>
+            </div>
+
+            <div className="p-5 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-500/15 text-[#FDE68A] border border-amber-400/30">
+                  {t("Standar Kompetensi", "Competency Units")}
+                </span>
+                <Award className="h-4 w-4 text-[#FDE68A]" />
+              </div>
+              <h3 className="font-bold text-white text-base">SKKNI &amp; DigComp 2.2</h3>
+              <p className="text-xs text-white/70 leading-relaxed">
+                {t(
+                  "Standar Kompetensi Kerja Nasional Indonesia (BNSP) dan European DigComp 2.2 untuk kurasi unit uji kompetensi vokasi.",
+                  "National Work Competency Standards (BNSP) & European DigComp 2.2, governing vocational qualification examination units."
+                )}
+              </p>
+              <div className="text-[11px] font-mono text-[#93C5FD] bg-[#09111F]/70 p-2 rounded-xl border border-white/10">
+                SKKNI J.620100.004.01 (Menulis Kode)
+              </div>
+            </div>
+
+            <div className="p-5 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                  {t("Sektor Industri", "Industry Sectors")}
+                </span>
+                <Building2 className="h-4 w-4 text-cyan-300" />
+              </div>
+              <h3 className="font-bold text-white text-base">KBLI 2020 &amp; Standar Industri</h3>
+              <p className="text-xs text-white/70 leading-relaxed">
+                {t(
+                  "Klasifikasi Baku Lapangan Usaha Indonesia (KBLI 6201: Pemrograman Web, KBLI 6202: Konsultasi TI, KBLI 6209: Layanan Teknologi Informasi Lainnya).",
+                  "Standard Industrial Classification (KBLI 6201: Software Programming, KBLI 6202: IT Consultancy, KBLI 6209: Advanced Tech Services)."
+                )}
+              </p>
+              <div className="text-[11px] font-mono text-[#93C5FD] bg-[#09111F]/70 p-2 rounded-xl border border-white/10">
+                KBLI 6201 (Aktivitas Pemrograman Komputer)
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Step 03 */}
         <section id="step-3" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563EB] text-white font-bold text-base shrink-0">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0640E5] text-white font-black text-lg shrink-0">
               03
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                {t("Tahap Ketiga · Scoring Engine", "Phase 3 · Multi-Criteria Scoring")}
+              <div className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+                {t("Tahap Ketiga // Scoring Engine", "Phase 3 // Multi-Criteria Scoring Engine")}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#172033] mt-0.5">
-                {t("Algoritma Multi-Kriteria & Perhitungan Skill Gap", "Multi-Criteria Scoring & Skill Gap Formula")}
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+                {t(
+                  "Algoritma Multi-Kriteria & Perhitungan Skill Gap",
+                  "Multi-Criteria Scoring Algorithm & Mathematical Skill Gap"
+                )}
               </h2>
+              <p className="text-xs sm:text-sm text-white/65 mt-1 max-w-3xl">
+                {t(
+                  "Matematika di balik perhitungan skor kesesuaian (Fit Percentage) dan identifikasi keahlian yang belum terpenuhi (Skill Gap).",
+                  "Mathematical formulation powering candidate compatibility scores (Fit %) and rigorous set-difference Skill Gap identification."
+                )}
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-2xs space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
+            <div className="lg:col-span-7 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 p-6 sm:p-7 shadow-xl space-y-5">
               <div className="space-y-1.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#2563EB]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#93C5FD]">
                   {t("Fungsi Objektif Rekomendasi Terbobot", "Weighted Compatibility Objective Function")}
                 </span>
-                <div className="p-4 rounded-xl bg-[#172554] text-[#EFF6FF] font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">
-                  S_fit(j) = (w1 × Sim_RIASEC) + (w2 × Coverage_Skill) + (w3 × Academic) + (w4 × Experience)
+                <div className="p-4 rounded-xl bg-[#09111F] border border-white/14 text-[#FDE68A] font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">
+                  S_fit(j) = (w1 × Holland_Match) + (w2 × Interest_Affinity) + (w3 × Skill_Overlap) + (w4 × Target_Alignment)
                 </div>
               </div>
 
               <div className="space-y-3 text-xs leading-relaxed">
-                {[
-                  {
-                    t: "1. Holland RIASEC Alignment (Sim_RIASEC):",
-                    d: t("Cosine similarity 6 dimensi Holland calon vs vektor okupasi resmi O*NET.", "6-dimensional cosine similarity between candidate RIASEC vector and O*NET benchmark."),
-                  },
-                  {
-                    t: "2. Skill Set Coverage (Coverage_Skill):",
-                    d: t("Irisan kompetensi terverifikasi calon terhadap kebutuhan esensial okupasi SKKNI/O*NET.", "Normalized overlap between verified candidate skills and required occupation units."),
-                  },
-                  {
-                    t: "3. Kesesuaian Akademik & Konteks (Academic):",
-                    d: t("Penyesuaian jenjang SMP, SMA/SMK, atau Perguruan Tinggi dengan kebutuhan masuk peran.", "Alignment of academic track and current GPA/major context with role baseline."),
-                  },
-                  {
-                    t: "4. Pengalaman & Bukti Karya (Experience):",
-                    d: t("Bobot tambahan dari portofolio Skill Passport tervalidasi dan rekam jejak proyek.", "Signal from Skill Passport projects, internships, and mentor-validated credentials."),
-                  },
-                ].map((row) => (
-                  <div key={row.t} className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                    <strong className="text-[#172033]">{row.t}</strong>
-                    <p className="text-[#64748B] mt-0.5">{row.d}</p>
-                  </div>
-                ))}
+                <div className="p-3.5 rounded-2xl bg-white/6 border border-white/10">
+                  <strong className="text-white">
+                    1. Holland RIASEC Alignment (w1 = 25%):
+                  </strong>
+                  <p className="text-white/70 mt-0.5">
+                    {t(
+                      "Kecocokan kode 3 huruf psikometri (contoh: I-E-R pada calon vs I-R-C pada okupasi O*NET). Dihitung dengan jarak indeks kesamaan heksagonal.",
+                      "3-letter Holland RIASEC psychometric alignment (e.g., candidate I-E-R vs O*NET SOC occupational benchmark) via hexagonal distance."
+                    )}
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-white/6 border border-white/10">
+                  <strong className="text-white">
+                    2. Interest &amp; Industry Affinity (w2 = 25%):
+                  </strong>
+                  <p className="text-white/70 mt-0.5">
+                    {t(
+                      "Kesesuaian minat terhadap sektor industri prioritas nasional (Enterprise Software, Digital Banking, Telecommunications, Smart Manufacturing).",
+                      "Affinity to strategic industrial sectors (Enterprise Software, Digital Banking, Telecommunications, Smart Manufacturing)."
+                    )}
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-white/6 border border-white/10">
+                  <strong className="text-white">
+                    3. Skill Set Overlap (w3 = 35%):
+                  </strong>
+                  <p className="text-white/70 mt-0.5">
+                    {t(
+                      "Irisan keahlian aktual peserta terhadap keahlian esensial okupasi O*NET: Jaccard Index |User_Skills ∩ Job_Skills| / |Job_Skills|.",
+                      "Normalized intersection over target requirements: Jaccard Index |User_Skills ∩ Job_Skills| / |Job_Skills|."
+                    )}
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-white/6 border border-white/10">
+                  <strong className="text-white">
+                    4. Target Career Alignment (w4 = 15%):
+                  </strong>
+                  <p className="text-white/70 mt-0.5">
+                    {t(
+                      "Pencocokan semantik aspirasi karier peserta dengan deskripsi okupasi resmi.",
+                      "Semantic vector matching between student career aspirations and official occupational descriptions."
+                    )}
+                  </p>
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-2xs space-y-5 flex flex-col justify-between">
+            {/* Right Skill Gap Card */}
+            <div className="lg:col-span-5 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 p-6 sm:p-7 shadow-xl space-y-5 flex flex-col justify-between">
               <div className="space-y-4">
-                <div className="flex items-center gap-2 text-[#2563EB] font-bold text-sm">
+                <div className="flex items-center gap-2 text-[#93C5FD] font-bold text-sm">
                   <Sliders className="h-5 w-5" />
                   <span>{t("Formulasi Matematika Skill Gap", "Mathematical Skill Gap Formulation")}</span>
                 </div>
-                <p className="text-xs text-[#64748B] leading-relaxed">
-                  {t("Identifikasi keahlian yang belum dikuasai dilakukan dengan operasi selisih himpunan:", "Identifies missing competencies via formal set difference:")}
+                <p className="text-xs text-white/70 leading-relaxed">
+                  {t(
+                    "Identifikasi keahlian yang belum dikuasai peserta dilakukan dengan operasi selisih himpunan (Set Difference):",
+                    "Identifies missing competencies using formal set difference theory:"
+                  )}
                 </p>
 
-                <div className="p-4 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] font-mono text-xs text-[#172554] space-y-2">
-                  <div className="font-bold text-[#2563EB]">Skill_Gap = S_required(j) \ S_matched(u)</div>
-                  <div className="text-[11px] text-[#475569] font-sans">
+                <div className="p-4 rounded-2xl bg-[#0640E5]/20 border border-[#93C5FD]/30 font-mono text-xs text-white space-y-2">
+                  <div className="font-bold text-[#FDE68A]">
+                    Skill_Gap = S_required(j) \ S_matched(u)
+                  </div>
+                  <div className="text-[11px] text-white/75 font-sans">
                     {t(
-                      "S_required adalah kompetensi wajib O*NET dan S_matched adalah keahlian terverifikasi pengguna.",
-                      "Where S_required is required O*NET competencies and S_matched is verified candidate skills."
+                      "Dimana S_required adalah himpunan keahlian wajib okupasi O*NET dan S_matched adalah keahlian yang terbukti telah dimiliki calon.",
+                      "Where S_required is the set of required O*NET competencies, and S_matched represents verified candidate competencies."
                     )}
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
-                  <div className="text-[10px] font-bold uppercase text-[#64748B]">
-                    {t("Contoh Kasus: Calon Software Engineer", "Case Study: Software Engineer Candidate")}
+                {/* Example applied to Software Engineering Student */}
+                <div className="p-4 rounded-2xl bg-white/6 border border-white/10 space-y-2.5">
+                  <div className="text-[10px] font-bold uppercase text-white/55">
+                    {t("Contoh Kasus: Calon Software Engineer (D4 SIB)", "Case Study: Software Engineer Candidate (D4 SIB)")}
                   </div>
                   <div className="text-xs space-y-1">
-                    <div className="text-[#0D9488] font-bold">✓ {t("Cocok:", "Matched:")} Next.js, TypeScript, SQL, Git</div>
-                    <div className="text-[#D97706] font-bold">⚠ {t("Skill Gap:", "Skill Gap:")} Docker, Microservices, CI/CD</div>
+                    <div className="text-emerald-300 font-bold">
+                      ✓ {t("Keahlian Cocok (94%):", "Matched Skills (94%):")} Next.js, TypeScript, Laravel, PostgreSQL, Git
+                    </div>
+                    <div className="text-[#FDE68A] font-bold">
+                      ⚠ {t("Skill Gap Terdeteksi:", "Identified Skill Gap:")} Docker, Microservices, CI/CD Pipeline
+                    </div>
                   </div>
+                  <p className="text-[11px] text-white/60">
+                    {t(
+                      "Skill Gap ini secara otomatis menjadi bahan baku modul 03 DEVELOP (IDP) untuk dijadwalkan dalam 6 bulan ke depan.",
+                      "This gap is fed into Pillar 03 DEVELOP (IDP) to generate prioritized 6-month milestones."
+                    )}
+                  </p>
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#CCFBF1]/45 border border-[#99F6E4] text-xs text-[#0F766E] flex items-center gap-2 font-medium">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span>{t("Perhitungan 100% deterministik dan dapat diaudit.", "Calculations are 100% deterministic and auditable.")}</span>
+              <div className="p-3 rounded-2xl bg-white/6 border border-white/10 text-[11px] text-white/75 flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" />
+                <span>{t("Perhitungan tervalidasi 100% deterministik dan dapat diaudit.", "Formulas are 100% deterministic and auditable.")}</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Step 04 */}
+        {/* Step 04: Generative AI Reasoning */}
         <section id="step-4" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563EB] text-white font-bold text-base shrink-0">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0640E5] text-white font-black text-lg shrink-0">
               04
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                {t("Tahap Keempat · Generative Reasoning", "Phase 4 · Generative Reasoning")}
+              <div className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+                {t("Tahap Keempat // Generative Reasoning", "Phase 4 // Generative Reasoning")}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#172033] mt-0.5">
-                {t("Orkestrasi Reasoning AI Berkonteks Terkurasi", "Context-Grounded AI Reasoning")}
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+                {t(
+                  "Orkestrasi Reasoning AI Berkonteks Terkurasi",
+                  "Context-Grounded Generative AI Reasoning"
+                )}
               </h2>
+              <p className="text-xs sm:text-sm text-white/65 mt-1 max-w-3xl">
+                {t(
+                  "Bagaimana model AI disematkan dalam arsitektur untuk menghasilkan penjelasan yang manusiawi tanpa mengubah validitas data deterministik.",
+                  "How the neural engine orchestrates actionable counselor narratives without altering verified deterministic metrics."
+                )}
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-2xs space-y-4">
-              <h3 className="font-bold text-base text-[#172033]">
-                {t("Pemisahan Determinisme & Generasi Penjelasan", "Dual-Layer Architecture: Deterministic Math vs Narrative Synthesis")}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
+            <div className="lg:col-span-7 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 p-6 sm:p-7 shadow-xl space-y-5">
+              <h3 className="font-bold text-base text-white">
+                {t("Prinsip Pemisahan Determinisme & Generasi Teks", "Dual-Layer Engine Architecture: Deterministic Core vs Generative Synthesis")}
               </h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">
+              <p className="text-xs text-white/70 leading-relaxed">
                 {t(
-                  "Skor kecocokan dihitung murni oleh mesin deterministik PostgreSQL & TypeScript, sementara AI Kori berperan sebagai pendamping belajar yang menjelaskan alasan di balik angka tanpa mengarang pencapaian.",
-                  "Match percentages are calculated strictly in deterministic TypeScript/PostgreSQL code, while Kori explains recommendations without fabricating scores or credentials."
+                  "Sistem kami menolak pendekatan AI kotak hitam (black box) yang rentan halusinasi. Skor kecocokan dihitung oleh algoritma deterministik PostgreSQL & TypeScript, sedangkan layer AI bertugas sebagai Counselor Engine:",
+                  "The platform rejects black-box models prone to hallucinations. Fit percentages are calculated deterministically in PostgreSQL/TypeScript, while the LLM layer functions strictly as the Counselor Reasoning Layer:"
                 )}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
-                  <div className="font-bold text-[#172033] flex items-center gap-2">
-                    <Target className="h-4 w-4 text-[#2563EB]" />
-                    <span>{t("1. Konversi Data ke Narasi", "1. Metrics to Narrative")}</span>
+                <div className="p-4 rounded-2xl bg-white/6 border border-white/10 space-y-1.5">
+                  <div className="font-bold text-white flex items-center gap-2">
+                    <Target className="h-4 w-4 text-[#93C5FD]" />
+                    <span>{t("1. Konversi Data ke Narasi", "1. Metrics to Contextual Narrative")}</span>
                   </div>
-                  <p className="text-[#64748B] leading-relaxed">
-                    {t("Mengubah angka evaluasi menjadi langkah belajar yang mudah dipahami pelajar.", "Translates raw scores into understandable student guidance.")}
+                  <p className="text-white/70 leading-relaxed">
+                    {t(
+                      "Mengubah angka abstrak (contoh: 94% fit) menjadi penjelasan kontekstual berbasis realitas kompetensi industri nasional.",
+                      "Translates numeric scores (e.g. 94% fit) into actionable vocational roadmaps tailored to national industry competencies."
+                    )}
                   </p>
                 </div>
-                <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
-                  <div className="font-bold text-[#172033] flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 text-[#0D9488]" />
-                    <span>{t("2. Verified Grounding Policy", "2. Verified Grounding Policy")}</span>
+
+                <div className="p-4 rounded-2xl bg-white/6 border border-white/10 space-y-1.5">
+                  <div className="font-bold text-white flex items-center gap-2">
+                    <Cpu className="h-4 w-4 text-[#93C5FD]" />
+                    <span>{t("2. Explainable Reasoning", "2. Transparent Explainability")}</span>
                   </div>
-                  <p className="text-[#64748B] leading-relaxed">
-                    {t("Hanya merujuk data profil, asesmen, IDP, dan Skill Passport terverifikasi milik pengguna.", "Strictly grounded in user profile, assessment, IDP, and Skill Passport records.")}
+                  <p className="text-white/70 leading-relaxed">
+                    {t(
+                      "Model AI menguraikan alasan 'mengapa karier ini cocok' dan 'tindakan apa yang harus diambil 6 bulan ke depan' secara terstruktur.",
+                      "Articulates why specific paths fit and details precise 6-month developmental milestones."
+                    )}
                   </p>
                 </div>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-white/6 border border-white/10 space-y-2 text-xs">
+                <div className="font-bold text-white flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-[#93C5FD]" />
+                  <span>{t("3. Catatan Khusus Human-in-the-Loop", "3. Human-in-the-Loop Advisory Notes")}</span>
+                </div>
+                <p className="text-white/70 leading-relaxed">
+                  {t(
+                    "AI menghasilkan catatan evaluasi khusus untuk konselor akademik dan mentor industri mitra untuk divalidasi dalam sesi pendampingan.",
+                    "Generates tailored advisory dossiers for faculty counselors and industry mentors prior to final sign-off."
+                  )}
+                </p>
               </div>
             </div>
 
-            <div className="lg:col-span-5 p-6 rounded-2xl bg-[#172554] text-white font-mono text-xs space-y-3 flex flex-col justify-between">
+            {/* Prompt Architecture Diagram Box */}
+            <div className="lg:col-span-5 p-6 rounded-3xl bg-gradient-to-br from-[#5B83F6]/25 via-[#1B4CE2]/22 to-[#09111F]/90 backdrop-blur-2xl text-white font-mono text-xs space-y-3 flex flex-col justify-between border border-white/20">
               <div className="space-y-3">
                 <div className="text-[#93C5FD] text-[10px] uppercase font-bold tracking-wider">
-                  Prompt Orchestration (/api/ai/conversations)
+                  {t("Alur Orkestrasi Prompt Engine (/api/ai/conversations)", "Prompt Orchestration Pipeline (/api/ai/conversations)")}
                 </div>
-                <div className="p-3 rounded-xl bg-white/10 text-white/95">
-                  <span className="text-[10px] uppercase text-[#93C5FD] font-bold block mb-1">[SYSTEM]</span>
-                  Career Counselor grounded in O*NET v31.0 and KBJI 2026 standards.
+                <div className="p-3 rounded-xl bg-[#09111F]/80 border border-white/14 text-white/90">
+                  <span className="text-[10px] uppercase text-[#FDE68A] font-bold block mb-1">[SYSTEM PROMPT]</span>
+                  &quot;You are an accredited Career Counselor aligned with O*NET v31.0 and KBJI 2026 standards.&quot;
                 </div>
-                <div className="p-3 rounded-xl bg-white/10 text-white/90">
-                  <span className="text-[10px] uppercase text-[#5EEAD4] font-bold block mb-1">[CONTEXT]</span>
-                  Stage = DEVELOP, RIASEC = I-E-R, IDP Progress = 64%, Target = Data Engineer.
+                <div className="p-3 rounded-xl bg-[#09111F]/80 border border-white/14 text-white/85">
+                  <span className="text-[10px] uppercase text-emerald-300 font-bold block mb-1">[CONTEXT INGESTION]</span>
+                  Stage = DEVELOP, RIASEC = I-E-R, Verified Skills = [TypeScript, SQL, System Design], Target = Software Engineer.
+                </div>
+                <div className="p-3 rounded-xl bg-[#09111F]/80 border border-white/14 text-white/90">
+                  <span className="text-[10px] uppercase text-[#93C5FD] font-bold block mb-1">[STRUCTURED OUTPUT]</span>
+                  Synthesize 3-Phase IDP Milestones + Relevant Competency References + Curated Opportunity Matches.
                 </div>
               </div>
-              <div className="text-[11px] text-[#DBEAFE] pt-3 border-t border-white/15 flex items-center gap-2 font-sans">
-                <Bot className="w-4 h-4 shrink-0" />
-                <span>{t("Didampingi Guardrail Keamanan & Privasi", "Protected by Server-Side Safety & Privacy Guardrails")}</span>
+
+              <div className="text-[10px] text-white/80 pt-3 border-t border-white/15 flex items-center gap-2">
+                <Bot className="w-3.5 h-3.5 text-[#FDE68A] shrink-0" />
+                <span>{t("Orkestrasi Provider AI Terkonfigurasi Server", "Server-Side Configured AI Provider Layer")}</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Step 05 */}
+        {/* Step 05: 5 Pilar Grand Design */}
         <section id="step-5" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563EB] text-white font-bold text-base shrink-0">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0640E5] text-white font-black text-lg shrink-0">
               05
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                {t("Tahap Kelima · 5 Pilar Grand Design", "Phase 5 · 5 Integrated Pillars")}
+              <div className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+                {t("Tahap Kelima // Output Platform", "Phase 5 // Grand Design Architecture")}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#172033] mt-0.5">
-                {t("Implementasi 5 Pilar Grand Design Terintegrasi", "5 Integrated Grand Design Modules")}
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+                {t(
+                  "Implementasi 5 Pilar Grand Design Terintegrasi",
+                  "Implementation of the 5 Grand Design Integrated Pillars"
+                )}
               </h2>
+              <p className="text-xs sm:text-sm text-white/65 mt-1 max-w-3xl">
+                {t(
+                  "Seluruh hasil kalkulasi disalurkan ke dalam 5 modul fungsional yang dapat diakses oleh mahasiswa, konselor, dan mitra industri.",
+                  "All computation outputs feed into 5 coordinated modules accessible to students, academic counselors, and industrial partners."
+                )}
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {[
-              { n: "01", title: "01 ASSESS", path: "/assessments", desc: t("Asesmen minat RIASEC dan inventaris keahlian awal.", "RIASEC psychometrics & baseline inventory.") },
-              { n: "02", title: "02 MAP", path: "/career-map", desc: t("Peta eksplorasi profesi O*NET & KBJI terukur.", "Interactive O*NET & KBJI career map.") },
-              { n: "03", title: "03 DEVELOP", path: "/development-plans", desc: t("Rencana Aksi IDP jangka pendek, menengah & panjang.", "Short, medium & long-term IDP milestones.") },
-              { n: "04", title: "04 PROVE", path: "/portfolio", desc: t("Digital Skill Passport 3-tier tervalidasi mentor.", "3-tier Mentor-Validated Skill Passport.") },
-              { n: "05", title: "05 MATCH", path: "/opportunities", desc: t("Pencocokan magang, beasiswa & peluang kerja.", "Matched internships, scholarships & roles.") },
-            ].map((p) => (
-              <div key={p.n} className="p-5 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs space-y-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center font-bold text-xs">
-                  {p.n}
-                </div>
-                <h3 className="font-bold text-sm text-[#172033]">{p.title}</h3>
-                <p className="text-xs text-[#64748B] leading-snug">{p.desc}</p>
-                <div className="text-[11px] font-semibold font-mono text-[#2563EB]">{p.path}</div>
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div className="p-5 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+              <div className="w-9 h-9 rounded-2xl bg-[#0640E5]/28 border border-[#93C5FD]/30 text-[#93C5FD] flex items-center justify-center font-black text-xs">
+                01
               </div>
-            ))}
+              <h3 className="font-bold text-sm text-white">01 ASSESS</h3>
+              <p className="text-xs text-white/65 leading-snug">
+                {t(
+                  "Asesmen minat, Holland RIASEC, dan pemetaan keahlian teknis peserta.",
+                  "Vocational profiling, RIASEC psychometrics, and baseline skill inventory."
+                )}
+              </p>
+              <div className="text-[10px] font-bold text-[#93C5FD] font-mono">/assessments</div>
+            </div>
+
+            <div className="p-5 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+              <div className="w-9 h-9 rounded-2xl bg-[#0640E5]/28 border border-[#93C5FD]/30 text-[#93C5FD] flex items-center justify-center font-black text-xs">
+                02
+              </div>
+              <h3 className="font-bold text-sm text-white">02 MAP</h3>
+              <p className="text-xs text-white/65 leading-snug">
+                {t(
+                  "Peta visual cabang karier (Visual Tree) dan perbandingan O*NET v31.0.",
+                  "Interactive career branching tree and O*NET comparative benchmarks."
+                )}
+              </p>
+              <div className="text-[10px] font-bold text-[#93C5FD] font-mono">/career-map</div>
+            </div>
+
+            <div className="p-5 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+              <div className="w-9 h-9 rounded-2xl bg-[#0640E5]/28 border border-[#93C5FD]/30 text-[#93C5FD] flex items-center justify-center font-black text-xs">
+                03
+              </div>
+              <h3 className="font-bold text-sm text-white">03 DEVELOP</h3>
+              <p className="text-xs text-white/65 leading-snug">
+                {t(
+                  "Individual Development Plan (IDP) 3 fase aksi sistematis dan target waktu.",
+                  "Individual Development Plan (IDP) with structured 3-phase milestones."
+                )}
+              </p>
+              <div className="text-[10px] font-bold text-[#93C5FD] font-mono">/development-plans</div>
+            </div>
+
+            <div className="p-5 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+              <div className="w-9 h-9 rounded-2xl bg-[#0640E5]/28 border border-[#93C5FD]/30 text-[#93C5FD] flex items-center justify-center font-black text-xs">
+                04
+              </div>
+              <h3 className="font-bold text-sm text-white">04 PROVE</h3>
+              <p className="text-xs text-white/65 leading-snug">
+                {t(
+                  "Digital Skill Passport 3 tier: Claimed, Evidence-Backed, Mentor-Validated.",
+                  "3-Tier Digital Skill Passport: Claimed, Artifact-Backed, Mentor-Validated."
+                )}
+              </p>
+              <div className="text-[10px] font-bold text-[#93C5FD] font-mono">/portfolio</div>
+            </div>
+
+            <div className="p-5 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3">
+              <div className="w-9 h-9 rounded-2xl bg-[#0640E5]/28 border border-[#93C5FD]/30 text-[#93C5FD] flex items-center justify-center font-black text-xs">
+                05
+              </div>
+              <h3 className="font-bold text-sm text-white">05 MATCH</h3>
+              <p className="text-xs text-white/65 leading-snug">
+                {t(
+                  "Pencocokan langsung ke lowongan kerja bursa industri & program magang bersertifikat nasional.",
+                  "Direct pipeline matching to accredited industry job boards & certified national internships."
+                )}
+              </p>
+              <div className="text-[10px] font-bold text-[#93C5FD] font-mono">/opportunities</div>
+            </div>
           </div>
         </section>
 
-        {/* Step 06 */}
         <section id="step-6" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563EB] text-white font-bold text-base shrink-0">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0640E5] text-white font-black text-lg shrink-0">
               06
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                {t("Tahap Keenam · Evaluasi Ilmiah", "Phase 6 · Scientific Validation")}
+              <div className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+                {t("Tahap Keenam // Evaluasi Ilmiah", "Phase 6 // Scientific Empirical Validation")}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#172033] mt-0.5">
-                {t("Validasi Ilmiah dengan Confusion Matrix & Metrik Akurasi", "Scientific Validation via Confusion Matrix")}
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+                {t(
+                  "Validasi Ilmiah dengan Confusion Matrix & Metrik Akurasi",
+                  "Scientific Validation via Confusion Matrix & Performance Metrics"
+                )}
               </h2>
+              <p className="text-xs sm:text-sm text-white/65 mt-1 max-w-3xl">
+                {t(
+                  "Kerangka penelitian untuk pengujian akurasi sistem terhadap dataset aktual (Ground Truth) mahasiswa dan alumni vokasi.",
+                  "Research evaluation framework validating recommendation accuracy against empirical Ground Truth from vocational cohorts and alumni."
+                )}
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-6 rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-2xs space-y-4">
-              <h3 className="font-bold text-base text-[#172033]">
-                {t("Matriks Kontingensi (Confusion Matrix OvR)", "Contingency Matrix (One-vs-Rest)")}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
+            {/* Confusion Matrix Table */}
+            <div className="lg:col-span-6 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 p-6 sm:p-7 shadow-xl space-y-4">
+              <h3 className="font-bold text-base text-white">
+                {t("Matriks Kontingensi (Confusion Matrix OvR)", "Contingency Matrix (One-vs-Rest Confusion Matrix)")}
               </h3>
+              <p className="text-xs text-white/65">
+                {t(
+                  "Evaluasi keputusan sistem terhadap label pakar/data historis rekrutmen industri.",
+                  "Evaluation of engine recommendations vs human expert labels and industry recruitment data."
+                )}
+              </p>
+
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-center border-collapse">
                   <thead>
                     <tr>
-                      <th className="p-2 border border-[#E2E8F0] bg-[#F8FAFC]"></th>
-                      <th className="p-2.5 border border-[#E2E8F0] bg-[#CCFBF1] text-[#0F766E] font-bold">
-                        {t("Aktual: POSITIF", "Actual: POSITIVE")}
+                      <th className="p-2 border border-white/12 bg-white/5"></th>
+                      <th className="p-2.5 border border-white/12 bg-emerald-500/15 text-emerald-300 font-bold">
+                        {t("Ground Truth: POSITIF (Cocok)", "Ground Truth: POSITIVE (Match)")}
                       </th>
-                      <th className="p-2.5 border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] font-bold">
-                        {t("Aktual: NEGATIF", "Actual: NEGATIVE")}
+                      <th className="p-2.5 border border-white/12 bg-white/5 text-white/80 font-bold">
+                        {t("Ground Truth: NEGATIF (Tak Cocok)", "Ground Truth: NEGATIVE (No Match)")}
                       </th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td className="p-2.5 border border-[#E2E8F0] bg-[#EFF6FF] text-[#1E40AF] font-bold text-left">
-                        {t("Prediksi: POSITIF", "Predicted: POSITIVE")}
+                      <td className="p-2.5 border border-white/12 bg-[#0640E5]/25 text-[#DBEAFE] font-bold text-left">
+                        {t("Prediksi AI: POSITIF", "AI Prediction: POSITIVE")}
                       </td>
-                      <td className="p-4 border border-[#E2E8F0] bg-[#CCFBF1]/45 font-bold text-[#0F766E]">
+                      <td className="p-4 border border-white/12 bg-emerald-500/20 font-bold text-emerald-200">
                         True Positive (TP)
+                        <div className="text-[10px] font-normal text-emerald-300/80 mt-0.5">
+                          {t("Rekomendasi akurat & valid", "Accurate & valid match")}
+                        </div>
                       </td>
-                      <td className="p-4 border border-[#E2E8F0] bg-[#FEE2E2]/55 font-bold text-[#DC2626]">
+                      <td className="p-4 border border-white/12 bg-rose-500/15 font-bold text-rose-200">
                         False Positive (FP)
+                        <div className="text-[10px] font-normal text-rose-300/80 mt-0.5">
+                          {t("Tipe I Error (Over-recommend)", "Type I Error (Over-recommendation)")}
+                        </div>
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-2.5 border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] font-bold text-left">
-                        {t("Prediksi: NEGATIF", "Predicted: NEGATIVE")}
+                      <td className="p-2.5 border border-white/12 bg-white/5 text-white/80 font-bold text-left">
+                        {t("Prediksi AI: NEGATIF", "AI Prediction: NEGATIVE")}
                       </td>
-                      <td className="p-4 border border-[#E2E8F0] bg-[#FEF3C7]/60 font-bold text-[#D97706]">
+                      <td className="p-4 border border-white/12 bg-amber-500/15 font-bold text-amber-200">
                         False Negative (FN)
+                        <div className="text-[10px] font-normal text-amber-300/80 mt-0.5">
+                          {t("Tipe II Error (Karier terlewatkan)", "Type II Error (Missed match)")}
+                        </div>
                       </td>
-                      <td className="p-4 border border-[#E2E8F0] bg-[#F8FAFC] font-bold text-[#334155]">
+                      <td className="p-4 border border-white/12 bg-white/8 font-bold text-white/90">
                         True Negative (TN)
+                        <div className="text-[10px] font-normal text-white/60 mt-0.5">
+                          {t("Tepat menolak jalur tak relevan", "Correctly rejected unfit career")}
+                        </div>
                       </td>
                     </tr>
                   </tbody>
@@ -609,94 +871,170 @@ export default function ArchitecturePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-2xs space-y-4">
-              <h3 className="font-bold text-base text-[#172033]">
+            {/* Evaluation Formula Cards */}
+            <div className="lg:col-span-6 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 p-6 sm:p-7 shadow-xl space-y-4">
+              <h3 className="font-bold text-base text-white">
                 {t("Metrik Pengujian Ilmiah", "Scientific Performance Metrics")}
               </h3>
+
               <div className="grid grid-cols-2 gap-3 text-xs">
-                {[
-                  { name: t("Akurasi (Accuracy)", "Accuracy"), formula: "(TP + TN) / Total" },
-                  { name: t("Presisi (Precision)", "Precision"), formula: "TP / (TP + FP)" },
-                  { name: t("Recall / Sensitivitas", "Recall"), formula: "TP / (TP + FN)" },
-                  { name: "F1-Score", formula: "2 × (P × R) / (P + R)" },
-                ].map((m) => (
-                  <div key={m.name} className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
-                    <div className="font-bold text-[#172033]">{m.name}</div>
-                    <div className="font-mono text-[11px] font-semibold text-[#2563EB]">{m.formula}</div>
+                <div className="p-3.5 rounded-2xl bg-white/6 border border-white/10 space-y-1">
+                  <div className="font-bold text-white">{t("Akurasi (Accuracy)", "Accuracy")}</div>
+                  <div className="font-mono text-[11px] text-[#FDE68A]">
+                    (TP + TN) / Total
                   </div>
-                ))}
+                  <p className="text-[10px] text-white/60">
+                    {t(
+                      "Persentase klasifikasi yang benar dari seluruh populasi uji.",
+                      "Overall percentage of correct recommendations across test dataset."
+                    )}
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-white/6 border border-white/10 space-y-1">
+                  <div className="font-bold text-white">{t("Presisi (Precision)", "Precision")}</div>
+                  <div className="font-mono text-[11px] text-[#FDE68A]">
+                    TP / (TP + FP)
+                  </div>
+                  <p className="text-[10px] text-white/60">
+                    {t(
+                      "Kebenaran rekomendasi ketika sistem menyarankan suatu jalur.",
+                      "Reliability of positive recommendation signals."
+                    )}
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-white/6 border border-white/10 space-y-1">
+                  <div className="font-bold text-white">{t("Recall / Sensitivitas", "Recall / Sensitivity")}</div>
+                  <div className="font-mono text-[11px] text-[#FDE68A]">
+                    TP / (TP + FN)
+                  </div>
+                  <p className="text-[10px] text-white/60">
+                    {t(
+                      "Kemampuan AI mendeteksi seluruh karier yang sesungguhnya cocok.",
+                      "Ability to retrieve all genuinely compatible career pathways."
+                    )}
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-white/6 border border-white/10 space-y-1">
+                  <div className="font-bold text-white">F1-Score</div>
+                  <div className="font-mono text-[11px] text-[#FDE68A]">
+                    2 × (P × R) / (P + R)
+                  </div>
+                  <p className="text-[10px] text-white/60">
+                    {t(
+                      "Harmonic mean keseimbangan antara presisi dan recall.",
+                      "Harmonic balance between precision and recall on imbalanced datasets."
+                    )}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-xs text-emerald-200 space-y-1">
+                <div className="font-bold flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+                  <span>{t("Top-3 Recommendation Hit Rate:", "Top-3 Recommendation Hit Rate Target:")}</span>
+                </div>
+                <p className="text-[11px] text-emerald-200/85">
+                  {t(
+                    "Dalam implementasi sistem ini, karier yang tepat dipastikan masuk dalam Top-3 Rekomendasi Utama dengan target keberhasilan >90%.",
+                    "The system architecture ensures the candidate's optimal trajectory falls within the Top-3 primary recommendations with an empirical hit-rate target >90%."
+                  )}
+                </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Step 07 */}
         <section id="step-7" className="scroll-mt-24 space-y-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563EB] text-white font-bold text-base shrink-0">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0640E5] text-white font-black text-lg shrink-0">
               07
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                {t("Tahap Ketujuh · Tata Kelola & Keamanan", "Phase 7 · Governance & Security")}
+              <div className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+                {t("Tahap Ketujuh // Governance & Security", "Phase 7 // Governance & Security")}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#172033] mt-0.5">
-                {t("Tata Kelola Bertanggung Jawab & Human-in-the-Loop", "Responsible AI Governance & RBAC")}
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+                {t(
+                  "Tata Kelola Bertanggung Jawab & Human-in-the-Loop",
+                  "Responsible AI Governance & Human-in-the-Loop Safeguards"
+                )}
               </h2>
+              <p className="text-xs sm:text-sm text-white/65 mt-1 max-w-3xl">
+                {t(
+                  "Menjamin privasi data mahasiswa, kepatuhan audit log tanpa celah manipulasi, dan peran wajib konselor manusia sebelum keputusan penempatan kerja.",
+                  "Enforces student data privacy, immutable audit logging, and mandatory human counselor validation prior to employment routing."
+                )}
+              </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs space-y-3 text-xs">
-              <div className="flex items-center gap-2 font-bold text-[#172033] text-sm">
-                <ShieldCheck className="h-5 w-5 text-[#2563EB]" />
+            <div className="p-6 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3 text-xs">
+              <div className="flex items-center gap-2 font-bold text-white text-sm">
+                <ShieldCheck className="h-5 w-5 text-[#93C5FD]" />
                 <span>Immutable Audit Logs</span>
               </div>
-              <p className="text-[#64748B] leading-relaxed">
-                {t("Setiap perubahan hasil asesmen, IDP, dan validasi portofolio tercatat permanen dengan timestamp ISO dan identitas aktor.", "Every mutation in assessments, IDPs, and Skill Passport validation is logged permanently with ISO timestamps.")}
+              <p className="text-white/70 leading-relaxed">
+                {t(
+                  "Setiap mutasi data (perubahan minat, hasil asesmen, pengayaan O*NET, validasi portofolio) dicatat permanen di tabel audit_logs dengan timestamp ISO, ID aktor, dan IP address.",
+                  "Every mutation (assessment results, O*NET enrichments, portfolio validation) is recorded permanently in PostgreSQL audit_logs with ISO timestamp and actor attribution."
+                )}
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs space-y-3 text-xs">
-              <div className="flex items-center gap-2 font-bold text-[#172033] text-sm">
-                <Lock className="h-5 w-5 text-[#0D9488]" />
-                <span>{t("Privasi Data & UU PDP", "Data Privacy & RBAC")}</span>
+            <div className="p-6 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3 text-xs">
+              <div className="flex items-center gap-2 font-bold text-white text-sm">
+                <Lock className="h-5 w-5 text-[#93C5FD]" />
+                <span>{t("Privasi Data & Kepatuhan UU PDP", "Data Privacy & Statutory Compliance")}</span>
               </div>
-              <p className="text-[#64748B] leading-relaxed">
-                {t("Hak akses berbasis peran dan persetujuan eksplisit pengguna sebelum portofolio dibagikan ke mentor atau peluang.", "Role-based access controls and explicit student consent before sharing credentials.")}
+              <p className="text-white/70 leading-relaxed">
+                {t(
+                  "Portofolio siswa dilindungi hak izin persetujuan (User Consent). Data tidak dipublikasikan ke mitra industri sebelum disetujui secara eksplisit oleh mahasiswa.",
+                  "Student portfolios are protected by granular User Consent controls under Indonesian PDP Law. Records are never disclosed to industrial recruiters without explicit student authorization."
+                )}
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs space-y-3 text-xs">
-              <div className="flex items-center gap-2 font-bold text-[#172033] text-sm">
-                <CuteMentorAvatar className="w-7 h-7" />
-                <span>{t("Prinsip Human-in-the-Loop", "Human-in-the-Loop")}</span>
+            <div className="p-6 rounded-3xl bg-[#0F1B33]/85 backdrop-blur-xl border border-white/14 shadow-xl space-y-3 text-xs">
+              <div className="flex items-center gap-2 font-bold text-white text-sm">
+                <CuteMentorAvatar className="w-8 h-8" />
+                <span>{t("Prinsip Human-in-the-Loop", "Human-in-the-Loop Protocol")}</span>
               </div>
-              <p className="text-[#64748B] leading-relaxed">
-                {t("Keputusan validasi Skill Passport dan rekomendasi bimbingan selalu melibatkan pembimbing manusia.", "Portfolio endorsements and milestone approvals remain under human educator authority.")}
+              <p className="text-white/70 leading-relaxed">
+                {t(
+                  "Rekomendasi AI bersifat pendukung (decision support), bukan penentu mutlak. Penetapan akhir IDP dan validasi portofolio tetap berada di bawah wewenang Dosen Wali dan Mentor Industri.",
+                  "AI outputs serve purely as Decision Support Systems (DSS). Final IDP endorsement and portfolio credentialing remain strictly under the authority of faculty advisors and certified industry mentors."
+                )}
               </p>
             </div>
           </div>
         </section>
 
-        <section className="pt-8 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-[#64748B]">
-            KUTUB Architecture · {t("Dokumentasi Standar Sistem Karier", "Career System Architecture Reference")}
+        {/* Bottom Navigation CTA */}
+        <section className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-xs text-white/55">
+            {t(
+              "Kutub Architecture · Dokumentasi Standar Arsitektur & Sistem Karier Nasional",
+              "Kutub Architecture · National Career Systems & Architecture Documentation"
+            )}
           </div>
           <div className="flex items-center gap-3">
             <Link
               href="/career-map"
-              className="px-5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#EFF6FF] text-xs font-semibold text-[#172033] transition-colors flex items-center gap-2"
+              className="px-5 py-2.5 rounded-full bg-white/8 border border-white/20 hover:bg-white/15 text-xs font-semibold text-white transition-colors flex items-center gap-2"
             >
-              <IconCoolCompass className="h-4 w-4 text-[#2563EB]" />
+              <IconCoolCompass className="h-4 w-4 text-[#93C5FD]" />
               <span>{t("Eksplorasi Peta Karier", "Explore Career Map")}</span>
             </Link>
             <Link
-              href="/register"
-              className="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] text-white text-xs font-semibold transition-colors flex items-center gap-2"
+              href="/admin"
+              className="px-5 py-2.5 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold transition-colors flex items-center gap-2"
             >
               <ShieldCheck className="h-4 w-4" />
-              <span>{t("Mulai Gunakan KUTUB", "Start Using KUTUB")}</span>
+              <span>{t("Pusat Kendali Admin", "Admin Control Center")}</span>
             </Link>
           </div>
         </section>

@@ -6,9 +6,9 @@ import { OnePageScrollStage } from "@/components/landing/OnePageScrollStage";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "KUTUB | Platform Pengembangan Karier Pelajar Indonesia",
+  title: "Beranda | Platform Bimbingan Karier Siswa & Mahasiswa",
   description:
-    "Platform pengembangan karier edukatif untuk pelajar dan mahasiswa Indonesia: asesmen minat RIASEC, pemetaan okupasi O*NET & KBJI, rencana aksi IDP, Skill Passport, dan ekosistem mentor.",
+    "Platform bimbingan karier terpadu untuk siswa SMP/MTs, SMA/SMK/MA, mahasiswa, dan mahasiswa akhir. Temukan potensi, petakan karier O*NET & KBJI, jalankan IDP, buktikan kompetensi lewat Skill Passport, dan ikuti AI-Assisted Mentoring.",
 };
 
 export default async function HomePage() {
@@ -19,7 +19,7 @@ export default async function HomePage() {
   const isAuthenticated = Boolean(currentUser);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#172033] font-sans selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen bg-[#09111F] text-white font-sans selection:bg-[#0640E5] selection:text-white">
       <OnePageScrollStage
         stats={landingData.stats}
         featuredOccupations={landingData.featuredOccupations}

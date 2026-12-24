@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   Send,
   User,
+  Bot,
   Terminal,
   Zap,
   Copy,
@@ -15,7 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { KoriPenguinSvg } from "@/components/KoriMascot";
+import { KoriCompanionBanner, KoriPenguinSvg } from "@/components/KoriMascot";
 import { ChatMarkdownText } from "@/components/ai/ChatMarkdownText";
 import AiContextAndHistoryPanel, {
   AiContextPrefs,
@@ -320,35 +321,41 @@ export default function AiMentorPage() {
   };
 
   return (
-    <div className="min-h-screen text-[#172033] selection:bg-[#2563EB] selection:text-white pb-24 lg:pb-10 font-sans">
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 space-y-5">
-        {/* Clean Frame 17 Header */}
-        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172554]">
-              {isEn ? "Chat with Kari" : "Chat with Kari"}
-            </h1>
-            <p className="text-xs sm:text-sm text-[#64748B] mt-1">
-              {isEn
-                ? "Ask anything about your career path, RIASEC fit, skills, or portfolio."
-                : "Tanyakan apa saja tentang kariermu berdasarkan data profil KUTUB-mu."}
-            </p>
-          </div>
-          <div className="flex items-center gap-2 text-xs">
-            <span className="rounded-full bg-white border border-[#DCE7F7] px-3 py-1 font-semibold text-[#2563EB]">
-              {activeMode}
-            </span>
-            <Link
-              href="/mentoring"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE7F7] bg-white hover:bg-[#EFF6FF] px-3.5 py-1 font-semibold text-[#172554] transition-colors"
-            >
-              <Users className="h-3.5 w-3.5 text-[#2563EB]" />
-              {isEn ? "Human Mentor" : "Konsultasi Mentor"}
-            </Link>
-          </div>
-        </header>
+    <div className="min-h-screen bg-[#09111F] text-white selection:bg-[#0640E5] selection:text-white pb-14 font-sans">
+      <div className="border-b border-white/10 bg-[#0B1426]/90 backdrop-blur-xl text-white overflow-x-auto px-4 sm:px-6 lg:px-8 py-2.5">
+        <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-4 text-xs font-semibold text-white/75 items-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0640E5]/28 px-3 py-0.5 text-[11px] font-bold text-[#DBEAFE] border border-[#93C5FD]/30">
+            <Cpu className="h-3.5 w-3.5 text-[#93C5FD]" />
+            Chat with Kori · Context Engine
+          </span>
+          <span className="text-white/25">|</span>
+          <span>Mode: <strong className="text-white">{activeMode}</strong></span>
+          <span className="text-white/25">|</span>
+          <span className="text-[#93C5FD] font-bold">
+            {providerTag || "Siap (Provider Server)"}
+          </span>
+          {lastTokenInfo && (
+            <>
+              <span className="text-white/25">|</span>
+              <span>Penggunaan: <strong className="text-white">{lastTokenInfo}</strong></span>
+            </>
+          )}
+        </div>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
+        <div className="mb-6">
+          <KoriCompanionBanner
+            badge="Kori · Personal Career Navigator"
+            step={loading ? 7 : 4}
+            message={
+              isEn
+                ? "I am right here with you! Pick a topic on the left or ask me anything based on your real Kutub progress."
+                : "Aku selalu siap menemani progresmu! Pilih topik di panel kiri atau tanya langsung berdasarkan data Kutub-mu."
+            }
+          />
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-4">
             <AiContextAndHistoryPanel
               activeMode={activeMode}
@@ -367,47 +374,44 @@ export default function AiMentorPage() {
             />
           </div>
 
-          <div className="lg:col-span-8 flex flex-col min-h-[70vh] lg:min-h-full kutub-card overflow-hidden">
-            {/* Frame 17 Educational Companion Greeting Banner Inside Chat Surface */}
-            <div className="p-5 border-b border-[#EDF3FC] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
-              <div className="flex items-center gap-3.5">
-                <div className="h-12 w-12 rounded-2xl bg-[#EFF6FF] border border-[#DCE7F7] flex items-center justify-center shrink-0">
-                  <KoriPenguinSvg size={42} step={loading ? 7 : 4} seedKey="ChatHeaderKari" />
-                </div>
-                <div className="rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] px-4 py-2.5">
-                  <p className="text-xs sm:text-sm font-semibold text-[#172554]">
-                    {isEn
-                      ? "Hi! I am Kari, your career assistant. How can I help you today?"
-                      : "Halo! Aku Kari, asisten kariermu. Ada yang bisa aku bantu?"}
-                  </p>
+          <div className="lg:col-span-8 flex flex-col min-h-[72vh] lg:min-h-full rounded-3xl border border-white/14 bg-[#0D182C]/92 shadow-2xl">
+            <div className="p-4 sm:px-6 rounded-t-[23px] border-b border-white/12 bg-[#111F3A] flex items-center justify-between gap-3 shrink-0 flex-wrap">
+              <div className="flex items-center gap-3">
+                <div className="font-mono text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
+                  <Terminal className="h-4 w-4 text-[#93C5FD]" />
+                  {activeMode} · {conversationId ? "SESI LANJUTAN" : "SESI BARU"}
                 </div>
               </div>
-              {lastTokenInfo && (
-                <span className="text-[11px] font-mono text-[#64748B] shrink-0">
-                  {providerTag || "Grounded"} · {lastTokenInfo}
-                </span>
-              )}
+
+              <Link
+                href="/mentoring"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 hover:bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white transition-colors"
+              >
+                <Users className="h-3.5 w-3.5 text-[#93C5FD]" />
+                {isEn ? "Human Mentor Escalation" : "Konsultasi Mentor Manusia"}
+              </Link>
             </div>
 
-            {/* Suggested Question Chips (Frame 17) */}
-            <div className="px-5 py-3 border-b border-[#EDF3FC] bg-[#F8FBFF] flex flex-wrap items-center gap-2 shrink-0">
+            <div className="px-5 py-3 border-b border-white/12 bg-[#0F1B33] flex flex-wrap items-center gap-2 shrink-0">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-white/55 flex items-center gap-1">
+                <Zap className="h-3 w-3 text-[#93C5FD]" /> Contoh Pertanyaan:
+              </span>
               {modePrompts[activeMode].map((qp) => (
                 <button
                   key={qp.label}
                   type="button"
                   disabled={loading}
                   onClick={() => handleSendMessage(qp.prompt)}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#DCE7F7] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#172554] hover:bg-[#EFF6FF] hover:border-[#2563EB]/45 hover:text-[#2563EB] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full border border-white/16 bg-white/8 px-3 py-1 text-xs font-bold text-white/90 hover:bg-[#EFF6FF] hover:text-[#09111F] transition-colors cursor-pointer"
                 >
-                  <span>{qp.label}</span>
-                  <ArrowRight className="h-3 w-3" />
+                  {qp.label} <ArrowRight className="h-3 w-3" />
                 </button>
               ))}
             </div>
 
             {(activeMode === "CV_PORTFOLIO_FEEDBACK" || activeMode === "INTERVIEW_SIMULATION") && (
-              <div className="px-5 py-3.5 border-b border-[#E2E8F0] bg-[#EFF6FF]/60 space-y-2.5 shrink-0">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div className="px-5 py-3 border-b border-white/12 bg-[#0640E5]/20 space-y-2 shrink-0">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <input
                     type="text"
                     placeholder={
@@ -415,11 +419,11 @@ export default function AiMentorPage() {
                     }
                     value={targetRole}
                     onChange={(e) => setTargetRole(e.target.value)}
-                    className="rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
+                    className="rounded-[10px] border border-white/18 bg-[#09111F]/75 px-3 py-2 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
                   />
                   {activeMode === "CV_PORTFOLIO_FEEDBACK" && (
-                    <div className="sm:col-span-2 flex items-center gap-2 text-xs text-[#475569]">
-                      <FileText className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                    <div className="sm:col-span-2 flex items-center gap-2 text-xs text-white/75">
+                      <FileText className="h-3.5 w-3.5 text-[#93C5FD] shrink-0" />
                       <span>
                         {isEn
                           ? "Paste your CV/resume text below to analyze alongside your PROVE portfolio:"
@@ -438,7 +442,7 @@ export default function AiMentorPage() {
                     }
                     value={cvText}
                     onChange={(e) => setCvText(e.target.value)}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#172033] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 p-2.5 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none"
                   />
                 )}
               </div>
@@ -446,7 +450,7 @@ export default function AiMentorPage() {
 
             <div
               ref={messagesContainerRef}
-              className="flex-1 p-5 sm:p-6 space-y-5 bg-[#F4F8FF] max-lg:max-h-[58vh] max-lg:overflow-y-auto overscroll-contain"
+              className="flex-1 p-5 sm:p-6 space-y-5 bg-[#09111F]/75 max-lg:max-h-[58vh] max-lg:overflow-y-auto overscroll-contain"
             >
               {messages.map((m) => {
                 const isUser = m.senderRole === "USER";
@@ -456,7 +460,7 @@ export default function AiMentorPage() {
                     className={`flex items-start gap-3 ${isUser ? "flex-row-reverse" : "flex-row"}`}
                   >
                     {isUser ? (
-                      <div className="h-9 w-9 rounded-xl flex items-center justify-center shrink-0 font-mono text-xs font-bold bg-[#172554] text-white shadow-sm">
+                      <div className="h-9 w-9 rounded-xl flex items-center justify-center shrink-0 font-mono text-xs font-bold bg-[#EFF6FF] text-[#09111F]">
                         <User className="h-4 w-4" />
                       </div>
                     ) : (
@@ -470,41 +474,31 @@ export default function AiMentorPage() {
                     )}
 
                     <div
-                      className={`max-w-[85%] sm:max-w-[78%] rounded-2xl p-4 sm:p-5 space-y-2 relative shadow-sm ${
+                      className={`max-w-[85%] sm:max-w-[78%] rounded-2xl p-5 space-y-2 relative ${
                         isUser
-                          ? "bg-[#2563EB] text-white rounded-tr-xs"
-                          : "bg-white text-[#172033] border border-[#E2E8F0] rounded-tl-xs"
+                          ? "bg-gradient-to-br from-[#5B83F6]/30 via-[#1B4CE2]/26 to-[#0B1736]/80 border border-white/25 text-white rounded-tr-xs"
+                          : "bg-white/8 text-white border border-white/14 rounded-tl-xs"
                       }`}
                     >
-                      <div
-                        className={`flex items-center justify-between gap-4 font-mono text-[10px] pb-1.5 border-b ${
-                          isUser ? "border-white/20" : "border-[#E2E8F0]"
-                        }`}
-                      >
-                        <span className={`font-bold uppercase tracking-wider ${isUser ? "text-[#DBEAFE]" : "text-[#2563EB]"}`}>
-                          {isUser ? (isEn ? "YOU" : "KAMU") : "KORI · EDUCATIONAL COMPANION"}
+                      <div className="flex items-center justify-between gap-4 font-mono text-[10px] pb-1 border-b border-white/12">
+                        <span className={`font-black uppercase tracking-wider ${isUser ? "text-[#DBEAFE]" : "text-[#FDE68A]"}`}>
+                          {isUser ? (isEn ? "YOU" : "KAMU") : "KORI · NAVIGATOR"}
                         </span>
                         <div className="flex items-center gap-2">
                           {m.metadata?.mode && (
-                            <span className={`text-[10px] ${isUser ? "text-white/75" : "text-[#64748B]"}`}>
-                              {m.metadata.mode}
-                            </span>
+                            <span className="text-[10px] text-white/60">{m.metadata.mode}</span>
                           )}
-                          {m.createdAt && (
-                            <span className={isUser ? "text-white/75" : "text-[#64748B]"}>
-                              {m.createdAt}
-                            </span>
-                          )}
+                          {m.createdAt && <span className="text-white/60">{m.createdAt}</span>}
                           {!isUser && (
                             <button
                               type="button"
                               onClick={() => handleCopy(m.id, m.content)}
                               title="Salin jawaban"
                               aria-label="Salin jawaban AI"
-                              className="text-[#94A3B8] hover:text-[#172033] cursor-pointer"
+                              className="text-white/55 hover:text-white cursor-pointer"
                             >
                               {copiedId === m.id ? (
-                                <Check className="h-3.5 w-3.5 text-[#0D9488]" />
+                                <Check className="h-3.5 w-3.5 text-emerald-300" />
                               ) : (
                                 <Copy className="h-3.5 w-3.5" />
                               )}
@@ -515,8 +509,7 @@ export default function AiMentorPage() {
 
                       <ChatMarkdownText
                         content={m.content}
-                        inverse={isUser}
-                        className={`text-xs sm:text-sm font-medium ${isUser ? "text-white" : "text-[#334155]"}`}
+                        className="text-xs sm:text-sm font-medium text-white/90"
                       />
                     </div>
                   </div>
@@ -528,12 +521,12 @@ export default function AiMentorPage() {
                   <div className="shrink-0">
                     <KoriPenguinSvg size={40} step={7} seedKey="KoriThinking" />
                   </div>
-                  <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E2E8F0] shadow-sm space-y-1 max-w-sm">
-                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#2563EB] font-bold uppercase">
-                      <span className="h-2 w-2 rounded-full bg-[#2563EB] animate-pulse" />
+                  <div className="bg-white/8 rounded-2xl p-5 border border-white/14 space-y-1 max-w-sm">
+                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#FDE68A] font-bold uppercase">
+                      <span className="h-2 w-2 rounded-full bg-[#5B83F6]" />
                       {isEn ? "KORI IS THINKING..." : "KORI SEDANG MENYIAPKAN SARAN..."}
                     </div>
-                    <p className="text-xs text-[#64748B]">
+                    <p className="text-xs text-white/70">
                       {isEn
                         ? "Reading your profile, assessments, IDP, and PROVE credentials..."
                         : "Membaca profil, hasil asesmen, IDP, dan Skill Passport PROVE milikmu..."}
@@ -545,13 +538,13 @@ export default function AiMentorPage() {
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="sticky bottom-0 z-20 p-4 sm:p-5 border-t border-[#E2E8F0] bg-white shrink-0">
+            <div className="sticky bottom-0 z-20 rounded-b-[23px] p-4 sm:p-5 border-t border-white/12 bg-[#0D182C] shrink-0">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   handleSendMessage();
                 }}
-                className="flex items-center gap-2 rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC] p-2 pl-4 focus-within:bg-white focus-within:border-[#2563EB] transition-colors"
+                className="flex items-center gap-2 rounded-2xl border border-white/18 bg-[#09111F]/80 p-2 pl-4 focus-within:border-[#5B83F6] transition-colors"
               >
                 <input
                   type="text"
@@ -564,12 +557,12 @@ export default function AiMentorPage() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   disabled={loading}
-                  className="flex-1 bg-transparent text-xs sm:text-sm text-[#172033] placeholder:text-[#94A3B8] focus-visible:outline-none font-medium"
+                  className="flex-1 bg-transparent text-xs sm:text-sm text-white placeholder:text-white/40 focus-visible:outline-none font-medium"
                 />
                 <button
                   type="submit"
                   disabled={loading || !input.trim()}
-                  className="h-10 px-5 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] text-white text-xs font-semibold uppercase tracking-wider disabled:opacity-40 transition-colors flex items-center gap-1.5 cursor-pointer shrink-0 shadow-sm"
+                  className="h-10 px-5 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-white text-xs font-semibold uppercase tracking-wider disabled:opacity-40 transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
                   <span>{isEn ? "SEND" : "KIRIM"}</span>
                   <Send className="h-3.5 w-3.5" />
