@@ -48,7 +48,7 @@ export async function ensureMentorProfilesSeeded(): Promise<void> {
       {
         id: "user-mentor-sarah",
         name: "Dr. Sarah Wijaya, M.Psi.",
-        email: "sarah.konselor@kutub.id",
+        email: "sarah.counselor@careerpath.id",
         bio: "Psikolog perkembangan dan konselor karier untuk siswa SMA/SMK serta mahasiswa tingkat awal.",
         cat: "KONSELOR",
         headline: "Konselor Karier & Psikolog Perkembangan",
@@ -61,7 +61,7 @@ export async function ensureMentorProfilesSeeded(): Promise<void> {
       {
         id: "user-mentor-hendra-dosen",
         name: "Hendra Kusuma, M.Kom.",
-        email: "hendra.dosen@kutub.id",
+        email: "mentor.dosen@kutub.id",
         bio: "Dosen pembimbing akademik bidang rekayasa perangkat lunak, data science, dan riset terapan.",
         cat: "DOSEN",
         headline: "Dosen Pembimbing Akademik & Riset",
@@ -74,7 +74,7 @@ export async function ensureMentorProfilesSeeded(): Promise<void> {
       {
         id: "user-mentor-nadia-praktisi",
         name: "Ayu Lestari, S.T.",
-        email: "ayu.praktisi@kutub.id",
+        email: "mentor.praktisi@kutub.id",
         bio: "Engineering lead & praktisi industri yang aktif mereview portofolio proyek dan simulasi wawancara teknis.",
         cat: "PRAKTISI_INDUSTRI",
         headline: "Senior Software Architect & Industry Mentor",
@@ -88,17 +88,17 @@ export async function ensureMentorProfilesSeeded(): Promise<void> {
 
     for (const m of mentorSeeds) {
       await db.execute({
-        sql: `INSERT OR IGNORE INTO users (id, email, password_hash, full_name, role, email_verified, onboarding_completed)
-              VALUES (?, ?, ?, ?, 'MENTOR', 1, 1);`,
+        sql: `INSERT OR IGNORE INTO users (id, email, password_hash, full_name, role, email_verified)
+              VALUES (?, ?, ?, ?, 'MENTOR', 1);`,
         args: [m.id, m.email, placeholderHash, m.name],
       });
       await db.execute({
-        sql: `INSERT OR IGNORE INTO profiles (id, education_level, career_stage, bio, profile_completion)
-              VALUES (?, 'UMUM', 'TRANSITION', ?, 100);`,
+        sql: `INSERT OR IGNORE INTO profiles (id, education_level, career_stage, bio, onboarding_completed, profile_completion)
+              VALUES (?, 'UMUM', 'TRANSITION', ?, 1, 100);`,
         args: [m.id, m.bio],
       });
       await db.execute({
-        sql: `INSERT OR REPLACE INTO mentor_profiles (id, mentor_category, headline, organization, expertise, years_experience, availability_status, max_mentees)
+        sql: `INSERT OR IGNORE INTO mentor_profiles (id, mentor_category, headline, organization, expertise, years_experience, availability_status, max_mentees)
               VALUES (?, ?, ?, ?, ?, ?, ?, ?);`,
         args: [m.id, m.cat, m.headline, m.org, m.expertise, m.years, m.status, m.maxMentees],
       });

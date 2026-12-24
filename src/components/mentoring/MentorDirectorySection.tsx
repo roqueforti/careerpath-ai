@@ -115,26 +115,26 @@ export default function MentorDirectorySection({
     <div className="space-y-8 text-[#172033]">
       {/* 1. Mentor Discovery Directory */}
       <section className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#E2E8F0] pb-3.5">
+        <div className="flex flex-col gap-3 border-b border-[#DCE7F7] pb-3.5">
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#2563EB]">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
               {isEn ? "VERIFIED MENTOR ECOSYSTEM" : "DIREKTORI MENTOR TERVERIFIKASI"}
             </span>
-            <h2 className="text-lg font-bold text-[#172033] mt-0.5">
+            <h2 className="text-lg font-bold text-[#172554] mt-0.5">
               {isEn ? "Discover & Request Mentors" : "Temukan Guru BK, Dosen, Konselor & Praktisi"}
             </h2>
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <div className="flex flex-wrap items-center gap-1.5">
             {["ALL", "GURU_BK", "DOSEN", "ALUMNI", "PRAKTISI_INDUSTRI", "KONSELOR"].map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => onChangeCategory(cat)}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-semibold border transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                   categoryFilter === cat
-                    ? "border-[#2563EB] bg-[#2563EB] text-white shadow-sm"
-                    : "border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#EFF6FF] hover:text-[#172033]"
+                    ? "border-[#2563EB] bg-[#2563EB] text-white shadow-2xs"
+                    : "border-[#DCE7F7] bg-white text-[#475569] hover:bg-[#EFF6FF] hover:text-[#172554]"
                 }`}
               >
                 {CATEGORY_LABELS[cat] || cat}

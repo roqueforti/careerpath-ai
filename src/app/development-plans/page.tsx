@@ -963,52 +963,95 @@ export default function DevelopmentPlansPage() {
             />
           </div>
         ) : (
-          /* Compact Actionable Empty Blueprint (Zero Blank Tall Box) */
-          <div className="kutub-card p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-            <div className="md:col-span-7 flex items-start gap-4">
-              <div className="h-12 w-12 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
-                <Target className="h-6 w-6" />
+          /* Dense Actionable Blueprint & 3-Step IDP Setup Workflow */
+          <div className="space-y-5">
+            <div className="kutub-card p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <div className="lg:col-span-7 flex items-start gap-4">
+                <div className="h-12 w-12 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
+                  <Target className="h-6 w-6" />
+                </div>
+                <div className="space-y-1">
+                  <h2 className="text-lg font-bold text-[#172554]">
+                    {isEn ? "Launch Your Actionable IOP Roadmap" : "Mulai Rencana Aksi IDP Pertamamu"}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
+                    {targetCareerFromMap
+                      ? isEn
+                        ? `Target MAP detected: ${targetCareerFromMap.title}. Generate structured weekly milestones aligned with your competency gaps.`
+                        : `Target MAP terdeteksi: ${targetCareerFromMap.title}. Susun draft aktivitas otomatis atau buat roadmap mingguan secara manual.`
+                      : isEn
+                        ? "Create an Individual Development Plan manually or auto-generate milestones tailored to your career goals."
+                        : "Susun Individual Development Plan manual atau buat otomatis berdasarkan analisis celah kompetensi dan aspirasi profesimu."}
+                  </p>
+                </div>
               </div>
-              <div className="space-y-1">
-                <h2 className="text-lg font-bold text-[#172554]">
-                  {isEn ? "Ready to Launch Your IDP Roadmap" : "Mulai Rencana Aksi IDP Pertamamu"}
-                </h2>
-                <p className="text-xs text-[#64748B] leading-relaxed">
-                  {targetCareerFromMap
-                    ? isEn
-                      ? `Target MAP detected: ${targetCareerFromMap.title}. Auto-generate weekly milestones aligned with your skill gaps.`
-                      : `Target MAP aktif: ${targetCareerFromMap.title}. Susun draft otomatis atau buat target aktivitas mingguan secara manual.`
-                    : isEn
-                      ? "Create an Individual Development Plan manually or auto-generate milestones aligned to your skill gaps."
-                      : "Buat Individual Development Plan secara manual atau susun otomatis berdasarkan analisis skill gap dan target profesimu."}
-                </p>
+
+              <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleGenerateAiDraft}
+                  disabled={aiDraftLoading}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2.5 text-xs font-semibold text-white cursor-pointer transition-colors"
+                >
+                  <Bot className="h-4 w-4" />
+                  {isEn ? "Generate AI Blueprint" : "Generate Blueprint AI"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowCreatePlanModal(true)}
+                  className="rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-4 py-2.5 text-xs font-semibold text-[#172554] hover:bg-[#EFF6FF] cursor-pointer transition-colors"
+                >
+                  {isEn ? "Create Manually" : "Buat Manual"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("GAP_LEARNING")}
+                  className="rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] px-4 py-2.5 text-xs font-semibold text-[#1E40AF] hover:bg-[#DBEAFE] cursor-pointer transition-colors"
+                >
+                  {isEn ? "Skill Gap & Resources" : "Materi & Gap"}
+                </button>
               </div>
             </div>
 
-            <div className="md:col-span-5 flex flex-wrap md:justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={handleGenerateAiDraft}
-                disabled={aiDraftLoading}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] px-4 py-2.5 text-xs font-semibold text-white cursor-pointer transition-colors"
-              >
-                <Bot className="h-4 w-4" />
-                {isEn ? "Generate AI Blueprint" : "Generate Blueprint AI"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowCreatePlanModal(true)}
-                className="rounded-xl border border-[#DCE7F7] bg-[#F4F8FF] px-4 py-2.5 text-xs font-semibold text-[#172554] hover:bg-[#EFF6FF] cursor-pointer transition-colors"
-              >
-                {isEn ? "Create Manually" : "Buat Manual"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("GAP_LEARNING")}
-                className="rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] px-4 py-2.5 text-xs font-semibold text-[#1E40AF] hover:bg-[#DBEAFE] cursor-pointer transition-colors"
-              >
-                {isEn ? "Skill Gap & Resources" : "Lihat Materi & Gap"}
-              </button>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                {
+                  step: "01",
+                  title: isEn ? "Align Career Target" : "Selaraskan Target Karier",
+                  desc: targetCareerFromMap
+                    ? `${isEn ? "Target:" : "Target aktif:"} ${targetCareerFromMap.title}`
+                    : isEn ? "Pick an occupation in Career Map to unlock skill gap weights." : "Pilih profesi di Peta Eksplorasi untuk analisis celah kompetensi.",
+                  href: "/career-map",
+                  cta: isEn ? "Open Career Map →" : "Peta Eksplorasi →",
+                },
+                {
+                  step: "02",
+                  title: isEn ? "Complete Learning Milestones" : "Eksekusi Aktivitas Belajar",
+                  desc: `${learningResources.length} ${isEn ? "curated modules ready across Python, SQL, UI/UX, and Soft Skills." : "materi terkurasi siap dipelajari di tab Skill Gap."}`,
+                  href: "/assessments",
+                  cta: isEn ? "View Assessments →" : "Cek Asesmen →",
+                },
+                {
+                  step: "03",
+                  title: isEn ? "Document Proof in PROVE" : "Dokumentasi ke Skill Passport",
+                  desc: isEn ? "Attach certificates or project artifacts for mentor verification." : "Unggah hasil proyek & sertifikat agar divalidasi mentor resmi.",
+                  href: "/portfolio",
+                  cta: isEn ? "Skill Passport →" : "Skill Passport →",
+                },
+              ].map((card) => (
+                <div key={card.step} className="kutub-card p-5 flex flex-col justify-between space-y-3">
+                  <div className="space-y-1.5">
+                    <span className="inline-flex rounded-full bg-[#EFF6FF] border border-[#DBEAFE] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#2563EB]">
+                      STEP {card.step}
+                    </span>
+                    <h3 className="text-sm font-bold text-[#172554]">{card.title}</h3>
+                    <p className="text-xs text-[#64748B] leading-relaxed">{card.desc}</p>
+                  </div>
+                  <Link href={card.href} className="text-xs font-bold text-[#2563EB] hover:underline">
+                    {card.cta}
+                  </Link>
+                </div>
+              ))}
             </div>
           </div>
         )}
