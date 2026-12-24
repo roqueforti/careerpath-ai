@@ -3,21 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Award,
-  Briefcase,
-  CheckCircle2,
-  Clock,
-  GraduationCap,
-  MapPin,
-  MessageCircle,
-  Minus,
-  Plus,
-  ShieldCheck,
-  Sparkles,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowRight, Check, Minus, Plus } from "lucide-react";
 import {
   Briefcase as PhBriefcase,
   Compass as PhCompass,
@@ -43,17 +29,17 @@ import { KoriCompanionBanner } from "@/components/KoriMascot";
 import { KutubLogoMark } from "@/components/KutubLogoMark";
 
 const OUTLOOK_LABELS: Record<string, { id: string; en: string }> = {
-  VERY_HIGH: { id: "Peluang Sangat Tinggi", en: "Very High Demand" },
-  HIGH: { id: "Banyak Dicari", en: "High Demand" },
-  GROWING: { id: "Terus Tumbuh", en: "Growing Field" },
-  MODERATE: { id: "Stabil", en: "Steady Demand" },
+  VERY_HIGH: { id: "Permintaan sangat tinggi", en: "Very high demand" },
+  HIGH: { id: "Banyak dicari", en: "High demand" },
+  GROWING: { id: "Terus tumbuh", en: "Growing" },
+  MODERATE: { id: "Stabil", en: "Steady" },
 };
 
 const OPP_TYPE_LABELS: Record<string, { id: string; en: string }> = {
   INTERNSHIP: { id: "Magang", en: "Internship" },
   SCHOLARSHIP: { id: "Beasiswa", en: "Scholarship" },
-  TRAINING: { id: "Pelatihan", en: "Bootcamp" },
-  JOB: { id: "Entry-Level", en: "Entry Role" },
+  TRAINING: { id: "Pelatihan", en: "Training" },
+  JOB: { id: "Entry-level", en: "Entry-level" },
 };
 
 function getInitials(name: string): string {
@@ -77,13 +63,8 @@ function splitCommaList(value: string | null | undefined, limit = 3): string[] {
     .slice(0, limit);
 }
 
-/**
- * Hero right-column visual career track simulator (RevoU / MySkill / Dicoding style):
- * lets visitors switch real careers and see the exact 4-step path from beginner to hireable.
- */
-function HeroCareerEntryCard({
+function HeroTrackSheet({
   occupations,
-  mentors,
   selectedIdx,
   onSelectIdx,
   isAuthenticated,
@@ -91,31 +72,30 @@ function HeroCareerEntryCard({
   isActive = true,
 }: {
   occupations: PublicOccupationPreview[];
-  mentors: PublicMentorPreview[];
   selectedIdx: number;
   onSelectIdx: (idx: number) => void;
   isAuthenticated: boolean;
   isIndonesian: boolean;
   isActive?: boolean;
 }) {
-  const [stepProgressIdx, setStepProgressIdx] = useState(2);
+  const [stepIdx, setStepIdx] = useState(2);
 
   useEffect(() => {
     if (!isActive) return;
     const timers = [
-      setTimeout(() => setStepProgressIdx(1), 220),
-      setTimeout(() => setStepProgressIdx(2), 750),
-      setTimeout(() => setStepProgressIdx(3), 1350),
+      setTimeout(() => setStepIdx(1), 220),
+      setTimeout(() => setStepIdx(2), 720),
+      setTimeout(() => setStepIdx(3), 1250),
     ];
     return () => timers.forEach(clearTimeout);
   }, [isActive, selectedIdx]);
 
   const fallbackOcc: PublicOccupationPreview = {
-    id: "fallback-de",
+    id: "fallback-swe",
     slug: "software-engineer",
     title: "Software Engineer",
     category: "Teknologi Informasi",
-    description: "Merancang sistem web dan aplikasi modern dari awal hingga siap produksi.",
+    description: "Merancang dan membangun perangkat lunak produksi.",
     educationPaths: "Teknik Informatika, Ilmu Komputer, Sistem Informasi",
     explorationActivities: "Bangun proyek web pertama, pahami logika & Git, review kode bareng mentor",
     onetCode: "15-1252",
@@ -128,163 +108,122 @@ function HeroCareerEntryCard({
   const currentOcc = trackPool[selectedIdx % trackPool.length] ?? fallbackOcc;
   const outlookLabel = OUTLOOK_LABELS[currentOcc.outlook] ?? OUTLOOK_LABELS.HIGH;
 
-  const entryMilestones = [
+  const steps = [
     {
-      label: isIndonesian ? "Cek Minat & Level Awal" : "5-Min Fit & Skill Check",
-      sub: isIndonesian ? "Tahu titik start & kekuatanmu" : "Know your exact starting point",
+      num: "01",
+      title: isIndonesian ? "Cek minat dan level awal" : "Map strengths and baseline",
+      meta: isIndonesian ? "5 menit" : "5 min",
     },
     {
-      label: isIndonesian ? "Tutup Skill Gap Wajib" : "Close Core Skill Gaps",
-      sub: isIndonesian ? "Belajar sesuai target mingguan" : "Focused weekly learning plan",
+      num: "02",
+      title: isIndonesian ? "Lihat celah skill yang dicari HR" : "Audit required entry skills",
+      meta: isIndonesian ? "Sesuai peran" : "Role-matched",
     },
     {
-      label: isIndonesian ? "Bikin Proyek Portofolio" : "Ship Real Portfolio Proof",
-      sub: isIndonesian ? "Unggah karya nyata ke Skill Passport" : "Upload verified practical work",
+      num: "03",
+      title: isIndonesian ? "Bangun proyek portofolio nyata" : "Ship practical projects",
+      meta: isIndonesian ? "Mingguan" : "Weekly",
     },
     {
-      label: isIndonesian ? "Review Mentor & Masuk Kerja" : "Mentor Approval & Entry Role",
-      sub: isIndonesian ? "Siap dilamar ke magang & junior role" : "Ready for internships & entry roles",
+      num: "04",
+      title: isIndonesian ? "Review mentor dan siap melamar" : "Mentor review and job match",
+      meta: isIndonesian ? "Tervalidasi" : "Verified",
     },
   ];
 
-  const completionPct = Math.min(100, (stepProgressIdx + 1) * 25);
-
   return (
-    <div className="relative w-full max-w-[396px] rounded-[26px] border border-white/22 bg-[#0B1732]/86 backdrop-blur-2xl p-5 shadow-[0_28px_72px_rgba(3,8,24,0.68)] space-y-4 select-none">
-      {/* Compact Track Header + Prev/Next Switcher */}
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-mono uppercase tracking-wider text-[#93C5FD]">
-          {isIndonesian ? "Jalur Karier Pilihanmu" : "Selected Career Track"} · 0{(selectedIdx % trackPool.length) + 1}/0{trackPool.length}
-        </span>
-        {trackPool.length > 1 && (
-          <div className="flex items-center gap-1">
-            {trackPool.map((occ, idx) => {
-              const active = idx === selectedIdx % trackPool.length;
-              return (
-                <button
-                  key={occ.id}
-                  type="button"
-                  onClick={() => onSelectIdx(idx)}
-                  aria-label={occ.title}
-                  title={occ.title}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    active ? "w-5 bg-[#FDE68A]" : "w-2 bg-white/30 hover:bg-white/60"
-                  }`}
-                />
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* Career Outcome Header */}
-      <div className="rounded-2xl border border-[#93C5FD]/22 bg-gradient-to-br from-[#0640E5]/28 via-[#0B1B42]/75 to-[#09111F]/90 p-4 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#93C5FD] truncate">
-            {currentOcc.category}
-          </span>
-          <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-emerald-500/18 border border-emerald-400/35 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-200">
-            <TrendingUp className="h-3 w-3" />
-            {isIndonesian ? outlookLabel.id : outlookLabel.en}
-          </span>
+    <div className="w-full max-w-[368px] rounded-2xl border border-white/10 bg-[#0C1526]/90 p-6 space-y-5 select-none">
+      {/* Header without nested boxes */}
+      <div className="space-y-1.5 border-b border-white/10 pb-4">
+        <div className="flex items-center justify-between gap-3 text-xs text-white/55">
+          <span>{currentOcc.category}</span>
+          <span>{isIndonesian ? outlookLabel.id : outlookLabel.en}</span>
         </div>
-
-        <h3 className="text-lg font-semibold text-white leading-snug">
+        <h3 className="text-lg font-medium tracking-tight text-white">
           {currentOcc.title}
         </h3>
-
         {currentOcc.salaryRange && (
-          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-xs pt-0.5">
-            <span className="text-white/65 shrink-0">
-              {isIndonesian ? "Estimasi gaji" : "Est. salary"}
-            </span>
-            <span className="font-mono font-semibold text-[#FDE68A] whitespace-nowrap">
-              {currentOcc.salaryRange}
-            </span>
+          <div className="font-mono text-xs text-[#FDE68A] tabular-nums pt-0.5">
+            {currentOcc.salaryRange}
           </div>
         )}
       </div>
 
-      {/* Visual 4-Step Entry Ladder */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between text-[11px]">
-          <span className="font-semibold text-white/90">
-            {isIndonesian ? "Alur Masuk dari Nol" : "Entry Path from Zero"}
-          </span>
-          <span className="font-mono font-semibold text-[#FDE68A] tabular-nums">
-            {completionPct}% {isIndonesian ? "siap kerja" : "ready"}
-          </span>
-        </div>
-
-        <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-[#3B82F6] via-[#60A5FA] to-[#FDE68A] transition-all duration-500"
-            style={{ width: `${completionPct}%` }}
-          />
-        </div>
-
-        <div className="space-y-2 pt-1">
-          {entryMilestones.map((m, idx) => {
-            const done = idx < stepProgressIdx;
-            const current = idx === stepProgressIdx;
-            return (
-              <div
-                key={m.label}
-                className={`flex items-start gap-2.5 rounded-xl px-3 py-2 border transition-colors ${
-                  current
-                    ? "bg-[#0640E5]/24 border-[#93C5FD]/40"
-                    : done
-                    ? "bg-white/[0.04] border-white/10"
-                    : "bg-transparent border-white/8 opacity-65"
-                }`}
-              >
+      {/* 4 clean hairline steps */}
+      <div className="divide-y divide-white/8">
+        {steps.map((s, idx) => {
+          const reached = idx <= stepIdx;
+          const active = idx === stepIdx;
+          return (
+            <button
+              key={s.num}
+              type="button"
+              onClick={() => setStepIdx(idx)}
+              className={`w-full py-2.5 px-2 -mx-2 rounded-lg flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                active ? "bg-white/[0.05]" : "hover:bg-white/[0.03]"
+              }`}
+            >
+              <div className="flex items-center gap-3 min-w-0">
                 <span
-                  className={`mt-0.5 h-5 w-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${
-                    done
-                      ? "bg-emerald-400 text-[#09111F]"
-                      : current
-                      ? "bg-[#FDE68A] text-[#09111F]"
-                      : "bg-white/12 text-white/70"
+                  className={`font-mono text-xs tabular-nums shrink-0 ${
+                    active
+                      ? "text-[#FDE68A] font-medium"
+                      : reached
+                      ? "text-white/80"
+                      : "text-white/40"
                   }`}
                 >
-                  {done ? "✓" : idx + 1}
+                  {s.num}
                 </span>
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold text-white leading-tight">{m.label}</div>
-                  <div className="text-[11px] text-white/65 truncate mt-0.5">{m.sub}</div>
-                </div>
+                <span
+                  className={`text-xs truncate ${
+                    active ? "text-white font-medium" : reached ? "text-white/80" : "text-white/45"
+                  }`}
+                >
+                  {s.title}
+                </span>
               </div>
+              <span className="font-mono text-[11px] text-white/45 shrink-0">{s.meta}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Flat underline role switcher tabs */}
+      {trackPool.length > 1 && (
+        <div className="grid grid-cols-3 border-b border-white/10 pt-1">
+          {trackPool.map((occ, idx) => {
+            const active = idx === selectedIdx % trackPool.length;
+            const shortName = occ.title.split(" ").slice(0, 2).join(" ");
+            return (
+              <button
+                key={occ.id}
+                type="button"
+                onClick={() => onSelectIdx(idx)}
+                title={occ.title}
+                className={`pb-2 px-1 text-[11px] truncate cursor-pointer border-b-2 -mb-[1px] transition-colors ${
+                  active
+                    ? "border-white text-white font-medium"
+                    : "border-transparent text-white/50 hover:text-white/80"
+                }`}
+              >
+                {shortName}
+              </button>
             );
           })}
         </div>
-      </div>
+      )}
 
-      {/* Mentor Verification Footer */}
-      <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/12">
-        <div className="flex items-center gap-2 min-w-0">
-          <div className="flex -space-x-2 shrink-0">
-            {(mentors.length > 0 ? mentors.slice(0, 3) : [{ id: "m1", name: "Sarah Wijaya" }, { id: "m2", name: "Hendra Kusuma" }]).map((m, i) => (
-              <span
-                key={m.id}
-                className={`h-6 w-6 rounded-full border-2 border-[#0B1732] text-[9px] font-bold flex items-center justify-center text-white ${
-                  i === 0 ? "bg-[#2563EB]" : i === 1 ? "bg-emerald-600" : "bg-amber-600"
-                }`}
-              >
-                {getInitials(m.name)}
-              </span>
-            ))}
-          </div>
-          <span className="text-[11px] text-white/75 truncate">
-            {isIndonesian ? "Direview mentor asli" : "Verified by real mentors"}
-          </span>
-        </div>
-
+      <div className="flex items-center justify-between text-xs pt-0.5">
+        <span className="text-white/55">
+          {isIndonesian ? "Disahkan mentor pembimbing" : "Reviewed by mentors"}
+        </span>
         <Link
           href={isAuthenticated ? `/career-map/${currentOcc.slug}` : "/register"}
-          className="shrink-0 text-[11px] font-semibold text-[#FDE68A] hover:underline inline-flex items-center gap-1"
+          className="text-white font-medium hover:text-[#FDE68A] inline-flex items-center gap-1 transition-colors"
         >
-          <span>{isIndonesian ? "Cek jalur" : "Explore"}</span>
-          <ArrowRight className="h-3 w-3" />
+          <span>{isIndonesian ? "Lihat jalur" : "Explore"}</span>
+          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
         </Link>
       </div>
     </div>
@@ -329,57 +268,57 @@ export function OnePageScrollStage({
     LANDING_CHAPTER_TARGETS
   );
 
-  const ch1Play = useChapterAutoPlay(activeChapter === 0, 1600);
-  const ch2Play = useChapterAutoPlay(activeChapter === 1, 2000);
+  const ch1Play = useChapterAutoPlay(activeChapter === 0, 1400);
+  const ch2Play = useChapterAutoPlay(activeChapter === 1, 1800);
   const ch3Play = useChapterAutoPlay(activeChapter === 2, 3000);
   const ch4Play = useChapterAutoPlay(activeChapter === 3, 2800);
-  const ch5Play = useChapterAutoPlay(activeChapter === 4, 1100);
-  const ch6Play = useChapterAutoPlay(activeChapter === 5, 1100);
+  const ch5Play = useChapterAutoPlay(activeChapter === 4, 1000);
+  const ch6Play = useChapterAutoPlay(activeChapter === 5, 1000);
 
   const personas = [
     {
-      label: t("Mulai dari Nol", "Starting from Zero"),
-      beforeTitle: t("Titik Awalmu", "Where You Start"),
+      label: t("Mulai dari nol", "From zero"),
+      beforeTitle: t("Titik awalmu", "Where you start"),
       beforeText: t(
-        "Belum tahu cocok di bidang apa, CV masih kosong, bingung harus belajar skill yang mana dulu.",
-        "Unsure which career fits, blank CV, and overwhelmed by where to start learning."
+        "Belum tahu cocok di peran apa, belum punya portofolio, dan bingung skill mana yang diprioritaskan lebih dulu.",
+        "Unsure which career fits, no portfolio yet, and uncertain which skills to learn first."
       ),
-      afterTitle: t("Bekal Masuk Dunia Kerja", "What You Graduate With"),
+      afterTitle: t("Bekal masuk kerja", "What you leave with"),
       readinessPct: 86,
       deliverables: [
-        t("Peta kecocokan profesi berbasis minat alamimu", "Personal role-fit map from your strengths"),
-        t("Roadmap belajar mingguan tanpa buang waktu", "Focused weekly learning plan without fluff"),
-        t("Portofolio karya nyata yang dicek mentor asli", "Mentor-approved portfolio ready to apply"),
+        t("Peta kecocokan peran berdasarkan minat alamimu", "Personal role-fit map from your strengths"),
+        t("Jadwal belajar mingguan agar langsung fokus", "Focused weekly study milestones"),
+        t("Karya nyata yang sudah direview mentor industri", "Real projects reviewed by human mentors"),
       ],
     },
     {
-      label: t("Beda Jurusan", "Career Switcher"),
-      beforeTitle: t("Titik Awalmu", "Where You Start"),
+      label: t("Beda jurusan", "Career switcher"),
+      beforeTitle: t("Titik awalmu", "Where you start"),
       beforeText: t(
-        "Latar belakang jurusan tidak linear dan takut kalah bersaing saat lamar posisi impian.",
-        "Non-linear academic background and worried about competing for target tech/business roles."
+        "Latar belakang pendidikan tidak linear dan khawatir kalah saing ketika melamar ke bidang tujuan.",
+        "Non-linear academic background and worried about competing for target industry roles."
       ),
-      afterTitle: t("Bekal Transisi Karier", "Your Bridge Into the Role"),
+      afterTitle: t("Jembatan ke peran baru", "Your transition bridge"),
       readinessPct: 91,
       deliverables: [
-        t("Analisis celah skill: cukup kejar yang belum ada", "Exact skill-gap breakdown vs target role"),
-        t("Mini-proyek pembuktian kompetensi di Skill Passport", "Real practical case studies as proof"),
-        t("Simulasi wawancara & review CV bareng Kori", "Targeted interview prep & CV review with Kori"),
+        t("Pemetaan celah skill: kejar hanya yang masih kurang", "Exact skill-gap breakdown vs target role"),
+        t("Studi kasus terapan untuk membuktikan kemampuanmu", "Applied case studies proving real skill"),
+        t("Simulasi wawancara dan bedah CV bersama Kori", "Role-specific interview prep with Kori"),
       ],
     },
     {
-      label: t("Siap Magang", "Internship Ready"),
-      beforeTitle: t("Titik Awalmu", "Where You Start"),
+      label: t("Siap magang", "Internship ready"),
+      beforeTitle: t("Titik awalmu", "Where you start"),
       beforeText: t(
-        "Sudah pernah belajar mandiri atau ikut organisasi, tapi belum punya bukti karya yang tervalidasi.",
-        "Already learning independently, yet missing structured verified proof for recruiters."
+        "Sudah belajar mandiri di luar kelas, namun belum punya bukti terstruktur untuk meyakinkan rekruter.",
+        "Already learning independently, yet lacking structured proof for employers."
       ),
-      afterTitle: t("Siap Tembus Seleksi", "Stand Out to Recruiters"),
+      afterTitle: t("Siap lolos seleksi", "Ready for selection"),
       readinessPct: 95,
       deliverables: [
-        t("Validasi langsung dari pembimbing & praktisi", "Human advisor & practitioner endorsement"),
-        t("Rekomendasi magang & beasiswa sesuai portofolio", "Internships & scholarships matched by proof"),
-        t("Skor kesiapan transparan sebelum kirim lamaran", "Clear match visibility before you apply"),
+        t("Validasi langsung dari guru BK, dosen, atau praktisi", "Verified endorsement from advisors"),
+        t("Peluang magang dan beasiswa yang cocok dengan karyamu", "Matched internships and scholarships"),
+        t("Skor kesiapan transparan sebelum mengirim lamaran", "Clear readiness score before applying"),
       ],
     },
   ];
@@ -389,66 +328,66 @@ export function OnePageScrollStage({
   const moduleCards = [
     {
       step: "01",
-      name: t("Kenali Minat", "Discover Fit"),
-      effort: t("5 Menit", "5 Mins"),
+      name: t("Kenali minat", "Discover fit"),
+      effort: t("5 menit", "5 min"),
       icon: PhCompass,
-      title: t("Temukan Peran Paling Cocok", "Find Roles Built For You"),
-      output: t("Output: Top 5 Profesi", "Output: Top 5 Roles"),
+      title: t("Temukan peran yang paling pas", "Find roles built for you"),
+      output: t("Top 5 profesi terukur", "Top 5 matched roles"),
       desc: t(
-        "Tes singkat untuk bongkar gaya kerja dan kekuatan alamimu biar nggak salah pilih jalur.",
-        "Quick profiling reveals your natural working style before you invest months."
+        "Tes singkat untuk membaca gaya kerja dan kekuatan alamimu sebelum memilih jalur belajar.",
+        "Quick profiling reveals your natural strengths before you commit months."
       ),
       href: "/assessments",
     },
     {
       step: "02",
-      name: t("Pilih Tujuan", "Pick Track"),
-      effort: `${stats.occupationsCount}+ ${t("Karier", "Roles")}`,
+      name: t("Pilih tujuan", "Pick track"),
+      effort: `${stats.occupationsCount}+ ${t("peran", "roles")}`,
       icon: PhMapTrifold,
-      title: t("Cek Gaji & Skill yang Dicari", "Compare Pay & Skills"),
-      output: t("Output: Cek Celah Skill", "Output: Skill-Gap Audit"),
+      title: t("Bandingkan gaji dan syaratnya", "Compare pay and skills"),
+      output: t("Daftar celah skill", "Skill-gap checklist"),
       desc: t(
-        "Lihat estimasi penghasilan, tuntutan skill HR, dan seberapa dekat posisimu saat ini.",
-        "Compare salary bands, real recruiter skills, and how close you are today."
+        "Lihat kisaran penghasilan pasar, kompetensi wajib, dan seberapa dekat posisimu saat ini.",
+        "See salary bands, required skills, and how close your baseline is today."
       ),
       href: "/career-map",
     },
     {
       step: "03",
-      name: t("Tutup Gap", "Build Skills"),
+      name: t("Tutup gap", "Build skills"),
       effort: t("Mingguan", "Weekly"),
       icon: PhTarget,
-      title: t("Roadmap Belajar Tanpa Muter", "Focused Study Roadmap"),
-      output: t("Output: Target Mingguan", "Output: Sprint Checklist"),
+      title: t("Roadmap belajar yang terarah", "Focused study roadmap"),
+      output: t("Target belajar mingguan", "Weekly milestones"),
       desc: t(
-        "Fokus latih kompetensi yang masih kurang langkah demi langkah—anti bingung mulai dari mana.",
-        "Practice only the missing skills step by step with clear weekly checkpoints."
+        "Fokus berlatih pada kompetensi yang belum kamu kuasai langkah demi langkah.",
+        "Practice only the competencies you still miss step by step."
       ),
       href: "/development-plans",
     },
     {
       step: "04",
-      name: t("Bukti Karya", "Show Proof"),
-      effort: t("Kurasi Mentor", "Mentor Check"),
+      name: t("Bukti karya", "Show proof"),
+      effort: t("Review mentor", "Mentor check"),
       icon: PhMedal,
-      title: t("Bangun Skill Passport Nyata", "Ship Verified Portfolio"),
-      output: t("Output: Validasi Praktisi", "Output: Mentor Stamp"),
+      title: t("Bangun Skill Passport nyata", "Build verified portfolio"),
+      output: t("Validasi pembimbing", "Advisor endorsement"),
       desc: t(
-        "Kumpulkan studi kasus dan sertifikat agar dicek dan disahkan langsung oleh mentor pembimbing.",
-        "Upload projects and credentials to be reviewed directly by career mentors."
+        "Unggah proyek dan sertifikat agar ditinjau dan disahkan oleh mentor pembimbing.",
+        "Upload projects and certificates for direct review by career mentors."
       ),
       href: "/portfolio",
     },
     {
       step: "05",
-      name: t("Masuk Kerja", "Enter Role"),
-      effort: `${stats.opportunitiesCount}+ ${t("Peluang", "Open")}`,
+      name: t("Masuk kerja", "Enter role"),
+      effort: `${stats.opportunitiesCount}+ ${t("peluang", "open")}`,
       icon: PhBriefcase,
-      title: t("Siap Lamar Magang & Kerja", "Unlock Intern & Entry Roles"),
-      output: t("Output: Rekomendasi Pas", "Output: Matched Offers"),
+      title: t("Lamar magang dan entry role", "Unlock intern and entry roles"),
+      output: t("Peluang sesuai bukti", "Proof-matched roles"),
       desc: t(
-        "Temukan magang, beasiswa, dan junior role yang langsung cocok dengan portofolio nyatamu.",
-        "Access internships, scholarships, and junior roles tailored to your proven skills."
+        "Akses lowongan magang, beasiswa, dan posisi pemula yang langsung sesuai portofoliomu.",
+        "Access internships, scholarships, and junior roles matched to your proof."
       ),
       href: "/opportunities",
     },
@@ -464,43 +403,38 @@ export function OnePageScrollStage({
   const dialStages = [
     {
       step: "01",
-      code: "01 · Mulai Nol",
-      label: t("Pemula / Siswa", "Beginner"),
+      code: t("Mulai dari nol", "Start from zero"),
       title: t("Kenali arah tanpa menebak", "Find direction from step one"),
-      desc: t("Tuntaskan tes 5 menit & kunci 3 profesi incaranmu.", "Finish 5-min fit check & shortlist 3 roles."),
-      gate: t("Profil & minat siap", "Fit mapped"),
+      desc: t("Tuntaskan tes 5 menit dan pilih tiga profesi incaranmu.", "Finish the 5-minute check and shortlist three roles."),
+      gate: t("Minat dipetakan", "Fit mapped"),
     },
     {
       step: "02",
-      code: "02 · Punya Target",
-      label: t("Pilih Peran", "Target Set"),
+      code: t("Punya target", "Target set"),
       title: t("Tahu persis skill yang kurang", "See exact skill gaps to close"),
-      desc: t("Kunci target peran & susun jadwal belajar mingguan.", "Lock target role & weekly sprint roadmap."),
-      gate: t("Roadmap mingguan aktif", "Roadmap active"),
+      desc: t("Kunci satu peran tujuan dan aktifkan target mingguanmu.", "Lock one target role and activate weekly milestones."),
+      gate: t("Roadmap aktif", "Roadmap live"),
     },
     {
       step: "03",
-      code: "03 · Bikin Karya",
-      label: t("Portofolio", "Projects"),
-      title: t("Hasilkan bukti proyek nyata", "Build proof recruiters can inspect"),
-      desc: t("Unggah tugas, studi kasus, dan sertifikat ke Skill Passport.", "Upload practical artifacts to Skill Passport."),
-      gate: t("Karya terunggah", "Projects uploaded"),
+      code: t("Bangun karya", "Build proof"),
+      title: t("Hasilkan bukti proyek nyata", "Ship proof recruiters can inspect"),
+      desc: t("Dokumentasikan tugas, studi kasus, dan sertifikat ke Skill Passport.", "Document applied work inside your Skill Passport."),
+      gate: t("Karya terunggah", "Work uploaded"),
     },
     {
       step: "04",
-      code: "04 · Cek Mentor",
-      label: t("Validasi", "Approved"),
-      title: t("Direview mentor & praktisi ahli", "Reviewed by human career mentors"),
-      desc: t("Pembimbing memberi umpan balik & stempel kesiapan karyamu.", "Mentors review and validate your deliverables."),
-      gate: t("Disahkan mentor", "Mentor validated"),
+      code: t("Validasi mentor", "Mentor check"),
+      title: t("Direview mentor dan praktisi", "Reviewed by human career mentors"),
+      desc: t("Pembimbing memeriksa karyamu dan memberi umpan balik langsung.", "Mentors review your deliverables and endorse readiness."),
+      gate: t("Disahkan mentor", "Mentor approved"),
     },
     {
       step: "05",
-      code: "05 · Siap Masuk",
-      label: t("Entry & Magang", "Hire Ready"),
-      title: t("Melamar magang & junior role pede", "Step into internships & junior roles"),
-      desc: t("Rekomendasi lowongan & beasiswa dihitung langsung dari karyamu.", "Matched opportunities tailored to your verified proof."),
-      gate: t("Siap masuk industri", "Entry ready"),
+      code: t("Siap masuk kerja", "Entry ready"),
+      title: t("Melamar magang dan kerja lebih siap", "Apply for internships and entry roles"),
+      desc: t("Cocokkan portofoliomu dengan lowongan dan beasiswa yang terbuka.", "Match your portfolio to open internships and junior roles."),
+      gate: t("Siap melamar", "Ready to apply"),
     },
   ];
 
@@ -541,32 +475,32 @@ export function OnePageScrollStage({
   const faqs = [
     {
       q: t(
-        "Aku mulai dari nol atau beda jurusan, apa masih punya jalan masuk?",
+        "Kalau mulai dari nol atau beda jurusan, apa masih punya peluang?",
         "Can I break into my dream role if I start from zero?"
       ),
       a: t(
-        "Bisa. Kutub mulai dari memetakan potensi alamimu, lalu menunjukkan skill apa saja yang masih kurang beserta latihan mingguan yang terukur.",
-        "Yes. Kutub maps your natural strengths first, then breaks down missing skills into step-by-step weekly practice."
+        "Bisa. Kutub membaca kekuatan alamimu lebih dulu, lalu menyusun daftar skill dan latihan mingguan yang perlu kamu kejar bertahap.",
+        "Yes. Kutub maps your natural strengths first, then breaks down missing skills into weekly milestones."
       ),
     },
     {
       q: t(
-        "Gimana caranya karyaku bisa meyakinkan HR, dosen, atau pemberi beasiswa?",
-        "How does Kutub help my portfolio stand out to recruiters?"
+        "Bagaimana karyaku di Skill Passport membantu saat melamar?",
+        "How does Skill Passport help when applying for roles?"
       ),
       a: t(
-        "Setiap proyek dan sertifikatmu dikurasi dalam Skill Passport yang bisa direview langsung oleh pembimbing / mentor manusia—bukan sekadar klaim di CV.",
-        "Your projects live in a mentor-reviewed Skill Passport, giving employers verified proof beyond a plain resume."
+        "Setiap proyek dan sertifikatmu dapat ditinjau oleh guru BK, dosen, atau mentor praktisi sehingga perekrut melihat bukti kerja yang terverifikasi.",
+        "Advisors and practitioners review your projects so employers see verified evidence beyond a resume."
       ),
     },
     {
       q: t(
-        "Apakah Kori AI hanya memberi motivasi kosong atau saran berbasis data?",
-        "Does Kori AI invent achievements or give generic tips?"
+        "Apakah Kori AI memberi saran berdasarkan data akunku sendiri?",
+        "Does Kori AI base feedback on my real records?"
       ),
       a: t(
-        "Tidak pernah mengarang. Kori membaca progres asesmen, roadmap belajar, dan portofolio nyatamu agar latihan interview dan saran selalu relevan.",
-        "Never. Kori grounds every tip and mock interview strictly in your verified profile, gaps, and artifacts."
+        "Ya. Kori hanya membaca profil, hasil asesmen, progres belajar, dan bukti karyamu tanpa mengarang pencapaian.",
+        "Yes. Kori reads strictly from your verified profile, assessments, and submitted artifacts."
       ),
     },
   ];
@@ -574,8 +508,8 @@ export function OnePageScrollStage({
   const chapterRailLabels = [
     t("Beranda", "Intro"),
     t("Konsep", "Approach"),
-    t("Jalan Masuk", "Roadmap"),
-    t("Tangga Karier", "Entry Path"),
+    t("Jalan masuk", "Roadmap"),
+    t("Jalur profesi", "Tracks"),
     t("Mentor", "Mentors"),
     t("Mulai", "Start"),
   ];
@@ -585,7 +519,7 @@ export function OnePageScrollStage({
   return (
     <div id="home" className="relative bg-[#09111F] text-white">
       {/* ===================================================================== */}
-      {/* DESKTOP (lg+): CINEMA EDITORIAL 1-PAGE SCROLLYTELLING STAGE            */}
+      {/* DESKTOP (lg+): EDITORIAL 1-PAGE SCROLLYTELLING STAGE                  */}
       {/* ===================================================================== */}
       <div id="landing-stage" ref={stageRef} className="hidden lg:block relative h-[560vh]">
         <div id="ch-orbit" className="absolute top-[25%] h-px w-px pointer-events-none" aria-hidden="true" />
@@ -614,8 +548,8 @@ export function OnePageScrollStage({
                   <span
                     className={`block rounded-full transition-all duration-300 ${
                       active
-                        ? "w-1.5 h-6 bg-[#FDE68A] shadow-[0_0_10px_rgba(253,230,138,0.65)]"
-                        : "w-1.5 h-1.5 bg-white/35 group-hover:bg-white/80 group-hover:scale-125"
+                        ? "w-1.5 h-6 bg-[#FDE68A]"
+                        : "w-1.5 h-1.5 bg-white/35 group-hover:bg-white/80"
                     }`}
                   />
                 </button>
@@ -623,7 +557,7 @@ export function OnePageScrollStage({
             })}
           </nav>
 
-          {/* CHAPTER 01: Hero + Interactive Career Entry Track Preview */}
+          {/* CHAPTER 01: Calm Photographic Hero + Unboxed Track Ledger */}
           <section
             aria-hidden={activeChapter !== 0}
             className={`absolute inset-0 bg-[#09111F] pt-16 pb-8 flex items-center transition-opacity duration-500 ${
@@ -640,153 +574,97 @@ export function OnePageScrollStage({
               sizes="100vw"
               className="object-cover object-center select-none"
               style={{
-                transform: `scale(${1.05 - ch1Play * 0.05})`,
+                transform: `scale(${1.04 - ch1Play * 0.04})`,
               }}
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09111F]/86 via-[#09111F]/44 to-[#09111F]/58"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09111F]/88 via-[#09111F]/44 to-[#09111F]/54"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09111F]/72 via-transparent to-[#09111F]/40"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09111F]/72 via-transparent to-[#09111F]/35"
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-7 items-center">
+            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-8 items-center">
               <div
                 className="hidden xl:flex col-span-2 flex-col justify-center gap-8"
                 style={{
                   opacity: Math.min(1, 0.55 + ch1Play * 0.45),
-                  transform: `translateY(${Math.round((1 - Math.min(1, ch1Play * 1.8)) * 10)}px)`,
+                  transform: `translateY(${Math.round((1 - ch1Play) * 8)}px)`,
                 }}
               >
                 <div>
-                  <div className="text-3xl font-medium tracking-tight text-white">5</div>
-                  <div className="text-xs text-white/75 mt-1">{t("Langkah siap kerja", "Steps to entry")}</div>
+                  <div className="text-3xl font-medium tracking-tight text-white tabular-nums">5</div>
+                  <div className="text-xs text-white/68 mt-1">{t("Langkah siap kerja", "Steps to entry")}</div>
                 </div>
                 <div>
                   <div className="text-3xl font-medium tracking-tight text-white tabular-nums">
                     {stats.occupationsCount.toLocaleString("id-ID")}+
                   </div>
-                  <div className="text-xs text-white/75 mt-1">{t("Jalur karier nyata", "Real career tracks")}</div>
+                  <div className="text-xs text-white/68 mt-1">{t("Jalur karier nyata", "Real career tracks")}</div>
                 </div>
                 <div>
                   <div className="text-3xl font-medium tracking-tight text-[#FDE68A] tabular-nums">
                     {stats.opportunitiesCount.toLocaleString("id-ID")}+
                   </div>
-                  <div className="text-xs text-white/75 mt-1">{t("Peluang magang & kerja", "Live opportunities")}</div>
+                  <div className="text-xs text-white/68 mt-1">{t("Peluang magang & kerja", "Live opportunities")}</div>
                 </div>
               </div>
 
               <div
-                className="col-span-7 xl:col-span-6 space-y-5"
+                className="col-span-7 xl:col-span-6 space-y-6"
                 style={{
-                  transform: `translateY(${Math.round((1 - ch1Play) * 12)}px)`,
+                  transform: `translateY(${Math.round((1 - ch1Play) * 10)}px)`,
                 }}
               >
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#93C5FD]/35 bg-[#0640E5]/25 backdrop-blur-md px-3.5 py-1 text-[11px] font-semibold text-[#DBEAFE]">
-                  <Sparkles className="h-3.5 w-3.5 text-[#FDE68A]" aria-hidden="true" />
-                  <span>
+                <div className="space-y-4">
+                  <h1 className="text-[3.25rem] xl:text-[4.15rem] font-medium tracking-[-0.035em] leading-[1.08] text-[#F8FAFC]">
                     {t(
-                      "Dari Nol → Peta Skill → Portofolio Direview Mentor",
-                      "From Zero → Skill Map → Mentor-Reviewed Portfolio"
+                      "Temukan jalan masuk ke karier impianmu",
+                      "Find your path into your dream career"
                     )}
-                  </span>
+                  </h1>
+                  <p className="text-sm sm:text-base text-white/76 max-w-md leading-relaxed">
+                    {t(
+                      "Dari nol hingga punya portofolio yang direview mentor industri. Terarah untuk siswa, mahasiswa, dan lulusan baru.",
+                      "Go from beginner to a mentor-reviewed portfolio. Built for students and early-career talent."
+                    )}
+                  </p>
                 </div>
-
-                <h1 className="text-[3.35rem] xl:text-[4.25rem] font-medium tracking-[-0.035em] leading-[1.06] text-white overflow-visible">
-                  <span className="block kutub-word-reveal" style={{ animationDelay: "40ms" }}>
-                    {t("Temukan jalan ke", "Find your path to")}
-                  </span>
-                  <span className="block kutub-word-reveal" style={{ animationDelay: "140ms" }}>
-                    {t("karier impianmu", "your dream career")}
-                  </span>
-                  <span
-                    className="block kutub-text-shimmer"
-                    style={{ animationDelay: "250ms" }}
-                  >
-                    {t("dari langkah awal", "starting today")}
-                  </span>
-                </h1>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  {isAuthenticated ? (
-                    <>
-                      <Link
-                        href="/dashboard"
-                        className="h-11 px-7 rounded-xl bg-[#EFF6FF] hover:bg-white text-[#09111F] text-sm font-semibold inline-flex items-center gap-2 shadow-[0_14px_36px_rgba(9,17,31,0.45)] transition-colors"
-                      >
-                        <span>{t("Lanjut perjalanan karierku", "Continue my path")}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                      <Link
-                        href="/assessments"
-                        className="h-11 px-5 rounded-xl border border-white/28 bg-[#09111F]/55 hover:bg-[#09111F]/80 backdrop-blur-md text-white text-sm font-medium inline-flex items-center transition-colors"
-                      >
-                        {t("Cek minat & skill", "Check fit & skills")}
-                      </Link>
-                    </>
-                  ) : (
-                    <>
-                      <Link
-                        href="/register"
-                        className="h-11 px-7 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/40 text-white text-sm font-semibold inline-flex items-center gap-2 shadow-[0_14px_36px_rgba(6,64,229,0.4)] transition-colors"
-                      >
-                        <span>{t("Mulai cek jalur karierku", "Find my career track")}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                      <a
-                        href="#ch-orbit"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          snapToChapter(1);
-                        }}
-                        className="h-11 px-5 rounded-xl border border-white/25 bg-[#101D36]/80 hover:bg-[#101D36] backdrop-blur-md text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
-                      >
-                        <span>{t("Lihat cara kerjanya", "See how it works")}</span>
-                      </a>
-                    </>
-                  )}
+                  <Link
+                    href={isAuthenticated ? "/dashboard" : "/register"}
+                    className="h-11 px-6 rounded-xl bg-[#EFF6FF] hover:bg-white text-[#09111F] text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                  >
+                    <span>
+                      {isAuthenticated
+                        ? t("Lanjut ke dashboard", "Open dashboard")
+                        : t("Mulai cek jalur karierku", "Find my career track")}
+                    </span>
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  </Link>
+                  <a
+                    href="#ch-orbit"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      snapToChapter(1);
+                    }}
+                    className="h-11 px-5 rounded-xl border border-white/20 text-white/90 hover:bg-white/10 text-sm font-normal inline-flex items-center transition-colors"
+                  >
+                    {t("Lihat cara kerjanya", "See how it works")}
+                  </a>
                 </div>
 
-                {/* Interactive Dream Goal Quick Selector */}
-                <div className="space-y-2 pt-0.5">
-                  <div className="text-[11px] font-medium text-white/70">
-                    {t(
-                      "Ingin masuk bidang apa? Klik untuk intip jalurnya:",
-                      "Explore an entry track right now:"
-                    )}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {occupationPool.slice(0, 4).map((occ, idx) => {
-                      const active = idx === selectedHeroOccIdx % occupationPool.length;
-                      return (
-                        <button
-                          key={occ.id}
-                          type="button"
-                          onClick={() => setSelectedHeroOccIdx(idx)}
-                          className={`rounded-lg px-3 py-1.5 text-xs font-medium border backdrop-blur-md transition-all cursor-pointer inline-flex items-center gap-1.5 ${
-                            active
-                              ? "bg-[#EFF6FF] text-[#09111F] border-white font-semibold shadow-sm"
-                              : "bg-[#0B1732]/72 text-white/80 border-white/16 hover:border-white/35 hover:text-white"
-                          }`}
-                        >
-                          <Briefcase className="h-3 w-3 shrink-0" />
-                          <span>{occ.title}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="max-w-lg pt-0.5">
+                <div className="max-w-md pt-1">
                   <KoriCompanionBanner
                     seamless
-                    badge={`Kori · ${t("Target:", "Track:")} ${currentHeroOcc.title}`}
+                    badge={`Kori · ${currentHeroOcc.title}`}
                     step={6}
                     message={t(
-                      "Bareng Kori & mentor praktisi, kita petakan skill sampai kamu punya portofolio siap dilamar.",
-                      "With Kori and real mentors, turn weekly practice into an entry-ready portfolio."
+                      "Bareng Kori dan mentor pembimbing, susun skill dan portofolio sesuai bidang yang kamu tuju.",
+                      "With Kori and human advisors, build skills and proof tailored to your target role."
                     )}
                   />
                 </div>
@@ -795,13 +673,12 @@ export function OnePageScrollStage({
               <div
                 className="col-span-5 xl:col-span-4 flex justify-end"
                 style={{
-                  opacity: Math.min(1, 0.45 + ch1Play * 0.55),
-                  transform: `translateY(${Math.round((1 - ch1Play) * 14)}px)`,
+                  opacity: Math.min(1, 0.5 + ch1Play * 0.5),
+                  transform: `translateY(${Math.round((1 - ch1Play) * 10)}px)`,
                 }}
               >
-                <HeroCareerEntryCard
+                <HeroTrackSheet
                   occupations={occupationPool}
-                  mentors={featuredMentors}
                   selectedIdx={selectedHeroOccIdx}
                   onSelectIdx={setSelectedHeroOccIdx}
                   isAuthenticated={isAuthenticated}
@@ -812,7 +689,7 @@ export function OnePageScrollStage({
             </div>
           </section>
 
-          {/* CHAPTER 02: Before -> After Career Transformation Card */}
+          {/* CHAPTER 02: Before -> After Career Clarity (Single Layer, No Nested Boxes) */}
           <section
             aria-hidden={activeChapter !== 1}
             className={`absolute inset-0 bg-[#09111F] pt-16 pb-10 flex items-center transition-opacity duration-500 ${
@@ -829,120 +706,94 @@ export function OnePageScrollStage({
               sizes="100vw"
               className="object-cover object-center select-none"
               style={{
-                transform: `scale(${1.05 - ch2Play * 0.04})`,
+                transform: `scale(${1.04 - ch2Play * 0.04})`,
               }}
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09111F]/88 via-[#09111F]/52 to-[#09111F]/66"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09111F]/90 via-[#09111F]/54 to-[#09111F]/68"
               aria-hidden="true"
             />
 
             <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-8 items-center">
               <div className="col-span-6 space-y-6">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#FDE68A]/35 bg-[#0B1732]/80 px-3.5 py-1 text-[11px] font-semibold text-[#FDE68A]">
-                  <span>{t("Kenapa Kutub?", "Why Kutub Works")}</span>
-                </div>
-
-                <h2 className="text-[3rem] xl:text-[3.85rem] font-medium tracking-[-0.035em] leading-[1.04] text-white">
-                  <span className="block">{t("Mulai dari nol.", "Start from zero.")}</span>
-                  <span className="block">{t("Punya arah jelas.", "Build real skills.")}</span>
-                  <span className="block text-[#DBEAFE]">{t("Tembus dunia kerja.", "Enter your field.")}</span>
+                <h2 className="text-[2.95rem] xl:text-[3.65rem] font-medium tracking-[-0.035em] leading-[1.06] text-[#F8FAFC]">
+                  {t(
+                    "Mulai dari nol. Punya arah jelas sampai siap melamar.",
+                    "Start from zero. Build proof until you are ready to apply."
+                  )}
                 </h2>
 
-                <p className="text-sm sm:text-base text-white/82 max-w-lg leading-relaxed">
+                <p className="text-sm sm:text-base text-white/78 max-w-lg leading-relaxed">
                   {t(
-                    "Kamu nggak harus langsung jago. Kutub menunjukkan peran yang cocok denganmu, skill apa yang dicari industri, hingga bukti karya yang bikin lamaranmu menonjol.",
-                    "No guesswork required. Kutub reveals your best-fit roles, exact skill gaps recruiters expect, and verified projects that get you noticed."
+                    "Kamu tidak harus langsung menguasai semuanya. Kutub menunjukkan peran yang cocok denganmu, skill yang dicari perekrut, dan karya nyata yang membuat profilmu dipercaya.",
+                    "You do not need to know everything upfront. Kutub shows roles that fit, skills recruiters seek, and verified work that builds trust."
                   )}
                 </p>
 
-                <div className="space-y-2">
-                  <div className="text-xs font-medium text-white/65">
-                    {t("Pilih kondisimu saat ini:", "Pick your current starting point:")}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {personas.map((p, idx) => {
-                      const active = idx === personaIdx;
-                      return (
-                        <button
-                          key={p.label}
-                          type="button"
-                          onClick={() => setPersonaIdx(idx)}
-                          className={`rounded-xl px-4 py-2 text-xs font-semibold border transition-all cursor-pointer ${
-                            active
-                              ? "bg-[#EFF6FF] text-[#09111F] border-white shadow-md"
-                              : "bg-[#0B1732]/75 text-white/80 border-white/18 hover:border-white/40"
-                          }`}
-                        >
-                          {p.label}
-                        </button>
-                      );
-                    })}
-                  </div>
+                <div className="inline-flex border-b border-white/15 gap-6">
+                  {personas.map((p, idx) => {
+                    const active = idx === personaIdx;
+                    return (
+                      <button
+                        key={p.label}
+                        type="button"
+                        onClick={() => setPersonaIdx(idx)}
+                        className={`pb-2.5 text-sm cursor-pointer border-b-2 -mb-[1px] transition-colors ${
+                          active
+                            ? "border-[#FDE68A] text-white font-medium"
+                            : "border-transparent text-white/55 hover:text-white/85"
+                        }`}
+                      >
+                        {p.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
               <div className="col-span-6 flex justify-end">
-                <div className="w-full max-w-[490px] rounded-[26px] border border-white/20 bg-[#0B1732]/86 backdrop-blur-2xl p-6 shadow-2xl space-y-5">
-                  <div className="flex items-center justify-between border-b border-white/12 pb-3.5">
+                <div className="w-full max-w-[460px] rounded-2xl border border-white/10 bg-[#0C1526]/90 p-6 sm:p-7 space-y-6">
+                  <div className="flex items-baseline justify-between border-b border-white/10 pb-4">
                     <div>
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#93C5FD]">
-                        {activePersona.label}
-                      </span>
-                      <h3 className="text-lg font-semibold text-white mt-0.5">
-                        {t("Transformasi Langkah Nyata", "Real Entry Transformation")}
+                      <div className="text-xs text-white/55">{activePersona.label}</div>
+                      <h3 className="text-lg font-medium text-white mt-0.5">
+                        {t("Perubahan yang kamu bawa", "What changes for you")}
                       </h3>
                     </div>
-                    <div className="text-right">
-                      <div className="text-2xl font-bold font-mono text-[#FDE68A] tabular-nums">
-                        {activePersona.readinessPct}%
-                      </div>
-                      <div className="text-[10px] text-white/60">
-                        {t("Kesiapan target", "Target readiness")}
-                      </div>
+                    <div className="font-mono text-2xl font-medium text-[#FDE68A] tabular-nums">
+                      {activePersona.readinessPct}%
                     </div>
                   </div>
 
-                  {/* Before Card */}
-                  <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-4 space-y-1">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-white/55">
-                      {activePersona.beforeTitle}
-                    </div>
-                    <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+                  <div className="space-y-1.5">
+                    <div className="text-xs font-medium text-white/50">{activePersona.beforeTitle}</div>
+                    <p className="text-sm text-white/75 leading-relaxed">
                       {activePersona.beforeText}
                     </p>
                   </div>
 
-                  {/* After Deliverables Card */}
-                  <div className="rounded-2xl border border-[#93C5FD]/35 bg-gradient-to-br from-[#0640E5]/28 via-[#0D2159]/55 to-[#09111F]/80 p-4 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#FDE68A]">
-                        {activePersona.afterTitle}
-                      </span>
-                      <span className="rounded-full bg-emerald-500/20 border border-emerald-400/35 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-200">
-                        {t("Terstruktur & Terukur", "Guided & Verified")}
-                      </span>
-                    </div>
-                    <div className="space-y-2.5">
+                  <div className="border-t border-white/10 pt-5 space-y-3">
+                    <div className="text-xs font-medium text-[#FDE68A]">{activePersona.afterTitle}</div>
+                    <ul className="space-y-2.5">
                       {activePersona.deliverables.map((item) => (
-                        <div key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/92">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <li key={item} className="flex items-start gap-2.5 text-sm text-white/90">
+                          <Check className="h-4 w-4 text-white/60 shrink-0 mt-0.5" strokeWidth={1.5} />
                           <span>{item}</span>
-                        </div>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="text-xs text-white/65">
-                      {t("Cocok untuk SMA/SMK, Mahasiswa & Fresh Grad", "For High School, Uni & Fresh Grads")}
+                  <div className="border-t border-white/10 pt-4 flex items-center justify-between text-xs">
+                    <span className="text-white/55">
+                      {t("Terhubung ke kurikulum industri", "Aligned with industry roles")}
                     </span>
                     <Link
                       href={isAuthenticated ? "/dashboard" : "/register"}
-                      className="rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                      className="text-white font-medium hover:text-[#FDE68A] inline-flex items-center gap-1 transition-colors"
                     >
                       <span>{isAuthenticated ? t("Buka progresku", "Open progress") : t("Coba gratis", "Start free")}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </Link>
                   </div>
                 </div>
@@ -950,7 +801,7 @@ export function OnePageScrollStage({
             </div>
           </section>
 
-          {/* CHAPTER 03: Bootcamp-Style 5-Step Career Roadmap */}
+          {/* CHAPTER 03: Quiet 5-Step Career Sequence */}
           <section
             aria-hidden={activeChapter !== 2}
             className={`absolute inset-0 bg-[#09111F] pt-16 pb-10 flex items-center transition-opacity duration-500 ${
@@ -968,39 +819,31 @@ export function OnePageScrollStage({
               className="object-cover object-center select-none"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09111F]/88 via-[#09111F]/44 to-[#09111F]/62"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09111F]/90 via-[#09111F]/48 to-[#09111F]/66"
               aria-hidden="true"
             />
 
             <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 space-y-6">
               <div className="flex items-end justify-between gap-6">
-                <div className="space-y-2 max-w-2xl">
-                  <h2 className="text-[2.65rem] xl:text-[3.35rem] font-medium text-white tracking-[-0.03em] leading-[1.04]">
-                    {t("Lima langkah pasti.", "Five clear milestones.")}
-                    <span className="block text-[#DBEAFE]">
-                      {t("Dari bingung sampai siap kerja.", "From curious to career-ready.")}
-                    </span>
+                <div className="space-y-1.5 max-w-2xl">
+                  <h2 className="text-[2.6rem] xl:text-[3.25rem] font-medium text-[#F8FAFC] tracking-[-0.03em] leading-[1.06]">
+                    {t("Lima langkah berurutan hingga siap kerja", "Five sequential steps to career entry")}
                   </h2>
                 </div>
 
-                <div className="flex items-center gap-3 shrink-0">
-                  <span className="rounded-full border border-white/24 bg-[#0B1426]/82 backdrop-blur-md px-4 py-2 text-xs font-mono text-white/90">
-                    {moduleCards[activeModuleCardIdx]?.step} · {moduleCards[activeModuleCardIdx]?.name}
-                  </span>
-                  <Link
-                    href={isAuthenticated ? "/assessments" : "/register"}
-                    className="h-11 px-6 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg transition-colors"
-                  >
-                    <span>{isAuthenticated ? t("Buka langkah ini", "Start step") : t("Mulai langkah 01", "Start step 01")}</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
+                <Link
+                  href={isAuthenticated ? "/assessments" : "/register"}
+                  className="shrink-0 h-10 px-5 rounded-xl bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span>{isAuthenticated ? t("Buka langkah ini", "Open step") : t("Mulai langkah 01", "Start step 01")}</span>
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                </Link>
               </div>
 
               <div className="relative grid grid-cols-5 gap-4 pt-1">
-                <div className="pointer-events-none absolute top-[18px] left-[10%] right-[10%] h-px bg-white/18" aria-hidden="true">
+                <div className="pointer-events-none absolute top-[18px] left-[10%] right-[10%] h-px bg-white/15" aria-hidden="true">
                   <div
-                    className="h-full bg-[#FDE68A] transition-all duration-500"
+                    className="h-full bg-[#FDE68A] transition-all duration-300"
                     style={{ width: `${(activeModuleCardIdx / 4) * 100}%` }}
                   />
                 </div>
@@ -1012,15 +855,15 @@ export function OnePageScrollStage({
                       key={`step-${card.step}`}
                       type="button"
                       onClick={() => setManualModulePage({ idx: i, chapter: 2 })}
-                      className="relative z-10 flex flex-col items-center gap-1.5 cursor-pointer group focus:outline-none"
+                      className="relative z-10 flex flex-col items-center cursor-pointer group focus:outline-none"
                     >
                       <span
-                        className={`h-7 px-3 rounded-full text-[11px] font-mono font-semibold inline-flex items-center border transition-all duration-300 ${
+                        className={`h-7 px-3 rounded-lg text-[11px] font-mono inline-flex items-center border transition-colors ${
                           current
-                            ? "bg-[#FDE68A] text-[#09111F] border-[#FDE68A] scale-105 shadow-[0_0_16px_rgba(253,230,138,0.38)]"
+                            ? "bg-[#EFF6FF] text-[#09111F] border-white font-medium"
                             : passed
-                            ? "bg-[#0B1426] text-[#FDE68A] border-[#FDE68A]/50"
-                            : "bg-[#0B1426]/85 text-white/65 border-white/20 group-hover:text-white"
+                            ? "bg-[#0C1526] text-[#FDE68A] border-white/25"
+                            : "bg-[#0C1526]/90 text-white/55 border-white/12 group-hover:text-white"
                         }`}
                       >
                         {card.step}
@@ -1039,81 +882,52 @@ export function OnePageScrollStage({
                       key={card.step}
                       href={isAuthenticated ? card.href : "/register"}
                       onMouseEnter={() => setManualModulePage({ idx: i, chapter: 2 })}
-                      className={`group rounded-2xl border p-5 min-h-[272px] flex flex-col justify-between transition-all duration-300 ${
+                      className={`group rounded-2xl border p-5 min-h-[248px] flex flex-col justify-between transition-colors ${
                         highlighted
-                          ? "bg-[#EFF6FF] text-[#09111F] border-white shadow-[0_22px_54px_rgba(9,17,31,0.55)] -translate-y-1.5"
-                          : "bg-[#101D36]/86 hover:bg-[#152544]/94 text-white border-white/22 backdrop-blur-xl shadow-[0_14px_34px_rgba(3,8,22,0.45)]"
+                          ? "bg-[#EFF6FF] text-[#09111F] border-white"
+                          : "bg-[#0C1526]/90 hover:bg-[#111D33] text-white border-white/10"
                       }`}
                     >
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center justify-between text-xs">
                           <div className="inline-flex items-center gap-2">
-                            <span
-                              className={`h-8 w-8 rounded-xl inline-flex items-center justify-center border transition-colors ${
-                                highlighted
-                                  ? "bg-[#0640E5] text-white border-[#0640E5]"
-                                  : "bg-white/10 text-[#93C5FD] border-white/18"
-                              }`}
-                            >
-                              <StageIcon weight="duotone" className="h-4 w-4" aria-hidden="true" />
-                            </span>
-                            <span
-                              className={`text-xs font-bold uppercase tracking-wider ${
-                                highlighted ? "text-[#0640E5]" : "text-white"
-                              }`}
-                            >
+                            <StageIcon
+                              weight="regular"
+                              className={`h-4 w-4 ${highlighted ? "text-[#09111F]" : "text-white/65"}`}
+                              aria-hidden="true"
+                            />
+                            <span className={`font-medium ${highlighted ? "text-[#09111F]" : "text-white"}`}>
                               {card.name}
                             </span>
                           </div>
-                          <span
-                            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold inline-flex items-center gap-1 ${
-                              highlighted
-                                ? "bg-[#0640E5]/10 text-[#0640E5]"
-                                : "bg-white/10 text-[#FDE68A]"
-                            }`}
-                          >
-                            <Clock className="h-2.5 w-2.5" />
+                          <span className={`font-mono text-[11px] ${highlighted ? "text-[#09111F]/65" : "text-white/50"}`}>
                             {card.effort}
                           </span>
                         </div>
 
                         <div className="space-y-1.5">
-                          <h3
-                            className={`text-base font-semibold leading-snug ${
-                              highlighted ? "text-[#09111F]" : "text-white"
-                            }`}
-                          >
+                          <h3 className={`text-base font-medium leading-snug ${highlighted ? "text-[#09111F]" : "text-white"}`}>
                             {card.title}
                           </h3>
-                          <p
-                            className={`text-xs leading-relaxed ${
-                              highlighted ? "text-[#334155]" : "text-white/82"
-                            }`}
-                          >
+                          <p className={`text-xs leading-relaxed ${highlighted ? "text-[#334155]" : "text-white/70"}`}>
                             {card.desc}
                           </p>
                         </div>
                       </div>
 
-                      <div className="space-y-3 pt-4">
-                        <div
-                          className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold ${
-                            highlighted
-                              ? "bg-[#0640E5]/10 text-[#1D4ED8]"
-                              : "bg-white/8 text-[#FDE68A]"
-                          }`}
-                        >
+                      <div className="space-y-2.5 pt-4">
+                        <div className={`text-[11px] font-mono ${highlighted ? "text-[#1E40AF]" : "text-[#FDE68A]"}`}>
                           {card.output}
                         </div>
                         <div
-                          className={`pt-2.5 border-t flex items-center justify-between text-xs font-semibold ${
+                          className={`pt-2.5 border-t flex items-center justify-between text-xs font-medium ${
                             highlighted
                               ? "border-[#09111F]/12 text-[#09111F]"
-                              : "border-white/16 text-white/95"
+                              : "border-white/10 text-white/90"
                           }`}
                         >
-                          <span>{isAuthenticated ? t("Buka sekarang", "Open step") : t("Coba langkah ini", "Try this step")}</span>
-                          <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                          <span>{isAuthenticated ? t("Buka", "Open") : t("Pelajari", "Explore")}</span>
+                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                         </div>
                       </div>
                     </Link>
@@ -1121,35 +935,30 @@ export function OnePageScrollStage({
                 })}
               </div>
 
-              <div className="flex items-center justify-between gap-4 text-xs sm:text-sm text-white/90 pt-1">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-full bg-[#0B1426]/78 border border-white/15 px-3.5 py-1.5">
-                    <strong className="text-white font-semibold mr-1.5">
-                      {stats.occupationsCount.toLocaleString("id-ID")}+
-                    </strong>
-                    {t("Pilihan karier", "Career tracks")}
-                  </span>
-                  <span className="rounded-full bg-[#0B1426]/78 border border-white/15 px-3.5 py-1.5">
-                    <strong className="text-white font-semibold mr-1.5">
-                      {stats.competenciesCount.toLocaleString("id-ID")}+
-                    </strong>
-                    {t("Skill industri", "Industry skills")}
-                  </span>
-                  <span className="rounded-full bg-[#0B1426]/78 border border-white/15 px-3.5 py-1.5">
-                    <strong className="text-[#FDE68A] font-semibold mr-1.5">
-                      {stats.opportunitiesCount.toLocaleString("id-ID")}+
-                    </strong>
-                    {t("Magang & entry role", "Intern & entry roles")}
-                  </span>
-                </div>
-                <span className="text-xs text-white/70 hidden xl:inline">
-                  {t("Sorot kartu 01–05 untuk melihat output tiap langkah", "Hover cards 01–05 to preview step deliverables")}
+              <div className="flex flex-wrap items-center gap-6 text-xs text-white/70 pt-1">
+                <span>
+                  <strong className="text-white font-medium mr-1 tabular-nums">
+                    {stats.occupationsCount.toLocaleString("id-ID")}+
+                  </strong>
+                  {t("Pilihan karier", "Career tracks")}
+                </span>
+                <span>
+                  <strong className="text-white font-medium mr-1 tabular-nums">
+                    {stats.competenciesCount.toLocaleString("id-ID")}+
+                  </strong>
+                  {t("Kompetensi industri", "Industry skills")}
+                </span>
+                <span>
+                  <strong className="text-[#FDE68A] font-medium mr-1 tabular-nums">
+                    {stats.opportunitiesCount.toLocaleString("id-ID")}+
+                  </strong>
+                  {t("Peluang terbuka", "Active roles")}
                 </span>
               </div>
             </div>
           </section>
 
-          {/* CHAPTER 04: Visual Entry Ladder + Real Career Spotlight Deck */}
+          {/* CHAPTER 04: Editorial Milestone List + Un-nested Career Track Sheet */}
           <section
             aria-hidden={activeChapter !== 3}
             className={`absolute inset-0 bg-[#09111F] pt-16 pb-10 flex items-center transition-opacity duration-500 ${
@@ -1174,20 +983,13 @@ export function OnePageScrollStage({
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-8 items-center">
-              {/* Left: Clear Entry Progression Stepper */}
-              <div className="col-span-6 space-y-5">
-                <div className="space-y-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#FDE68A]">
-                    <Award className="h-3.5 w-3.5" />
-                    <span>{t("Tangga Siap Kerja & Pilihan Karier", "Entry Readiness & Real Tracks")}</span>
-                  </span>
-                  <h2 className="text-[2.65rem] xl:text-[3.25rem] font-medium tracking-[-0.035em] leading-[1.06] text-white">
-                    {activeDial.title}
-                  </h2>
-                </div>
+            <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-10 items-center">
+              <div className="col-span-5 space-y-5">
+                <h2 className="text-[2.5rem] xl:text-[3.1rem] font-medium tracking-[-0.035em] leading-[1.06] text-[#F8FAFC]">
+                  {activeDial.title}
+                </h2>
 
-                <div className="space-y-2">
+                <div className="divide-y divide-white/10 border-y border-white/10">
                   {dialStages.map((st, idx) => {
                     const active = idx === activeDialIndex;
                     return (
@@ -1195,99 +997,67 @@ export function OnePageScrollStage({
                         key={st.step}
                         type="button"
                         onClick={() => setManualDialIdx({ idx, chapter: 3 })}
-                        className={`w-full text-left rounded-2xl border px-4 py-3 flex items-center justify-between gap-4 transition-all cursor-pointer ${
-                          active
-                            ? "bg-[#EFF6FF] text-[#09111F] border-white shadow-lg"
-                            : "bg-[#0B1732]/72 hover:bg-[#102044]/85 text-white border-white/14"
+                        className={`w-full py-3.5 text-left flex items-start justify-between gap-4 transition-colors cursor-pointer ${
+                          active ? "text-white" : "text-white/50 hover:text-white/80"
                         }`}
                       >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <span
-                            className={`h-7 w-7 rounded-full text-xs font-mono font-bold flex items-center justify-center shrink-0 ${
-                              active
-                                ? "bg-[#0640E5] text-white"
-                                : "bg-white/10 text-[#FDE68A]"
-                            }`}
-                          >
+                        <div className="flex items-baseline gap-3 min-w-0">
+                          <span className={`font-mono text-xs tabular-nums ${active ? "text-[#FDE68A]" : "text-white/40"}`}>
                             {st.step}
                           </span>
-                          <div className="min-w-0">
-                            <div className="text-xs font-bold truncate">
-                              {st.code} · <span className="font-normal opacity-80">{st.label}</span>
-                            </div>
-                            <div className={`text-[11px] truncate ${active ? "text-[#334155]" : "text-white/70"}`}>
-                              {st.desc}
-                            </div>
+                          <div className="space-y-0.5 min-w-0">
+                            <div className="text-sm font-medium">{st.code}</div>
+                            {active && (
+                              <p className="text-xs text-white/75 leading-relaxed pr-2">{st.desc}</p>
+                            )}
                           </div>
                         </div>
-                        <span
-                          className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
-                            active
-                              ? "bg-[#0640E5]/12 text-[#0640E5]"
-                              : "bg-white/8 text-white/75"
-                          }`}
-                        >
-                          {st.gate}
-                        </span>
+                        <span className="font-mono text-[11px] shrink-0 text-white/55">{st.gate}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Right: Interactive Career Spotlight Card (Salary + How to Start from Zero) */}
-              <div className="col-span-6 flex justify-end">
-                <div className="w-full max-w-[540px] rounded-[26px] border border-white/22 bg-[#0B1732]/88 backdrop-blur-2xl p-6 shadow-2xl space-y-5">
-                  <div className="space-y-2.5">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-[#93C5FD]">
-                      {t("Intip Jalur Profesi Nyata (Klik untuk ganti)", "Explore Real Entry Tracks")}
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {occupationPool.slice(0, 4).map((occ, idx) => {
-                        const selected = idx === spotlightOccIdx % occupationPool.length;
-                        return (
-                          <button
-                            key={occ.id}
-                            type="button"
-                            onClick={() => setSpotlightOccIdx(idx)}
-                            className={`rounded-full px-3 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
-                              selected
-                                ? "bg-[#FDE68A] text-[#09111F] border-[#FDE68A]"
-                                : "bg-white/8 text-white/80 border-white/16 hover:bg-white/14"
-                            }`}
-                          >
-                            {occ.title}
-                          </button>
-                        );
-                      })}
-                    </div>
+              {/* Clean Single-Layer Career Track Sheet */}
+              <div className="col-span-7 flex justify-end">
+                <div className="w-full max-w-[540px] rounded-2xl border border-white/10 bg-[#0C1526]/92 p-6 sm:p-7 space-y-5">
+                  <div className="grid grid-cols-3 border-b border-white/10 gap-2">
+                    {occupationPool.slice(0, 3).map((occ, idx) => {
+                      const selected = idx === spotlightOccIdx % Math.min(3, occupationPool.length);
+                      return (
+                        <button
+                          key={occ.id}
+                          type="button"
+                          onClick={() => setSpotlightOccIdx(idx)}
+                          title={occ.title}
+                          className={`pb-2.5 text-xs text-left truncate cursor-pointer border-b-2 -mb-[1px] transition-colors ${
+                            selected
+                              ? "border-[#FDE68A] text-white font-medium"
+                              : "border-transparent text-white/50 hover:text-white/80"
+                          }`}
+                        >
+                          {occ.title}
+                        </button>
+                      );
+                    })}
                   </div>
 
-                  <div className="rounded-2xl border border-[#93C5FD]/25 bg-gradient-to-br from-[#0640E5]/24 via-[#0B1B42]/70 to-[#09111F]/90 p-5 space-y-3">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <span className="text-[11px] font-semibold text-[#93C5FD]">
-                          {activeSpotlightOcc.category}
-                        </span>
-                        <h3 className="text-xl font-bold text-white mt-0.5">
-                          {activeSpotlightOcc.title}
-                        </h3>
-                      </div>
-                      <span className="shrink-0 rounded-full bg-emerald-500/20 border border-emerald-400/35 px-3 py-1 text-[11px] font-semibold text-emerald-200">
-                        {t(activeOccOutlook.id, activeOccOutlook.en)}
-                      </span>
+                  <div className="space-y-2 border-b border-white/10 pb-5">
+                    <div className="flex items-center justify-between gap-3 text-xs text-white/55">
+                      <span>{activeSpotlightOcc.category}</span>
+                      <span>{t(activeOccOutlook.id, activeOccOutlook.en)}</span>
                     </div>
-
-                    <p className="text-xs text-white/80 leading-relaxed line-clamp-2">
+                    <h3 className="text-xl font-medium text-white">
+                      {activeSpotlightOcc.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-white/75 leading-relaxed line-clamp-2">
                       {activeSpotlightOcc.description}
                     </p>
-
                     {activeSpotlightOcc.salaryRange && (
-                      <div className="rounded-xl bg-[#09111F]/70 border border-white/12 px-3.5 py-2.5 flex items-center justify-between gap-2">
-                        <span className="text-xs text-white/70">
-                          {t("Estimasi penghasilan pasar:", "Market salary range:")}
-                        </span>
-                        <span className="font-mono text-sm font-bold text-[#FDE68A]">
+                      <div className="pt-1 flex items-baseline gap-2 text-xs">
+                        <span className="text-white/55">{t("Kisaran penghasilan:", "Salary range:")}</span>
+                        <span className="font-mono text-sm text-[#FDE68A] tabular-nums">
                           {activeSpotlightOcc.salaryRange}
                         </span>
                       </div>
@@ -1295,45 +1065,38 @@ export function OnePageScrollStage({
                   </div>
 
                   {activeStarterSteps.length > 0 && (
-                    <div className="space-y-2">
-                      <div className="text-xs font-semibold text-white">
-                        {t("Yang bisa langsung kamu mulai dari nol:", "Starter steps you can do from zero:")}
+                    <div className="space-y-2.5">
+                      <div className="text-xs font-medium text-white/65">
+                        {t("Langkah awal yang bisa langsung dicoba", "First steps you can try from zero")}
                       </div>
-                      <div className="space-y-1.5">
-                        {activeStarterSteps.map((act) => (
-                          <div key={act} className="flex items-start gap-2 text-xs text-white/85">
-                            <CheckCircle2 className="h-4 w-4 text-[#93C5FD] shrink-0 mt-0.5" />
+                      <ol className="space-y-2">
+                        {activeStarterSteps.map((act, aIdx) => (
+                          <li key={act} className="flex items-baseline gap-3 text-xs sm:text-sm text-white/85">
+                            <span className="font-mono text-[11px] text-white/45 shrink-0">0{aIdx + 1}</span>
                             <span>{act}</span>
-                          </div>
+                          </li>
                         ))}
-                      </div>
+                      </ol>
                     </div>
                   )}
 
                   {activeEduPaths.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <GraduationCap className="h-3.5 w-3.5 text-[#FDE68A] mr-1" />
-                      {activeEduPaths.map((edu) => (
-                        <span
-                          key={edu}
-                          className="rounded-lg bg-white/8 border border-white/14 px-2.5 py-1 text-[11px] text-white/80"
-                        >
-                          {edu}
-                        </span>
-                      ))}
+                    <div className="text-xs text-white/60 border-t border-white/10 pt-4">
+                      <span className="text-white/45 mr-1.5">{t("Jalur studi relevan:", "Relevant majors:")}</span>
+                      <span className="text-white/80">{activeEduPaths.join(" · ")}</span>
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-white/12">
-                    <span className="text-[11px] text-white/60">
-                      {t("Cocokkan dengan profilmu dalam 5 menit", "Match against your strengths in 5 mins")}
+                  <div className="flex items-center justify-between pt-2">
+                    <span className="text-xs text-white/55">
+                      {t("Cocokkan dengan profilmu dalam 5 menit", "Compare with your profile in 5 min")}
                     </span>
                     <Link
                       href={isAuthenticated ? `/career-map/${activeSpotlightOcc.slug}` : "/register"}
-                      className="h-10 px-5 rounded-xl bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shrink-0"
+                      className="h-9 px-4 rounded-xl bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-medium inline-flex items-center gap-1.5 transition-colors shrink-0"
                     >
-                      <span>{isAuthenticated ? t("Buka jalur ini", "Open track") : t("Cek kecocokanku", "Check my fit")}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <span>{isAuthenticated ? t("Buka jalur", "Open track") : t("Cek kecocokanku", "Check fit")}</span>
+                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </Link>
                   </div>
                 </div>
@@ -1341,7 +1104,7 @@ export function OnePageScrollStage({
             </div>
           </section>
 
-          {/* CHAPTER 05: Human Mentor Roster + Live Kori Coaching Dialogue */}
+          {/* CHAPTER 05: Human Mentors Roster + Grounded FAQ & Kori Guidance */}
           <section
             aria-hidden={activeChapter !== 4}
             className={`absolute inset-0 bg-[#09111F] pt-16 pb-10 flex items-center transition-opacity duration-500 ${
@@ -1367,19 +1130,18 @@ export function OnePageScrollStage({
             />
 
             <div
-              className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-9 items-center"
+              className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-10 items-center"
               style={{
                 opacity: Math.min(1, 0.35 + ch5Play * 0.65),
-                transform: `translateY(${Math.round((1 - ch5Play) * 12)}px)`,
+                transform: `translateY(${Math.round((1 - ch5Play) * 10)}px)`,
               }}
             >
               <div className="col-span-5 space-y-6">
-                <h2 className="text-[2.75rem] xl:text-[3.45rem] font-medium text-white tracking-[-0.035em] leading-[1.04]">
-                  <span className="block">{t("Belajar nggak sendirian.", "You never learn alone.")}</span>
-                  <span className="block text-[#DBEAFE]">{t("Ada mentor & Kori.", "Mentors & Kori walk with you.")}</span>
+                <h2 className="text-[2.65rem] xl:text-[3.3rem] font-medium text-[#F8FAFC] tracking-[-0.035em] leading-[1.06]">
+                  {t("Didampingi mentor sungguhan dan Kori AI", "Guided by human mentors and Kori")}
                 </h2>
 
-                <div className="divide-y divide-white/15 border-y border-white/15">
+                <div className="divide-y divide-white/12 border-y border-white/12">
                   {faqs.map((item, idx) => {
                     const open = openFaqIdx === idx;
                     return (
@@ -1391,12 +1153,12 @@ export function OnePageScrollStage({
                           className="w-full py-3.5 flex items-center justify-between gap-4 text-left cursor-pointer"
                         >
                           <span className="text-sm font-medium text-white">{item.q}</span>
-                          <span className="text-[#FDE68A] shrink-0">
-                            {open ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                          <span className="text-white/60 shrink-0">
+                            {open ? <Minus className="h-4 w-4" strokeWidth={1.5} /> : <Plus className="h-4 w-4" strokeWidth={1.5} />}
                           </span>
                         </button>
                         {open && (
-                          <p className="pb-3.5 text-xs text-white/78 leading-relaxed pr-4">
+                          <p className="pb-3.5 text-xs text-white/75 leading-relaxed pr-4">
                             {item.a}
                           </p>
                         )}
@@ -1406,117 +1168,80 @@ export function OnePageScrollStage({
                 </div>
               </div>
 
-              <div className="col-span-7 grid grid-cols-1 gap-4">
-                {/* Verified Human Mentors Roster */}
-                <div className="rounded-[24px] bg-[#0B1732]/86 backdrop-blur-2xl border border-[#93C5FD]/30 p-5 shadow-2xl space-y-3.5">
-                  <div className="flex items-center justify-between gap-4">
+              <div className="col-span-7 flex justify-end">
+                <div className="w-full max-w-[540px] rounded-2xl border border-white/10 bg-[#0C1526]/92 p-6 sm:p-7 space-y-6">
+                  <div className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-4">
                     <div>
-                      <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
-                        <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                        <span>{t("Mentor Pembimbing & Praktisi Terverifikasi", "Verified Career Mentors & Advisors")}</span>
+                      <div className="text-xs text-white/55">
+                        {t("Pembimbing dan praktisi aktif", "Active advisors and practitioners")}
                       </div>
-                      <h3 className="text-lg font-semibold text-white mt-0.5">
-                        {t("Karyamu Direview Manusia Sungguhan", "Real Mentors Reviewing Your Work")}
+                      <h3 className="text-lg font-medium text-white mt-0.5">
+                        {t("Karyamu ditinjau manusia, bukan sekadar skor otomatis", "Real people reviewing your work")}
                       </h3>
                     </div>
                     <Link
                       href={isAuthenticated ? "/mentoring" : "/register"}
-                      className="shrink-0 h-9 px-4 rounded-full bg-white hover:bg-[#EFF6FF] text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                      className="shrink-0 text-xs font-medium text-white hover:text-[#FDE68A] inline-flex items-center gap-1 transition-colors"
                     >
-                      <span>{isAuthenticated ? t("Buka Portal", "Open Portal") : t("Temui mentor", "Meet mentors")}</span>
+                      <span>{isAuthenticated ? t("Portal mentor", "Mentor portal") : t("Temui mentor", "Meet mentors")}</span>
+                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </Link>
                   </div>
 
                   {featuredMentors.length > 0 && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {featuredMentors.slice(0, 2).map((mentor, mIdx) => {
+                    <div className="divide-y divide-white/10">
+                      {featuredMentors.slice(0, 2).map((mentor) => {
                         const skills = splitCommaList(mentor.expertise, 3);
                         return (
-                          <div
-                            key={mentor.id}
-                            className="rounded-2xl border border-white/14 bg-white/[0.04] p-3.5 space-y-2.5"
-                          >
-                            <div className="flex items-start gap-3">
-                              <div
-                                className={`h-11 w-11 rounded-2xl border border-white/25 text-xs font-bold text-white flex items-center justify-center shrink-0 shadow-md ${
-                                  mIdx === 0
-                                    ? "bg-gradient-to-br from-[#2563EB] to-[#0B2475]"
-                                    : "bg-gradient-to-br from-emerald-500 to-teal-900"
-                                }`}
-                              >
-                                {getInitials(mentor.name)}
-                              </div>
-                              <div className="min-w-0 flex-1">
-                                <div className="text-sm font-bold text-white leading-snug">{mentor.name}</div>
-                                <div className="text-[11px] font-medium text-[#93C5FD] leading-snug mt-0.5">
-                                  {mentor.headline}
-                                </div>
-                                <div className="text-[11px] text-white/60 mt-0.5">
-                                  {mentor.organization || "Kutub Mentor"} · {mentor.yearsExperience} {t("thn pengalaman", "yrs exp")}
-                                </div>
-                              </div>
+                          <div key={mentor.id} className="py-3.5 first:pt-0 last:pb-0 flex items-start gap-3.5">
+                            <div className="h-10 w-10 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white flex items-center justify-center shrink-0">
+                              {getInitials(mentor.name)}
                             </div>
-                            {skills.length > 0 && (
-                              <div className="flex flex-wrap gap-1.5">
-                                {skills.map((sk) => (
-                                  <span
-                                    key={sk}
-                                    className="rounded-md bg-[#09111F]/70 border border-white/12 px-2 py-0.5 text-[10px] text-white/80"
-                                  >
-                                    {sk}
-                                  </span>
-                                ))}
+                            <div className="min-w-0 flex-1 space-y-1">
+                              <div className="flex items-baseline justify-between gap-2">
+                                <div className="text-sm font-medium text-white">{mentor.name}</div>
+                                <span className="font-mono text-[11px] text-white/50 shrink-0 tabular-nums">
+                                  {mentor.yearsExperience} thn
+                                </span>
                               </div>
-                            )}
+                              <div className="text-xs text-white/75">{mentor.headline} · {mentor.organization || "Kutub"}</div>
+                              {skills.length > 0 && (
+                                <div className="text-[11px] text-white/55">
+                                  {skills.join(" · ")}
+                                </div>
+                              )}
+                            </div>
                           </div>
                         );
                       })}
                     </div>
                   )}
-                </div>
 
-                {/* Live Kori Coaching Preview Conversation */}
-                <div className="rounded-[24px] bg-[#0B1426]/84 backdrop-blur-2xl border border-white/18 p-5 space-y-3">
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-2">
-                      <MessageCircle className="h-4 w-4 text-[#FDE68A]" />
-                      <span className="text-sm font-semibold text-white">
-                        {t("Contoh Diskusi bareng Kori · Teman Karier AI", "Inside Kori AI Career Coach")}
-                      </span>
+                  <div className="border-t border-white/10 pt-5 flex items-start justify-between gap-5">
+                    <div className="space-y-1">
+                      <div className="text-xs font-medium text-[#FDE68A]">
+                        {t("Kori · Konsultasi CV & simulasi wawancara", "Kori · CV review & mock interviews")}
+                      </div>
+                      <p className="text-xs text-white/70 leading-relaxed">
+                        {t(
+                          "Membantu merapikan langkah belajarmu setiap minggu berdasarkan progres asesmen dan karya yang sudah kamu unggah.",
+                          "Guides weekly study steps grounded strictly in your assessments and uploaded portfolio."
+                        )}
+                      </p>
                     </div>
                     <Link
                       href={isAuthenticated ? "/ai-mentor" : "/register"}
-                      className="shrink-0 h-9 px-4 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                      className="shrink-0 h-9 px-4 rounded-xl border border-white/20 hover:bg-white/10 text-xs font-medium text-white inline-flex items-center transition-colors"
                     >
-                      <span>{isAuthenticated ? t("Chat Kori", "Ask Kori") : t("Coba chat Kori", "Try Kori")}</span>
+                      {isAuthenticated ? t("Chat Kori", "Open chat") : t("Coba", "Try")}
                     </Link>
-                  </div>
-
-                  <div className="space-y-2 text-xs">
-                    <div className="flex justify-end">
-                      <div className="rounded-2xl rounded-br-sm bg-[#0640E5] text-white px-3.5 py-2 max-w-[85%]">
-                        {t(
-                          "Kori, aku mulai dari nol dan bingung mau masuk Data Engineer—harus mulai dari mana?",
-                          "Kori, I am starting from zero for Data Engineer—where do I begin?"
-                        )}
-                      </div>
-                    </div>
-                    <div className="flex justify-start">
-                      <div className="rounded-2xl rounded-bl-sm bg-white/10 border border-white/14 text-white/90 px-3.5 py-2 max-w-[90%]">
-                        <span className="font-semibold text-[#FDE68A]">Kori: </span>
-                        {t(
-                          "Tenang! Mulai dari Python & SQL dasar dulu minggu ini, lalu susun 1 mini-proyek portofolio untuk direview mentor.",
-                          "Start with foundational Python & SQL this week, then ship 1 mini-project for mentor review."
-                        )}
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* CHAPTER 06: Live Entry-Level Opportunities Showcase + Closing */}
+          {/* CHAPTER 06: Closing + Quiet Entry Opportunities Row */}
           <section
             aria-hidden={activeChapter !== 5}
             className={`absolute inset-0 bg-[#09111F] text-white pt-16 pb-10 flex flex-col justify-between transition-opacity duration-500 ${
@@ -1544,22 +1269,22 @@ export function OnePageScrollStage({
             <div
               className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 my-auto space-y-10"
               style={{
-                opacity: Math.min(1, 0.35 + ch6Play * 0.65),
-                transform: `translateY(${Math.round((1 - ch6Play) * 12)}px)`,
+                opacity: Math.min(1, 0.4 + ch6Play * 0.6),
+                transform: `translateY(${Math.round((1 - ch6Play) * 10)}px)`,
               }}
             >
               <div className="grid grid-cols-12 gap-8 items-start border-b border-white/15 pb-9">
                 <div className="col-span-7 space-y-5">
-                  <h2 className="text-[2.85rem] xl:text-[3.55rem] font-medium tracking-[-0.035em] text-white leading-[1.04]">
+                  <h2 className="text-[2.75rem] xl:text-[3.45rem] font-medium tracking-[-0.035em] text-[#F8FAFC] leading-[1.06]">
                     {t(
-                      "Jalan ke karier impianmu dimulai hari ini.",
-                      "Your path into your dream career starts today."
+                      "Mulai susun jalan masuk kariermu hari ini",
+                      "Start building your career entry path today"
                     )}
                   </h2>
-                  <p className="text-sm text-white/82 max-w-xl leading-relaxed">
+                  <p className="text-sm text-white/78 max-w-lg leading-relaxed">
                     {t(
-                      "Gratis untuk cek minat, lihat skill yang dicari industri, dan buka akses ke peluang magang, beasiswa, dan entry-level.",
-                      "Free to map your strengths, audit skill gaps, and unlock real internships and entry-level opportunities."
+                      "Gratis untuk cek minat, memetakan celah skill, dan menjangkau peluang magang maupun beasiswa aktif.",
+                      "Free to map strengths, close skill gaps, and connect to open internships and scholarships."
                     )}
                   </p>
 
@@ -1571,20 +1296,17 @@ export function OnePageScrollStage({
                           <Link
                             key={opp.id}
                             href={isAuthenticated ? `/opportunities/${opp.id}` : "/register"}
-                            className="group rounded-2xl border border-white/18 bg-[#0B1732]/84 hover:bg-[#102044] backdrop-blur-xl p-4 space-y-2 transition-colors"
+                            className="group rounded-xl border border-white/12 bg-[#0C1526]/86 hover:bg-[#111D33] p-4 space-y-1.5 transition-colors"
                           >
-                            <div className="flex items-center justify-between gap-2 text-[10px] font-semibold">
-                              <span className="rounded-full bg-[#0640E5]/35 border border-[#93C5FD]/35 px-2.5 py-0.5 text-[#DBEAFE]">
-                                {isIndonesianBadge(language, tLabel)}
-                              </span>
-                              <span className="text-[#FDE68A] font-mono">{opp.workType}</span>
+                            <div className="flex items-center justify-between text-[11px] font-mono text-white/55">
+                              <span>{isIndonesianBadge(language, tLabel)}</span>
+                              <span>{opp.workType}</span>
                             </div>
-                            <div className="text-sm font-semibold text-white group-hover:text-[#DBEAFE] leading-snug line-clamp-2">
+                            <div className="text-sm font-medium text-white leading-snug line-clamp-2">
                               {opp.title}
                             </div>
-                            <div className="flex items-center gap-1.5 text-[11px] text-white/65">
-                              <MapPin className="h-3 w-3 shrink-0" />
-                              <span className="truncate">{opp.organization} · {opp.location}</span>
+                            <div className="text-xs text-white/60 truncate">
+                              {opp.organization} · {opp.location}
                             </div>
                           </Link>
                         );
@@ -1592,31 +1314,24 @@ export function OnePageScrollStage({
                     </div>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <div className="pt-1">
                     <Link
                       href={isAuthenticated ? "/dashboard" : "/register"}
-                      className="h-11 px-7 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-white text-sm font-semibold inline-flex items-center gap-2 shadow-lg transition-colors"
+                      className="h-11 px-6 rounded-xl bg-[#EFF6FF] hover:bg-white text-[#09111F] text-sm font-medium inline-flex items-center gap-2 transition-colors"
                     >
                       <span>
                         {isAuthenticated
                           ? t("Lanjut ke dashboard", "Go to dashboard")
-                          : t("Mulai perjalanan karierku", "Start my career path")}
+                          : t("Buat akun gratis", "Create free account")}
                       </span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                    <Link
-                      href={isAuthenticated ? "/opportunities" : "/login"}
-                      className="h-11 px-5 rounded-xl border border-white/22 bg-[#0B1732]/75 hover:bg-[#102044] text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-colors"
-                    >
-                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
-                      <span>{t("Gratis untuk pelajar & mahasiswa", "Free for students")}</span>
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                     </Link>
                   </div>
                 </div>
 
                 <div className="col-span-2 space-y-3 pt-2">
-                  <h3 className="text-xs font-semibold text-white">{t("Modul Platform", "Platform Modules")}</h3>
-                  <ul className="space-y-2 text-xs text-white/75">
+                  <h3 className="text-xs font-medium text-white">{t("Modul platform", "Platform modules")}</h3>
+                  <ul className="space-y-2 text-xs text-white/70">
                     <li><Link href="/assessments" className="hover:text-white">Assess</Link></li>
                     <li><Link href="/career-map" className="hover:text-white">Career Map</Link></li>
                     <li><Link href="/development-plans" className="hover:text-white">Develop IDP</Link></li>
@@ -1626,8 +1341,8 @@ export function OnePageScrollStage({
                 </div>
 
                 <div className="col-span-3 space-y-3 pt-2">
-                  <h3 className="text-xs font-semibold text-white">{t("Informasi & Legal", "Governance & Legal")}</h3>
-                  <ul className="space-y-2 text-xs text-white/75">
+                  <h3 className="text-xs font-medium text-white">{t("Informasi", "Information")}</h3>
+                  <ul className="space-y-2 text-xs text-white/70">
                     <li><Link href="/architecture" className="hover:text-white">{t("Arsitektur sistem", "System architecture")}</Link></li>
                     <li><Link href="/privacy" className="hover:text-white">{t("Kebijakan privasi", "Privacy policy")}</Link></li>
                     <li><Link href="/terms" className="hover:text-white">{t("Syarat dan ketentuan", "Terms and conditions")}</Link></li>
@@ -1651,7 +1366,7 @@ export function OnePageScrollStage({
       </div>
 
       {/* ===================================================================== */}
-      {/* MOBILE (< lg): HUMANIZED CAREER ENTRY FLOW                            */}
+      {/* MOBILE (< lg): CLEAN EDITORIAL READING FLOW                           */}
       {/* ===================================================================== */}
       <div className="lg:hidden bg-[#09111F] text-white">
         <section className="snap-start relative px-5 pt-24 pb-12 space-y-6 overflow-hidden">
@@ -1669,48 +1384,48 @@ export function OnePageScrollStage({
           />
 
           <div className="relative z-10 space-y-4">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#93C5FD]/35 bg-[#0640E5]/25 px-3 py-1 text-[10px] font-semibold text-[#DBEAFE]">
-              <Sparkles className="h-3 w-3 text-[#FDE68A]" />
-              <span>{t("Dari Nol → Portofolio → Masuk Kerja", "Zero → Portfolio → Entry Role")}</span>
-            </div>
-
-            <h1 className="text-[2.25rem] font-medium tracking-[-0.03em] text-white leading-[1.1]">
-              {t("Temukan jalan ke karier impianmu", "Find your path to your dream career")}
+            <h1 className="text-[2.2rem] font-medium tracking-[-0.03em] text-[#F8FAFC] leading-[1.1]">
+              {t("Temukan jalan masuk ke karier impianmu", "Find your path into your dream career")}
             </h1>
+            <p className="text-xs text-white/75 leading-relaxed">
+              {t(
+                "Dari nol hingga punya portofolio yang direview mentor industri.",
+                "Go from zero to a mentor-reviewed portfolio."
+              )}
+            </p>
 
             <div className="flex flex-wrap gap-3">
               <Link
                 href={isAuthenticated ? "/dashboard" : "/register"}
-                className="h-11 px-6 rounded-xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/35 text-white text-xs font-semibold inline-flex items-center transition-colors"
+                className="h-11 px-6 rounded-xl bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-medium inline-flex items-center transition-colors"
               >
                 {isAuthenticated ? t("Buka dashboard", "Open dashboard") : t("Cek jalur karierku", "Find my track")}
               </Link>
               <a
                 href="#mobile-stages"
-                className="h-11 px-5 rounded-xl border border-white/22 bg-[#101D36]/85 text-xs font-medium text-white inline-flex items-center gap-1.5"
+                className="h-11 px-5 rounded-xl border border-white/22 text-xs text-white inline-flex items-center gap-1.5"
               >
-                <span>{t("Lihat jalan masuknya", "See how it works")}</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#93C5FD]" aria-hidden="true" />
+                <span>{t("Lihat cara kerjanya", "See how it works")}</span>
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               </a>
             </div>
 
             <div className="pt-1">
               <KoriCompanionBanner
                 seamless
-                badge="Kori · Teman Karier"
+                badge={`Kori · ${currentHeroOcc.title}`}
                 step={6}
                 message={t(
-                  "Hai! Bingung mulai dari nol? Bareng Kori & mentor, kita susun skill sampai portofoliomu siap dilamar.",
-                  "Hi! Starting from zero? With Kori & mentors, build real skills into a job-ready portfolio."
+                  "Bareng Kori dan mentor, susun skill hingga portofoliomu siap dilamar.",
+                  "With Kori and mentors, turn skills into a job-ready portfolio."
                 )}
               />
             </div>
           </div>
 
           <div className="relative z-10 flex justify-center pt-1">
-            <HeroCareerEntryCard
+            <HeroTrackSheet
               occupations={occupationPool}
-              mentors={featuredMentors}
               selectedIdx={selectedHeroOccIdx}
               onSelectIdx={setSelectedHeroOccIdx}
               isAuthenticated={isAuthenticated}
@@ -1735,26 +1450,25 @@ export function OnePageScrollStage({
           />
           <div className="relative z-10 space-y-4">
             <h2 className="text-2xl font-medium text-white">
-              {t("Lima langkah pasti menuju karier", "Five clear steps to enter")}
+              {t("Lima langkah hingga siap kerja", "Five steps to career entry")}
             </h2>
             <div className="space-y-3">
               {moduleCards.map((c, idx) => (
                 <Link
                   key={c.step}
                   href={isAuthenticated ? c.href : "/register"}
-                  className={`block rounded-[20px] border p-5 space-y-2 backdrop-blur-xl ${
+                  className={`block rounded-xl border p-5 space-y-1.5 ${
                     idx === 0
-                      ? "bg-[#0B1426]/86 border-[#93C5FD]/40"
-                      : "bg-[#09111F]/72 border-white/14"
+                      ? "bg-[#EFF6FF] text-[#09111F] border-white"
+                      : "bg-[#0C1526]/90 text-white border-white/12"
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="text-white">{c.step} · {c.name}</span>
-                    <span className="text-[#FDE68A]">{c.effort}</span>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-medium">{c.step} · {c.name}</span>
+                    <span className={`font-mono ${idx === 0 ? "text-[#09111F]/65" : "text-white/55"}`}>{c.effort}</span>
                   </div>
-                  <div className="text-sm font-medium text-white">{c.title}</div>
-                  <p className="text-xs text-white/75">{c.desc}</p>
-                  <div className="text-[11px] font-semibold text-[#93C5FD]">{c.output}</div>
+                  <div className="text-sm font-medium">{c.title}</div>
+                  <p className={`text-xs ${idx === 0 ? "text-[#334155]" : "text-white/70"}`}>{c.desc}</p>
                 </Link>
               ))}
             </div>
@@ -1776,53 +1490,31 @@ export function OnePageScrollStage({
             aria-hidden="true"
           />
           <div className="relative z-10 space-y-4">
-            <h2 className="text-xl font-medium text-white">{t("Tangga Siap Kerja & Profesi", "Entry Readiness & Roles")}</h2>
-            <div className="flex gap-1.5 overflow-x-auto pb-1">
+            <h2 className="text-xl font-medium text-white">{t("Tangga siap kerja", "Entry readiness")}</h2>
+            <div className="flex gap-4 overflow-x-auto border-b border-white/15 pb-0">
               {dialStages.map((st, idx) => (
                 <button
                   key={st.step}
                   type="button"
                   onClick={() => setMobileDialIdx(idx)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer ${
+                  className={`pb-2 text-xs whitespace-nowrap cursor-pointer border-b-2 -mb-[1px] ${
                     idx === mobileDialIdx
-                      ? "bg-[#EFF6FF] text-[#09111F]"
-                      : "bg-white/10 border border-white/20 text-white/80"
+                      ? "border-[#FDE68A] text-white font-medium"
+                      : "border-transparent text-white/55"
                   }`}
                 >
                   {st.code}
                 </button>
               ))}
             </div>
-            <div className="rounded-[20px] border border-[#93C5FD]/35 bg-[#0B1426]/86 backdrop-blur-xl p-5 space-y-2">
-              <div className="flex items-center justify-between text-xs font-medium text-[#FDE68A]">
+            <div className="rounded-xl border border-white/12 bg-[#0C1526]/90 p-5 space-y-2">
+              <div className="flex items-center justify-between text-xs text-white/60">
                 <span>{dialStages[mobileDialIdx]?.code}</span>
-                <span>{dialStages[mobileDialIdx]?.gate}</span>
+                <span className="font-mono text-[#FDE68A]">{dialStages[mobileDialIdx]?.gate}</span>
               </div>
               <div className="text-base font-medium text-white">{dialStages[mobileDialIdx]?.title}</div>
-              <p className="text-xs text-white/80 leading-relaxed">{dialStages[mobileDialIdx]?.desc}</p>
+              <p className="text-xs text-white/75 leading-relaxed">{dialStages[mobileDialIdx]?.desc}</p>
             </div>
-
-            {featuredMentors.length > 0 && (
-              <div className="space-y-2 pt-2">
-                <div className="text-xs font-semibold text-[#93C5FD]">
-                  {t("Mentor Pembimbing Aktif", "Active Career Mentors")}
-                </div>
-                {featuredMentors.slice(0, 2).map((m) => (
-                  <div
-                    key={m.id}
-                    className="rounded-2xl border border-white/14 bg-[#0B1732]/84 p-3.5 flex items-center gap-3"
-                  >
-                    <span className="h-9 w-9 rounded-xl bg-[#2563EB] text-xs font-bold text-white flex items-center justify-center shrink-0">
-                      {getInitials(m.name)}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold text-white">{m.name}</div>
-                      <div className="text-[11px] text-[#93C5FD] truncate">{m.headline}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
         </section>
 
@@ -1841,30 +1533,24 @@ export function OnePageScrollStage({
             aria-hidden="true"
           />
           <div className="relative z-10 space-y-4">
-            <h2 className="text-2xl font-medium">{t("Jalan ke karier impianmu dimulai hari ini.", "Your path into your dream career starts today.")}</h2>
-            <p className="text-xs text-white/75 leading-relaxed">
-              {t(
-                "Mulai gratis bareng Kori & mentor untuk cek minat, tutup celah skill, dan buka peluang magang.",
-                "Start free with Kori & mentors to map skills and unlock internships."
-              )}
-            </p>
+            <h2 className="text-2xl font-medium">{t("Mulai susun jalan masuk kariermu hari ini", "Start your career path today")}</h2>
             {featuredOpportunities.length > 0 && (
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {featuredOpportunities.slice(0, 2).map((opp) => (
                   <Link
                     key={opp.id}
                     href={isAuthenticated ? `/opportunities/${opp.id}` : "/register"}
-                    className="block rounded-xl border border-white/18 bg-[#0B1732]/82 p-3 text-xs"
+                    className="block rounded-xl border border-white/12 bg-[#0C1526]/88 p-3.5 text-xs"
                   >
-                    <div className="font-semibold text-white">{opp.title}</div>
-                    <div className="text-[11px] text-white/65 mt-0.5">{opp.organization} · {opp.workType}</div>
+                    <div className="font-medium text-white">{opp.title}</div>
+                    <div className="text-[11px] text-white/60 mt-0.5">{opp.organization} · {opp.workType}</div>
                   </Link>
                 ))}
               </div>
             )}
             <div>
-              <Link href={isAuthenticated ? "/dashboard" : "/register"} className="w-full h-11 rounded-xl bg-[#0640E5] border border-[#93C5FD]/35 text-white text-xs font-semibold inline-flex items-center justify-center">
-                {isAuthenticated ? t("Buka Dashboard", "Dashboard") : t("Mulai perjalanan karierku", "Start my career path")}
+              <Link href={isAuthenticated ? "/dashboard" : "/register"} className="w-full h-11 rounded-xl bg-[#EFF6FF] text-[#09111F] text-xs font-medium inline-flex items-center justify-center">
+                {isAuthenticated ? t("Buka dashboard", "Open dashboard") : t("Buat akun gratis", "Create free account")}
               </Link>
             </div>
           </div>
