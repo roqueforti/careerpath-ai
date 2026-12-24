@@ -126,6 +126,7 @@ export default function PortfolioPage() {
 
   // Portfolio settings edit toggle
   const [editingSettings, setEditingSettings] = useState(false);
+  const [passportTab, setPassportTab] = useState<"SKILLS" | "CERTIFICATES" | "PROJECTS">("SKILLS");
   const [settingsTitle, setSettingsTitle] = useState("");
   const [settingsSummary, setSettingsSummary] = useState("");
   const [settingsPublic, setSettingsPublic] = useState(true);
@@ -318,8 +319,6 @@ export default function PortfolioPage() {
     (passport?.claimedCompetencies.length || 0) +
     (passport?.evidenceBackedCompetencies.length || 0) +
     (passport?.mentorValidatedCompetencies.length || 0);
-
-  const [passportTab, setPassportTab] = useState<"SKILLS" | "CERTIFICATES" | "PROJECTS">("SKILLS");
 
   return (
     <div className="min-h-screen text-[#172033] font-sans pb-24 lg:pb-16 selection:bg-[#2563EB] selection:text-white">
