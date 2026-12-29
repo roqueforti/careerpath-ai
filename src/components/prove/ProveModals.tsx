@@ -50,7 +50,7 @@ export function PortfolioItemModal({
   const [endDate, setEndDate] = useState(editItem?.endDate || "");
   const [toolsUsed, setToolsUsed] = useState(editItem?.toolsUsed.join(", ") || "");
   const [projectUrl, setProjectUrl] = useState(editItem?.projectUrl || "");
-  const [isPublic, setIsPublic] = useState(editItem ? editItem.isPublic : true);
+  const [isPublic, setIsPublic] = useState(editItem ? editItem.isPublic : false);
 
   // Evidence fields on create
   const [competencyId, setCompetencyId] = useState("");
@@ -361,8 +361,8 @@ export function PortfolioItemModal({
               className="rounded border-white/30 bg-[#09111F] text-[#5B83F6]"
             />
             {isEn
-              ? "Include in Public Portfolio Preview (uncheck to keep private)"
-              : "Tampilkan dalam Pratinjau Portofolio Publik (hapus centang untuk menjadikannya privat)"}
+              ? "Include in Public Portfolio Preview (private by default)"
+              : "Tampilkan dalam Pratinjau Portofolio Publik (privat secara default)"}
           </label>
         </div>
 

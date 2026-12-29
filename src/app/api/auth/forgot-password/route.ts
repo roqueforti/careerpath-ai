@@ -35,7 +35,6 @@ export async function POST(request: Request) {
       success: true,
       message:
         "Jika alamat email terdaftar di CareerPath, tautan reset kata sandi telah diproses.",
-      emailSent: result.emailSent,
       emailDeliveryConfigured: result.emailDeliveryConfigured,
       ...(result.devResetUrl ? { devResetUrl: result.devResetUrl } : {}),
     });

@@ -35,7 +35,6 @@ import {
 interface Mentee {
   id: string;
   name: string;
-  email: string;
   educationLevel: string;
   careerMaturity: string;
   targetCareerTitle?: string | null;

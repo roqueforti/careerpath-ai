@@ -2,14 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import {
-  GraduationCap,
-  Users,
   Target,
   TrendingUp,
-  Award,
   BarChart2,
   ShieldCheck,
-  CheckCircle2,
 } from "lucide-react";
 
 interface AnalyticsData {
@@ -24,11 +20,14 @@ interface AnalyticsData {
   averageIdpCompletion: number;
   topCareerTargets: Array<{ title: string; count: number }>;
   commonSkillGaps: Array<{ name: string; count: number }>;
+  privacySuppressed?: boolean;
+  privacyMinCohort?: number;
 }
 
 export default function InstitutionPage() {
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchAnalytics() {
@@ -37,9 +36,12 @@ export default function InstitutionPage() {
         if (res.ok) {
           const json = await res.json();
           setData(json.analytics);
+        } else {
+          setErrorMsg("Gagal memuat data analitik institusi terotorisasi.");
         }
       } catch (err) {
         console.error("Institution analytics error:", err);
+        setErrorMsg("Gangguan jaringan saat memuat analitik institusi.");
       } finally {
         setLoading(false);
       }
@@ -56,20 +58,19 @@ export default function InstitutionPage() {
     );
   }
 
-  const d = data || {
-    totalStudents: 3,
-    totalMentors: 1,
-    maturityDistribution: { EXPLORE: 1, PLAN: 1, DEVELOP: 1, READY: 1 },
-    averageIdpCompletion: 68,
-    topCareerTargets: [
-      { title: "Data Scientist", count: 2 },
-      { title: "Software Engineer", count: 1 },
-    ],
-    commonSkillGaps: [
-      { name: "Machine Learning Fundamentals", count: 3 },
-      { name: "SQL & Relational Database", count: 2 },
-    ],
-  };
+  if (!data) {
+    return (
+      <div className="min-h-screen bg-[#09111F] text-white mx-auto px-4 py-20 text-center max-w-md space-y-3">
+        <ShieldCheck className="mx-auto h-10 w-10 text-[#93C5FD]" />
+        <h2 className="text-base font-bold text-white">Analitik Institusi Belum Tersedia</h2>
+        <p className="text-xs text-white/65 leading-relaxed">
+          {errorMsg || "Akun Anda belum terhubung dengan data kohort institusi atau sesi telah berakhir."}
+        </p>
+      </div>
+    );
+  }
+
+  const d = data;
 
   const totalMaturity =
     (d.maturityDistribution.EXPLORE || 0) +
@@ -123,6 +124,20 @@ export default function InstitutionPage() {
       </div>
 
       {/* Career Maturity Distribution Across L1-L4 */}
+      {d.privacySuppressed && (
+        <div className="rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-6 text-xs text-emerald-100 leading-relaxed flex items-start gap-3">
+          <ShieldCheck className="h-5 w-5 text-emerald-300 shrink-0 mt-0.5" />
+          <div>
+            <p className="font-bold text-white text-sm">
+              Proteksi Privasi Kohort Aktif (k-Anonymity &lt; {d.privacyMinCohort || 5} Siswa)
+            </p>
+            <p className="mt-1 text-emerald-100/80">
+              Distribusi tahap karier, rata-rata progres IDP, target profesi, dan skill gap disembunyikan sementara karena jumlah peserta didik terdaftar pada kohort ini kurang dari {d.privacyMinCohort || 5} orang untuk mencegah identifikasi data pribadi siswa.
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-7 sm:p-8 shadow-xl space-y-5">
         <div className="flex items-center justify-between border-b border-white/12 pb-4">
           <h2 className="text-base font-black tracking-tight text-white flex items-center gap-2">

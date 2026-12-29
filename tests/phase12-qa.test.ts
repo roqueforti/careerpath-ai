@@ -21,6 +21,17 @@ import {
   OverloadError,
   withBulkhead,
 } from "../src/lib/resilience/overload-guard";
+import {
+  applySecurityHeaders,
+  buildStrictDocumentCsp,
+  generateCspNonce,
+  resolveSafeNonce,
+  STRICT_API_CSP,
+} from "../src/lib/security/csp";
+import { signSessionToken } from "../src/lib/auth/session";
+import { maskEmail, maskIpAddress } from "../src/lib/services/audit.service";
+import { scrubExternalAiPii } from "../src/lib/services/ai.service";
+import { isValidAvatarUrl } from "../src/lib/services/auth.service";
 
 function signTestJwt(payload: Record<string, unknown>, alg = "HS256"): string {
   const header = Buffer.from(JSON.stringify({ alg, typ: "JWT" })).toString("base64url");
@@ -117,8 +128,11 @@ test("evidence-storage rejects spoofed magic bytes, oversized files, and path tr
   assert.equal(bigRes.ok, false);
 });
 
-test("proxy protects all 5 core modules, account routes, and attaches no-store cache headers", async () => {
-  const proxySrc = await fs.readFile(path.resolve(process.cwd(), "src/proxy.ts"), "utf8");
+test("proxy protects all 5 core modules, account routes, and attaches strict CSP and no-store cache headers", async () => {
+  const [proxySrc, cspSrc] = await Promise.all([
+    fs.readFile(path.resolve(process.cwd(), "src/proxy.ts"), "utf8"),
+    fs.readFile(path.resolve(process.cwd(), "src/lib/security/csp.ts"), "utf8"),
+  ]);
   for (const route of [
     "/dashboard",
     "/onboarding",
@@ -138,7 +152,8 @@ test("proxy protects all 5 core modules, account routes, and attaches no-store c
   ]) {
     assert.ok(proxySrc.includes(`"${route}"`), `Expected ${route} in PROTECTED_PAGE_PREFIXES`);
   }
-  assert.ok(proxySrc.includes("no-store, private, must-revalidate"));
+  assert.ok(proxySrc.includes("applySecurityHeaders"));
+  assert.ok(cspSrc.includes("no-store, private, must-revalidate"));
 });
 
 test("server-cache coalesces concurrent misses and serves stale entries during transient outage", async () => {
@@ -219,4 +234,63 @@ test("overload-guard sheds excess concurrency, trips circuit breakers, and class
   assert.equal(breaker.getSnapshot().state, "HALF_OPEN");
   breaker.recordSuccess();
   assert.equal(breaker.getSnapshot().state, "CLOSED");
+});
+
+test("strict CSP generator enforces nonce-based script-src, blocks unsafe inline scripts, and attaches security headers", () => {
+  const nonce = generateCspNonce();
+  const prodCsp = buildStrictDocumentCsp(nonce, false);
+  const scriptSrcMatch = prodCsp.match(/script-src ([^;]+)/);
+  assert.ok(scriptSrcMatch);
+  const scriptSrc = scriptSrcMatch[1];
+
+  assert.ok(scriptSrc.includes(`'nonce-${nonce}'`));
+  assert.ok(scriptSrc.includes("'strict-dynamic'"));
+  assert.ok(!scriptSrc.includes("'unsafe-inline'"));
+  assert.ok(!scriptSrc.includes("'unsafe-eval'"));
+  assert.ok(prodCsp.includes("object-src 'none'"));
+  assert.ok(prodCsp.includes("frame-ancestors 'none'"));
+  assert.ok(prodCsp.includes("upgrade-insecure-requests"));
+
+  const injectedNonce = 'abc" onload="alert(1)';
+  const safeNonce = resolveSafeNonce(injectedNonce);
+  assert.notEqual(safeNonce, injectedNonce);
+
+  const hdrs = new Headers();
+  applySecurityHeaders(hdrs, { isApi: true, isDev: false, isPrivate: true });
+  assert.equal(hdrs.get("Content-Security-Policy"), STRICT_API_CSP);
+  assert.equal(hdrs.get("X-Frame-Options"), "DENY");
+  assert.equal(hdrs.get("X-Content-Type-Options"), "nosniff");
+  assert.equal(hdrs.get("Referrer-Policy"), "strict-origin-when-cross-origin");
+  assert.equal(hdrs.get("Cross-Origin-Resource-Policy"), "same-origin");
+  assert.ok(hdrs.get("Strict-Transport-Security")?.includes("max-age=63072000"));
+  assert.ok(hdrs.get("Cache-Control")?.includes("no-store"));
+});
+
+test("PII protection strips email/name from JWTs, masks audit fields, scrubs AI text, and enforces HTTPS avatars", () => {
+  const jwt = signSessionToken({
+    id: "usr-privacy-1",
+    email: "rahasia@example.com",
+    fullName: "Siswa Rahasia",
+    role: "STUDENT",
+    avatarUrl: "https://lh3.googleusercontent.com/avatar.png",
+    sessionId: "sess-privacy-1",
+    tokenVersion: 1,
+  });
+  const payload = JSON.parse(Buffer.from(jwt.split(".")[1], "base64url").toString("utf8"));
+  assert.equal(payload.id, "usr-privacy-1");
+  assert.equal(payload.email, undefined);
+  assert.equal(payload.fullName, undefined);
+  assert.equal(payload.avatarUrl, undefined);
+
+  assert.equal(maskEmail("hilman@example.com"), "hi***@example.com");
+  assert.equal(maskIpAddress("203.0.113.42"), "203.0.113.***");
+
+  const scrubbed = scrubExternalAiPii("Hubungi saya di budi@sekolah.sch.id atau 081234567890.");
+  assert.ok(!scrubbed.includes("budi@sekolah.sch.id"));
+  assert.ok(!scrubbed.includes("081234567890"));
+
+  assert.equal(isValidAvatarUrl("https://lh3.googleusercontent.com/a.png"), true);
+  assert.equal(isValidAvatarUrl("/logo/kori.png"), true);
+  assert.equal(isValidAvatarUrl("http://insecure.example/a.png"), false);
+  assert.equal(isValidAvatarUrl("//evil.example/a.png"), false);
 });

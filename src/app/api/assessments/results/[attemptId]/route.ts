@@ -32,13 +32,21 @@ export async function GET(
       let authorizedAsMentor = false;
       if (user.role === "MENTOR") {
         const db = getDb();
-        const assignRes = await db.execute({
-          sql: `SELECT id FROM mentor_assignments
-                WHERE mentor_id = ? AND mentee_id = ? AND status = 'ACTIVE'
-                LIMIT 1;`,
-          args: [user.id, ownerId],
-        });
-        authorizedAsMentor = assignRes.rows.length > 0;
+        const [assignRes, privacyRes] = await Promise.all([
+          db.execute({
+            sql: `SELECT id FROM mentor_assignments
+                  WHERE mentor_id = ? AND mentee_id = ? AND status = 'ACTIVE'
+                  LIMIT 1;`,
+            args: [user.id, ownerId],
+          }),
+          db.execute({
+            sql: `SELECT mentor_access_enabled FROM user_settings WHERE user_id = ? LIMIT 1;`,
+            args: [ownerId],
+          }),
+        ]);
+        const mentorAccessEnabled =
+          privacyRes.rows.length === 0 || Number(privacyRes.rows[0].mentor_access_enabled ?? 1) !== 0;
+        authorizedAsMentor = assignRes.rows.length > 0 && mentorAccessEnabled;
       }
 
       if (!authorizedAsMentor) {

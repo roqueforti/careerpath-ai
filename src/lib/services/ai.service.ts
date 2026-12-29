@@ -44,6 +44,13 @@ export interface RetrievedAiContext {
 const AI_RATE_MAX_REQUESTS = 40;
 const AI_RATE_WINDOW_MS = 15 * 60 * 1000;
 
+export function scrubExternalAiPii(text: string): string {
+  return text
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[email disamarkan]")
+    .replace(/(?:\+62|62|0)[\s-]?8[1-9][0-9\s-]{6,12}/g, "[nomor kontak disamarkan]")
+    .replace(/\b\d{16}\b/g, "[nomor identitas disamarkan]");
+}
+
 export async function retrieveAuthorizedAiContext(
   userId: string,
   mode: AiMentorMode,
@@ -215,8 +222,19 @@ export async function retrieveAuthorizedAiContext(
     }
   }
 
+  const sanitizedAspirations = [
+    pRow?.career_aspiration ? scrubExternalAiPii(String(pRow.career_aspiration)) : "",
+    pRow?.short_term_goal ? scrubExternalAiPii(String(pRow.short_term_goal)) : "",
+    pRow?.interests ? `Minat: ${scrubExternalAiPii(String(pRow.interests))}` : "",
+  ]
+    .filter(Boolean)
+    .join(" | ");
+
   return {
-    userName: pRow?.full_name ? String(pRow.full_name) : "Peserta Didik",
+    userName:
+      prefs.includeProfile && pRow?.full_name
+        ? String(pRow.full_name).trim().split(/\s+/)[0] || "Peserta Didik"
+        : "Peserta Didik",
     educationSummary: prefs.includeProfile
       ? `${String(pRow?.education_level || "Umum")}${pRow?.school_name ? ` · ${String(pRow.school_name)}` : ""}${pRow?.study_program ? ` (${String(pRow.study_program)})` : ""
       }${pRow?.graduation_year ? ` Lulus ${String(pRow.graduation_year)}` : ""}`
@@ -225,13 +243,7 @@ export async function retrieveAuthorizedAiContext(
     careerMaturity: `${String(pRow?.career_maturity || "EXPLORE")} (${Number(pRow?.career_maturity_score ?? 0)}/100)`,
     targetCareerTitle: prefs.includeProfile ? targetCareerTitle : "Disembunyikan",
     aspirations: prefs.includeProfile
-      ? [
-        pRow?.career_aspiration ? String(pRow.career_aspiration) : "",
-        pRow?.short_term_goal ? String(pRow.short_term_goal) : "",
-        pRow?.interests ? `Minat: ${String(pRow.interests)}` : "",
-      ]
-        .filter(Boolean)
-        .join(" | ") || "Belum diisi di profil"
+      ? sanitizedAspirations || "Belum diisi di profil"
       : "Disembunyikan",
     assessmentSummary,
     verifiedCompetencies,

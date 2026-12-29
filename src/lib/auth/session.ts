@@ -22,7 +22,18 @@ export interface SessionUser {
 }
 
 export function signSessionToken(user: SessionUser): string {
-  return jwt.sign(user, getJwtSecret(), {
+  // Minimize PII in the JWT payload; server resolves email/fullName from DB via getCurrentUser()
+  const minimalClaims = {
+    id: user.id,
+    role: user.role,
+    educationLevel: user.educationLevel,
+    careerMaturity: user.careerMaturity,
+    emailVerified: user.emailVerified,
+    onboardingCompleted: user.onboardingCompleted,
+    sessionId: user.sessionId,
+    tokenVersion: user.tokenVersion,
+  };
+  return jwt.sign(minimalClaims, getJwtSecret(), {
     algorithm: "HS256",
     expiresIn: SESSION_MAX_AGE_SECONDS,
   });

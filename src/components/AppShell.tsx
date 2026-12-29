@@ -205,6 +205,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     } catch (err) {
       console.error("Logout error:", err);
     } finally {
+      try {
+        localStorage.removeItem("careerpath_grand_design_result");
+      } catch {
+        // Ignore storage unavailable errors
+      }
       setCurrentUser(null);
       setNotifications([]);
       setUnreadCount(0);

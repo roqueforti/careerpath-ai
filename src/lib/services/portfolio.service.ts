@@ -130,7 +130,7 @@ export async function getUserPortfolio(userId: string): Promise<UserPortfolioDat
   if (portRes.rows.length === 0) {
     const portId = `port-${userId}`;
     await db.execute({
-      sql: `INSERT INTO portfolios (id, user_id, title, summary, is_public) VALUES (?, ?, 'Portofolio Karier Saya', 'Kumpulan proyek, pencapaian, dan karya bukti kompetensi.', 1);`,
+      sql: `INSERT INTO portfolios (id, user_id, title, summary, is_public) VALUES (?, ?, 'Portofolio Karier Saya', 'Kumpulan proyek, pencapaian, dan karya bukti kompetensi.', 0);`,
       args: [portId, userId],
     });
     portRes = await db.execute({
@@ -326,7 +326,7 @@ export async function createPortfolioItem(
       data.startDate?.trim() || null,
       data.endDate?.trim() || null,
       data.toolsUsed?.trim() || "",
-      data.isPublic !== false ? 1 : 0,
+      data.isPublic === true ? 1 : 0,
     ],
   });
 
@@ -678,11 +678,19 @@ export async function canAccessUserPortfolio(
 
   const db = getDb();
   if (currentUserRole === "MENTOR") {
-    const check = await db.execute({
-      sql: `SELECT 1 FROM mentor_assignments WHERE mentor_id = ? AND mentee_id = ? AND status = 'ACTIVE';`,
-      args: [currentUserId, targetUserId],
-    });
-    return check.rows.length > 0;
+    const [check, privacyCheck] = await Promise.all([
+      db.execute({
+        sql: `SELECT 1 FROM mentor_assignments WHERE mentor_id = ? AND mentee_id = ? AND status = 'ACTIVE';`,
+        args: [currentUserId, targetUserId],
+      }),
+      db.execute({
+        sql: `SELECT mentor_access_enabled FROM user_settings WHERE user_id = ? LIMIT 1;`,
+        args: [targetUserId],
+      }),
+    ]);
+    const mentorAccessAllowed =
+      privacyCheck.rows.length === 0 || Number(privacyCheck.rows[0].mentor_access_enabled ?? 1) !== 0;
+    return check.rows.length > 0 && mentorAccessAllowed;
   }
 
   if (currentUserRole === "INSTITUTION_ADMIN") {

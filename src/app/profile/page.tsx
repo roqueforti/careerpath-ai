@@ -312,6 +312,11 @@ export default function ProfilePage() {
     } catch (err) {
       console.error("Logout error:", err);
     } finally {
+      try {
+        localStorage.removeItem("careerpath_grand_design_result");
+      } catch {
+        // Ignore storage unavailable errors
+      }
       setLogoutConfirmOpen(false);
       setLoggingOut(false);
       window.location.replace("/");

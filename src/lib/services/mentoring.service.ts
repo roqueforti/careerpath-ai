@@ -47,7 +47,6 @@ export interface MentoringRequestItem {
 export interface MenteeSummary {
   id: string;
   name: string;
-  email: string;
   avatarUrl?: string | null;
   educationLevel: string;
   careerMaturity: string;
@@ -537,7 +536,7 @@ export async function respondToMentoringRequest(
 export async function getAssignedMentees(mentorId: string): Promise<MenteeSummary[]> {
   const db = getDb();
   const res = await db.execute({
-    sql: `SELECT u.id, u.full_name, u.email, u.avatar_url, p.education_level, p.career_maturity, 
+    sql: `SELECT u.id, u.full_name, u.avatar_url, p.education_level, p.career_maturity, 
                  p.career_maturity_score, o.title as target_career_title,
                  dp.id as active_idp_id, dp.title as active_idp_title, dp.progress_percentage as idp_progress,
                  COUNT(ef.id) as pending_evidence_count
@@ -548,7 +547,7 @@ export async function getAssignedMentees(mentorId: string): Promise<MenteeSummar
           LEFT JOIN development_plans dp ON u.id = dp.user_id AND dp.status = 'ACTIVE'
           LEFT JOIN evidence_files ef ON u.id = ef.user_id AND ef.validation_status = 'UNREVIEWED'
           WHERE ma.mentor_id = ? AND ma.status = 'ACTIVE'
-          GROUP BY u.id, u.full_name, u.email, u.avatar_url, p.education_level, p.career_maturity, p.career_maturity_score, o.title, dp.id, dp.title, dp.progress_percentage
+          GROUP BY u.id, u.full_name, u.avatar_url, p.education_level, p.career_maturity, p.career_maturity_score, o.title, dp.id, dp.title, dp.progress_percentage
           ORDER BY u.full_name ASC;`,
     args: [mentorId],
   });
@@ -556,7 +555,6 @@ export async function getAssignedMentees(mentorId: string): Promise<MenteeSummar
   return res.rows.map((r) => ({
     id: String(r.id),
     name: String(r.full_name),
-    email: String(r.email),
     avatarUrl: r.avatar_url ? String(r.avatar_url) : null,
     educationLevel: String(r.education_level),
     careerMaturity: String(r.career_maturity),
@@ -573,18 +571,35 @@ export async function getAuthorizedMenteeDetail(
   mentorId: string,
   mentorRole: string,
   menteeId: string
-): Promise<{ allowed: boolean; detail?: AuthorizedMenteeDetail; error?: string }> {
+): Promise<{ allowed: boolean; statusCode?: number; detail?: AuthorizedMenteeDetail; error?: string }> {
   const db = getDb();
 
   if (mentorRole !== "PLATFORM_ADMIN") {
-    const assignCheck = await db.execute({
-      sql: `SELECT 1 FROM mentor_assignments WHERE mentor_id = ? AND mentee_id = ? AND status = 'ACTIVE';`,
-      args: [mentorId, menteeId],
-    });
+    const [assignCheck, privacyCheck] = await Promise.all([
+      db.execute({
+        sql: `SELECT 1 FROM mentor_assignments WHERE mentor_id = ? AND mentee_id = ? AND status = 'ACTIVE';`,
+        args: [mentorId, menteeId],
+      }),
+      db.execute({
+        sql: `SELECT mentor_access_enabled FROM user_settings WHERE user_id = ? LIMIT 1;`,
+        args: [menteeId],
+      }),
+    ]);
     if (assignCheck.rows.length === 0) {
       return {
         allowed: false,
+        statusCode: 403,
         error: "Akses ditolak: Anda hanya dapat melihat profil mentee yang ditugaskan secara aktif.",
+      };
+    }
+    if (
+      privacyCheck.rows.length > 0 &&
+      Number(privacyCheck.rows[0].mentor_access_enabled ?? 1) === 0
+    ) {
+      return {
+        allowed: false,
+        statusCode: 403,
+        error: "Siswa menonaktifkan akses mentor terhadap detail profil dan portofolio pada pengaturan privasi akun.",
       };
     }
   }

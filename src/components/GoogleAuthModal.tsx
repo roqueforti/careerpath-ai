@@ -97,13 +97,27 @@ export function GoogleSignInButton({
 
     if (popup) {
       try {
-        popup.document.open();
-        popup.document.write(
-          `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pilih Akun Google - Kutub</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#09111F;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}p{font-size:13px;color:rgba(255,255,255,.78)}</style></head><body><div><p>Membuka pemilihan akun Google…</p></div></body></html>`
-        );
-        popup.document.close();
+        const doc = popup.document;
+        doc.title = "Pilih Akun Google - Kutub";
+        const body = doc.body;
+        if (body) {
+          body.style.margin = "0";
+          body.style.fontFamily = "system-ui, -apple-system, sans-serif";
+          body.style.background = "#09111F";
+          body.style.color = "#fff";
+          body.style.display = "flex";
+          body.style.alignItems = "center";
+          body.style.justifyContent = "center";
+          body.style.minHeight = "100vh";
+          body.style.textAlign = "center";
+          const msg = doc.createElement("p");
+          msg.style.fontSize = "13px";
+          msg.style.color = "rgba(255,255,255,0.78)";
+          msg.textContent = "Membuka pemilihan akun Google…";
+          body.replaceChildren(msg);
+        }
       } catch {
-        // Ignore if popup document cannot be written before cross-origin navigation
+        // Ignore if popup document cannot be styled before cross-origin navigation
       }
     }
 

@@ -23,7 +23,7 @@ export async function POST(request: Request) {
       const endDate = String(formData.get("endDate") || "").trim();
       const toolsUsed = String(formData.get("toolsUsed") || "").trim();
       const isPublicRaw = formData.get("isPublic");
-      const isPublic = isPublicRaw === null ? true : String(isPublicRaw) !== "false";
+      const isPublic = isPublicRaw === null ? false : String(isPublicRaw) === "true";
       const competencyId = String(formData.get("competencyId") || "").trim() || null;
       const evidenceTitle = String(formData.get("evidenceTitle") || "").trim();
       const evidenceUrl = String(formData.get("evidenceUrl") || "").trim();
@@ -107,7 +107,7 @@ export async function POST(request: Request) {
       startDate,
       endDate,
       toolsUsed,
-      isPublic,
+      isPublic: isPublic === true,
       competencyId,
       evidenceTitle,
       evidenceUrl,

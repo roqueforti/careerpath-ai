@@ -126,7 +126,7 @@ export async function loginUser(
 
   const activeUser = await setSessionCookie(baseUser);
   await logAudit(activeUser.id, "USER_LOGIN", "users", activeUser.id, {
-    email: activeUser.email,
+    authMethod: "password",
   });
 
   return {
@@ -270,7 +270,6 @@ export async function registerUser(
   });
 
   await logAudit(userId, "USER_REGISTER", "users", userId, {
-    email: normalizedEmail,
     role,
     emailSent,
   });
@@ -560,11 +559,8 @@ export interface ProfileUpdatePayload {
 export function isValidAvatarUrl(url: string | null | undefined): boolean {
   if (!url || !url.trim()) return true;
   const trimmed = url.trim();
-  return (
-    trimmed.startsWith("https://") ||
-    trimmed.startsWith("http://") ||
-    trimmed.startsWith("/")
-  );
+  if (trimmed.startsWith("//")) return false;
+  return trimmed.startsWith("https://") || trimmed.startsWith("/");
 }
 
 async function persistProfileChanges(
@@ -580,7 +576,10 @@ async function persistProfileChanges(
   const db = getDb();
 
   if (data.avatarUrl !== undefined && !isValidAvatarUrl(data.avatarUrl)) {
-    return { success: false, error: "URL foto profil harus menggunakan http(s):// atau path lokal /." };
+    return {
+      success: false,
+      error: "URL foto profil harus menggunakan https:// atau path lokal /.",
+    };
   }
 
   if (
@@ -957,7 +956,6 @@ export async function loginOrRegisterWithGoogle(data: {
     });
 
     await logAudit(activeUser.id, "USER_LOGIN_GOOGLE", "users", activeUser.id, {
-      email: activeUser.email,
       provider: "google",
       verified: !!data.isVerifiedToken,
     });
@@ -1019,7 +1017,6 @@ export async function loginOrRegisterWithGoogle(data: {
   });
 
   await logAudit(userId, "USER_REGISTER_GOOGLE", "users", userId, {
-    email: normalizedEmail,
     role,
     provider: "google",
   });

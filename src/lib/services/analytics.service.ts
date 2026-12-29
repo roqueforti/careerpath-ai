@@ -84,6 +84,8 @@ export interface InstitutionAnalyticsData {
   averageIdpCompletion: number;
   topCareerTargets: Array<{ title: string; count: number }>;
   commonSkillGaps: Array<{ name: string; count: number }>;
+  privacySuppressed: boolean;
+  privacyMinCohort: number;
 }
 
 /**
@@ -480,6 +482,8 @@ export async function getStudentDashboard(userId: string): Promise<StudentDashbo
   };
 }
 
+const K_ANONYMITY_MIN_COHORT = 5;
+
 export async function getInstitutionAnalytics(institutionId?: string): Promise<InstitutionAnalyticsData> {
   const db = getDb();
 
@@ -532,6 +536,23 @@ export async function getInstitutionAnalytics(institutionId?: string): Promise<I
     `),
   ]);
 
+  const totalStudents = Number(sRes.rows[0]?.count ?? 0);
+  const totalMentors = Number(mRes.rows[0]?.count ?? 0);
+  const privacySuppressed = totalStudents < K_ANONYMITY_MIN_COHORT;
+
+  if (privacySuppressed) {
+    return {
+      totalStudents,
+      totalMentors,
+      maturityDistribution: { EXPLORE: 0, PLAN: 0, DEVELOP: 0, READY: 0 },
+      averageIdpCompletion: 0,
+      topCareerTargets: [],
+      commonSkillGaps: [],
+      privacySuppressed: true,
+      privacyMinCohort: K_ANONYMITY_MIN_COHORT,
+    };
+  }
+
   const dist = { EXPLORE: 0, PLAN: 0, DEVELOP: 0, READY: 0 };
   for (const r of matRes.rows) {
     const k = String(r.career_maturity) as keyof typeof dist;
@@ -541,11 +562,13 @@ export async function getInstitutionAnalytics(institutionId?: string): Promise<I
   }
 
   return {
-    totalStudents: Number(sRes.rows[0]?.count ?? 0),
-    totalMentors: Number(mRes.rows[0]?.count ?? 0),
+    totalStudents,
+    totalMentors,
     maturityDistribution: dist,
     averageIdpCompletion: Math.round(Number(idpRes.rows[0]?.avg_prog || 0)),
     topCareerTargets: topOccRes.rows.map((r) => ({ title: String(r.title), count: Number(r.count) })),
     commonSkillGaps: gapRes.rows.map((r) => ({ name: String(r.name), count: Number(r.count) })),
+    privacySuppressed: false,
+    privacyMinCohort: K_ANONYMITY_MIN_COHORT,
   };
 }

@@ -20,7 +20,10 @@ export async function GET(
     const { id } = await params;
     const result = await getAuthorizedMenteeDetail(user.id, user.role, id);
     if (!result.allowed || !result.detail) {
-      return NextResponse.json({ success: false, error: result.error || "Akses ditolak." }, { status: 403 });
+      return NextResponse.json(
+        { success: false, error: result.error || "Akses ditolak." },
+        { status: result.statusCode || 403 }
+      );
     }
 
     return NextResponse.json({ success: true, detail: result.detail });
