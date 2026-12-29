@@ -224,11 +224,11 @@ export async function getUnifiedAccountHistory(userId: string): Promise<UnifiedA
     }),
     db.execute({
       sql: `SELECT cr.id, cr.occupation_id, o.title, o.slug, o.category,
-                   cr.match_score, cr.created_at
+                   cr.match_score, cr.calculated_at
             FROM career_recommendations cr
             JOIN occupations o ON cr.occupation_id = o.id
             WHERE cr.user_id = ?
-            ORDER BY cr.match_score DESC, cr.created_at DESC
+            ORDER BY cr.match_score DESC, cr.calculated_at DESC
             LIMIT 15;`,
       args: [userId],
     }),
@@ -244,7 +244,7 @@ export async function getUnifiedAccountHistory(userId: string): Promise<UnifiedA
       sql: `SELECT p.id, p.title, p.status, p.progress_percentage, p.target_end_date, p.created_at,
                    COUNT(a.id) as activity_count,
                    SUM(CASE WHEN a.status = 'COMPLETED' THEN 1 ELSE 0 END) as completed_count
-            FROM individual_development_plans p
+            FROM development_plans p
             LEFT JOIN development_activities a ON a.plan_id = p.id
             WHERE p.user_id = ?
             GROUP BY p.id, p.title, p.status, p.progress_percentage, p.target_end_date, p.created_at
@@ -289,7 +289,7 @@ export async function getUnifiedAccountHistory(userId: string): Promise<UnifiedA
     db.execute({
       sql: `SELECT mt.id, mt.title, mt.status, mt.created_at,
                    CASE WHEN mt.mentee_id = ? THEN m.full_name ELSE s.full_name END as counterpart_name
-            FROM mentor_tasks mt
+            FROM mentoring_tasks mt
             LEFT JOIN users m ON mt.mentor_id = m.id
             LEFT JOIN users s ON mt.mentee_id = s.id
             WHERE mt.mentee_id = ? OR mt.mentor_id = ?
@@ -298,11 +298,11 @@ export async function getUnifiedAccountHistory(userId: string): Promise<UnifiedA
       args: [userId, userId, userId],
     }),
     db.execute({
-      sql: `SELECT so.id, so.opportunity_id, o.title, o.type, o.organization, o.deadline, so.created_at
+      sql: `SELECT so.id, so.opportunity_id, o.title, o.type, o.organization, o.deadline, so.saved_at
             FROM saved_opportunities so
             JOIN opportunities o ON so.opportunity_id = o.id
             WHERE so.user_id = ?
-            ORDER BY so.created_at DESC
+            ORDER BY so.saved_at DESC
             LIMIT 15;`,
       args: [userId],
     }),
@@ -361,7 +361,7 @@ export async function getUnifiedAccountHistory(userId: string): Promise<UnifiedA
         matchScore: Number(r.match_score || 0),
         isTarget: occId === targetId,
         isSaved: savedSet.has(occId),
-        createdAt: String(r.created_at),
+        createdAt: String(r.calculated_at),
       };
     }),
     idps: idpRes.rows.map((r) => ({
@@ -391,7 +391,7 @@ export async function getUnifiedAccountHistory(userId: string): Promise<UnifiedA
       type: String(r.type),
       organization: String(r.organization),
       deadline: r.deadline ? String(r.deadline) : null,
-      savedAt: String(r.created_at),
+      savedAt: String(r.saved_at),
     })),
   };
 }
