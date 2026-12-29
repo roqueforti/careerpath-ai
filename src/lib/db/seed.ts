@@ -2,13 +2,21 @@ import { getDb } from "./client";
 import { initializeSchema } from "./schema";
 import bcrypt from "bcryptjs";
 
-let hasSeeded = false;
-let seedPromise: Promise<void> | null = null;
+const globalForSeed = globalThis as unknown as {
+  __kutubHasSeeded?: boolean;
+  __kutubSeedPromise?: Promise<void> | null;
+  __kutubResourcesEnsured?: boolean;
+  __kutubMentorsEnsured?: boolean;
+};
 
 export async function ensureLearningResourcesSeeded(): Promise<void> {
+  if (globalForSeed.__kutubResourcesEnsured) return;
   const db = getDb();
   const checkRes = await db.execute("SELECT COUNT(*) as count FROM learning_resources;");
-  if (Number(checkRes.rows[0]?.count ?? 0) > 0) return;
+  if (Number(checkRes.rows[0]?.count ?? 0) > 0) {
+    globalForSeed.__kutubResourcesEnsured = true;
+    return;
+  }
 
   const resources: Array<[string, string, string, string, string, string, number, string, string]> = [
     ["lr-py-01", "comp-py-001", "Python Data Science & Algorithm Foundations", "COURSE", "Dicoding / Coursera Open Curriculum", "https://www.coursera.org/specializations/python", 18, "BASIC", "Penguasaan struktur data Python, pandas, dan manipulasi dataset untuk rekayasa maupun analitik."],
@@ -32,15 +40,20 @@ export async function ensureLearningResourcesSeeded(): Promise<void> {
       args: r,
     });
   }
+  globalForSeed.__kutubResourcesEnsured = true;
 }
 
 export async function ensureMentorProfilesSeeded(): Promise<void> {
+  if (globalForSeed.__kutubMentorsEnsured) return;
   const db = getDb();
   const checkMentor = await db.execute({
     sql: `SELECT id FROM users WHERE id = 'user-mentor-sarah' LIMIT 1;`,
     args: [],
   });
-  if (checkMentor.rows.length === 0) return;
+  if (checkMentor.rows.length === 0) {
+    globalForSeed.__kutubMentorsEnsured = true;
+    return;
+  }
 
   await db.execute({
     sql: `INSERT OR REPLACE INTO mentor_profiles (id, mentor_category, headline, organization, expertise, years_experience, availability_status, max_mentees)
@@ -56,24 +69,46 @@ export async function ensureMentorProfilesSeeded(): Promise<void> {
       15,
     ],
   });
+  globalForSeed.__kutubMentorsEnsured = true;
 }
 
 export async function seedDatabase(): Promise<void> {
-  if (hasSeeded) return;
-  if (seedPromise) return seedPromise;
+  if (process.env.NEXT_PHASE === "phase-production-build") return;
+  if (globalForSeed.__kutubHasSeeded) return;
+  if (globalForSeed.__kutubSeedPromise) return globalForSeed.__kutubSeedPromise;
 
-  seedPromise = (async () => {
-    await initializeSchema();
+  globalForSeed.__kutubSeedPromise = (async () => {
     const db = getDb();
 
-    // Check if already seeded
+    // Fast path for warm/already-migrated production Postgres DBs:
+    // avoid firing ~50 DDL queries from RootLayout on every cold start when tables exist.
+    try {
+      const [userProbe, blobProbe] = await Promise.all([
+        db.execute("SELECT COUNT(*) as count FROM users;"),
+        db.execute("SELECT 1 as ok FROM evidence_blobs LIMIT 1;"),
+      ]);
+      if (Number(userProbe.rows[0]?.count ?? 0) > 0 && blobProbe) {
+        await Promise.all([
+          ensureLearningResourcesSeeded(),
+          ensureMentorProfilesSeeded(),
+        ]);
+        globalForSeed.__kutubHasSeeded = true;
+        return;
+      }
+    } catch {
+      // Fresh DB or missing newer table (e.g. evidence_blobs): run full schema init once
+    }
+
+    await initializeSchema();
+
     const checkUsers = await db.execute("SELECT COUNT(*) as count FROM users;");
     const count = Number(checkUsers.rows[0]?.count ?? 0);
     if (count > 0) {
-      await ensureLearningResourcesSeeded();
-      await ensureMentorProfilesSeeded();
-      await ensureMentorProfilesSeeded();
-      hasSeeded = true;
+      await Promise.all([
+        ensureLearningResourcesSeeded(),
+        ensureMentorProfilesSeeded(),
+      ]);
+      globalForSeed.__kutubHasSeeded = true;
       return;
     }
 
@@ -689,8 +724,12 @@ export async function seedDatabase(): Promise<void> {
       ],
     });
 
-    hasSeeded = true;
-  })();
+    globalForSeed.__kutubHasSeeded = true;
+  })().finally(() => {
+    if (!globalForSeed.__kutubHasSeeded) {
+      globalForSeed.__kutubSeedPromise = null;
+    }
+  });
 
-  return seedPromise;
+  return globalForSeed.__kutubSeedPromise;
 }

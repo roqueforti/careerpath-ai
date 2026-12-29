@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { getOccupations, getOccupationByIdOrSlug } from "@/lib/services/career-map.service";
+import { getOccupations, type OccupationSummary } from "@/lib/services/career-map.service";
+import { toOverloadHttpResponse, withBulkhead } from "@/lib/resilience/overload-guard";
 
 export const dynamic = "force-dynamic";
 
@@ -66,7 +67,7 @@ function getSkillsForDomain(titleLower: string): { matched: string[]; gaps: stri
   };
 }
 
-function buildXaiBreakdown(occ: any, fitPercentage: number, matchedSkills: string[], gapSkills: string[]) {
+function buildXaiBreakdown(occ: OccupationSummary, fitPercentage: number, matchedSkills: string[], gapSkills: string[]) {
   const hollandMap: Record<string, string> = {
     R: "Realistic (Praktikal & Penerapan Lapangan)",
     I: "Investigative (Analitis, Riset, & Logika Data)",
@@ -103,8 +104,11 @@ function buildXaiBreakdown(occ: any, fitPercentage: number, matchedSkills: strin
 
 async function handleInstantMatch(query: string, educationLevel: string) {
   try {
-    // Fetch all occupations
-    const allOccs = await getOccupations();
+    return await withBulkhead(
+      "matching-engine",
+      async () => {
+        // Fetch cached or live occupations
+        const allOccs = await getOccupations();
 
     if (!query) {
       // Return top diverse occupations as default highlights with complete XAI breakdown
@@ -207,8 +211,11 @@ async function handleInstantMatch(query: string, educationLevel: string) {
       educationLevel,
       matches: scored.slice(0, 4),
     });
+      },
+      { maxConcurrent: 25, maxQueue: 40, queueTimeoutMs: 1500, retryAfterSeconds: 3 }
+    );
   } catch (err) {
     console.error("Instant match error:", err);
-    return NextResponse.json({ success: false, error: "Gagal memproses rekomendasi instan." }, { status: 500 });
+    return toOverloadHttpResponse(err, "Gagal memproses rekomendasi instan.");
   }
 }

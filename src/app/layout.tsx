@@ -56,6 +56,7 @@ export default async function RootLayout({
   try {
     await seedDatabase();
   } catch (err) {
+    // Degrade gracefully rather than failing public SSR if DB pool is briefly saturated
     console.error("Database startup initialization check:", err);
   }
 

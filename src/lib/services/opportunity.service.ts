@@ -1,4 +1,5 @@
 import { getDb } from "../db/client";
+import { invalidateCache } from "../cache/server-cache";
 import { logAudit } from "./audit.service";
 
 export const MATCH_METHODOLOGY = {
@@ -717,6 +718,7 @@ export async function createOpportunity(
   }
 
   await logAudit(actorUserId, "OPPORTUNITY_CREATED", "opportunities", oppId, { title: data.title });
+  invalidateCache("landing:");
   return { success: true, opportunityId: oppId };
 }
 
@@ -757,5 +759,6 @@ export async function updateOpportunity(
   });
 
   await logAudit(actorUserId, "OPPORTUNITY_UPDATED", "opportunities", id);
+  invalidateCache("landing:");
   return { success: true };
 }

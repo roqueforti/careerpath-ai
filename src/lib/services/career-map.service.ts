@@ -1,4 +1,5 @@
 import { getDb } from "../db/client";
+import { cachedFetch } from "../cache/server-cache";
 import { recalculateCareerMaturity } from "./analytics.service";
 import { logAudit } from "./audit.service";
 
@@ -355,6 +356,20 @@ export async function getOccupations(options?: {
   search?: string;
   category?: string;
 }): Promise<OccupationSummary[]> {
+  const isUnfiltered = (!options?.category || options.category === "ALL") && !options?.search;
+  if (isUnfiltered) {
+    return cachedFetch(
+      "catalog:occupations:all",
+      120_000,
+      async () => {
+        const db = getDb();
+        const res = await db.execute({ sql: `SELECT * FROM occupations ORDER BY title ASC;`, args: [] });
+        return res.rows.map((r) => mapOccupationRow(r));
+      },
+      { staleTtlMs: 600_000 }
+    );
+  }
+
   const db = getDb();
   let sql = `SELECT * FROM occupations WHERE 1=1`;
   const args: (string | number)[] = [];
@@ -377,37 +392,44 @@ export async function getOccupations(options?: {
 }
 
 export async function getOccupationByIdOrSlug(idOrSlug: string): Promise<OccupationDetail | null> {
-  const db = getDb();
-  const res = await db.execute({
-    sql: `SELECT * FROM occupations WHERE id = ? OR slug = ?;`,
-    args: [idOrSlug, idOrSlug],
-  });
+  return cachedFetch(
+    `catalog:occupation:${idOrSlug}`,
+    120_000,
+    async () => {
+      const db = getDb();
+      const res = await db.execute({
+        sql: `SELECT * FROM occupations WHERE id = ? OR slug = ?;`,
+        args: [idOrSlug, idOrSlug],
+      });
 
-  if (res.rows.length === 0) return null;
-  const occ = res.rows[0];
+      if (res.rows.length === 0) return null;
+      const occ = res.rows[0];
 
-  const compRes = await db.execute({
-    sql: `SELECT c.id, c.name, c.code, c.category, oc.expected_level, oc.importance 
-          FROM occupation_competencies oc 
-          JOIN competencies c ON oc.competency_id = c.id 
-          WHERE oc.occupation_id = ? 
-          ORDER BY oc.importance DESC, c.name ASC;`,
-    args: [String(occ.id)],
-  });
+      const compRes = await db.execute({
+        sql: `SELECT c.id, c.name, c.code, c.category, oc.expected_level, oc.importance 
+              FROM occupation_competencies oc 
+              JOIN competencies c ON oc.competency_id = c.id 
+              WHERE oc.occupation_id = ? 
+              ORDER BY oc.importance DESC, c.name ASC;`,
+        args: [String(occ.id)],
+      });
 
-  return {
-    ...mapOccupationRow(occ),
-    explorationActivities: String(occ.exploration_activities),
-    kbliCode: occ.kbli_code ? String(occ.kbli_code) : null,
-    competencies: compRes.rows.map((c) => ({
-      id: String(c.id),
-      name: String(c.name),
-      code: String(c.code),
-      category: String(c.category),
-      expectedLevel: String(c.expected_level),
-      importance: String(c.importance),
-    })),
-  };
+      return {
+        ...mapOccupationRow(occ),
+        explorationActivities: String(occ.exploration_activities),
+        kbliCode: occ.kbli_code ? String(occ.kbli_code) : null,
+        competencies: compRes.rows.map((c) => ({
+          id: String(c.id),
+          name: String(c.name),
+          code: String(c.code),
+          category: String(c.category),
+          expectedLevel: String(c.expected_level),
+          importance: String(c.importance),
+        })),
+      };
+    },
+    { staleTtlMs: 600_000 }
+  );
 }
 
 export async function getAssessmentProfileForMap(userId: string): Promise<{

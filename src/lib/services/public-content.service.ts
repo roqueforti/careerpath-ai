@@ -1,4 +1,5 @@
 import { getDb } from "@/lib/db/client";
+import { cachedFetch } from "@/lib/cache/server-cache";
 
 export interface PublicOccupationPreview {
   id: string;
@@ -95,90 +96,97 @@ export async function getPublicLandingData(): Promise<PublicLandingData> {
   };
 
   try {
-    const db = getDb();
+    return await cachedFetch(
+      "landing:public-data",
+      60_000,
+      async (): Promise<PublicLandingData> => {
+        const db = getDb();
 
-    const [
-      occCountRes,
-      compCountRes,
-      assessCountRes,
-      oppCountRes,
-      mentorCountRes,
-      occListRes,
-      mentorListRes,
-      oppListRes,
-    ] = await Promise.all([
-      db.execute("SELECT COUNT(*) as count FROM occupations"),
-      db.execute("SELECT COUNT(*) as count FROM competencies"),
-      db.execute("SELECT COUNT(*) as count FROM assessments WHERE is_active = 1"),
-      db.execute("SELECT COUNT(*) as count FROM opportunities WHERE is_active = 1"),
-      db.execute("SELECT COUNT(*) as count FROM users WHERE role = 'MENTOR'"),
-      db.execute(
-        `SELECT id, slug, title, category, description, education_paths, exploration_activities, onet_code, kbji_code, salary_range, outlook
-         FROM occupations
-         ORDER BY CASE outlook WHEN 'VERY_HIGH' THEN 1 WHEN 'HIGH' THEN 2 WHEN 'GROWING' THEN 3 ELSE 4 END, title ASC
-         LIMIT 6`
-      ),
-      db.execute(
-        `SELECT u.id, u.full_name, mp.mentor_category, mp.headline, mp.organization, mp.expertise, mp.years_experience
-         FROM users u
-         INNER JOIN mentor_profiles mp ON u.id = mp.id
-         WHERE u.role = 'MENTOR'
-         ORDER BY mp.years_experience DESC, u.full_name ASC
-         LIMIT 3`
-      ),
-      db.execute(
-        `SELECT id, title, type, organization, location, work_type
-         FROM opportunities
-         WHERE is_active = 1
-           AND UPPER(organization) NOT LIKE '%PT PAL%'
-         ORDER BY created_at DESC
-         LIMIT 3`
-      ),
-    ]);
+        const [
+          occCountRes,
+          compCountRes,
+          assessCountRes,
+          oppCountRes,
+          mentorCountRes,
+          occListRes,
+          mentorListRes,
+          oppListRes,
+        ] = await Promise.all([
+          db.execute("SELECT COUNT(*) as count FROM occupations"),
+          db.execute("SELECT COUNT(*) as count FROM competencies"),
+          db.execute("SELECT COUNT(*) as count FROM assessments WHERE is_active = 1"),
+          db.execute("SELECT COUNT(*) as count FROM opportunities WHERE is_active = 1"),
+          db.execute("SELECT COUNT(*) as count FROM users WHERE role = 'MENTOR'"),
+          db.execute(
+            `SELECT id, slug, title, category, description, education_paths, exploration_activities, onet_code, kbji_code, salary_range, outlook
+             FROM occupations
+             ORDER BY CASE outlook WHEN 'VERY_HIGH' THEN 1 WHEN 'HIGH' THEN 2 WHEN 'GROWING' THEN 3 ELSE 4 END, title ASC
+             LIMIT 6`
+          ),
+          db.execute(
+            `SELECT u.id, u.full_name, mp.mentor_category, mp.headline, mp.organization, mp.expertise, mp.years_experience
+             FROM users u
+             INNER JOIN mentor_profiles mp ON u.id = mp.id
+             WHERE u.role = 'MENTOR'
+             ORDER BY mp.years_experience DESC, u.full_name ASC
+             LIMIT 3`
+          ),
+          db.execute(
+            `SELECT id, title, type, organization, location, work_type
+             FROM opportunities
+             WHERE is_active = 1
+               AND UPPER(organization) NOT LIKE '%PT PAL%'
+             ORDER BY created_at DESC
+             LIMIT 3`
+          ),
+        ]);
 
-    const occupations = occListRes.rows as unknown as OccupationRow[];
-    const mentors = mentorListRes.rows as unknown as MentorRow[];
-    const opportunities = oppListRes.rows as unknown as OpportunityRow[];
+        const occupations = occListRes.rows as unknown as OccupationRow[];
+        const mentors = mentorListRes.rows as unknown as MentorRow[];
+        const opportunities = oppListRes.rows as unknown as OpportunityRow[];
 
-    return {
-      stats: {
-        occupationsCount: Number(occCountRes.rows[0]?.count ?? fallbackStats.occupationsCount),
-        competenciesCount: Number(compCountRes.rows[0]?.count ?? fallbackStats.competenciesCount),
-        assessmentsCount: Number(assessCountRes.rows[0]?.count ?? fallbackStats.assessmentsCount),
-        opportunitiesCount: Number(oppCountRes.rows[0]?.count ?? fallbackStats.opportunitiesCount),
-        mentorsCount: Number(mentorCountRes.rows[0]?.count ?? fallbackStats.mentorsCount),
+        return {
+          stats: {
+            occupationsCount: Number(occCountRes.rows[0]?.count ?? fallbackStats.occupationsCount),
+            competenciesCount: Number(compCountRes.rows[0]?.count ?? fallbackStats.competenciesCount),
+            assessmentsCount: Number(assessCountRes.rows[0]?.count ?? fallbackStats.assessmentsCount),
+            opportunitiesCount: Number(oppCountRes.rows[0]?.count ?? fallbackStats.opportunitiesCount),
+            mentorsCount: Number(mentorCountRes.rows[0]?.count ?? fallbackStats.mentorsCount),
+          },
+          featuredOccupations: occupations.map((occ) => ({
+            id: occ.id,
+            slug: occ.slug,
+            title: occ.title,
+            category: occ.category,
+            description: occ.description,
+            educationPaths: occ.education_paths,
+            explorationActivities: occ.exploration_activities,
+            onetCode: occ.onet_code,
+            kbjiCode: occ.kbji_code,
+            salaryRange: occ.salary_range,
+            outlook: occ.outlook,
+          })),
+          featuredMentors: mentors.map((m) => ({
+            id: m.id,
+            name: m.full_name,
+            headline: m.headline,
+            organization: m.organization,
+            category: m.mentor_category,
+            yearsExperience: Number(m.years_experience || 1),
+            expertise: m.expertise,
+          })),
+          featuredOpportunities: opportunities.map((o) => ({
+            id: o.id,
+            title: o.title,
+            type: o.type,
+            organization: o.organization,
+            location: o.location,
+            workType: o.work_type,
+          })),
+        };
       },
-      featuredOccupations: occupations.map((occ) => ({
-        id: occ.id,
-        slug: occ.slug,
-        title: occ.title,
-        category: occ.category,
-        description: occ.description,
-        educationPaths: occ.education_paths,
-        explorationActivities: occ.exploration_activities,
-        onetCode: occ.onet_code,
-        kbjiCode: occ.kbji_code,
-        salaryRange: occ.salary_range,
-        outlook: occ.outlook,
-      })),
-      featuredMentors: mentors.map((m) => ({
-        id: m.id,
-        name: m.full_name,
-        headline: m.headline,
-        organization: m.organization,
-        category: m.mentor_category,
-        yearsExperience: Number(m.years_experience || 1),
-        expertise: m.expertise,
-      })),
-      featuredOpportunities: opportunities.map((o) => ({
-        id: o.id,
-        title: o.title,
-        type: o.type,
-        organization: o.organization,
-        location: o.location,
-        workType: o.work_type,
-      })),
-    };
+      { staleTtlMs: 300_000 }
+    );
   } catch (err) {
     console.error("getPublicLandingData error:", err);
     return {

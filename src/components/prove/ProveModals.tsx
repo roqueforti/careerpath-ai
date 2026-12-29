@@ -576,7 +576,7 @@ export function AttachEvidenceModal({
         {mode === "FILE" ? (
           <div>
             <label className="block font-bold text-white/85 mb-1">
-              {isEn ? "Select File (PDF, PNG, JPG, WEBP, DOCX, TXT, MD · Max 5MB)" : "Pilih File (PDF, PNG, JPG, WEBP, DOCX, TXT, MD · Maks 5MB)"}
+              {isEn ? "Select File (PDF, PNG, JPG, WEBP, DOCX, TXT, MD · Max 4MB)" : "Pilih File (PDF, PNG, JPG, WEBP, DOCX, TXT, MD · Maks 4MB)"}
             </label>
             <input
               type="file"

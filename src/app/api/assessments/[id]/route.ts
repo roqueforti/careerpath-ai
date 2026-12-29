@@ -6,6 +6,7 @@ import {
   submitAssessmentAttempt,
 } from "@/lib/services/assessment.service";
 import { getCurrentUser } from "@/lib/auth/session";
+import { toOverloadHttpResponse, withBulkhead } from "@/lib/resilience/overload-guard";
 
 export const dynamic = "force-dynamic";
 
@@ -113,11 +114,10 @@ export async function POST(
       );
     }
 
-    const result = await submitAssessmentAttempt(
-      user.id,
-      id,
-      body.answers,
-      body.attemptId
+    const result = await withBulkhead(
+      "assessment-scoring",
+      () => submitAssessmentAttempt(user.id, id, body.answers ?? [], body.attemptId),
+      { maxConcurrent: 25, maxQueue: 40, queueTimeoutMs: 2000, retryAfterSeconds: 3 }
     );
     if (!result.success) {
       return NextResponse.json({ success: false, error: result.error }, { status: 400 });
@@ -130,9 +130,6 @@ export async function POST(
     });
   } catch (err) {
     console.error("Submit assessment error:", err);
-    return NextResponse.json(
-      { success: false, error: "Gagal menyimpan hasil asesmen." },
-      { status: 500 }
-    );
+    return toOverloadHttpResponse(err, "Gagal menyimpan hasil asesmen.");
   }
 }

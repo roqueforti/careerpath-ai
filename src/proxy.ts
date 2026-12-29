@@ -4,6 +4,7 @@ import { SESSION_COOKIE_NAME } from "@/lib/auth/session";
 import { verifySessionTokenEdge } from "@/lib/auth/edge-jwt";
 
 const PUBLIC_API_PREFIXES = [
+  "/api/system/status",
   "/api/auth/login",
   "/api/auth/register",
   "/api/auth/logout",

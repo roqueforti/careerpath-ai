@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import { getDb } from "../db/client";
+import { cachedFetch } from "../cache/server-cache";
 import { recalculateCareerMaturity } from "./analytics.service";
 import { generateCareerRecommendations } from "./career-map.service";
 
@@ -50,14 +51,16 @@ const STANDARD_LIKERT_OPTIONS = JSON.stringify([
   { label: "5 - Sangat Sesuai / Sangat Tertarik", value: "5", score: 5 },
 ]);
 
-let catalogEnsured = false;
+const globalForAssess = globalThis as unknown as {
+  __kutubAssessmentCatalogEnsured?: boolean;
+};
 
 /**
  * Ensures documented baseline instruments across all 3 official categories
  * (INTEREST_RIASEC, COMPETENCY_GENERAL, WORK_VALUES) exist idempotently.
  */
 async function ensureAssessmentCatalogSeeded(): Promise<void> {
-  if (catalogEnsured) return;
+  if (globalForAssess.__kutubAssessmentCatalogEnsured) return;
   const db = getDb();
 
   const extraAssessments = [
@@ -139,90 +142,104 @@ async function ensureAssessmentCatalogSeeded(): Promise<void> {
         });
       }
     }
-    catalogEnsured = true;
+    globalForAssess.__kutubAssessmentCatalogEnsured = true;
   } catch (err) {
     console.warn("ensureAssessmentCatalogSeeded notice:", err);
   }
 }
 
 export async function getAssessmentCatalog(): Promise<AssessmentItem[]> {
-  await ensureAssessmentCatalogSeeded();
-  const db = getDb();
-  const res = await db.execute(`
-    SELECT a.id, a.title, a.slug, a.description, a.assessment_type, a.instruction, a.min_education_level,
-           COUNT(q.id) as question_count
-    FROM assessments a
-    LEFT JOIN assessment_questions q ON a.id = q.assessment_id
-    WHERE a.is_active = 1
-    GROUP BY a.id, a.title, a.slug, a.description, a.assessment_type, a.instruction, a.min_education_level, a.created_at
-    ORDER BY a.created_at ASC;
-  `);
+  return cachedFetch(
+    "catalog:assessments",
+    120_000,
+    async () => {
+      await ensureAssessmentCatalogSeeded();
+      const db = getDb();
+      const res = await db.execute(`
+        SELECT a.id, a.title, a.slug, a.description, a.assessment_type, a.instruction, a.min_education_level,
+               COUNT(q.id) as question_count
+        FROM assessments a
+        LEFT JOIN assessment_questions q ON a.id = q.assessment_id
+        WHERE a.is_active = 1
+        GROUP BY a.id, a.title, a.slug, a.description, a.assessment_type, a.instruction, a.min_education_level, a.created_at
+        ORDER BY a.created_at ASC;
+      `);
 
-  return res.rows.map((r) => ({
-    id: String(r.id),
-    title: String(r.title),
-    slug: String(r.slug),
-    description: String(r.description),
-    assessmentType: String(r.assessment_type) as AssessmentItem["assessmentType"],
-    instruction: String(r.instruction),
-    minEducationLevel: String(r.min_education_level),
-    questionCount: Number(r.question_count || 0),
-  }));
+      return res.rows.map((r) => ({
+        id: String(r.id),
+        title: String(r.title),
+        slug: String(r.slug),
+        description: String(r.description),
+        assessmentType: String(r.assessment_type) as AssessmentItem["assessmentType"],
+        instruction: String(r.instruction),
+        minEducationLevel: String(r.min_education_level),
+        questionCount: Number(r.question_count || 0),
+      }));
+    },
+    { staleTtlMs: 600_000 }
+  );
 }
 
 export async function getAssessmentDetails(assessmentIdOrSlug: string): Promise<{
   assessment: AssessmentItem;
   questions: AssessmentQuestion[];
 } | null> {
-  await ensureAssessmentCatalogSeeded();
-  const db = getDb();
-  const aRes = await db.execute({
-    sql: `SELECT a.id, a.title, a.slug, a.description, a.assessment_type, a.instruction, a.min_education_level,
-                 COUNT(q.id) as question_count
-          FROM assessments a
-          LEFT JOIN assessment_questions q ON a.id = q.assessment_id
-          WHERE a.id = ? OR a.slug = ?
-          GROUP BY a.id, a.title, a.slug, a.description, a.assessment_type, a.instruction, a.min_education_level;`,
-    args: [assessmentIdOrSlug, assessmentIdOrSlug],
-  });
+  return cachedFetch(
+    `catalog:assessment:${assessmentIdOrSlug}`,
+    120_000,
+    async () => {
+      await ensureAssessmentCatalogSeeded();
+      const db = getDb();
+      const aRes = await db.execute({
+        sql: `SELECT a.id, a.title, a.slug, a.description, a.assessment_type, a.instruction, a.min_education_level,
+                     COUNT(q.id) as question_count
+              FROM assessments a
+              LEFT JOIN assessment_questions q ON a.id = q.assessment_id
+              WHERE a.id = ? OR a.slug = ?
+              GROUP BY a.id, a.title, a.slug, a.description, a.assessment_type, a.instruction, a.min_education_level;`,
+        args: [assessmentIdOrSlug, assessmentIdOrSlug],
+      });
 
-  if (aRes.rows.length === 0) return null;
-  const aRow = aRes.rows[0];
+      if (aRes.rows.length === 0) return null;
+      const aRow = aRes.rows[0];
 
-  const assessment: AssessmentItem = {
-    id: String(aRow.id),
-    title: String(aRow.title),
-    slug: String(aRow.slug),
-    description: String(aRow.description),
-    assessmentType: String(aRow.assessment_type) as AssessmentItem["assessmentType"],
-    instruction: String(aRow.instruction),
-    minEducationLevel: String(aRow.min_education_level),
-    questionCount: Number(aRow.question_count || 0),
-  };
+      const assessment: AssessmentItem = {
+        id: String(aRow.id),
+        title: String(aRow.title),
+        slug: String(aRow.slug),
+        description: String(aRow.description),
+        assessmentType: String(aRow.assessment_type) as AssessmentItem["assessmentType"],
+        instruction: String(aRow.instruction),
+        minEducationLevel: String(aRow.min_education_level),
+        questionCount: Number(aRow.question_count || 0),
+      };
 
-  const qRes = await db.execute({
-    sql: `SELECT * FROM assessment_questions WHERE assessment_id = ? ORDER BY order_num ASC;`,
-    args: [assessment.id],
-  });
+      const qRes = await db.execute({
+        sql: `SELECT * FROM assessment_questions WHERE assessment_id = ? ORDER BY order_num ASC;`,
+        args: [assessment.id],
+      });
 
-  const questions: AssessmentQuestion[] = qRes.rows.map((q) => {
-    let options: QuestionOption[] = [];
-    try {
-      options = JSON.parse(String(q.options_json));
-    } catch {
-      options = [];
-    }
-    return {
-      id: String(q.id),
-      questionText: String(q.question_text),
-      questionType: String(q.question_type),
-      dimension: String(q.dimension),
-      orderNum: Number(q.order_num),
-      options,
-    };
-  });
+      const questions: AssessmentQuestion[] = qRes.rows.map((q) => {
+        let options: QuestionOption[] = [];
+        try {
+          options = JSON.parse(String(q.options_json));
+        } catch {
+          options = [];
+        }
+        return {
+          id: String(q.id),
+          questionText: String(q.question_text),
+          questionType: String(q.question_type),
+          dimension: String(q.dimension),
+          orderNum: Number(q.order_num),
+          options,
+        };
+      });
 
-  return { assessment, questions };
+      return { assessment, questions };
+    },
+    { staleTtlMs: 600_000 }
+  );
 }
 
 export async function getActiveDraftAttempt(

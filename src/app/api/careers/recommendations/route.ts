@@ -5,6 +5,8 @@ import {
   getUserCareerRecommendations,
 } from "@/lib/services/career-map.service";
 import { getCurrentUser } from "@/lib/auth/session";
+import { consumeRateLimit } from "@/lib/services/rate-limit.service";
+import { toOverloadHttpResponse, withBulkhead } from "@/lib/resilience/overload-guard";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +22,24 @@ export async function GET(request: Request) {
 
     const { searchParams } = new URL(request.url);
     if (searchParams.get("refresh") === "1") {
-      await generateCareerRecommendations(user.id);
+      const rate = await consumeRateLimit(`career-refresh:${user.id}`, 15, 5 * 60 * 1000);
+      if (!rate.allowed) {
+        return NextResponse.json(
+          {
+            success: false,
+            code: "RATE_LIMITED",
+            retryAfterSeconds: rate.retryAfterSeconds,
+            error: "Pembaruan rekomendasi terlalu sering. Silakan tunggu sejenak.",
+          },
+          { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+        );
+      }
+
+      await withBulkhead(
+        "matching-engine",
+        () => generateCareerRecommendations(user.id),
+        { maxConcurrent: 25, maxQueue: 40, queueTimeoutMs: 1500, retryAfterSeconds: 3 }
+      );
     }
 
     const [recommendations, assessmentContext] = await Promise.all([
@@ -35,9 +54,6 @@ export async function GET(request: Request) {
     });
   } catch (err) {
     console.error("Recommendations error:", err);
-    return NextResponse.json(
-      { success: false, error: "Gagal memuat rekomendasi karier." },
-      { status: 500 }
-    );
+    return toOverloadHttpResponse(err, "Gagal memuat rekomendasi karier.");
   }
 }

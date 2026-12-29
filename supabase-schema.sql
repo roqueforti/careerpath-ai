@@ -458,7 +458,20 @@ CREATE TABLE IF NOT EXISTS audit_logs (
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS evidence_blobs (
+  storage_key TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  mime_type TEXT NOT NULL,
+  file_size INTEGER NOT NULL,
+  content_base64 TEXT NOT NULL,
+  sha256_hash TEXT NOT NULL,
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 -- INDEXES FOR SCALE
+CREATE INDEX IF NOT EXISTS idx_users_role ON users(role);
+CREATE INDEX IF NOT EXISTS idx_auth_sessions_lookup ON auth_sessions(user_id, revoked_at, expires_at);
+CREATE INDEX IF NOT EXISTS idx_auth_rate_limits_window ON auth_rate_limits(blocked_until, window_started_at);
 CREATE INDEX IF NOT EXISTS idx_assessment_questions_order ON assessment_questions(assessment_id, order_num);
 CREATE INDEX IF NOT EXISTS idx_assessment_attempts_user ON assessment_attempts(user_id);
 CREATE INDEX IF NOT EXISTS idx_assessment_results_user ON assessment_results(user_id);
@@ -467,9 +480,18 @@ CREATE INDEX IF NOT EXISTS idx_career_recs_user ON career_recommendations(user_i
 CREATE INDEX IF NOT EXISTS idx_dev_plans_user ON development_plans(user_id);
 CREATE INDEX IF NOT EXISTS idx_dev_activities_plan ON development_activities(plan_id);
 CREATE INDEX IF NOT EXISTS idx_portfolio_items_user ON portfolio_items(user_id);
+CREATE INDEX IF NOT EXISTS idx_evidence_files_user_status ON evidence_files(user_id, validation_status);
+CREATE INDEX IF NOT EXISTS idx_competency_evidence_user ON competency_evidence(user_id, competency_id);
+CREATE INDEX IF NOT EXISTS idx_mentoring_requests_mentor ON mentoring_requests(mentor_id, status);
+CREATE INDEX IF NOT EXISTS idx_mentoring_requests_mentee ON mentoring_requests(mentee_id, status);
+CREATE INDEX IF NOT EXISTS idx_mentoring_tasks_mentee ON mentoring_tasks(mentee_id, status);
+CREATE INDEX IF NOT EXISTS idx_mentoring_tasks_mentor ON mentoring_tasks(mentor_id, status);
 CREATE INDEX IF NOT EXISTS idx_opportunities_active ON opportunities(is_active, deadline);
 CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id, is_read);
 CREATE INDEX IF NOT EXISTS idx_ai_messages_conv ON ai_messages(conversation_id);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_created ON audit_logs(created_at);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_user ON audit_logs(user_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_evidence_blobs_user ON evidence_blobs(user_id);
 
 -- =============================================================================
 -- BASELINE CATALOG SEED DATA
@@ -479,7 +501,7 @@ CREATE INDEX IF NOT EXISTS idx_ai_messages_conv ON ai_messages(conversation_id);
 INSERT INTO institutions (id, name, type, code, address) VALUES
   ('inst-itb-001', 'Institut Teknologi Bandung - Career Development Center', 'UNIVERSITAS', 'ITB-CDC', 'Jl. Ganesha No. 10, Bandung'),
   ('inst-sma1-002', 'SMA Negeri 1 Jakarta', 'SEKOLAH', 'SMAN1-JKT', 'Jl. Budi Utomo No. 7, Jakarta Pusat')
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 -- 2. OCCUPATIONS (Alik O*NET v31.0 & KBJI)
 INSERT INTO occupations (id, title, slug, category, description, holland_code, education_paths, exploration_activities, salary_range, outlook, onet_code, kbji_code, growth_rate, industry_sector) VALUES
@@ -489,7 +511,7 @@ INSERT INTO occupations (id, title, slug, category, description, holland_code, e
   ('occ-psy-004', 'Psikolog Klinis / Konselor', 'psikolog-klinis', 'Kesehatan & Sosial', 'Memberikan bimbingan psikologis, evaluasi kesehatan mental, asesmen kepribadian, serta mendampingi pemecahan masalah emosional dan karier.', 'SIA', 'Psikologi (S1) + Profesi Psikolog (S2)', 'Membaca studi kasus psikologi perkembangan, menjadi sukarelawan peer-counselor sekolah, melatih active listening', 'Rp 6.000.000 - Rp 18.000.000', 'HIGH', '19-3031.02', '2634.01', '+14% (Cepat)', 'Healthcare & Social Services'),
   ('occ-mkt-005', 'Digital Marketing Specialist', 'digital-marketing-specialist', 'Bisnis & Manajemen', 'Merancang strategi kampanye digital, mengelola optimasi SEO/SEM, menganalisis konversi audiens, dan menumbuhkan engagement brand.', 'EAS', 'Manajemen Bisnis, Ilmu Komunikasi, Pemasaran Digital', 'Mengelola akun media sosial organisasi, membuat konten edukatif interaktif, menganalisis insight followers', 'Rp 6.500.000 - Rp 18.000.000', 'HIGH', '13-1161.01', '2431.02', '+19% (Cepat)', 'Business & Commerce'),
   ('occ-sec-006', 'Cybersecurity Analyst', 'cybersecurity-analyst', 'Teknologi Informasi', 'Melindungi infrastruktur digital dari serangan siber, memantau celah kerentanan jaringan, dan menerapkan standar enkripsi serta keamanan informasi.', 'IRC', 'Teknik Informatika, Keamanan Siber, Rekayasa Perangkat Keras', 'Mencoba simulasi capture-the-flag (CTF) pemula, belajar dasar protokol jaringan TCP/IP, audit keamanan password', 'Rp 8.500.000 - Rp 26.000.000', 'VERY_HIGH', '15-1212.00', '2529.01', '+32% (Sangat Cepat)', 'Information Security')
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 -- 3. COMPETENCIES
 INSERT INTO competencies (id, name, code, category, description, standard_ref) VALUES
@@ -502,7 +524,7 @@ INSERT INTO competencies (id, name, code, category, description, standard_ref) V
   ('comp-probsol-007', 'Critical Thinking & Problem Solving', 'METHOD-PS', 'METHODOLOGY', 'Kemampuan dekonstruksi masalah kompleks menjadi langkah solusi terstruktur.', 'OECD Future of Education'),
   ('comp-seo-008', 'SEO & Content Marketing', 'TECH-SEO', 'TECHNICAL', 'Keahlian optimasi mesin pencari on-page/off-page dan perancangan strategi konten digital.', 'Digital Marketing Institute standard'),
   ('comp-counsel-009', 'Active Listening & Empathetic Counseling', 'SOFT-COUNSEL', 'SOFT_SKILL', 'Keterampilan mendengarkan aktif, non-judgmental, dan memberikan validasi emosional.', 'HIMPSI Kode Etik Psikologi')
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 -- 4. OCCUPATION COMPETENCIES MAPPINGS
 INSERT INTO occupation_competencies (id, occupation_id, competency_id, expected_level, importance) VALUES
@@ -521,12 +543,12 @@ INSERT INTO occupation_competencies (id, occupation_id, competency_id, expected_
   ('oc-mkt-2', 'occ-mkt-005', 'comp-comm-006', 'ADVANCED', 'CRITICAL'),
   ('oc-sec-1', 'occ-sec-006', 'comp-py-001', 'INTERMEDIATE', 'CRITICAL'),
   ('oc-sec-2', 'occ-sec-006', 'comp-probsol-007', 'ADVANCED', 'CRITICAL')
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 -- 5. ASSESSMENT DEFINITION (HOLLAND RIASEC)
 INSERT INTO assessments (id, title, slug, description, assessment_type, instruction, min_education_level, version, is_active) VALUES
   ('asm-riasec-001', 'Asesmen Minat Karier Holland RIASEC', 'holland-riasec-v1', 'Instrumen psikometri minat terstandarisasi untuk mengidentifikasi dominansi Realistic, Investigative, Artistic, Social, Enterprising, dan Conventional.', 'INTEREST_RIASEC', 'Berikan penilaian sejauh mana Anda menyukai aktivitas berikut pada skala 1 (Sangat Tidak Suka) sampai 5 (Sangat Suka).', 'SMP', 1, 1)
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 -- 6. RIASEC 24 QUESTIONS (4 PER DIMENSION)
 INSERT INTO assessment_questions (id, assessment_id, question_text, question_type, dimension, order_num, options_json) VALUES
@@ -559,7 +581,7 @@ INSERT INTO assessment_questions (id, assessment_id, question_text, question_typ
   ('q-c-22', 'asm-riasec-001', 'Memeriksa detail kepatuhan laporan keuangan dan memvalidasi keakuratan neraca anggaran.', 'LIKERT_5', 'CONVENTIONAL', 22, '[{"label":"Sangat Tidak Suka","value":"1","score":1},{"label":"Tidak Suka","value":"2","score":2},{"label":"Netral","value":"3","score":3},{"label":"Suka","value":"4","score":4},{"label":"Sangat Suka","value":"5","score":5}]'),
   ('q-c-23', 'asm-riasec-001', 'Mengikuti standar operasional prosedur (SOP) baku yang telah teruji dengan konsisten.', 'LIKERT_5', 'CONVENTIONAL', 23, '[{"label":"Sangat Tidak Suka","value":"1","score":1},{"label":"Tidak Suka","value":"2","score":2},{"label":"Netral","value":"3","score":3},{"label":"Suka","value":"4","score":4},{"label":"Sangat Suka","value":"5","score":5}]'),
   ('q-c-24', 'asm-riasec-001', 'Mengelola inventaris aset organisasi dan memastikan inventarisasi data tercatat presisi.', 'LIKERT_5', 'CONVENTIONAL', 24, '[{"label":"Sangat Tidak Suka","value":"1","score":1},{"label":"Tidak Suka","value":"2","score":2},{"label":"Netral","value":"3","score":3},{"label":"Suka","value":"4","score":4},{"label":"Sangat Suka","value":"5","score":5}]')
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 -- 7. CURATED NATIONAL OPPORTUNITIES
 INSERT INTO opportunities (id, title, type, organization, location, work_type, education_level, description, requirements_json, deadline, url, is_active) VALUES
@@ -567,13 +589,13 @@ INSERT INTO opportunities (id, title, type, organization, location, work_type, e
   ('opp-002', 'Beasiswa Prestasi Studi Digital Talenta Nusantara', 'SCHOLARSHIP', 'Kementerian Komunikasi dan Informatika', 'Nasional / Online', 'REMOTE', 'SMA_SMK', 'Bantuan biaya pendidikan dan sertifikasi global bidang kecerdasan buatan dan rekayasa perangkat lunak.', '["WNI", "Siswa SMA/SMK kelas 10-12", "Rata-rata nilai rapor min 80"]', '2026-05-15', 'https://digitalent.kominfo.go.id', 1),
   ('opp-003', 'Bootcamp UI/UX Product Design & Usability Testing', 'TRAINING', 'Binar Academy x Kampus Merdeka', 'Jakarta / Remote', 'REMOTE', 'MAHASISWA', 'Pelatihan bersertifikat merancang produk digital end-to-end dari riset persona hingga wireframe interaktif.', '["Portofolio desain dasar (Figma/Adobe)", "Komitmen 20 jam/minggu"]', '2026-07-10', 'https://binaracademy.com', 1),
   ('opp-004', 'Associate Software Engineer (Fresh Graduate)', 'JOB', 'Gojek Tokopedia (GoTo)', 'Jakarta Selatan', 'ON_SITE', 'MAHASISWA', 'Peluang karier awal bagi lulusan baru untuk mengembangkan microservices skala jutaan transaksi per detik.', '["Pemahaman struktur data & algoritma", "Pengalaman proyek web/mobile"]', '2026-08-01', 'https://careers.goto.com', 1)
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 -- 8. DEFAULT PLATFORM ADMINISTRATOR (Password: CareerPath2026!)
 INSERT INTO users (id, email, password_hash, full_name, role, avatar_url) VALUES
   ('user-superadmin', 'admin@careerpath.id', '$2b$10$KhQJDuLFa3giHkvhjiYKBerRzgFhVDQJXB6sPf/aOAcK9NMt0KDQC', 'Platform Lead Administrator', 'PLATFORM_ADMIN', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150')
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO profiles (id, education_level, career_maturity, career_maturity_score, target_career_id, bio, phone, interests, is_public) VALUES
   ('user-superadmin', 'UMUM', 'READY', 100, NULL, 'Akun Administrator Pengelola Sistem Nasional CareerPath AI.', '081200000000', 'Governance, Data Ethics, Psychometrics', 1)
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT DO NOTHING;

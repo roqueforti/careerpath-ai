@@ -1,13 +1,15 @@
 import { getDb } from "./client";
 
-let isInitialized = false;
-let initPromise: Promise<void> | null = null;
+const globalForSchema = globalThis as unknown as {
+  __kutubSchemaInit?: boolean;
+  __kutubSchemaPromise?: Promise<void> | null;
+};
 
 export async function initializeSchema(): Promise<void> {
-  if (isInitialized) return;
-  if (initPromise) return initPromise;
+  if (globalForSchema.__kutubSchemaInit) return;
+  if (globalForSchema.__kutubSchemaPromise) return globalForSchema.__kutubSchemaPromise;
 
-  initPromise = (async () => {
+  globalForSchema.__kutubSchemaPromise = (async () => {
     const db = getDb();
 
     const statements = [
@@ -513,6 +515,39 @@ export async function initializeSchema(): Promise<void> {
       ip_address TEXT,
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );`,
+
+      `CREATE TABLE IF NOT EXISTS evidence_blobs (
+      storage_key TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      mime_type TEXT NOT NULL,
+      file_size INTEGER NOT NULL,
+      content_base64 TEXT NOT NULL,
+      sha256_hash TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );`,
+
+      // SCALE INDEXES FOR 1,000+ CONCURRENT USERS
+      `CREATE INDEX IF NOT EXISTS idx_users_role ON users(role);`,
+      `CREATE INDEX IF NOT EXISTS idx_auth_sessions_lookup ON auth_sessions(user_id, revoked_at, expires_at);`,
+      `CREATE INDEX IF NOT EXISTS idx_auth_rate_limits_window ON auth_rate_limits(blocked_until, window_started_at);`,
+      `CREATE INDEX IF NOT EXISTS idx_assessment_attempts_user ON assessment_attempts(user_id);`,
+      `CREATE INDEX IF NOT EXISTS idx_assessment_results_user ON assessment_results(user_id);`,
+      `CREATE INDEX IF NOT EXISTS idx_career_recs_user ON career_recommendations(user_id);`,
+      `CREATE INDEX IF NOT EXISTS idx_dev_plans_user ON development_plans(user_id);`,
+      `CREATE INDEX IF NOT EXISTS idx_dev_activities_plan ON development_activities(plan_id);`,
+      `CREATE INDEX IF NOT EXISTS idx_portfolio_items_user ON portfolio_items(user_id);`,
+      `CREATE INDEX IF NOT EXISTS idx_evidence_files_user_status ON evidence_files(user_id, validation_status);`,
+      `CREATE INDEX IF NOT EXISTS idx_competency_evidence_user ON competency_evidence(user_id, competency_id);`,
+      `CREATE INDEX IF NOT EXISTS idx_mentoring_requests_mentor ON mentoring_requests(mentor_id, status);`,
+      `CREATE INDEX IF NOT EXISTS idx_mentoring_requests_mentee ON mentoring_requests(mentee_id, status);`,
+      `CREATE INDEX IF NOT EXISTS idx_mentoring_tasks_mentee ON mentoring_tasks(mentee_id, status);`,
+      `CREATE INDEX IF NOT EXISTS idx_mentoring_tasks_mentor ON mentoring_tasks(mentor_id, status);`,
+      `CREATE INDEX IF NOT EXISTS idx_opportunities_active ON opportunities(is_active, deadline);`,
+      `CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id, is_read);`,
+      `CREATE INDEX IF NOT EXISTS idx_ai_messages_conv ON ai_messages(conversation_id);`,
+      `CREATE INDEX IF NOT EXISTS idx_audit_logs_created ON audit_logs(created_at);`,
+      `CREATE INDEX IF NOT EXISTS idx_audit_logs_user ON audit_logs(user_id, created_at);`,
+      `CREATE INDEX IF NOT EXISTS idx_evidence_blobs_user ON evidence_blobs(user_id);`,
     ];
 
     for (const sql of statements) {
@@ -567,8 +602,12 @@ export async function initializeSchema(): Promise<void> {
         }
       }
     }
-    isInitialized = true;
-  })();
+    globalForSchema.__kutubSchemaInit = true;
+  })().finally(() => {
+    if (!globalForSchema.__kutubSchemaInit) {
+      globalForSchema.__kutubSchemaPromise = null;
+    }
+  });
 
-  return initPromise;
+  return globalForSchema.__kutubSchemaPromise;
 }

@@ -14,6 +14,13 @@ import {
   readEvidenceFileFromStorage,
   deleteEvidenceFileFromStorage,
 } from "../src/lib/storage/evidence-storage";
+import { cachedFetch, invalidateCache } from "../src/lib/cache/server-cache";
+import {
+  CircuitBreaker,
+  isTransientDbError,
+  OverloadError,
+  withBulkhead,
+} from "../src/lib/resilience/overload-guard";
 
 function signTestJwt(payload: Record<string, unknown>, alg = "HS256"): string {
   const header = Buffer.from(JSON.stringify({ alg, typ: "JWT" })).toString("base64url");
@@ -132,4 +139,84 @@ test("proxy protects all 5 core modules, account routes, and attaches no-store c
     assert.ok(proxySrc.includes(`"${route}"`), `Expected ${route} in PROTECTED_PAGE_PREFIXES`);
   }
   assert.ok(proxySrc.includes("no-store, private, must-revalidate"));
+});
+
+test("server-cache coalesces concurrent misses and serves stale entries during transient outage", async () => {
+  invalidateCache("qa-test:");
+  let upstreamCalls = 0;
+
+  const results = await Promise.all(
+    Array.from({ length: 10 }, () =>
+      cachedFetch("qa-test:catalog", 20, async () => {
+        upstreamCalls += 1;
+        await new Promise((r) => setTimeout(r, 15));
+        return { version: upstreamCalls };
+      })
+    )
+  );
+
+  assert.equal(upstreamCalls, 1);
+  assert.ok(results.every((r) => r.version === 1));
+
+  // Wait for TTL expiry, keep inside stale window, and simulate upstream failure
+  await new Promise((r) => setTimeout(r, 35));
+  const fallback = await cachedFetch<{ version: number }>(
+    "qa-test:catalog",
+    20,
+    async () => {
+      throw new Error("Simulated upstream timeout");
+    },
+    { staleTtlMs: 2000 }
+  );
+  assert.equal(fallback.version, 1);
+  invalidateCache("qa-test:");
+});
+
+test("overload-guard sheds excess concurrency, trips circuit breakers, and classifies DB errors", async () => {
+  assert.equal(isTransientDbError({ code: "53300" }), true);
+  assert.equal(isTransientDbError({ code: "ETIMEDOUT" }), true);
+  assert.equal(isTransientDbError({ code: "23505" }), false);
+
+  let releaseSlow!: () => void;
+  const slowBlocker = new Promise<void>((resolve) => {
+    releaseSlow = resolve;
+  });
+
+  const p1 = withBulkhead(
+    "qa-bulkhead-test",
+    async () => {
+      await slowBlocker;
+      return "ok-1";
+    },
+    { maxConcurrent: 1, maxQueue: 0, queueTimeoutMs: 50, retryAfterSeconds: 4 }
+  );
+
+  await assert.rejects(
+    withBulkhead(
+      "qa-bulkhead-test",
+      async () => "should-shed",
+      { maxConcurrent: 1, maxQueue: 0, queueTimeoutMs: 50, retryAfterSeconds: 4 }
+    ),
+    (err: unknown) => err instanceof OverloadError && err.statusCode === 503 && err.retryAfterSeconds === 4
+  );
+
+  releaseSlow();
+  assert.equal(await p1, "ok-1");
+
+  const breaker = new CircuitBreaker("qa-breaker", {
+    failureThreshold: 2,
+    resetTimeoutMs: 40,
+  });
+  assert.equal(breaker.canExecute(), true);
+  breaker.recordFailure();
+  assert.equal(breaker.canExecute(), true);
+  breaker.recordFailure();
+  assert.equal(breaker.getSnapshot().state, "OPEN");
+  assert.equal(breaker.canExecute(), false);
+
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(breaker.canExecute(), true);
+  assert.equal(breaker.getSnapshot().state, "HALF_OPEN");
+  breaker.recordSuccess();
+  assert.equal(breaker.getSnapshot().state, "CLOSED");
 });

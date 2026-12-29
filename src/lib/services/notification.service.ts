@@ -1,5 +1,6 @@
 import { getDb } from "@/lib/db/client";
 import { getUserAccountSettings } from "@/lib/services/account.service";
+import { shouldRunPeriodicTask } from "@/lib/resilience/overload-guard";
 
 export type NotificationDbType =
   | "FEEDBACK_RECEIVED"
@@ -63,6 +64,11 @@ export async function createPreferenceAwareNotification(params: {
  * and emits deduplicated DEADLINE_APPROACHING alerts when enabled by user preferences.
  */
 export async function syncApproachingDeadlineNotifications(userId: string): Promise<void> {
+  // Throttle repeated scans across rapid dashboard/bell refreshes per user (once every 10 minutes per warm instance)
+  if (!shouldRunPeriodicTask(`deadline-sync:${userId}`, 10 * 60 * 1000)) {
+    return;
+  }
+
   const settings = await getUserAccountSettings(userId);
   if (!settings.notifyIdpDeadline) {
     return;
@@ -77,18 +83,18 @@ export async function syncApproachingDeadlineNotifications(userId: string): Prom
     db.execute({
       sql: `SELECT da.id, da.title, da.target_date
             FROM development_activities da
-            JOIN individual_development_plans idp ON da.plan_id = idp.id
-            WHERE idp.user_id = ?
-              AND idp.status = 'ACTIVE'
+            JOIN development_plans dp ON da.plan_id = dp.id
+            WHERE dp.user_id = ?
+              AND dp.status = 'ACTIVE'
               AND da.status IN ('NOT_STARTED', 'IN_PROGRESS')
               AND da.target_date IS NOT NULL;`,
       args: [userId],
     }),
     db.execute({
       sql: `SELECT id, title, due_date
-            FROM mentor_tasks
+            FROM mentoring_tasks
             WHERE mentee_id = ?
-              AND status IN ('TODO', 'IN_PROGRESS')
+              AND status IN ('PENDING', 'SUBMITTED')
               AND due_date IS NOT NULL;`,
       args: [userId],
     }),

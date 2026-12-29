@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { AiMentorMode, chatWithAiMentor } from "@/lib/services/ai.service";
 import { getCurrentUser } from "@/lib/auth/session";
+import { toOverloadHttpResponse, withBulkhead } from "@/lib/resilience/overload-guard";
 
 const ALLOWED_MODES: AiMentorMode[] = [
   "CAREER_GUIDANCE",
@@ -46,36 +47,30 @@ export async function POST(request: Request) {
       );
     }
 
-    const result = await chatWithAiMentor(user.id, message, {
-      conversationId,
-      mode,
-      contextPreferences,
-      cvText,
-      targetRole,
-    });
+    const result = await withBulkhead(
+      "ai-mentor",
+      () =>
+        chatWithAiMentor(user.id, message, {
+          conversationId,
+          mode,
+          contextPreferences,
+          cvText,
+          targetRole,
+        }),
+      { maxConcurrent: 12, maxQueue: 24, queueTimeoutMs: 1500, retryAfterSeconds: 4 }
+    );
 
     return NextResponse.json({ success: true, ...result });
   } catch (err) {
     const typed = err as Error & { statusCode?: number; retryAfterSeconds?: number };
-    if (typed?.statusCode === 429) {
-      return NextResponse.json(
-        { success: false, error: typed.message },
-        {
-          status: 429,
-          headers: typed.retryAfterSeconds
-            ? { "Retry-After": String(typed.retryAfterSeconds) }
-            : undefined,
-        }
-      );
-    }
     if (typed?.statusCode === 403 || typed?.statusCode === 404) {
       return NextResponse.json({ success: false, error: typed.message }, { status: typed.statusCode });
     }
 
     console.error("AI chat error:", err);
-    return NextResponse.json(
-      { success: false, error: "Gagal memproses konsultasi AI Mentor. Silakan coba kembali." },
-      { status: 500 }
+    return toOverloadHttpResponse(
+      err,
+      "Gagal memproses konsultasi AI Mentor. Silakan coba kembali."
     );
   }
 }

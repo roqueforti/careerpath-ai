@@ -1,4 +1,5 @@
 import { getDb } from "../db/client";
+import { cachedFetch } from "../cache/server-cache";
 import { ensureLearningResourcesSeeded } from "../db/seed";
 import { recalculateCareerMaturity } from "./analytics.service";
 import { logAudit } from "./audit.service";
@@ -414,18 +415,25 @@ export async function getLearningResources(competencyIds?: string[]): Promise<Le
 }
 
 export async function getCompetenciesCatalog(): Promise<CompetencyCatalogItem[]> {
-  const db = getDb();
-  const res = await db.execute({
-    sql: `SELECT id, name, code, category, description FROM competencies ORDER BY name ASC;`,
-    args: [],
-  });
-  return res.rows.map((r) => ({
-    id: String(r.id),
-    name: String(r.name),
-    code: String(r.code),
-    category: String(r.category),
-    description: String(r.description),
-  }));
+  return cachedFetch(
+    "catalog:competencies",
+    180_000,
+    async () => {
+      const db = getDb();
+      const res = await db.execute({
+        sql: `SELECT id, name, code, category, description FROM competencies ORDER BY name ASC;`,
+        args: [],
+      });
+      return res.rows.map((r) => ({
+        id: String(r.id),
+        name: String(r.name),
+        code: String(r.code),
+        category: String(r.category),
+        description: String(r.description),
+      }));
+    },
+    { staleTtlMs: 600_000 }
+  );
 }
 
 export async function getDevelopmentRecommendations(userId: string): Promise<{

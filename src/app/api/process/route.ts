@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { getOccupations } from "@/lib/services/career-map.service";
+import { getOccupations, type OccupationSummary } from "@/lib/services/career-map.service";
+import { consumeRateLimit, getClientIp } from "@/lib/services/rate-limit.service";
+import { toOverloadHttpResponse, withBulkhead } from "@/lib/resilience/overload-guard";
 
 export const dynamic = "force-dynamic";
 
@@ -66,6 +68,23 @@ export async function POST(request: Request) {
   const startTime = Date.now();
 
   try {
+    const clientIp = getClientIp(request);
+    const rate = await consumeRateLimit(`process:${clientIp}`, 30, 10 * 60 * 1000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          code: "RATE_LIMITED",
+          retryAfterSeconds: rate.retryAfterSeconds,
+          error: "Terlalu banyak simulasi dari jaringan ini. Silakan tunggu sejenak.",
+        },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+      );
+    }
+
+    return await withBulkhead(
+      "matching-engine",
+      async () => {
     const body: ProcessRequestPayload = await request.json().catch(() => ({}));
 
     const fullName = String(body.fullName || "").trim() || "Pengguna";
@@ -95,7 +114,7 @@ export async function POST(request: Request) {
     }
 
     // 1. Fetch Occupations from Database with reliable fallback
-    let allOccupations: any[] = [];
+    let allOccupations: Array<OccupationSummary & { explorationActivities?: string | null }> = [];
     try {
       allOccupations = await getOccupations();
     } catch (dbErr) {
@@ -492,15 +511,14 @@ export async function POST(request: Request) {
         "Akses Inklusif Seluruh Jenjang",
       ],
     });
-  } catch (error: any) {
-    console.error("Backend process error:", error);
-    return NextResponse.json(
-      {
-        success: false,
-        error: "Terjadi kesalahan saat memproses data di server backend.",
-        details: error?.message || String(error),
       },
-      { status: 500 }
+      { maxConcurrent: 25, maxQueue: 40, queueTimeoutMs: 1500, retryAfterSeconds: 3 }
+    );
+  } catch (error: unknown) {
+    console.error("Backend process error:", error);
+    return toOverloadHttpResponse(
+      error,
+      "Terjadi kesalahan saat memproses data di server backend."
     );
   }
 }

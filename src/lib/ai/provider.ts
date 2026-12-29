@@ -1,4 +1,5 @@
 import { getSafetyRefusalMessage, moderateAiOutput } from "./safety";
+import { getCircuitBreaker } from "../resilience/overload-guard";
 
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
@@ -27,7 +28,7 @@ function estimateTokens(text: string): number {
 async function fetchWithTimeout(
   url: string,
   init: RequestInit,
-  timeoutMs = 12000
+  timeoutMs = 7500
 ): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -50,8 +51,13 @@ export async function callAiProvider(
   const openaiKey = process.env.OPENAI_API_KEY;
   const promptChars = messages.reduce((sum, m) => sum + m.content.length, 0);
 
-  // 1. Try Google Gemini API if server key is configured
-  if (geminiKey) {
+  // 1. Try Google Gemini API if server key is configured and circuit breaker allows
+  const geminiBreaker = getCircuitBreaker("gemini-api", {
+    failureThreshold: 4,
+    resetTimeoutMs: 30_000,
+  });
+
+  if (geminiKey && geminiBreaker.canExecute()) {
     const systemInstruction = messages.find((m) => m.role === "system")?.content;
     const conversation = messages
       .filter((m) => m.role !== "system")
@@ -116,6 +122,7 @@ export async function callAiProvider(
             finishReason === "PROHIBITED_CONTENT" ||
             finishReason === "SPII"
           ) {
+            geminiBreaker.recordSuccess();
             return {
               content: getSafetyRefusalMessage("NEGATIVE_TOXIC"),
               provider: "safety-guard",
@@ -132,6 +139,7 @@ export async function callAiProvider(
 
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (typeof text === "string" && text.trim().length > 0) {
+            geminiBreaker.recordSuccess();
             const outGuard = moderateAiOutput(text);
             const usage = data?.usageMetadata;
             const promptTokens = Number(usage?.promptTokenCount ?? estimateTokens(String(promptChars)));
@@ -163,16 +171,25 @@ export async function callAiProvider(
               },
             };
           }
+        } else if (res.status === 429 || res.status >= 500) {
+          // Quota exhaustion or upstream overload: trip breaker path immediately rather than piling retries
+          geminiBreaker.recordFailure();
+          break;
         } else if (res.status === 400 || res.status === 401 || res.status === 403) {
           break;
         }
       } catch {
-        // Fallback to next candidate model safely without exposing secrets
+        geminiBreaker.recordFailure();
+        break;
       }
     }
   }
 
-  // 2. Try Neon AI Gateway or OpenAI API if configured
+  // 2. Try Neon AI Gateway or OpenAI API if configured and circuit breaker allows
+  const gatewayBreaker = getCircuitBreaker("openai-gateway", {
+    failureThreshold: 4,
+    resetTimeoutMs: 30_000,
+  });
   const neonGatewayUrl = process.env.NEON_AI_GATEWAY_BASE_URL?.trim();
   const neonGatewayToken = process.env.NEON_AI_GATEWAY_TOKEN?.trim();
   const openAiCompatibleEndpoint = openaiKey
@@ -181,7 +198,7 @@ export async function callAiProvider(
     ? { url: `${neonGatewayUrl.replace(/\/+$/, "")}/chat/completions`, token: neonGatewayToken, model: process.env.NEON_AI_MODEL?.trim() || "gpt-4o-mini" }
     : null;
 
-  if (openAiCompatibleEndpoint) {
+  if (openAiCompatibleEndpoint && gatewayBreaker.canExecute()) {
     try {
       const res = await fetchWithTimeout(openAiCompatibleEndpoint.url, {
         method: "POST",
@@ -201,6 +218,7 @@ export async function callAiProvider(
         const data = await res.json();
         const choice = data?.choices?.[0];
         if (choice?.finish_reason === "content_filter") {
+          gatewayBreaker.recordSuccess();
           return {
             content: getSafetyRefusalMessage("NEGATIVE_TOXIC"),
             provider: "safety-guard",
@@ -216,6 +234,7 @@ export async function callAiProvider(
         }
         const text = choice?.message?.content;
         if (typeof text === "string" && text.trim().length > 0) {
+          gatewayBreaker.recordSuccess();
           const outGuard = moderateAiOutput(text);
           const usage = data?.usage;
           const promptTokens = Number(usage?.prompt_tokens ?? estimateTokens(String(promptChars)));
@@ -247,8 +266,11 @@ export async function callAiProvider(
             },
           };
         }
+      } else if (res.status === 429 || res.status >= 500) {
+        gatewayBreaker.recordFailure();
       }
     } catch {
+      gatewayBreaker.recordFailure();
       // Fall through to deterministic context-grounded fallback
     }
   }
