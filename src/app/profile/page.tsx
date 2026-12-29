@@ -648,11 +648,14 @@ export default function ProfilePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-location" className="block text-xs font-bold text-white/85 mb-1.5">
                     Kota / Domisili
                   </label>
                   <input
+                    id="profile-location"
+                    name="location"
                     type="text"
+                    autoComplete="address-level2"
                     placeholder="Contoh: Malang, Jawa Timur"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
@@ -661,11 +664,14 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-avatar-url" className="block text-xs font-bold text-white/85 mb-1.5">
                     URL Foto Profil (Opsional)
                   </label>
                   <input
+                    id="profile-avatar-url"
+                    name="avatarUrl"
                     type="url"
+                    autoComplete="photo"
                     placeholder="https://..."
                     value={avatarUrl}
                     onChange={(e) => setAvatarUrl(e.target.value)}
@@ -676,11 +682,14 @@ export default function ProfilePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-school-name" className="block text-xs font-bold text-white/85 mb-1.5">
                     Sekolah / Universitas
                   </label>
                   <input
+                    id="profile-school-name"
+                    name="schoolName"
                     type="text"
+                    autoComplete="organization"
                     placeholder="Nama sekolah / kampus"
                     value={schoolName}
                     onChange={(e) => setSchoolName(e.target.value)}
@@ -689,10 +698,12 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-study-program" className="block text-xs font-bold text-white/85 mb-1.5">
                     Program Studi / Jurusan
                   </label>
                   <input
+                    id="profile-study-program"
+                    name="studyProgram"
                     type="text"
                     placeholder="Contoh: Informatika / IPA"
                     value={studyProgram}
@@ -702,10 +713,12 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-grad-year" className="block text-xs font-bold text-white/85 mb-1.5">
                     Tahun / Target Lulus
                   </label>
                   <input
+                    id="profile-grad-year"
+                    name="graduationYear"
                     type="number"
                     min={1980}
                     max={2035}
@@ -718,10 +731,12 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-white/85 mb-1.5">
+                <label htmlFor="profile-career-stage" className="block text-xs font-bold text-white/85 mb-1.5">
                   Klasifikasi Tahapan Karier (Career Stage)
                 </label>
                 <select
+                  id="profile-career-stage"
+                  name="careerStage"
                   value={careerStage}
                   onChange={(e) =>
                     setCareerStage(e.target.value as "EXPLORE" | "PLAN" | "DEVELOP" | "TRANSITION")
@@ -736,10 +751,12 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-white/85 mb-1.5">
+                <label htmlFor="profile-bio" className="block text-xs font-bold text-white/85 mb-1.5">
                   Bio / Deskripsi Singkat Diri
                 </label>
                 <textarea
+                  id="profile-bio"
+                  name="bio"
                   rows={3}
                   placeholder="Ceritakan latar belakang minat, keahlian, atau tujuan karier Anda..."
                   value={bio}
@@ -749,10 +766,12 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-white/85 mb-1.5">
+                <label htmlFor="profile-interests" className="block text-xs font-bold text-white/85 mb-1.5">
                   Minat &amp; Kata Kunci Karier (Pisahkan dengan koma)
                 </label>
                 <input
+                  id="profile-interests"
+                  name="interests"
                   type="text"
                   placeholder="Contoh: Machine Learning, Cloud Architecture, Data Analytics, Fintech"
                   value={interests}
@@ -763,10 +782,12 @@ export default function ProfilePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-preferred-fields" className="block text-xs font-bold text-white/85 mb-1.5">
                     Bidang Profesi yang Diminati
                   </label>
                   <input
+                    id="profile-preferred-fields"
+                    name="preferredFields"
                     type="text"
                     placeholder="Contoh: Software Engineering, Data Science"
                     value={preferredFields}
@@ -776,10 +797,12 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-initial-interests" className="block text-xs font-bold text-white/85 mb-1.5">
                     Ketertarikan Karier Awal
                   </label>
                   <input
+                    id="profile-initial-interests"
+                    name="initialCareerInterests"
                     type="text"
                     placeholder="Catatan eksplorasi awal"
                     value={initialCareerInterests}
@@ -791,10 +814,12 @@ export default function ProfilePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-study-goal" className="block text-xs font-bold text-white/85 mb-1.5">
                     Tujuan Studi
                   </label>
                   <input
+                    id="profile-study-goal"
+                    name="studyGoal"
                     type="text"
                     placeholder="Target studi lanjut / kelulusan"
                     value={studyGoal}
@@ -804,10 +829,12 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-aspiration" className="block text-xs font-bold text-white/85 mb-1.5">
                     Aspirasi Karier Utama
                   </label>
                   <input
+                    id="profile-aspiration"
+                    name="careerAspiration"
                     type="text"
                     placeholder="Profesi / dampak karier yang dituju"
                     value={careerAspiration}
@@ -817,10 +844,12 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-short-term" className="block text-xs font-bold text-white/85 mb-1.5">
                     Target Jangka Pendek
                   </label>
                   <input
+                    id="profile-short-term"
+                    name="shortTermGoal"
                     type="text"
                     placeholder="Target 3–6 bulan ke depan"
                     value={shortTermGoal}
@@ -830,10 +859,12 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-long-term" className="block text-xs font-bold text-white/85 mb-1.5">
                     Target Jangka Panjang
                   </label>
                   <input
+                    id="profile-long-term"
+                    name="longTermGoal"
                     type="text"
                     placeholder="Target 1–3 tahun ke depan"
                     value={longTermGoal}
@@ -845,10 +876,12 @@ export default function ProfilePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-existing-skills" className="block text-xs font-bold text-white/85 mb-1.5">
                     Keahlian Saat Ini
                   </label>
                   <input
+                    id="profile-existing-skills"
+                    name="existingSkills"
                     type="text"
                     placeholder="Contoh: Python, SQL, Figma"
                     value={existingSkills}
@@ -858,10 +891,12 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-certifications" className="block text-xs font-bold text-white/85 mb-1.5">
                     Sertifikasi (Jika Tersedia)
                   </label>
                   <input
+                    id="profile-certifications"
+                    name="certificationsSummary"
                     type="text"
                     placeholder="Contoh: BNSP Web Developer"
                     value={certificationsSummary}
@@ -871,10 +906,12 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-projects" className="block text-xs font-bold text-white/85 mb-1.5">
                     Ringkasan Proyek
                   </label>
                   <textarea
+                    id="profile-projects"
+                    name="projectsSummary"
                     rows={2}
                     placeholder="Proyek yang pernah dikerjakan"
                     value={projectsSummary}
@@ -884,10 +921,12 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-experience" className="block text-xs font-bold text-white/85 mb-1.5">
                     Pengalaman Relevan
                   </label>
                   <textarea
+                    id="profile-experience"
+                    name="experienceSummary"
                     rows={2}
                     placeholder="Organisasi, magang, atau perlombaan"
                     value={experienceSummary}
@@ -898,10 +937,12 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-white/85 mb-1.5">
+                <label htmlFor="profile-target-career" className="block text-xs font-bold text-white/85 mb-1.5">
                   Target Okupasi / Karier Idaman
                 </label>
                 <select
+                  id="profile-target-career"
+                  name="targetCareerId"
                   value={targetCareerId}
                   onChange={(e) => setTargetCareerId(e.target.value)}
                   className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white focus:border-[#5B83F6] focus:outline-none transition-colors cursor-pointer"
@@ -918,10 +959,12 @@ export default function ProfilePage() {
               {/* Institution link input if not attached */}
               {!profile.institution && (
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-institution-code" className="block text-xs font-bold text-white/85 mb-1.5">
                     Hubungkan ke Institusi / Kampus (Kode Institusi)
                   </label>
                   <input
+                    id="profile-institution-code"
+                    name="institutionCode"
                     type="text"
                     placeholder="Contoh: ITB-CDC atau SMAN1-JKT"
                     value={institutionCode}
@@ -938,6 +981,7 @@ export default function ProfilePage() {
                 <input
                   type="checkbox"
                   id="isPublic"
+                  name="isPublic"
                   checked={isPublic}
                   onChange={(e) => setIsPublic(e.target.checked)}
                   className="rounded border-white/30 bg-[#09111F] text-[#5B83F6]"
@@ -992,6 +1036,16 @@ export default function ProfilePage() {
             )}
 
             <form onSubmit={handlePasswordChange} className="space-y-4">
+              <input
+                type="text"
+                name="username"
+                autoComplete="username"
+                value={profile.email}
+                readOnly
+                className="sr-only"
+                tabIndex={-1}
+                aria-hidden="true"
+              />
               <div>
                 <label htmlFor="pwd-current" className="block text-xs font-bold text-white/85 mb-1.5">
                   Kata Sandi Saat Ini

@@ -463,6 +463,8 @@ export default function CareerMapPage() {
               {activeTab !== "GOALS" && (
                 <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
                   <select
+                    id="career-map-category"
+                    name="careerCategory"
                     aria-label={isEn ? "Filter by career cluster" : "Filter klaster bidang karier"}
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
@@ -478,6 +480,8 @@ export default function CareerMapPage() {
                   <div className="relative flex-1 min-w-0">
                     <Search className="absolute left-3.5 top-3 sm:top-2.5 h-3.5 w-3.5 text-white/45" />
                     <input
+                      id="career-map-search"
+                      name="careerSearch"
                       type="text"
                       aria-label={isEn ? "Search occupations" : "Cari profesi"}
                       placeholder={
@@ -777,9 +781,12 @@ export default function CareerMapPage() {
                               {isEn ? "Recommendation Rationale:" : "Rasionalisasi Kecocokan:"}
                             </p>
                             <p className="text-white/75 text-[11px] leading-relaxed">
-                              {[rec.factors.interest_fit, rec.factors.recommendation_explanation]
+                              {[
+                                rec.factors.interest_fit?.replace(/[.:;\s]+$/, ""),
+                                rec.factors.recommendation_explanation,
+                              ]
                                 .filter(Boolean)
-                                .join(": ")}
+                                .join(" — ")}
                             </p>
                             {(rec.educationPaths || rec.factors.education_fit) && (
                               <p className="text-[11px] text-white/80 inline-flex items-center gap-1.5 pt-0.5">

@@ -580,6 +580,9 @@ export default function PortfolioPage() {
             {/* Quick Claim Tier 1 Competency */}
             <div className="flex items-center gap-2">
               <select
+                id="claim-competency-select"
+                name="claimCompId"
+                aria-label={isEn ? "Select competency to claim" : "Pilih kompetensi untuk diklaim"}
                 value={claimCompId}
                 onChange={(e) => setClaimCompId(e.target.value)}
                 className="rounded-full border border-white/18 bg-[#09111F]/75 px-3.5 py-1.5 text-xs text-white focus:border-[#5B83F6] focus:outline-none"

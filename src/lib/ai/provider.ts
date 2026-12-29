@@ -91,6 +91,10 @@ export async function callAiProvider(
       new Set(
         [
           configuredModel,
+          "gemini-3.5-flash",
+          "gemini-3.5-flash-lite",
+          "gemini-3.7-flash",
+          "gemini-3-flash-preview",
           "gemini-2.5-flash",
           "gemini-2.5-flash-lite",
           "gemini-2.0-flash",
@@ -179,6 +183,9 @@ export async function callAiProvider(
         } else if (res.status === 400 || res.status === 401 || res.status === 403) {
           console.warn("[ai-provider] gemini request rejected", { model, status: res.status });
           break;
+        } else if (res.status === 404) {
+          console.warn("[ai-provider] gemini model not found, trying next candidate", { model, status: res.status });
+          continue;
         } else {
           console.warn("[ai-provider] gemini unexpected status", { model, status: res.status });
           break;
@@ -200,11 +207,14 @@ export async function callAiProvider(
     resetTimeoutMs: 30_000,
   });
   const neonGatewayUrl = process.env.NEON_AI_GATEWAY_BASE_URL?.trim();
+  const normalizedNeonGatewayRoot = neonGatewayUrl
+    ? neonGatewayUrl.replace(/\/+$/, "").replace(/\/v1$/i, "")
+    : "";
   const neonGatewayToken = process.env.NEON_AI_GATEWAY_TOKEN?.trim();
   const openAiCompatibleEndpoint = openaiKey
     ? { url: "https://api.openai.com/v1/chat/completions", token: openaiKey, model: process.env.OPENAI_MODEL?.trim() || "gpt-4o-mini" }
-    : neonGatewayUrl && neonGatewayToken
-    ? { url: `${neonGatewayUrl.replace(/\/+$/, "")}/chat/completions`, token: neonGatewayToken, model: process.env.NEON_AI_MODEL?.trim() || "gpt-4o-mini" }
+    : normalizedNeonGatewayRoot && neonGatewayToken
+    ? { url: `${normalizedNeonGatewayRoot}/v1/chat/completions`, token: neonGatewayToken, model: process.env.NEON_AI_MODEL?.trim() || "gpt-5-4-mini" }
     : null;
 
   if (openAiCompatibleEndpoint && gatewayBreaker.canExecute()) {

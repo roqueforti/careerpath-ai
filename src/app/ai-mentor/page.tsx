@@ -412,6 +412,9 @@ export default function AiMentorPage() {
               <div className="px-5 py-3 border-b border-white/12 bg-[#0640E5]/20 space-y-2 shrink-0">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <input
+                    id="ai-mentor-target-role"
+                    name="targetRole"
+                    aria-label={isEn ? "Target role" : "Peran target spesifik"}
                     type="text"
                     placeholder={
                       isEn ? "Target role (optional)..." : "Peran target spesifik (opsional)..."
@@ -433,6 +436,9 @@ export default function AiMentorPage() {
                 </div>
                 {activeMode === "CV_PORTFOLIO_FEEDBACK" && (
                   <textarea
+                    id="ai-mentor-cv-text"
+                    name="cvText"
+                    aria-label={isEn ? "CV or resume text" : "Teks CV atau resume"}
                     rows={3}
                     placeholder={
                       isEn
@@ -546,6 +552,8 @@ export default function AiMentorPage() {
                 className="flex items-center gap-2 rounded-2xl border border-white/18 bg-[#09111F]/80 p-2 pl-4 focus-within:border-[#5B83F6] transition-colors"
               >
                 <input
+                  id="ai-mentor-chat-input"
+                  name="message"
                   type="text"
                   aria-label={isEn ? "Chat with Kori" : "Tanyakan ke Kori"}
                   placeholder={

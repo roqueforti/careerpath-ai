@@ -103,7 +103,71 @@ export async function ensureUniversalCatalogAndDeadlinesHealthy(): Promise<void>
       }
     }
 
-    // Neutralize any legacy single-enterprise / shipyard carryover in seeded master catalog
+    // Normalize legacy seeded company-locked opportunities (from earlier script versions) to national open listings with 2027 deadlines
+    await db.execute({
+      sql: `UPDATE opportunities
+            SET title = 'Full-Stack Web Developer (Digital Enterprise Division)',
+                organization = 'Mitra Teknologi Enterprise Nasional',
+                location = 'Nasional (Hybrid / Surabaya)',
+                description = 'Mengembangkan aplikasi web operasional enterprise terpadu, integrasi Next.js dengan API korporasi, serta modul pelaporan proyek berbasis data.',
+                deadline = '2027-07-31',
+                url = 'https://karier.bumn.go.id'
+            WHERE id = 'opp-pal-swe-001';`,
+      args: [],
+    });
+
+    await db.execute({
+      sql: `UPDATE opportunities
+            SET title = 'Cloud Infrastructure & DevOps Engineer',
+                organization = 'Mitra Infrastruktur Cloud Indonesia',
+                location = 'Jakarta / Surabaya',
+                description = 'Mengelola infrastruktur server lokal dan cloud enterprise, otomatisasi deployment pipeline Docker/Kubernetes, serta pemantauan keandalan sistem 24 jam.',
+                deadline = '2027-08-31',
+                url = 'https://digitalent.kominfo.go.id'
+            WHERE id = 'opp-pal-devops-002';`,
+      args: [],
+    });
+
+    await db.execute({
+      sql: `UPDATE opportunities
+            SET title = 'Magang Bersertifikat MSIB: Enterprise Digital Systems',
+                organization = 'Program Kampus Merdeka x Mitra Industri',
+                location = 'Nasional (Hybrid)',
+                description = 'Program magang industri 6 bulan mendampingi rekayasa perangkat lunak sistem korporasi modern, bimbingan praktisi senior, dan proyek capstone terapan.',
+                requirements_json = ?,
+                deadline = '2027-09-15',
+                url = 'https://kampusmerdeka.kemdikbud.go.id'
+            WHERE id = 'opp-pal-msib-003';`,
+      args: [
+        JSON.stringify([
+          "Mahasiswa aktif D4 / S1 minimal semester 6 atau mahasiswa akhir",
+          "IPK minimal 3.25 dari perguruan tinggi terakreditasi",
+          "Memiliki minat mendalam di software engineering atau otomasi industri",
+        ]),
+      ],
+    });
+
+    // Catch-all for any remaining legacy opportunity deadlines or single-enterprise jargon
+    await db.execute({
+      sql: `UPDATE opportunities
+            SET deadline = '2027-06-30'
+            WHERE deadline IS NOT NULL AND deadline < '2027-01-01';`,
+      args: [],
+    });
+
+    await db.execute({
+      sql: `UPDATE opportunities
+            SET organization = REPLACE(REPLACE(organization, 'PT PAL Indonesia', 'Mitra Industri Nasional'), 'PT PAL', 'Mitra Nasional'),
+                description = REPLACE(REPLACE(REPLACE(REPLACE(description, 'PT PAL Indonesia', 'mitra industri nasional'), 'PT PAL', 'mitra industri'), 'galangan kapal', 'sistem enterprise'), 'maritim', 'enterprise'),
+                title = REPLACE(REPLACE(title, 'PT PAL', 'Nasional'), 'Maritime', 'Digital')
+            WHERE UPPER(COALESCE(organization, '')) LIKE '%PT PAL%'
+               OR LOWER(COALESCE(description, '')) LIKE '%galangan%'
+               OR LOWER(COALESCE(description, '')) LIKE '%maritim%'
+               OR LOWER(COALESCE(title, '')) LIKE '%maritime%';`,
+      args: [],
+    });
+
+    // Neutralize any legacy single-enterprise / maritime carryover in competencies & occupations
     await db.execute({
       sql: `UPDATE competencies
             SET name = 'Industrial IoT & Cloud Telemetry',
@@ -115,7 +179,48 @@ export async function ensureUniversalCatalogAndDeadlinesHealthy(): Promise<void>
 
     await db.execute({
       sql: `UPDATE occupations
+            SET description = 'Merancang, membangun, dan memimpin arsitektur sistem perangkat lunak berskala tinggi, microservices, dan platform enterprise terintegrasi.',
+                industry_sector = 'Teknologi Informasi & Sistem Enterprise'
+            WHERE id = 'occ-swe-001' OR slug = 'software-engineer';`,
+      args: [],
+    });
+
+    await db.execute({
+      sql: `UPDATE occupations
+            SET industry_sector = 'Sistem Informasi Bisnis & Web Enterprise Nasional'
+            WHERE id = 'occ-fswd-002' OR slug = 'full-stack-web-developer';`,
+      args: [],
+    });
+
+    await db.execute({
+      sql: `UPDATE occupations
+            SET description = 'Mengelola otomatisasi deployment (CI/CD), orkestrasi container Docker/Kubernetes, keandalan server cloud 24/7, dan pemantauan telemetri sistem enterprise.',
+                industry_sector = 'Infrastruktur Cloud & Sistem Enterprise Nasional'
+            WHERE id = 'occ-devops-003' OR slug = 'cloud-devops-engineer';`,
+      args: [],
+    });
+
+    await db.execute({
+      sql: `UPDATE occupations
+            SET description = 'Menganalisis kumpulan data besar, merancang model machine learning prediktif, serta menerjemahkan pola data operasional menjadi wawasan bisnis strategis.',
+                exploration_activities = 'Menganalisis dataset publik Kaggle, melatih model prediktif Python scikit-learn, membuat dashboard analitik prediktif berbasis metrik.',
+                industry_sector = 'Big Data Analytics, AI & Manufaktur Cerdas'
+            WHERE id = 'occ-ds-002' OR slug = 'data-scientist';`,
+      args: [],
+    });
+
+    await db.execute({
+      sql: `UPDATE occupations
+            SET description = 'Merancang skema basis data relasional enterprise terdistribusi (PostgreSQL), optimasi query transaksi tinggi, replikasi data lintas klaster, dan kepatuhan integritas data ISO.',
+                industry_sector = 'Enterprise Database, ERP & Logistik Nasional'
+            WHERE id = 'occ-db-005' OR slug = 'database-systems-architect';`,
+      args: [],
+    });
+
+    await db.execute({
+      sql: `UPDATE occupations
             SET title = 'Industrial IoT & Automation Engineer',
+                slug = 'industrial-iot-automation-engineer',
                 category = 'Rekayasa Sistem Cerdas & Otomasi Industri',
                 description = 'Mengintegrasikan perangkat keras sensorik industri, sistem kendali otomasi cerdas, telemetri IoT real-time, dan pipeline analitik manufaktur modern.',
                 education_paths = 'S1 / D4 Teknik Elektro, Teknik Otomasi Industri, Teknik Informatika',
@@ -124,18 +229,37 @@ export async function ensureUniversalCatalogAndDeadlinesHealthy(): Promise<void>
                 kbji_code = '2152 (Ahli Teknik Elektronika & Otomasi)',
                 kbli_code = '6209 (Aktivitas Teknologi Informasi & Sistem Cerdas)',
                 industry_sector = 'Otomasi Industri Cerdas, IoT & Manufaktur Digital'
-            WHERE id = 'occ-maritime-006';`,
+            WHERE id = 'occ-maritime-006' OR slug = 'maritime-systems-engineer';`,
       args: [],
     });
 
     await db.execute({
       sql: `UPDATE occupations
-            SET description = REPLACE(REPLACE(REPLACE(description, 'PT PAL Indonesia', 'perusahaan teknologi nasional'), 'PT PAL', 'korporasi nasional'), 'galangan kapal', 'sistem enterprise'),
-                industry_sector = REPLACE(REPLACE(REPLACE(REPLACE(industry_sector, 'PT PAL Indonesia', 'Enterprise Nasional'), 'PT PAL', 'Enterprise Nasional'), 'Galangan Kapal', 'Infrastruktur Digital'), 'Maritim', 'Industri Teknologi')
+            SET description = 'Mengamankan infrastruktur TI, melakukan vulnerability assessment, monitoring perimeter jaringan enterprise, dan menerapkan kepatuhan standar keamanan data ISO 27001.',
+                industry_sector = 'Keamanan Infrastruktur Kritis & Perusahaan Teknologi'
+            WHERE id = 'occ-sec-006' OR slug = 'cybersecurity-analyst';`,
+      args: [],
+    });
+
+    await db.execute({
+      sql: `UPDATE occupations
+            SET description = 'Merancang skenario pengujian fungsional, automated testing (Jest, Playwright), load testing, dan memastikan keandalan kode sebelum rilis ke lingkungan produksi.',
+                industry_sector = 'Quality Assurance & Sistem Misi Kritis Enterprise'
+            WHERE id = 'occ-qa-010' OR slug = 'software-qa-engineer';`,
+      args: [],
+    });
+
+    await db.execute({
+      sql: `UPDATE occupations
+            SET description = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(description, 'PT PAL Indonesia', 'perusahaan teknologi nasional'), 'PT PAL', 'korporasi nasional'), 'galangan kapal', 'sistem enterprise'), 'maritim', 'enterprise'), 'kapal', 'sistem'),
+                industry_sector = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(industry_sector, 'PT PAL Indonesia', 'Enterprise Nasional'), 'PT PAL', 'Enterprise Nasional'), 'Galangan Kapal', 'Infrastruktur Digital'), 'Maritim', 'Teknologi'), 'Perkapalan', 'Enterprise')
             WHERE UPPER(COALESCE(description, '')) LIKE '%PT PAL%'
                OR LOWER(COALESCE(description, '')) LIKE '%galangan%'
+               OR LOWER(COALESCE(description, '')) LIKE '%maritim%'
                OR UPPER(COALESCE(industry_sector, '')) LIKE '%PT PAL%'
-               OR LOWER(COALESCE(industry_sector, '')) LIKE '%galangan%';`,
+               OR LOWER(COALESCE(industry_sector, '')) LIKE '%galangan%'
+               OR LOWER(COALESCE(industry_sector, '')) LIKE '%maritim%'
+               OR LOWER(COALESCE(industry_sector, '')) LIKE '%perkapalan%';`,
       args: [],
     });
 

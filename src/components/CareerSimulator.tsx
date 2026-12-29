@@ -520,11 +520,14 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
               {/* Field 1: Nama & Jenjang */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold text-white/85">
+                  <label htmlFor="sim-full-name" className="block text-xs font-semibold text-white/85">
                     Nama Lengkap Anda:
                   </label>
                   <input
+                    id="sim-full-name"
+                    name="fullName"
                     type="text"
+                    autoComplete="name"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
@@ -534,10 +537,12 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold text-white/85">
+                  <label htmlFor="sim-edu-level" className="block text-xs font-semibold text-white/85">
                     Jenjang Perjalanan Karier:
                   </label>
                   <select
+                    id="sim-edu-level"
+                    name="educationLevel"
                     aria-label="Jenjang Perjalanan Karier"
                     value={educationLevel}
                     onChange={(e) => setEducationLevel(e.target.value)}
@@ -628,6 +633,9 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                 {/* Add Custom Skill */}
                 <div className="flex gap-2 pt-1">
                   <input
+                    id="sim-custom-skill"
+                    name="customSkill"
+                    aria-label="Tambah keahlian spesifik lain"
                     type="text"
                     value={customSkillInput}
                     onChange={(e) => setCustomSkillInput(e.target.value)}
@@ -701,10 +709,12 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
 
               {/* Field 5: Aspirasi Karier */}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-white/85">
+                <label htmlFor="sim-career-wish" className="text-xs font-semibold text-white/85">
                   Aspirasi / Target Profesi Impian:
                 </label>
                 <input
+                  id="sim-career-wish"
+                  name="targetCareerWish"
                   type="text"
                   value={targetCareerWish}
                   onChange={(e) => setTargetCareerWish(e.target.value)}

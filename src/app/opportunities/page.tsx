@@ -333,6 +333,8 @@ export default function OpportunitiesPage() {
                   ))}
 
                   <select
+                    id="opp-work-type-filter"
+                    name="workTypeFilter"
                     aria-label={isEn ? "Filter work mode" : "Filter mode kerja"}
                     value={workTypeFilter}
                     onChange={(e) => setWorkTypeFilter(e.target.value)}
@@ -346,6 +348,8 @@ export default function OpportunitiesPage() {
 
                   {isAuthenticated && (
                     <select
+                      id="opp-sort-select"
+                      name="sortBy"
                       aria-label={isEn ? "Sort opportunities" : "Urutkan peluang"}
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as "MATCH" | "DEADLINE")}
@@ -360,6 +364,8 @@ export default function OpportunitiesPage() {
                 <div className="relative">
                   <Search className="absolute left-3.5 top-3 h-3.5 w-3.5 text-white/45" />
                   <input
+                    id="opp-search-input"
+                    name="opportunitySearch"
                     type="text"
                     aria-label={isEn ? "Search opportunities" : "Cari peluang"}
                     placeholder={
