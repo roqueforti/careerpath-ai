@@ -27,6 +27,7 @@ import {
   Target as PhTarget,
 } from "@phosphor-icons/react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { AuthShellProvider } from "@/lib/auth/AuthShellContext";
 import {
   FlutterMobileBottomBar,
   FlutterMobileDrawer,
@@ -281,6 +282,28 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname === "/privacy" ||
     pathname === "/terms";
 
+  const WORKSPACE_PAGE_PREFIXES = [
+    "/dashboard",
+    "/assessments",
+    "/assessment-results",
+    "/career-map",
+    "/development-plans",
+    "/portfolio",
+    "/opportunities",
+    "/input",
+    "/output",
+    "/ai-mentor",
+    "/mentoring",
+    "/institution",
+    "/admin",
+    "/profile",
+  ];
+
+  const isKnownWorkspacePage = WORKSPACE_PAGE_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+  const isPublicShell = isPublicPage || !isKnownWorkspacePage;
+
   const isActive = (path: string) => {
     if (path === "/") return pathname === "/";
     if (path.startsWith("/#")) return false;
@@ -288,13 +311,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   if (isAuthPage) {
-    return <>{children}</>;
+    return <AuthShellProvider user={currentUser}>{children}</AuthShellProvider>;
   }
 
   const isDarkLanding = pathname === "/";
 
-  if (isPublicPage) {
+  if (isPublicShell) {
     return (
+      <AuthShellProvider user={currentUser}>
       <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col font-sans antialiased bg-[#09111F] text-white">
         <a
           href="#main-content"
@@ -474,8 +498,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <FlutterMobileBottomBar user={currentUser} />
         {logoutConfirmModal}
       </div>
+      </AuthShellProvider>
     );
   }
+
+  const governanceItems = [
+    { name: t("Portal Mentor", "Mentor Portal"), href: "/mentoring", icon: PhChatsCircle },
+    ...(currentUser?.role === "INSTITUTION_ADMIN" || currentUser?.role === "PLATFORM_ADMIN"
+      ? [{ name: t("Analitik Institusi", "Institution Analytics"), href: "/institution", icon: PhMedal }]
+      : []),
+    ...(currentUser?.role === "PLATFORM_ADMIN"
+      ? [{ name: t("Kendali Admin", "Admin Center"), href: "/admin", icon: PhShieldCheck }]
+      : []),
+  ];
 
   const navGroups = [
     {
@@ -492,15 +527,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     },
     {
       label: t("Bimbingan & Institusi", "Advising & Governance"),
-      items: [
-        { name: t("Portal Mentor", "Mentor Portal"), href: "/mentoring", icon: PhChatsCircle },
-        { name: t("Analitik Institusi", "Institution Analytics"), href: "/institution", icon: PhMedal },
-        { name: t("Kendali Admin", "Admin Center"), href: "/admin", icon: PhShieldCheck },
-      ],
+      items: governanceItems,
     },
   ];
 
   return (
+    <AuthShellProvider user={currentUser}>
     <div className="min-h-screen flex bg-[#09111F] text-white font-sans antialiased">
       <a
         href="#main-content"
@@ -616,7 +648,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 {pathname === "/development-plans" && t("Rencana Aksi IDP", "IDP Workspace")}
                 {pathname === "/portfolio" && "Skill Passport"}
                 {pathname.startsWith("/opportunities") && t("Peluang Karier", "Opportunities")}
-                {pathname === "/ai-mentor" && "Chat with Kori"}
+                {pathname === "/ai-mentor" && t("Chat dengan Kori", "Chat with Kori")}
                 {pathname === "/mentoring" && t("Portal Mentor", "Mentoring")}
                 {pathname === "/institution" && t("Analitik Institusi", "Institution Analytics")}
                 {pathname === "/profile" && t("Profil & Akun", "Profile & Account")}
@@ -710,6 +742,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <div className="relative">
                 <button
                   type="button"
+                  aria-label={t("Menu akun pengguna", "User account menu")}
+                  aria-expanded={userMenuOpen}
                   onClick={() => {
                     setUserMenuOpen(!userMenuOpen);
                     setNotificationsOpen(false);
@@ -837,5 +871,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {currentUser && pathname !== "/ai-mentor" && <ChatbotMenuFab />}
       {logoutConfirmModal}
     </div>
+    </AuthShellProvider>
   );
 }

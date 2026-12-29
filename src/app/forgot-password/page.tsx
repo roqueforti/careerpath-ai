@@ -55,7 +55,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#09111F] py-10 sm:py-16 px-4 text-white">
+    <div className="min-h-screen bg-[#09111F] py-10 sm:py-16 px-4 text-white flex flex-col justify-center">
       <div className="mx-auto max-w-lg space-y-6">
         <Link
           href="/login"

@@ -33,6 +33,7 @@ export async function GET(request: Request) {
         isAuthenticated: Boolean(user),
         userRole: user?.role ?? null,
         totalCount: opportunities.length,
+        openCount: opportunities.filter((o) => o.availabilityStatus !== "EXPIRED").length,
         savedCount: opportunities.filter((o) => o.isSaved).length,
         eligibleCount: opportunities.filter((o) => o.matchStatus === "ELIGIBLE").length,
       },

@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Send,
   User,
-  Bot,
   Terminal,
   Zap,
   Copy,
@@ -89,7 +88,7 @@ export default function AiMentorPage() {
       "INTERVIEW_SIMULATION",
     ];
     if (modeParam && validModes.includes(modeParam as AiMentorMode)) {
-      setActiveMode(modeParam as AiMentorMode);
+      queueMicrotask(() => setActiveMode(modeParam as AiMentorMode));
     }
   }, []);
 
@@ -326,7 +325,7 @@ export default function AiMentorPage() {
         <div className="mx-auto max-w-7xl flex whitespace-nowrap gap-4 text-xs font-semibold text-white/75 items-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0640E5]/28 px-3 py-0.5 text-[11px] font-bold text-[#DBEAFE] border border-[#93C5FD]/30">
             <Cpu className="h-3.5 w-3.5 text-[#93C5FD]" />
-            Chat with Kori · Context Engine
+            {isEn ? "Chat with Kori · Context Engine" : "Chat dengan Kori · Context Engine"}
           </span>
           <span className="text-white/25">|</span>
           <span>Mode: <strong className="text-white">{activeMode}</strong></span>

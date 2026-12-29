@@ -7,6 +7,7 @@ const globalForSeed = globalThis as unknown as {
   __kutubSeedPromise?: Promise<void> | null;
   __kutubResourcesEnsured?: boolean;
   __kutubMentorsEnsured?: boolean;
+  __kutubCatalogHealthy?: boolean;
 };
 
 export async function ensureLearningResourcesSeeded(): Promise<void> {
@@ -72,6 +73,78 @@ export async function ensureMentorProfilesSeeded(): Promise<void> {
   globalForSeed.__kutubMentorsEnsured = true;
 }
 
+export async function ensureUniversalCatalogAndDeadlinesHealthy(): Promise<void> {
+  if (globalForSeed.__kutubCatalogHealthy) return;
+  const db = getDb();
+
+  try {
+    const oppUpdates: Array<[string, string | null, string]> = [
+      ["opp-bangkit-001", "Bangkit Academy 2027 - Machine Learning & Cloud Path", "2027-06-30"],
+      ["opp-bri-002", null, "2027-08-15"],
+      ["opp-bim-003", null, "2027-05-30"],
+      ["opp-goto-004", null, "2027-09-30"],
+      ["opp-001", "Summer Internship Data Analyst 2027", "2027-06-30"],
+      ["opp-002", null, "2027-05-15"],
+      ["opp-003", null, "2027-07-10"],
+      ["opp-004", null, "2027-08-01"],
+    ];
+
+    for (const [id, title, deadline] of oppUpdates) {
+      if (title) {
+        await db.execute({
+          sql: `UPDATE opportunities SET title = ?, deadline = ? WHERE id = ? AND deadline < '2027-01-01';`,
+          args: [title, deadline, id],
+        });
+      } else {
+        await db.execute({
+          sql: `UPDATE opportunities SET deadline = ? WHERE id = ? AND deadline < '2027-01-01';`,
+          args: [deadline, id],
+        });
+      }
+    }
+
+    // Neutralize any legacy single-enterprise / shipyard carryover in seeded master catalog
+    await db.execute({
+      sql: `UPDATE competencies
+            SET name = 'Industrial IoT & Cloud Telemetry',
+                description = 'Pemantauan telemetri real-time sistem industri cerdas, protokol MQTT/Modbus, dan integrasi data sensor ke dashboard web modern.',
+                standard_ref = 'SKKNI Sektor Otomasi Industri & IoT Terintegrasi · DigComp 3.2'
+            WHERE id = 'comp-scada-020';`,
+      args: [],
+    });
+
+    await db.execute({
+      sql: `UPDATE occupations
+            SET title = 'Industrial IoT & Automation Engineer',
+                category = 'Rekayasa Sistem Cerdas & Otomasi Industri',
+                description = 'Mengintegrasikan perangkat keras sensorik industri, sistem kendali otomasi cerdas, telemetri IoT real-time, dan pipeline analitik manufaktur modern.',
+                education_paths = 'S1 / D4 Teknik Elektro, Teknik Otomasi Industri, Teknik Informatika',
+                exploration_activities = 'Eksperimen sensor telemetri IoT, simulasi protokol komunikasi industri MQTT/Modbus, pemodelan dashboard monitoring daya dan proses.',
+                onet_code = '17-2072.00 (Electronics & Automation Engineers)',
+                kbji_code = '2152 (Ahli Teknik Elektronika & Otomasi)',
+                kbli_code = '6209 (Aktivitas Teknologi Informasi & Sistem Cerdas)',
+                industry_sector = 'Otomasi Industri Cerdas, IoT & Manufaktur Digital'
+            WHERE id = 'occ-maritime-006';`,
+      args: [],
+    });
+
+    await db.execute({
+      sql: `UPDATE occupations
+            SET description = REPLACE(REPLACE(REPLACE(description, 'PT PAL Indonesia', 'perusahaan teknologi nasional'), 'PT PAL', 'korporasi nasional'), 'galangan kapal', 'sistem enterprise'),
+                industry_sector = REPLACE(REPLACE(REPLACE(REPLACE(industry_sector, 'PT PAL Indonesia', 'Enterprise Nasional'), 'PT PAL', 'Enterprise Nasional'), 'Galangan Kapal', 'Infrastruktur Digital'), 'Maritim', 'Industri Teknologi')
+            WHERE UPPER(COALESCE(description, '')) LIKE '%PT PAL%'
+               OR LOWER(COALESCE(description, '')) LIKE '%galangan%'
+               OR UPPER(COALESCE(industry_sector, '')) LIKE '%PT PAL%'
+               OR LOWER(COALESCE(industry_sector, '')) LIKE '%galangan%';`,
+      args: [],
+    });
+
+    globalForSeed.__kutubCatalogHealthy = true;
+  } catch (err) {
+    console.warn("[seed] catalog health normalization skipped:", err instanceof Error ? err.message : err);
+  }
+}
+
 export async function seedDatabase(): Promise<void> {
   if (process.env.NEXT_PHASE === "phase-production-build") return;
   if (globalForSeed.__kutubHasSeeded) return;
@@ -91,6 +164,7 @@ export async function seedDatabase(): Promise<void> {
         await Promise.all([
           ensureLearningResourcesSeeded(),
           ensureMentorProfilesSeeded(),
+          ensureUniversalCatalogAndDeadlinesHealthy(),
         ]);
         globalForSeed.__kutubHasSeeded = true;
         return;
@@ -107,6 +181,7 @@ export async function seedDatabase(): Promise<void> {
       await Promise.all([
         ensureLearningResourcesSeeded(),
         ensureMentorProfilesSeeded(),
+        ensureUniversalCatalogAndDeadlinesHealthy(),
       ]);
       globalForSeed.__kutubHasSeeded = true;
       return;
@@ -277,7 +352,7 @@ export async function seedDatabase(): Promise<void> {
     const opportunitiesData = [
       [
         oppBangkit,
-        "Bangkit Academy 2026 - Machine Learning & Cloud Path",
+        "Bangkit Academy 2027 - Machine Learning & Cloud Path",
         "TRAINING",
         "Google, GoTo, Traveloka & Kemendikbudristek",
         "Nasional (Indonesia)",
@@ -285,7 +360,7 @@ export async function seedDatabase(): Promise<void> {
         "MAHASISWA",
         "Program kesiapan karier intensif berstandar industri dengan sertifikasi internasional Google, capstone project beregu, dan mentoring mingguan.",
         JSON.stringify(["Mahasiswa aktif D4/S1 semester 5 ke atas", "Memiliki komitmen 20 jam/minggu", "Memiliki dasar pemrograman"]),
-        "2026-11-30",
+        "2027-06-30",
         "https://grow.google/intl/id_id/bangkit/",
         1
       ],
@@ -299,7 +374,7 @@ export async function seedDatabase(): Promise<void> {
         "MAHASISWA",
         "Program magang bersertifikat di divisi Big Data & Analytics BRI untuk memecahkan kasus analitik perbankan nyata.",
         JSON.stringify(["Mahasiswa jurusan Teknik Informatika, Ilmu Komputer, atau Statistika", "Menguasai SQL dan Python dasar", "Portofolio proyek analitik data"]),
-        "2026-12-15",
+        "2027-08-15",
         "https://recruitment.bri.co.id",
         1
       ],
@@ -313,7 +388,7 @@ export async function seedDatabase(): Promise<void> {
         "SMA_SMK",
         "Beasiswa pembinaan dan pendanaan penuh studi sarjana ke perguruan tinggi top dunia bagi siswa berprestasi talenta nasional.",
         JSON.stringify(["Siswa kelas 11 SMA/SMK/MA sederajat", "Memiliki prestasi minimal tingkat provinsi/nasional", "Kemampuan bahasa Inggris aktif"]),
-        "2026-10-31",
+        "2027-05-30",
         "https://pusatprestasinasional.kemdikbud.go.id",
         1
       ],
@@ -327,7 +402,7 @@ export async function seedDatabase(): Promise<void> {
         "SEMUA",
         "Jalur percepatan karier untuk fresh graduate berbakat dengan rotasi tim engineering, pendampingan senior tech lead, dan kompensasi kompetitif.",
         JSON.stringify(["Lulusan S1/D4 maksimal 1 tahun kelulusan", "Memiliki portofolio aplikasi atau repositori GitHub publik", "Memahami konsep data structures & algorithms"]),
-        "2026-12-31",
+        "2027-09-30",
         "https://www.gotocompany.com/careers",
         1
       ]
@@ -709,6 +784,7 @@ export async function seedDatabase(): Promise<void> {
 
     await ensureLearningResourcesSeeded();
     await ensureMentorProfilesSeeded();
+    await ensureUniversalCatalogAndDeadlinesHealthy();
 
     // 12. AUDIT LOGS
     await db.execute({

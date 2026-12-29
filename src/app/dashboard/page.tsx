@@ -706,7 +706,7 @@ export default function DashboardPage() {
                               {lvl.range}
                             </span>
                           </div>
-                          <div className="text-[10px] font-medium text-white/75 line-clamp-2 leading-snug">
+                          <div className="text-[11px] font-medium text-white/75 leading-snug">
                             {lvl.criteria}
                           </div>
                         </div>
@@ -770,7 +770,7 @@ export default function DashboardPage() {
               <div className="text-2xl font-extrabold text-white">
                 {d.assessmentCompleted ? t("Selesai", "Completed") : t("Belum Ada", "Pending")}
               </div>
-              <p className="text-[11px] text-white/60 line-clamp-2">
+              <p className="text-[11px] text-white/60 leading-snug">
                 {d.assessmentCompleted
                   ? `${d.assessmentCount} hasil · ${d.hollandSummary || "RIASEC"}`
                   : t("Belum ada percobaan asesmen tercatat.", "No assessment attempts recorded yet.")}
@@ -787,7 +787,7 @@ export default function DashboardPage() {
               <div className="text-2xl font-extrabold text-white tabular-nums">
                 {d.profileCompletion}%
               </div>
-              <p className="text-[11px] text-white/60 line-clamp-2">
+              <p className="text-[11px] text-white/60 leading-snug">
                 {d.targetCareerTitle
                   ? t(`Target: ${d.targetCareerTitle}`, `Target: ${d.targetCareerTitle}`)
                   : t("Target okupasi belum ditentukan.", "No target occupation set yet.")}
@@ -804,7 +804,7 @@ export default function DashboardPage() {
               <div className="text-2xl font-extrabold text-white tabular-nums">
                 {d.activeIdp ? `${d.activeIdp.progressPercentage}%` : "0%"}
               </div>
-              <p className="text-[11px] text-white/60 line-clamp-2">
+              <p className="text-[11px] text-white/60 leading-snug">
                 {d.activeIdp
                   ? `${d.activeIdp.completedCount}/${d.activeIdp.activityCount} aktivitas · ${d.activeIdp.title}`
                   : t("Belum memiliki rencana pengembangan aktif.", "No active development plan yet.")}

@@ -22,6 +22,7 @@ interface Kori3DCanvasProps {
   playTick: number;
   onActivate: () => void;
   fallback: React.ReactNode;
+  nonInteractive?: boolean;
 }
 
 export function Kori3DCanvas({
@@ -33,8 +34,10 @@ export function Kori3DCanvas({
   playTick,
   onActivate,
   fallback,
+  nonInteractive = false,
 }: Kori3DCanvasProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const dragRef = useRef({ startX: 0, startY: 0, moved: false });
   const [webglUnavailable, setWebglUnavailable] = useState(false);
 
   const stateRef = useRef({
@@ -42,7 +45,7 @@ export function Kori3DCanvas({
     step,
     mirrorFlip,
     durationSec,
-    animStartMs: performance.now(),
+    animStartMs: 0,
     userYaw: 0,
     userPitch: 0,
     dragging: false,
@@ -80,7 +83,7 @@ export function Kori3DCanvas({
         powerPreference: "high-performance",
       });
     } catch {
-      setWebglUnavailable(true);
+      queueMicrotask(() => setWebglUnavailable(true));
       return;
     }
 
@@ -577,30 +580,28 @@ export function Kori3DCanvas({
     return <>{fallback}</>;
   }
 
-  let dragStartX = 0;
-  let dragStartY = 0;
-  let dragMoved = false;
-
   return (
     <div
       ref={hostRef}
-      role="button"
-      tabIndex={0}
-      aria-label="Kori 3D Mascot (seret untuk memutar, klik untuk animasi)"
+      role={nonInteractive ? undefined : "button"}
+      tabIndex={nonInteractive ? undefined : 0}
+      aria-hidden={nonInteractive ? true : undefined}
+      aria-label={nonInteractive ? undefined : "Kori 3D Mascot (seret untuk memutar, klik untuk animasi)"}
       onPointerDown={(e) => {
-        dragStartX = e.clientX;
-        dragStartY = e.clientY;
-        dragMoved = false;
+        if (nonInteractive) return;
+        dragRef.current.startX = e.clientX;
+        dragRef.current.startY = e.clientY;
+        dragRef.current.moved = false;
         stateRef.current.dragging = true;
         e.currentTarget.setPointerCapture(e.pointerId);
       }}
       onPointerMove={(e) => {
-        if (!stateRef.current.dragging) return;
-        const dx = e.clientX - dragStartX;
-        const dy = e.clientY - dragStartY;
-        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
-        dragStartX = e.clientX;
-        dragStartY = e.clientY;
+        if (nonInteractive || !stateRef.current.dragging) return;
+        const dx = e.clientX - dragRef.current.startX;
+        const dy = e.clientY - dragRef.current.startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragRef.current.moved = true;
+        dragRef.current.startX = e.clientX;
+        dragRef.current.startY = e.clientY;
         stateRef.current.userYaw += dx * 0.02;
         stateRef.current.userPitch = Math.max(
           -0.55,
@@ -608,26 +609,29 @@ export function Kori3DCanvas({
         );
       }}
       onPointerUp={(e) => {
+        if (nonInteractive) return;
         stateRef.current.dragging = false;
         stateRef.current.lastReleaseMs = performance.now();
         if (e.currentTarget.hasPointerCapture(e.pointerId)) {
           e.currentTarget.releasePointerCapture(e.pointerId);
         }
-        if (!dragMoved) {
+        if (!dragRef.current.moved) {
           onActivate();
         }
       }}
       onPointerCancel={() => {
+        if (nonInteractive) return;
         stateRef.current.dragging = false;
         stateRef.current.lastReleaseMs = performance.now();
       }}
       onKeyDown={(e) => {
+        if (nonInteractive) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           onActivate();
         }
       }}
-      className="shrink-0 cursor-grab active:cursor-grabbing focus:outline-none inline-flex items-center justify-center select-none"
+      className={`shrink-0 ${nonInteractive ? "" : "cursor-grab active:cursor-grabbing focus:outline-none"} inline-flex items-center justify-center select-none`}
       style={{ width: size, height: Math.round(size * 1.1) }}
     />
   );

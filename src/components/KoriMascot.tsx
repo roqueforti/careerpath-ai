@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { Kori3DCanvas, type Kori3DMotion } from "@/components/Kori3DCanvas";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
@@ -91,7 +91,7 @@ const MOTION_CYCLE: KoriMotionMode[] = [
   "spin",
 ];
 
-let nextClientInstanceId = 0;
+const subscribeNoop = () => () => {};
 
 function hashSeedKey(seedKey?: string): number {
   if (!seedKey) return 0;
@@ -114,31 +114,27 @@ export function KoriPenguinSvg({
   waveKey = 0,
   seedKey,
   onClick,
+  nonInteractive = false,
 }: {
   step?: number;
   size?: number;
   waveKey?: string | number;
   seedKey?: string;
   onClick?: () => void;
+  nonInteractive?: boolean;
 }) {
-  const [mounted, setMounted] = useState(false);
-  const [instanceIdx, setInstanceIdx] = useState<number>(0);
+  const reactId = useId();
+  const instanceIdx = hashSeedKey(reactId);
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
   const [motionMode, setMotionMode] = useState<KoriMotionMode>(() =>
-    initialMotionForContext(step, seedKey, 0)
+    initialMotionForContext(step, seedKey, instanceIdx)
   );
   const [playTick, setPlayTick] = useState(0);
   const height = Math.round(size * 1.1);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    const id = nextClientInstanceId++;
-    setInstanceIdx(id);
-    setMotionMode(initialMotionForContext(step, seedKey, id));
-    setPlayTick((c) => c + 1);
-  }, [step, waveKey, seedKey]);
 
   // Keep each mounted Kori on its own staggered cadence so siblings never synchronize.
   useEffect(() => {
@@ -185,28 +181,16 @@ export function KoriPenguinSvg({
   const durSeconds = Number((2.05 + (instanceIdx % 4) * 0.28).toFixed(2));
   const idleDelay = `-${((instanceIdx * 0.85) % 3.2).toFixed(2)}s`;
 
-  const fallbackSvg = (
-    <button
-      type="button"
-      onClick={handleActivate}
-      aria-label="Kori Penguin Mascot"
-      style={
-        {
-          animationDelay: idleDelay,
-          "--kori-dur": `${durSeconds}s`,
-        } as React.CSSProperties
-      }
-      className="shrink-0 cursor-pointer focus:outline-none inline-flex items-center justify-center kori-idle-float"
+  const svgContent = (
+    <svg
+      key={`${step}-${waveKey}-${playTick}-${motionMode}`}
+      width={size}
+      height={height}
+      viewBox="0 0 82 90"
+      fill="none"
+      aria-hidden="true"
+      style={mirrorFlip < 0 ? { transform: "scaleX(-1)" } : undefined}
     >
-      <svg
-        key={`${step}-${waveKey}-${playTick}-${motionMode}`}
-        width={size}
-        height={height}
-        viewBox="0 0 82 90"
-        fill="none"
-        aria-hidden="true"
-        style={mirrorFlip < 0 ? { transform: "scaleX(-1)" } : undefined}
-      >
         {showSpark && (
           <>
             <path
@@ -300,7 +284,36 @@ export function KoriPenguinSvg({
           <polygon points="41,49 45,54 41,59 37,54" fill="#1D4ED8" />
           <circle cx="41" cy="54" r="1.4" fill="#FDE68A" />
         </g>
-      </svg>
+    </svg>
+  );
+
+  const fallbackSvg = nonInteractive ? (
+    <span
+      aria-hidden="true"
+      style={
+        {
+          animationDelay: idleDelay,
+          "--kori-dur": `${durSeconds}s`,
+        } as React.CSSProperties
+      }
+      className="shrink-0 inline-flex items-center justify-center kori-idle-float"
+    >
+      {svgContent}
+    </span>
+  ) : (
+    <button
+      type="button"
+      onClick={handleActivate}
+      aria-label="Kori Penguin Mascot"
+      style={
+        {
+          animationDelay: idleDelay,
+          "--kori-dur": `${durSeconds}s`,
+        } as React.CSSProperties
+      }
+      className="shrink-0 cursor-pointer focus:outline-none inline-flex items-center justify-center kori-idle-float"
+    >
+      {svgContent}
     </button>
   );
 
@@ -318,6 +331,7 @@ export function KoriPenguinSvg({
       playTick={playTick}
       onActivate={handleActivate}
       fallback={fallbackSvg}
+      nonInteractive={nonInteractive}
     />
   );
 }

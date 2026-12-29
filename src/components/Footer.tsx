@@ -3,17 +3,31 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, FileText, Mail, ShieldCheck } from "lucide-react";
+import { FileText, Mail, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { useAuthShellUser } from "@/lib/auth/AuthShellContext";
 import { KutubLogoMark } from "@/components/KutubLogoMark";
 
 export default function Footer() {
   const pathname = usePathname();
   const { t } = useLanguage();
+  const currentUser = useAuthShellUser();
 
   if (pathname === "/") {
     return null;
   }
+
+  const dashboardHref =
+    currentUser?.role === "PLATFORM_ADMIN"
+      ? "/admin"
+      : currentUser?.role === "INSTITUTION_ADMIN"
+        ? "/institution"
+        : currentUser?.role === "MENTOR"
+          ? "/mentoring"
+          : "/dashboard";
+
+  const gateHref = (path: string) =>
+    currentUser ? path : `/login?next=${encodeURIComponent(path)}`;
 
   return (
     <footer className="mt-auto bg-[#09111F] text-white border-t border-white/12 font-sans pb-20 lg:pb-0">
@@ -33,15 +47,31 @@ export default function Footer() {
               )}
             </p>
             <div className="pt-1 flex items-center gap-3">
-              <Link
-                href="/register"
-                className="h-9 px-5 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold inline-flex items-center transition-colors"
-              >
-                {t("Buat akun gratis", "Create free account")}
-              </Link>
-              <Link href="/login" className="text-xs font-medium text-white/80 hover:text-white">
-                {t("Masuk", "Sign in")}
-              </Link>
+              {currentUser ? (
+                <>
+                  <Link
+                    href={dashboardHref}
+                    className="h-9 px-5 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold inline-flex items-center transition-colors"
+                  >
+                    {t("Buka Dashboard", "Open Dashboard")}
+                  </Link>
+                  <Link href="/profile" className="text-xs font-medium text-white/80 hover:text-white">
+                    {t("Profil & Privasi", "Profile & Privacy")}
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/register"
+                    className="h-9 px-5 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold inline-flex items-center transition-colors"
+                  >
+                    {t("Buat akun gratis", "Create free account")}
+                  </Link>
+                  <Link href="/login" className="text-xs font-medium text-white/80 hover:text-white">
+                    {t("Masuk", "Sign in")}
+                  </Link>
+                </>
+              )}
             </div>
           </div>
 
@@ -50,18 +80,22 @@ export default function Footer() {
             <ul className="space-y-2 text-xs text-white/75">
               <li><Link href="/" className="hover:text-white">{t("Beranda", "Home")}</Link></li>
               <li><Link href="/architecture" className="hover:text-white">{t("Arsitektur", "Architecture")}</Link></li>
-              <li><Link href="/dashboard" className="hover:text-white">Dashboard</Link></li>
+              <li>
+                <Link href={gateHref(dashboardHref)} prefetch={currentUser ? undefined : false} className="hover:text-white">
+                  Dashboard
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="lg:col-span-3 space-y-2.5">
             <h3 className="text-xs font-semibold text-white">{t("5 Modul Inti", "5 Core Modules")}</h3>
             <ul className="space-y-2 text-xs text-white/75">
-              <li><Link href="/assessments" className="hover:text-white">01 ASSESS</Link></li>
-              <li><Link href="/career-map" className="hover:text-white">02 MAP</Link></li>
-              <li><Link href="/development-plans" className="hover:text-white">03 DEVELOP</Link></li>
-              <li><Link href="/portfolio" className="hover:text-white">04 PROVE</Link></li>
-              <li><Link href="/opportunities" className="hover:text-white">05 MATCH</Link></li>
+              <li><Link href={gateHref("/assessments")} prefetch={currentUser ? undefined : false} className="hover:text-white">01 ASSESS</Link></li>
+              <li><Link href={gateHref("/career-map")} prefetch={currentUser ? undefined : false} className="hover:text-white">02 MAP</Link></li>
+              <li><Link href={gateHref("/development-plans")} prefetch={currentUser ? undefined : false} className="hover:text-white">03 DEVELOP</Link></li>
+              <li><Link href={gateHref("/portfolio")} prefetch={currentUser ? undefined : false} className="hover:text-white">04 PROVE</Link></li>
+              <li><Link href={gateHref("/opportunities")} prefetch={currentUser ? undefined : false} className="hover:text-white">05 MATCH</Link></li>
             </ul>
           </div>
 

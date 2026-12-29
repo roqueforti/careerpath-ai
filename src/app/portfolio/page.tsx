@@ -319,19 +319,19 @@ export default function PortfolioPage() {
 
   return (
     <div className="min-h-screen bg-[#09111F] text-white font-sans pb-16 selection:bg-[#0640E5] selection:text-white">
-      <div className="w-full bg-[#0B1426]/90 backdrop-blur-xl text-white border-b border-white/10 px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
-        <div className="mx-auto max-w-7xl flex items-center gap-5 whitespace-nowrap text-xs font-semibold text-white/75">
+      <div className="w-full bg-[#0B1426]/90 backdrop-blur-xl text-white border-b border-white/10 px-4 sm:px-6 lg:px-8 py-2.5">
+        <div className="mx-auto max-w-7xl flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-white/75">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0640E5]/28 px-3 py-0.5 text-[11px] font-bold text-[#DBEAFE] border border-[#93C5FD]/30">
             MODUL 04 · PROVE
           </span>
-          <span>Kredensial: <strong className="text-white">{totalCompetencies}</strong></span>
-          <span className="text-white/25">|</span>
-          <span>Validasi Mentor: <strong className="text-emerald-300">{passport?.mentorValidatedCompetencies.length || 0}</strong></span>
-          <span className="text-white/25">|</span>
-          <span>Karya: <strong className="text-white">{portfolio?.items.length || 0}</strong></span>
-          <span className="text-white/25">|</span>
+          <span>{isEn ? "Credentials:" : "Kredensial:"} <strong className="text-white">{totalCompetencies}</strong></span>
+          <span className="hidden sm:inline text-white/25">|</span>
+          <span>{isEn ? "Mentor Validated:" : "Validasi Mentor:"} <strong className="text-emerald-300">{passport?.mentorValidatedCompetencies.length || 0}</strong></span>
+          <span className="hidden sm:inline text-white/25">|</span>
+          <span>{isEn ? "Entries:" : "Karya:"} <strong className="text-white">{portfolio?.items.length || 0}</strong></span>
+          <span className="hidden sm:inline text-white/25">|</span>
           <span>
-            Akses: <strong className="text-[#93C5FD]">{portfolio?.isPublic ? "Pratinjau Publik Aktif" : "Penyimpanan Privat"}</strong>
+            {isEn ? "Access:" : "Akses:"} <strong className="text-[#93C5FD]">{portfolio?.isPublic ? (isEn ? "Public Preview On" : "Pratinjau Publik Aktif") : (isEn ? "Private Storage" : "Penyimpanan Privat")}</strong>
           </span>
         </div>
       </div>
@@ -492,14 +492,14 @@ export default function PortfolioPage() {
                 ) : (
                   <div className="mt-5 space-y-1">
                     <div className="flex items-center justify-between text-[11px] font-mono text-white/75">
-                      <span>PASSPORT HOLDER</span>
+                      <span>{portfolio?.ownerName || (isEn ? "PASSPORT HOLDER" : "PEMILIK PASPOR")}</span>
                       <span className="inline-flex items-center gap-1">
                         {portfolio?.isPublic ? (
                           <Globe className="h-3 w-3 text-emerald-300" />
                         ) : (
                           <Lock className="h-3 w-3 text-[#FDE68A]" />
                         )}
-                        {portfolio?.isPublic ? "PUBLIC" : "PRIVATE"}
+                        {portfolio?.isPublic ? (isEn ? "PUBLIC" : "PUBLIK") : (isEn ? "PRIVATE" : "PRIVAT")}
                       </span>
                     </div>
                     <p className="text-xl sm:text-2xl font-black text-white tracking-tight">
@@ -516,7 +516,7 @@ export default function PortfolioPage() {
               <div className="grid grid-cols-3 gap-3 border-t border-white/15 pt-5">
                 <div>
                   <span className="font-mono text-[9px] uppercase tracking-wider text-white/65">
-                    TIER 1 (KLAIM)
+                    {isEn ? "TIER 1 (CLAIMED)" : "TIER 1 (KLAIM)"}
                   </span>
                   <p className="text-2xl font-black text-white mt-0.5">
                     {passport?.claimedCompetencies.length || 0}
@@ -524,7 +524,7 @@ export default function PortfolioPage() {
                 </div>
                 <div>
                   <span className="font-mono text-[9px] uppercase tracking-wider text-white/65">
-                    TIER 2 (BUKTI)
+                    {isEn ? "TIER 2 (EVIDENCE)" : "TIER 2 (BUKTI)"}
                   </span>
                   <p className="text-2xl font-black text-white mt-0.5">
                     {passport?.evidenceBackedCompetencies.length || 0}

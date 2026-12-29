@@ -357,7 +357,7 @@ export async function POST(request: Request) {
     const curatedOpportunities = [
       {
         id: "opp-01",
-        title: "Bangkit Academy 2026 - Tech & Cloud Career Track",
+        title: "Bangkit Academy 2027 - Tech & Cloud Career Track",
         organization: "Google, GoTo, Traveloka & Kemendikbudristek",
         type: "TRAINING / MAGANG",
         location: "Nasional (Remote / Online)",

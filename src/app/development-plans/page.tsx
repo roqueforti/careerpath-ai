@@ -473,17 +473,31 @@ export default function DevelopmentPlansPage() {
                 </span>
                 {idp && (
                   <span className="text-[11px] font-bold text-[#FDE68A] bg-amber-500/15 border border-amber-400/30 px-2.5 py-1 rounded-full">
-                    STATUS: {idp.status}
+                    STATUS:{" "}
+                    {idp.status === "ACTIVE"
+                      ? isEn ? "ACTIVE" : "AKTIF"
+                      : idp.status === "COMPLETED"
+                        ? isEn ? "COMPLETED" : "SELESAI"
+                        : idp.status === "DRAFT"
+                          ? isEn ? "DRAFT" : "DRAF"
+                          : isEn ? "ARCHIVED" : "ARSIP"}
                   </span>
                 )}
               </div>
 
               <div>
                 <h1 className="text-5xl sm:text-6xl font-black tracking-tighter text-white leading-[0.94]">
-                  DEVELOP YOUR <br />
-                  <span className="text-[#93C5FD]">
-                    POTENTIAL.
-                  </span>
+                  {isEn ? (
+                    <>
+                      DEVELOP YOUR <br />
+                      <span className="text-[#93C5FD]">POTENTIAL.</span>
+                    </>
+                  ) : (
+                    <>
+                      KEMBANGKAN <br />
+                      <span className="text-[#93C5FD]">POTENSIMU.</span>
+                    </>
+                  )}
                 </h1>
                 <p className="mt-4 text-sm text-white/70 max-w-xl leading-relaxed">
                   {isEn
@@ -583,7 +597,7 @@ export default function DevelopmentPlansPage() {
                 href="/portfolio"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#93C5FD] hover:text-white px-2 py-2"
               >
-                <Award className="h-3.5 w-3.5" /> PROVE Portfolio <ArrowRight className="h-3.5 w-3.5" />
+                <Award className="h-3.5 w-3.5" /> {isEn ? "PROVE Portfolio" : "Portofolio PROVE"} <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
@@ -592,12 +606,12 @@ export default function DevelopmentPlansPage() {
             <div className="rounded-3xl border border-white/25 bg-gradient-to-br from-[#5B83F6]/28 via-[#1B4CE2]/24 to-[#0B1736]/75 backdrop-blur-2xl p-6 space-y-5 shadow-2xl">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
-                  IDP EXECUTION PROGRESS
+                  {isEn ? "IDP EXECUTION PROGRESS" : "PROGRES PELAKSANAAN IDP"}
                 </span>
                 <span className="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
                   {gapAnalysis?.targetCareerId
-                    ? `READINESS: ${gapAnalysis.completionPercentage}%`
-                    : "ACTIVE SPRINT CYCLE"}
+                    ? `${isEn ? "READINESS" : "KESIAPAN"}: ${gapAnalysis.completionPercentage}%`
+                    : isEn ? "ACTIVE SPRINT CYCLE" : "SIKLUS IDP AKTIF"}
                 </span>
               </div>
 
@@ -624,15 +638,15 @@ export default function DevelopmentPlansPage() {
 
               <div className="grid grid-cols-3 gap-3 text-center pt-1">
                 <div className="p-3 bg-white/8 border border-white/12 rounded-2xl">
-                  <span className="text-[10px] font-bold text-white/60 block uppercase">IN PROGRESS</span>
+                  <span className="text-[10px] font-bold text-white/60 block uppercase">{isEn ? "IN PROGRESS" : "BERJALAN"}</span>
                   <span className="text-xl font-black text-white tabular-nums">{inProgressCount}</span>
                 </div>
                 <div className="p-3 bg-emerald-500/15 border border-emerald-400/30 rounded-2xl">
-                  <span className="text-[10px] font-bold text-emerald-300 block uppercase">COMPLETED</span>
+                  <span className="text-[10px] font-bold text-emerald-300 block uppercase">{isEn ? "COMPLETED" : "SELESAI"}</span>
                   <span className="text-xl font-black text-emerald-200 tabular-nums">{completedCount}</span>
                 </div>
                 <div className="p-3 bg-[#0640E5]/28 border border-[#93C5FD]/30 rounded-2xl">
-                  <span className="text-[10px] font-bold text-[#DBEAFE] block uppercase">GAP SKILLS</span>
+                  <span className="text-[10px] font-bold text-[#DBEAFE] block uppercase">{isEn ? "SKILL GAPS" : "CELAH SKILL"}</span>
                   <span className="text-xl font-black text-[#FDE68A] tabular-nums">
                     {gapAnalysis?.gapRecommendations.length || 0}
                   </span>

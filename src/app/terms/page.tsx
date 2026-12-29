@@ -47,10 +47,10 @@ export default function TermsPage() {
     <LegalDocumentClient
       badgeId="Ketentuan Layanan Platform"
       badgeEn="Platform Terms of Service"
-      titleId="Syarat dan Ketentuan CareerPath"
-      titleEn="CareerPath Terms and Conditions"
-      subtitleId="Pedoman penggunaan layanan CareerPath AI-Assisted Mentoring untuk seluruh pemangku kepentingan ekosistem pendidikan dan karier."
-      subtitleEn="Usage guidelines governing CareerPath AI-Assisted Mentoring across all education and career stakeholders."
+      titleId="Syarat dan Ketentuan Kutub"
+      titleEn="Kutub Terms and Conditions"
+      subtitleId="Pedoman penggunaan layanan platform Kutub untuk seluruh pemangku kepentingan ekosistem pendidikan dan karier."
+      subtitleEn="Usage guidelines governing the Kutub platform across all education and career stakeholders."
       sections={TERMS_SECTIONS}
     />
   );

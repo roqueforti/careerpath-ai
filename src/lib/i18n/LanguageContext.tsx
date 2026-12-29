@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 
 export type SupportedLanguage = "id" | "en";
 
@@ -18,39 +18,58 @@ const LanguageContext = createContext<LanguageContextType>({
   t: (id) => id,
 });
 
+const LANG_EVENT = "kutub:language-change";
+
+function subscribeLanguage(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const handler = () => callback();
+  window.addEventListener("storage", handler);
+  window.addEventListener(LANG_EVENT, handler);
+  return () => {
+    window.removeEventListener("storage", handler);
+    window.removeEventListener(LANG_EVENT, handler);
+  };
+}
+
+function getLanguageSnapshot(): SupportedLanguage {
+  try {
+    const stored = localStorage.getItem("careerpath_language");
+    if (stored === "en" || stored === "id") return stored;
+  } catch {
+    // Ignore storage read failure
+  }
+  return "id";
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<SupportedLanguage>("id");
-  const [mounted, setMounted] = useState(false);
+  const language = useSyncExternalStore(
+    subscribeLanguage,
+    getLanguageSnapshot,
+    (): SupportedLanguage => "id"
+  );
 
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem("careerpath_language") as SupportedLanguage;
-      if (stored === "id" || stored === "en") {
-        setLanguageState(stored);
-      }
-    } catch {
-      // ignore
-    }
-    setMounted(true);
-  }, []);
-
-  const setLanguage = (lang: SupportedLanguage) => {
-    setLanguageState(lang);
+  const setLanguage = useCallback((lang: SupportedLanguage) => {
     try {
       localStorage.setItem("careerpath_language", lang);
     } catch {
       // ignore
     }
-  };
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(LANG_EVENT));
+    }
+  }, []);
 
-  const toggleLanguage = () => {
-    const nextLang = language === "id" ? "en" : "id";
-    setLanguage(nextLang);
-  };
+  const toggleLanguage = useCallback(() => {
+    setLanguage(language === "id" ? "en" : "id");
+  }, [language, setLanguage]);
 
-  const t = (id: string, en: string) => {
+  const t = useCallback((id: string, en: string) => {
     return language === "en" ? en : id;
-  };
+  }, [language]);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage, t }}>

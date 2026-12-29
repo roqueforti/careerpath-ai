@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useState, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import React, { useEffect, useState, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   AlertCircle,
   ArrowLeft,
   Building,
-  Compass,
   Eye,
   EyeOff,
   GraduationCap,
@@ -21,9 +20,9 @@ import { GoogleSignInButton, mapGoogleOAuthErrorParam } from "@/components/Googl
 import { KoriCompanionBanner } from "@/components/KoriMascot";
 import { KutubLogoMark } from "@/components/KutubLogoMark";
 import { KutubAtmosphere } from "@/components/KutubAtmosphere";
+import { hardNavigateToPath, resolvePostAuthPath } from "@/lib/auth/client-redirect";
 
 function RegisterFormContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const errorParam = searchParams.get("error");
   const nextPath = searchParams.get("next");
@@ -38,12 +37,33 @@ function RegisterFormContent() {
   >("SMA");
   const [institutionCode, setInstitutionCode] = useState("");
   const [phone, setPhone] = useState("");
-  const [consent, setConsent] = useState(true);
+  const [consent, setConsent] = useState(false);
   const [showInstitutionField, setShowInstitutionField] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(() => mapGoogleOAuthErrorParam(errorParam));
   const [isDuplicateEmail, setIsDuplicateEmail] = useState(false);
+
+  useEffect(() => {
+    if (errorParam) return;
+    let cancelled = false;
+    fetch("/api/auth/me?optional=1")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.authenticated || !data?.user) return;
+        const target = resolvePostAuthPath({
+          onboardingCompleted: data.user.onboardingCompleted,
+          nextPath,
+          redirectTo: data.redirectTo,
+          role: data.user.role,
+        });
+        hardNavigateToPath(target);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [errorParam, nextPath]);
 
   async function handleRegister(e: React.FormEvent) {
     e.preventDefault();
@@ -90,8 +110,7 @@ function RegisterFormContent() {
       }
 
       const target = data.redirectTo || "/onboarding";
-      router.push(`${target}?verifyPending=1`);
-      router.refresh();
+      hardNavigateToPath(`${target}?verifyPending=1`);
     } catch (err) {
       console.error("Register submit error:", err);
       setError("Terjadi gangguan koneksi saat menghubungi server.");

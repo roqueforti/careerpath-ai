@@ -167,7 +167,8 @@ export default function OpportunityDetailPage() {
                   {opp.type === "JOB" ? "EMPLOYMENT" : opp.type}
                 </span>
                 <span className="rounded-full border border-white/18 bg-white/8 px-3 py-1 font-mono text-[10px] font-bold text-white/85">
-                  {opp.workType} · {opp.educationLevel}
+                  {opp.workType === "ON_SITE" ? (isEn ? "On-Site" : "Tatap Muka") : opp.workType} ·{" "}
+                  {opp.educationLevel === "SMA_SMK" ? "SMA / SMK / MA" : opp.educationLevel === "SEMUA" ? (isEn ? "All Levels" : "Semua Jenjang") : opp.educationLevel}
                 </span>
                 <span
                   className={`rounded-full px-3 py-1 font-mono text-[10px] font-bold border ${
@@ -178,7 +179,11 @@ export default function OpportunityDetailPage() {
                         : "border-emerald-400/30 bg-emerald-500/15 text-emerald-200"
                   }`}
                 >
-                  {opp.availabilityStatus}
+                  {opp.availabilityStatus === "OPEN"
+                    ? isEn ? "Open" : "Buka"
+                    : opp.availabilityStatus === "CLOSING_SOON"
+                      ? isEn ? "Closing Soon" : "Segera Tutup"
+                      : isEn ? "Closed" : "Tutup"}
                 </span>
               </div>
 
@@ -263,7 +268,11 @@ export default function OpportunityDetailPage() {
                         : "bg-red-500/15 text-red-200 border-red-400/35"
                   }`}
                 >
-                  {diag.status}
+                  {diag.status === "ELIGIBLE"
+                    ? isEn ? "Eligible" : "Siap Lamar"
+                    : diag.status === "POTENTIAL_MATCH"
+                      ? isEn ? "Potential Match" : "Potensi Cocok"
+                      : isEn ? "Missing Prereqs" : "Perlu Lengkapi Syarat"}
                 </span>
                 <span className="text-3xl font-black font-mono text-white">
                   {diag.matchPercentage}%

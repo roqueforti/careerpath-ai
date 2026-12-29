@@ -74,7 +74,7 @@ export function FlutterMobileBottomBar({
       href: guardProtectedHref("/ai-mentor", isAuthed),
       label: t("Tanya Kori", "Ask Kori"),
       icon: PhRobot,
-      active: pathname === "/ai-mentor" || pathname === "/development-plans" || pathname === "/portfolio",
+      active: pathname.startsWith("/ai-mentor"),
     },
     {
       href: portalHref,
@@ -216,6 +216,7 @@ export function FlutterMobileDrawer({
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={isDrawerAuthed ? undefined : false}
                 onClick={onClose}
                 className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs ${
                   active ? "bg-[#0640E5]/30 border border-white/20 text-white font-semibold" : "text-white/80 hover:bg-white/6 hover:text-white"
@@ -229,6 +230,16 @@ export function FlutterMobileDrawer({
               </Link>
             );
           })}
+        </div>
+
+        <div className="px-3.5 py-2 border-t border-white/8 flex items-center justify-center gap-4 text-[11px] text-white/55">
+          <Link href="/privacy" onClick={onClose} className="hover:text-white">
+            {t("Privasi", "Privacy")}
+          </Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/terms" onClick={onClose} className="hover:text-white">
+            {t("Ketentuan", "Terms")}
+          </Link>
         </div>
 
         <div className="p-3.5 border-t border-white/12 bg-[#0B1426] shrink-0">

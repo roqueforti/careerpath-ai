@@ -28,6 +28,7 @@ interface ProfileData {
   full_name: string;
   role: "STUDENT" | "MENTOR" | "INSTITUTION_ADMIN" | "PLATFORM_ADMIN";
   avatar_url?: string | null;
+  email_verified?: number | boolean;
   created_at: string;
   education_level?: string;
   career_stage?: "EXPLORE" | "PLAN" | "DEVELOP" | "TRANSITION";
@@ -575,11 +576,14 @@ export default function ProfilePage() {
             <form onSubmit={handleProfileSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-fullname" className="block text-xs font-bold text-white/85 mb-1.5">
                     Nama Lengkap
                   </label>
                   <input
+                    id="profile-fullname"
+                    name="fullName"
                     type="text"
+                    autoComplete="name"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
@@ -588,11 +592,16 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
-                    Alamat Email (Akun Terverifikasi)
+                  <label htmlFor="profile-email" className="block text-xs font-bold text-white/85 mb-1.5">
+                    {Boolean(Number(profile.email_verified ?? 0))
+                      ? "Alamat Email (Terverifikasi)"
+                      : "Alamat Email (Belum Terverifikasi)"}
                   </label>
                   <input
+                    id="profile-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
                     disabled
                     value={profile.email}
                     className="w-full rounded-[10px] border border-white/12 bg-white/5 py-2.5 px-4 text-xs text-white/50 cursor-not-allowed"
@@ -602,11 +611,14 @@ export default function ProfilePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-phone" className="block text-xs font-bold text-white/85 mb-1.5">
                     Nomor WhatsApp / Telepon
                   </label>
                   <input
+                    id="profile-phone"
+                    name="phone"
                     type="tel"
+                    autoComplete="tel"
                     placeholder="Contoh: 08123456789"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -615,10 +627,11 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="profile-edu-level" className="block text-xs font-bold text-white/85 mb-1.5">
                     Jenjang Pendidikan
                   </label>
                   <select
+                    id="profile-edu-level"
                     value={educationLevel}
                     onChange={(e) => setEducationLevel(e.target.value)}
                     className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-4 text-xs text-white focus:border-[#5B83F6] focus:outline-none transition-colors cursor-pointer"
@@ -980,11 +993,14 @@ export default function ProfilePage() {
 
             <form onSubmit={handlePasswordChange} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-white/85 mb-1.5">
+                <label htmlFor="pwd-current" className="block text-xs font-bold text-white/85 mb-1.5">
                   Kata Sandi Saat Ini
                 </label>
                 <input
+                  id="pwd-current"
+                  name="currentPassword"
                   type="password"
+                  autoComplete="current-password"
                   required
                   placeholder="••••••••"
                   value={oldPassword}
@@ -995,11 +1011,14 @@ export default function ProfilePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="pwd-new" className="block text-xs font-bold text-white/85 mb-1.5">
                     Kata Sandi Baru
                   </label>
                   <input
+                    id="pwd-new"
+                    name="newPassword"
                     type="password"
+                    autoComplete="new-password"
                     required
                     placeholder="Minimal 8 karakter (huruf & angka)"
                     value={newPassword}
@@ -1009,11 +1028,14 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-white/85 mb-1.5">
+                  <label htmlFor="pwd-confirm" className="block text-xs font-bold text-white/85 mb-1.5">
                     Konfirmasi Kata Sandi Baru
                   </label>
                   <input
+                    id="pwd-confirm"
+                    name="confirmNewPassword"
                     type="password"
+                    autoComplete="new-password"
                     required
                     placeholder="Ulangi kata sandi baru"
                     value={confirmNewPassword}

@@ -249,7 +249,7 @@ export async function getUserPortfolio(userId: string): Promise<UserPortfolioDat
   const ownerRow = ownerRes.rows[0];
   return {
     portfolioId: portId,
-    ownerName: ownerRow ? String(ownerRow.full_name) : "Pengguna CareerPath",
+    ownerName: ownerRow ? String(ownerRow.full_name) : "Pengguna Kutub",
     ownerEducationLevel: ownerRow ? String(ownerRow.education_level) : "MAHASISWA",
     ownerSchoolName: ownerRow?.school_name ? String(ownerRow.school_name) : null,
     ownerStudyProgram: ownerRow?.study_program ? String(ownerRow.study_program) : null,

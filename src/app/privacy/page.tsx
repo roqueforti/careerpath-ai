@@ -47,10 +47,10 @@ export default function PrivacyPolicyPage() {
     <LegalDocumentClient
       badgeId="Tata Kelola Data & Privasi"
       badgeEn="Data Governance & Privacy"
-      titleId="Kebijakan Privasi CareerPath"
-      titleEn="CareerPath Privacy Policy"
-      subtitleId="Komitmen CareerPath AI-Assisted Mentoring dalam melindungi data pribadi pelajar, mahasiswa, mentor, dan institusi pendidikan."
-      subtitleEn="CareerPath AI-Assisted Mentoring's commitment to safeguarding personal records for students, university learners, mentors, and educational institutions."
+      titleId="Kebijakan Privasi Kutub"
+      titleEn="Kutub Privacy Policy"
+      subtitleId="Komitmen platform bimbingan karier Kutub dalam melindungi data pribadi pelajar, mahasiswa, mentor, dan institusi pendidikan."
+      subtitleEn="Kutub Career Guidance Platform's commitment to safeguarding personal records for students, university learners, mentors, and educational institutions."
       sections={PRIVACY_SECTIONS}
     />
   );

@@ -84,7 +84,7 @@ export function ChatbotMenuFab() {
   }, [open]);
 
   return (
-    <div ref={containerRef} className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40">
+    <div ref={containerRef} className="hidden lg:block fixed bottom-5 right-5 z-40">
       {open && (
         <div
           role="dialog"
@@ -186,8 +186,8 @@ export function ChatbotMenuFab() {
         aria-label={t("Chat dengan Kori", "Chat with Kori")}
         className="h-12 pl-2 pr-4 rounded-2xl bg-[#0640E5] hover:bg-[#1D4ED8] border border-[#93C5FD]/45 text-white text-xs font-bold inline-flex items-center gap-2 shadow-[0_10px_28px_rgba(6,64,229,0.42)] cursor-pointer transition-all"
       >
-        <KoriPenguinSvg size={32} step={1} seedKey="KoriChatFab" />
-        <span>{t("Chat with Kori", "Chat with Kori")}</span>
+        <KoriPenguinSvg size={32} step={1} seedKey="KoriChatFab" nonInteractive />
+        <span>{t("Chat dengan Kori", "Chat with Kori")}</span>
       </button>
     </div>
   );

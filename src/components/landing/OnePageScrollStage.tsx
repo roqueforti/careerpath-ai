@@ -275,6 +275,13 @@ export function OnePageScrollStage({
   const ch5Play = useChapterAutoPlay(activeChapter === 4, 1000);
   const ch6Play = useChapterAutoPlay(activeChapter === 5, 1000);
 
+  useEffect(() => {
+    document.title =
+      language === "en"
+        ? "Kutub | Structured Career Guidance Platform for Students"
+        : "Kutub | Platform Bimbingan Karier Terstruktur Siswa & Mahasiswa";
+  }, [language]);
+
   const personas = [
     {
       label: t("Mulai dari nol", "From zero"),
@@ -985,9 +992,17 @@ export function OnePageScrollStage({
 
             <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 grid grid-cols-12 gap-10 items-center">
               <div className="col-span-5 space-y-5">
-                <h2 className="text-[2.5rem] xl:text-[3.1rem] font-medium tracking-[-0.035em] leading-[1.06] text-[#F8FAFC]">
-                  {activeDial.title}
-                </h2>
+                <div className="space-y-2.5">
+                  <h2 className="text-[2.5rem] xl:text-[3.1rem] font-medium tracking-[-0.035em] leading-[1.06] text-[#F8FAFC]">
+                    {activeDial.title}
+                  </h2>
+                  <p className="text-sm text-white/70 leading-relaxed max-w-md">
+                    {t(
+                      "Lima tolok ukur berbasis bukti dari eksplorasi awal hingga siap melamar magang dan kerja.",
+                      "Five evidence-backed milestones taking you from exploration to entry readiness."
+                    )}
+                  </p>
+                </div>
 
                 <div className="divide-y divide-white/10 border-y border-white/10">
                   {dialStages.map((st, idx) => {
@@ -1082,7 +1097,7 @@ export function OnePageScrollStage({
 
                   {activeEduPaths.length > 0 && (
                     <div className="text-xs text-white/60 border-t border-white/10 pt-4">
-                      <span className="text-white/45 mr-1.5">{t("Jalur studi relevan:", "Relevant majors:")}</span>
+                      <span className="text-white/45">{t("Jalur studi relevan:", "Relevant majors:")}</span>{" "}
                       <span className="text-white/80">{activeEduPaths.join(" · ")}</span>
                     </div>
                   )}
@@ -1201,7 +1216,7 @@ export function OnePageScrollStage({
                               <div className="flex items-baseline justify-between gap-2">
                                 <div className="text-sm font-medium text-white">{mentor.name}</div>
                                 <span className="font-mono text-[11px] text-white/50 shrink-0 tabular-nums">
-                                  {mentor.yearsExperience} thn
+                                  {mentor.yearsExperience} {t("thn", "yrs")}
                                 </span>
                               </div>
                               <div className="text-xs text-white/75">{mentor.headline} · {mentor.organization || "Kutub"}</div>

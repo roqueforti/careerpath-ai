@@ -777,10 +777,9 @@ export default function CareerMapPage() {
                               {isEn ? "Recommendation Rationale:" : "Rasionalisasi Kecocokan:"}
                             </p>
                             <p className="text-white/75 text-[11px] leading-relaxed">
-                              {rec.factors.interest_fit}
-                              {rec.factors.recommendation_explanation
-                                ? `: ${rec.factors.recommendation_explanation}`
-                                : ""}
+                              {[rec.factors.interest_fit, rec.factors.recommendation_explanation]
+                                .filter(Boolean)
+                                .join(": ")}
                             </p>
                             {(rec.educationPaths || rec.factors.education_fit) && (
                               <p className="text-[11px] text-white/80 inline-flex items-center gap-1.5 pt-0.5">

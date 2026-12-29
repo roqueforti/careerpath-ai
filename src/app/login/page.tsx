@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useState, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import React, { useEffect, useState, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
-  Compass,
   Eye,
   EyeOff,
   Lock,
@@ -18,9 +17,9 @@ import { GoogleSignInButton, mapGoogleOAuthErrorParam } from "@/components/Googl
 import { KoriCompanionBanner } from "@/components/KoriMascot";
 import { KutubLogoMark } from "@/components/KutubLogoMark";
 import { KutubAtmosphere } from "@/components/KutubAtmosphere";
+import { hardNavigateToPath, resolvePostAuthPath } from "@/lib/auth/client-redirect";
 
 function LoginFormContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const errorParam = searchParams.get("error");
   const resetSuccess = searchParams.get("reset") === "success";
@@ -49,6 +48,27 @@ function LoginFormContent() {
     return null;
   });
 
+  useEffect(() => {
+    if (errorParam === "forbidden" || errorParam === "session_expired") return;
+    let cancelled = false;
+    fetch("/api/auth/me?optional=1")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.authenticated || !data?.user) return;
+        const target = resolvePostAuthPath({
+          onboardingCompleted: data.user.onboardingCompleted,
+          nextPath,
+          redirectTo: data.redirectTo,
+          role: data.user.role,
+        });
+        hardNavigateToPath(target);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [errorParam, nextPath]);
+
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
@@ -68,20 +88,13 @@ function LoginFormContent() {
         return;
       }
 
-      if (data.onboardingCompleted === false) {
-        router.push("/onboarding");
-      } else if (nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//")) {
-        router.push(nextPath);
-      } else if (data.redirectTo) {
-        router.push(data.redirectTo);
-      } else {
-        const role = data.user?.role;
-        if (role === "PLATFORM_ADMIN") router.push("/admin");
-        else if (role === "INSTITUTION_ADMIN") router.push("/institution");
-        else if (role === "MENTOR") router.push("/mentoring");
-        else router.push("/dashboard");
-      }
-      router.refresh();
+      const target = resolvePostAuthPath({
+        onboardingCompleted: data.onboardingCompleted,
+        nextPath,
+        redirectTo: data.redirectTo,
+        role: data.user?.role,
+      });
+      hardNavigateToPath(target);
     } catch (err) {
       console.error("Login submit error:", err);
       setError("Terjadi gangguan koneksi saat menghubungi server. Silakan coba lagi.");
@@ -180,7 +193,7 @@ function LoginFormContent() {
           <div className="lg:hidden">
             <KoriCompanionBanner
               seamless
-              badge="Kori · Welcome Back"
+              badge="Kori · Senang Ketemu Lagi"
               step={6}
               message="Senang melihatmu lagi! Masuk pakai email atau Google untuk lanjut."
             />

@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import {
-  ShieldAlert,
   Users,
   Briefcase,
   BookOpen,
@@ -12,18 +11,12 @@ import {
   Bot,
   Activity,
   Search,
-  Filter,
-  CheckCircle2,
-  AlertTriangle,
-  Server,
   Lock,
-  Layers,
   Cpu,
   ArrowRight,
   RefreshCw,
   Building2,
   Database,
-  Key,
 } from "lucide-react";
 
 interface AdminStats {
@@ -56,7 +49,6 @@ interface AuditLog {
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [logs, setLogs] = useState<AuditLog[]>([]);
-  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedAction, setSelectedAction] = useState<string>("ALL");
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -85,7 +77,6 @@ export default function AdminDashboardPage() {
     } catch (err) {
       console.error("Admin dashboard fetch error:", err);
     } finally {
-      setLoading(false);
       setIsRefreshing(false);
     }
   }, []);

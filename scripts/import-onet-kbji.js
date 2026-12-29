@@ -5,7 +5,7 @@ const path = require("path");
 async function importOnetAndKbji() {
   console.log("=================================================================");
   console.log("   PENGAYAAN DATA RESMI O*NET 31.0, KBJI 2026, DAN KBLI 2020    ");
-  console.log("   UNTUK EKOSISTEM BIMBINGAN KARIER CAREERPATH AI & PT PAL       ");
+  console.log("   UNTUK EKOSISTEM BIMBINGAN KARIER NASIONAL KUTUB               ");
   console.log("=================================================================");
 
   let dbUrl =
@@ -64,7 +64,7 @@ async function importOnetAndKbji() {
         slug: "software-engineer",
         category: "Teknologi Informasi & Rekayasa Perangkat Lunak",
         description:
-          "Merancang, membangun, dan memimpin arsitektur sistem perangkat lunak berskala tinggi, microservices, dan sistem enterprise terintegrasi (misal ERP maritim & galangan kapal PT PAL).",
+          "Merancang, membangun, dan memimpin arsitektur sistem perangkat lunak berskala tinggi, microservices, dan platform enterprise terintegrasi.",
         holland_code: "IER",
         education_paths: "D4 / S1 Sistem Informasi Bisnis, Teknik Informatika, Ilmu Komputer",
         exploration_activities:
@@ -75,7 +75,7 @@ async function importOnetAndKbji() {
         kbji_code: "2512 (Pengembang Perangkat Lunak)",
         kbli_code: "6201 (Aktivitas Pemrograman Komputer)",
         growth_rate: "+25% YoY (Much Faster Than Average)",
-        industry_sector: "Teknologi Maritim, Galangan Kapal & Sistem Korporasi",
+        industry_sector: "Teknologi Informasi & Sistem Enterprise",
       },
       {
         id: "occ-fswd-002",
@@ -94,7 +94,7 @@ async function importOnetAndKbji() {
         kbji_code: "2512 (Pengembang Web)",
         kbli_code: "6201 (Aktivitas Pemrograman Komputer)",
         growth_rate: "+23% YoY",
-        industry_sector: "Sistem Informasi Bisnis, Web Enterprise, Industri Perkapalan",
+        industry_sector: "Sistem Informasi Bisnis & Web Enterprise Nasional",
       },
       {
         id: "occ-devops-003",
@@ -102,7 +102,7 @@ async function importOnetAndKbji() {
         slug: "cloud-devops-engineer",
         category: "Infrastruktur & Cloud Automation",
         description:
-          "Mengelola otomatisasi deployment (CI/CD), orkestrasi container Docker/Kubernetes, keandalan server galangan kapal 24/7, dan pemantauan sistem telemetri maritim.",
+          "Mengelola otomatisasi deployment (CI/CD), orkestrasi container Docker/Kubernetes, keandalan server cloud 24/7, dan pemantauan telemetri sistem enterprise.",
         holland_code: "IRC",
         education_paths: "D4 Sistem Informasi, S1 Teknik Komputer, S1 Teknik Informatika",
         exploration_activities:
@@ -113,7 +113,7 @@ async function importOnetAndKbji() {
         kbji_code: "2513 (Teknisi Jaringan & Sistem Komputer)",
         kbli_code: "6202 (Aktivitas Konsultasi Komputer & Fasilitas Komputer)",
         growth_rate: "+28% YoY",
-        industry_sector: "Infrastruktur Cloud & Server Galangan Kapal PT PAL",
+        industry_sector: "Infrastruktur Cloud & Sistem Enterprise Nasional",
       },
       {
         id: "occ-ds-002",
@@ -121,18 +121,18 @@ async function importOnetAndKbji() {
         slug: "data-scientist",
         category: "Manajemen Data & Kecerdasan Buatan",
         description:
-          "Menganalisis kumpulan data besar, merancang model machine learning prediktif, computer vision untuk inspeksi lambung kapal, dan menerjemahkan pola data logistik menjadi wawasan strategis.",
+          "Menganalisis kumpulan data besar, merancang model machine learning prediktif, serta menerjemahkan pola data operasional menjadi wawasan bisnis strategis.",
         holland_code: "IRC",
         education_paths: "S1 Sains Data, Statistika, Matematika Terapan, Teknik Informatika",
         exploration_activities:
-          "Menganalisis dataset Kaggle, melatih model prediktif Python scikit-learn, membuat dashboard analisis pola konsumsi bahan bakar kapal.",
+          "Menganalisis dataset Kaggle, melatih model prediktif Python scikit-learn, membuat dashboard analitik prediktif berbasis metrik.",
         salary_range: "Rp 12.000.000 - Rp 28.000.000",
         outlook: "VERY_HIGH",
         onet_code: "15-2051.00 (Data Scientists)",
         kbji_code: "2521 (Desainer & Analis Basis Data)",
         kbli_code: "6202 (Aktivitas Konsultasi Komputer)",
         growth_rate: "+35% YoY (Top Emerging Profession)",
-        industry_sector: "Analitika Maritim, Big Data & Manufaktur Cerdas",
+        industry_sector: "Big Data Analytics, AI & Manufaktur Cerdas",
       },
       {
         id: "occ-db-005",
@@ -140,7 +140,7 @@ async function importOnetAndKbji() {
         slug: "database-systems-architect",
         category: "Manajemen Basis Data Enterprise",
         description:
-          "Merancang skema basis data relasional enterprise terdistribusi (PostgreSQL), optimasi query transaksi tinggi, replikasi data galangan kapal, dan kepatuhan integritas data ISO.",
+          "Merancang skema basis data relasional enterprise terdistribusi (PostgreSQL), optimasi query transaksi tinggi, replikasi data lintas klaster, dan kepatuhan integritas data ISO.",
         holland_code: "IRC",
         education_paths: "D4 Sistem Informasi Bisnis, S1 Teknik Informatika, S1 Sistem Informasi",
         exploration_activities:
@@ -151,26 +151,26 @@ async function importOnetAndKbji() {
         kbji_code: "2521 (Administrator Basis Data)",
         kbli_code: "6202 (Manajemen Fasilitas Komputer)",
         growth_rate: "+12% YoY",
-        industry_sector: "Enterprise Database, ERP Galangan Kapal & Logistik",
+        industry_sector: "Enterprise Database, ERP & Logistik Nasional",
       },
       {
         id: "occ-maritime-006",
-        title: "Maritime Systems & Automation Engineer",
+        title: "Industrial IoT & Automation Engineer",
         slug: "maritime-systems-engineer",
-        category: "Rekayasa Maritim & Otomasi Galangan",
+        category: "Rekayasa Sistem Cerdas & Otomasi Industri",
         description:
-          "Mengintegrasikan perangkat keras sensorik kapal, sistem kendali SCADA, telemetri navigasi laut, dan otomasi galangan kapal PT PAL Indonesia.",
+          "Mengintegrasikan perangkat keras sensorik industri, sistem kendali otomasi cerdas, telemetri IoT real-time, dan pipeline analitik manufaktur modern.",
         holland_code: "RIE",
-        education_paths: "S1 / D4 Teknik Sistem Perkapalan, Teknik Kelautan, Teknik Otomasi",
+        education_paths: "S1 / D4 Teknik Elektro, Teknik Otomasi Industri, Teknik Informatika",
         exploration_activities:
-          "Eksperimen sensor telemetri kapal, simulasi jaringan NMEA 2000, pemodelan sistem propulsi dan monitoring daya listrik kapal.",
+          "Eksperimen sensor telemetri IoT, simulasi protokol komunikasi industri MQTT/Modbus, pemodelan dashboard monitoring daya dan proses.",
         salary_range: "Rp 11.000.000 - Rp 23.000.000",
         outlook: "HIGH",
-        onet_code: "17-2121.00 (Marine Engineers and Naval Architects)",
-        kbji_code: "2144 (Ahli Teknik Perkapalan)",
-        kbli_code: "30111 (Industri Kapal dan Perahu)",
+        onet_code: "17-2072.00 (Electronics & Automation Engineers)",
+        kbji_code: "2152 (Ahli Teknik Elektronika & Otomasi)",
+        kbli_code: "6209 (Aktivitas Teknologi Informasi & Sistem Cerdas)",
         growth_rate: "+14% YoY",
-        industry_sector: "Industri Galangan Kapal Maritim Nasional (PT PAL Indonesia)",
+        industry_sector: "Otomasi Industri Cerdas, IoT & Manufaktur Digital",
       },
       {
         id: "occ-ux-003",
@@ -216,7 +216,7 @@ async function importOnetAndKbji() {
         slug: "cybersecurity-analyst",
         category: "Keamanan Siber & Pertahanan Informasi",
         description:
-          "Mengamankan infrastruktur TI, melakukan vulnerability assessment, monitoring perimeter jaringan galangan kapal, dan menerapkan kepatuhan standar keamanan data ISO 27001.",
+          "Mengamankan infrastruktur TI, melakukan vulnerability assessment, monitoring perimeter jaringan enterprise, dan menerapkan kepatuhan standar keamanan data ISO 27001.",
         holland_code: "IRC",
         education_paths: "S1 Keamanan Siber, S1 Teknik Informatika, S1 Teknik Komputer",
         exploration_activities:
@@ -227,7 +227,7 @@ async function importOnetAndKbji() {
         kbji_code: "2529 (Spesialis Keamanan Basis Data & Jaringan)",
         kbli_code: "6209 (Keamanan Informasi Siber)",
         growth_rate: "+32% YoY",
-        industry_sector: "Keamanan Infrastruktur Kritis & Pertahanan Maritim",
+        industry_sector: "Keamanan Infrastruktur Kritis & Perusahaan Teknologi",
       },
       {
         id: "occ-qa-010",
@@ -235,7 +235,7 @@ async function importOnetAndKbji() {
         slug: "software-qa-engineer",
         category: "Jaminan Kualitas & Pengujian Sistem",
         description:
-          "Merancang skenario pengujian fungsional, automated testing (Jest, Playwright), load testing, dan memastikan keandalan kode sebelum rilis ke lingkungan produksi galangan kapal.",
+          "Merancang skenario pengujian fungsional, automated testing (Jest, Playwright), load testing, dan memastikan keandalan kode sebelum rilis ke lingkungan produksi.",
         holland_code: "CIR",
         education_paths: "D4 Sistem Informasi Bisnis, S1 Teknik Informatika, S1 Ilmu Komputer",
         exploration_activities:
@@ -246,7 +246,7 @@ async function importOnetAndKbji() {
         kbji_code: "2519 (Spesialis Pengembang Perangkat Lunak Lainnya)",
         kbli_code: "6201 (Aktivitas Pemrograman Komputer)",
         growth_rate: "+20% YoY",
-        industry_sector: "Quality Assurance, Sistem Misi Kritis Maritim",
+        industry_sector: "Quality Assurance & Sistem Misi Kritis Enterprise",
       },
       {
         id: "occ-psy-004",
@@ -435,12 +435,12 @@ async function importOnetAndKbji() {
       },
       {
         id: "comp-scada-020",
-        name: "Industrial SCADA & Marine Telemetry",
+        name: "Industrial IoT & Cloud Telemetry",
         code: "TECH-SCADA",
         category: "TECHNICAL",
         description:
-          "Pemantauan telemetri real-time mesin kapal, protokol Modbus/CAN bus, dan integrasi data sensor ke dashboard web.",
-        standard_ref: "SKKNI C.281100.001.01 (Otomasi Sistem Perkapalan & Galangan)",
+          "Pemantauan telemetri real-time sistem industri cerdas, protokol MQTT/Modbus, dan integrasi data sensor ke dashboard web modern.",
+        standard_ref: "SKKNI Sektor Otomasi Industri & IoT Terintegrasi · DigComp 3.2",
         proficiency_level: "INTERMEDIATE",
       },
       {

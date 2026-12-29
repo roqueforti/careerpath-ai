@@ -61,6 +61,42 @@ export interface TechTextProps {
   style?: React.CSSProperties;
 }
 
+type ResolvedTechSettings = Required<Omit<TechTextProps, 'className' | 'style'>>;
+
+interface GlyphBox {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+interface GlyphSprite {
+  image: HTMLCanvasElement;
+  left: number;
+  top: number;
+}
+
+interface GlyphLayout {
+  char: string;
+  x: number;
+  box: GlyphBox;
+  offset: { x: number; y: number };
+  velocity: { x: number; y: number };
+  outline: number;
+  index: number;
+  fill: GlyphSprite;
+  dashes: GlyphSprite;
+}
+
+interface WordLayout {
+  size: number;
+  baseline: number;
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
 const TechText: React.FC<TechTextProps> = ({
   text = 'React Bits',
   fontFamily = '',
@@ -87,7 +123,7 @@ const TechText: React.FC<TechTextProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const settingsRef = useRef<any>(null);
+  const settingsRef = useRef<ResolvedTechSettings | null>(null);
   const wakeRef = useRef<() => void>(() => {});
 
   useEffect(() => {
@@ -134,8 +170,8 @@ const TechText: React.FC<TechTextProps> = ({
     let alive = true;
     let layoutKey = '';
     let requestedFont = '';
-    let word: any = null;
-    let glyphs: any[] = [];
+    let word: WordLayout | null = null;
+    let glyphs: GlyphLayout[] = [];
     let presence = 0;
     let clock = 0;
     let pulse = 0;
@@ -151,17 +187,22 @@ const TechText: React.FC<TechTextProps> = ({
       wakeRef.current();
     };
 
-    const family = (s: any) => s.fontFamily || getComputedStyle(container).fontFamily || 'sans-serif';
-    const fontFor = (s: any, size: number) => `${s.fontWeight} ${size}px ${family(s)}`;
+    const family = (s: ResolvedTechSettings) => s.fontFamily || getComputedStyle(container).fontFamily || 'sans-serif';
+    const fontFor = (s: ResolvedTechSettings, size: number) => `${s.fontWeight} ${size}px ${family(s)}`;
 
-    const setFont = (target: any, s: any, size: number) => {
+    const setFont = (target: CanvasRenderingContext2D, s: ResolvedTechSettings, size: number) => {
       target.font = fontFor(s, size);
       if ('letterSpacing' in target) target.letterSpacing = `${s.letterSpacing * size}px`;
       target.textAlign = 'left';
       target.textBaseline = 'alphabetic';
     };
 
-    const sprite = (s: any, view: any, glyph: any, stroke: boolean) => {
+    const sprite = (
+      s: ResolvedTechSettings,
+      view: WordLayout,
+      glyph: Pick<GlyphLayout, 'char' | 'x' | 'box'>,
+      stroke: boolean
+    ): GlyphSprite => {
       const pad = Math.ceil(s.strokeWidth * 2 + 4);
       const left = glyph.box.x1 - pad;
       const top = glyph.box.y1 - pad;
@@ -193,7 +234,7 @@ const TechText: React.FC<TechTextProps> = ({
       return { image, left, top };
     };
 
-    const ensureLayout = (s: any) => {
+    const ensureLayout = (s: ResolvedTechSettings): WordLayout => {
       const key = [
         s.text,
         family(s),
@@ -310,7 +351,14 @@ const TechText: React.FC<TechTextProps> = ({
       return gradient;
     };
 
-    const blit = (target: CanvasRenderingContext2D, art: any, dx: number, dy: number, originX: number, originY: number) => {
+    const blit = (
+      target: CanvasRenderingContext2D,
+      art: GlyphSprite,
+      dx: number,
+      dy: number,
+      originX: number,
+      originY: number
+    ) => {
       target.drawImage(
         art.image,
         Math.round((art.left + dx) * dpr - originX),
@@ -318,7 +366,7 @@ const TechText: React.FC<TechTextProps> = ({
       );
     };
 
-    const drawReveal = (s: any) => {
+    const drawReveal = (s: ResolvedTechSettings) => {
       const radius = s.reach * dpr;
       const cx = lens.x * dpr;
       const cy = lens.y * dpr;
@@ -364,7 +412,7 @@ const TechText: React.FC<TechTextProps> = ({
       return [frame.x1, frame.y2 - d, -1, 0];
     };
 
-    const drawSpecks = (s: any, a: number) => {
+    const drawSpecks = (s: ResolvedTechSettings, a: number) => {
       const w = frame.x2 - frame.x1;
       const h = frame.y2 - frame.y1;
       if (w < 2 || h < 2) return;
@@ -414,7 +462,7 @@ const TechText: React.FC<TechTextProps> = ({
       }
     };
 
-    const drawFrame = (s: any) => {
+    const drawFrame = (s: ResolvedTechSettings) => {
       const glyph = glyphs[frame.index];
       if (!glyph || frame.alpha < 0.01) return;
       const a = frame.alpha;
@@ -653,12 +701,12 @@ const TechText: React.FC<TechTextProps> = ({
       wake();
     };
 
-    container.addEventListener('pointermove', onMove as any, { passive: true });
-    container.addEventListener('pointerenter', onMove as any, { passive: true });
-    container.addEventListener('pointerdown', onDown as any, { passive: true });
-    container.addEventListener('pointerup', onUp as any, { passive: true });
-    container.addEventListener('pointercancel', onUp as any, { passive: true });
-    container.addEventListener('pointerleave', onLeave as any, { passive: true });
+    container.addEventListener('pointermove', onMove, { passive: true });
+    container.addEventListener('pointerenter', onMove, { passive: true });
+    container.addEventListener('pointerdown', onDown, { passive: true });
+    container.addEventListener('pointerup', onUp, { passive: true });
+    container.addEventListener('pointercancel', onUp, { passive: true });
+    container.addEventListener('pointerleave', onLeave, { passive: true });
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
@@ -677,12 +725,12 @@ const TechText: React.FC<TechTextProps> = ({
       wakeRef.current = () => {};
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      container.removeEventListener('pointermove', onMove as any);
-      container.removeEventListener('pointerenter', onMove as any);
-      container.removeEventListener('pointerdown', onDown as any);
-      container.removeEventListener('pointerup', onUp as any);
-      container.removeEventListener('pointercancel', onUp as any);
-      container.removeEventListener('pointerleave', onLeave as any);
+      container.removeEventListener('pointermove', onMove);
+      container.removeEventListener('pointerenter', onMove);
+      container.removeEventListener('pointerdown', onDown);
+      container.removeEventListener('pointerup', onUp);
+      container.removeEventListener('pointercancel', onUp);
+      container.removeEventListener('pointerleave', onLeave);
     };
   }, []);
 

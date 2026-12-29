@@ -190,6 +190,37 @@ export default function OpportunitiesPage() {
 
   const eduLevels = ["SEMUA", "SMP", "SMA_SMK", "MAHASISWA"];
   const isAdmin = userRole === "PLATFORM_ADMIN" || userRole === "INSTITUTION_ADMIN";
+  const openCount = useMemo(
+    () => opportunities.filter((o) => o.availabilityStatus !== "EXPIRED").length,
+    [opportunities]
+  );
+
+  const formatEduLevel = (edu: string) => {
+    if (edu === "SEMUA") return isEn ? "All Levels" : "Semua Jenjang";
+    if (edu === "SMA_SMK") return "SMA / SMK / MA";
+    if (edu === "MAHASISWA") return isEn ? "University" : "Mahasiswa";
+    if (edu === "MAHASISWA_AKHIR") return isEn ? "Final Year" : "Mahasiswa Akhir";
+    if (edu === "SMP") return "SMP / MTs";
+    return edu;
+  };
+
+  const formatWorkType = (wt: OpportunityItem["workType"]) => {
+    if (wt === "ON_SITE") return isEn ? "On-Site" : "Tatap Muka";
+    if (wt === "HYBRID") return "Hybrid";
+    return "Remote";
+  };
+
+  const formatMatchStatus = (st: "ELIGIBLE" | "POTENTIAL_MATCH" | "NOT_ELIGIBLE") => {
+    if (st === "ELIGIBLE") return isEn ? "Eligible" : "Siap Lamar";
+    if (st === "POTENTIAL_MATCH") return isEn ? "Potential Match" : "Potensi Cocok";
+    return isEn ? "Missing Prereqs" : "Perlu Lengkapi Syarat";
+  };
+
+  const formatAvailability = (av: OpportunityItem["availabilityStatus"]) => {
+    if (av === "OPEN") return isEn ? "Open" : "Buka";
+    if (av === "CLOSING_SOON") return isEn ? "Closing Soon" : "Segera Tutup";
+    return isEn ? "Closed" : "Tutup";
+  };
 
   return (
     <div className="min-h-screen bg-[#09111F] text-white selection:bg-[#0640E5] selection:text-white pb-16 font-sans">
@@ -199,11 +230,11 @@ export default function OpportunitiesPage() {
             <Radio className="h-3.5 w-3.5 text-[#93C5FD]" />
             MODUL 05 · MATCH
           </span>
-          <span>Magang · Beasiswa · Karier</span>
+          <span>{isEn ? "Internships · Scholarships · Roles" : "Magang · Beasiswa · Karier"}</span>
           <span className="text-white/25">|</span>
-          <span className="text-[#93C5FD] font-bold">Peluang Terbuka: {opportunities.length}</span>
+          <span className="text-[#93C5FD] font-bold">{isEn ? "Open:" : "Peluang Terbuka:"} {openCount}</span>
           <span className="text-white/25">|</span>
-          <span>Tersimpan: <strong className="text-white">{savedCount}</strong></span>
+          <span>{isEn ? "Saved:" : "Tersimpan:"} <strong className="text-white">{savedCount}</strong></span>
         </div>
       </div>
 
@@ -214,7 +245,7 @@ export default function OpportunitiesPage() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider bg-white/10 border border-white/18 text-white px-2.5 py-1 rounded-full">
-                    MATCH ENGINE · 2026
+                    {isEn ? "MATCH ENGINE · LIVE" : "MATCH ENGINE · AKTIF"}
                   </span>
                   <span className="text-[11px] font-bold text-[#DBEAFE] bg-[#0640E5]/28 border border-[#93C5FD]/30 px-2.5 py-1 rounded-full">
                     COMPETENCY &amp; PROVE MATCHING
@@ -297,7 +328,7 @@ export default function OpportunitiesPage() {
                           : "bg-white/6 text-white/75 border-white/14 hover:bg-white/12"
                       }`}
                     >
-                      {e === "SEMUA" ? (isEn ? "ALL LEVELS" : "SEMUA JENJANG") : e}
+                      {formatEduLevel(e)}
                     </button>
                   ))}
 
@@ -308,9 +339,9 @@ export default function OpportunitiesPage() {
                     className="rounded-full border border-white/18 bg-[#09111F]/75 px-3.5 py-1.5 text-[11px] font-bold text-white cursor-pointer focus:border-[#5B83F6] focus:outline-none"
                   >
                     <option value="ALL">{isEn ? "All Modes" : "Semua Mode"}</option>
-                    <option value="REMOTE">REMOTE</option>
-                    <option value="HYBRID">HYBRID</option>
-                    <option value="ON_SITE">ON_SITE</option>
+                    <option value="REMOTE">Remote</option>
+                    <option value="HYBRID">Hybrid</option>
+                    <option value="ON_SITE">{isEn ? "On-Site" : "Tatap Muka"}</option>
                   </select>
 
                   {isAuthenticated && (
@@ -378,9 +409,9 @@ export default function OpportunitiesPage() {
 
               <div className="grid grid-cols-3 gap-3 text-center pt-1">
                 <div className="rounded-2xl border border-white/14 bg-white/6 p-3">
-                  <span className="font-mono text-[10px] text-white/60 block uppercase">OPEN</span>
+                  <span className="font-mono text-[10px] text-white/60 block uppercase">{isEn ? "OPEN" : "BUKA"}</span>
                   <span className="text-xl font-black text-white tabular-nums">
-                    {opportunities.length}
+                    {openCount}
                   </span>
                 </div>
                 <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/15 p-3">
@@ -460,12 +491,12 @@ export default function OpportunitiesPage() {
                           {opp.type === "JOB" ? "EMPLOYMENT" : opp.type}
                         </span>
                         <span className="font-mono text-[10px] font-bold bg-white/8 border border-white/14 text-white/85 px-2.5 py-0.5 rounded-full">
-                          {opp.workType}
+                          {formatWorkType(opp.workType)}
                         </span>
                         <span className="font-mono text-[10px] text-white/55">
-                          {opp.educationLevel}
+                          {formatEduLevel(opp.educationLevel)}
                         </span>
-                        {opp.proveMatchScore !== null && opp.proveMatchScore !== undefined && (
+                        {opp.proveMatchScore !== null && opp.proveMatchScore !== undefined && opp.matchStatus && (
                           <span
                             className={`font-mono text-[10px] font-black px-2.5 py-0.5 rounded-full border ${
                               opp.matchStatus === "ELIGIBLE"
@@ -475,7 +506,7 @@ export default function OpportunitiesPage() {
                                   : "bg-white/8 text-white/75 border-white/18"
                             }`}
                           >
-                            MATCH: {opp.proveMatchScore}% ({opp.matchStatus})
+                            {isEn ? "FIT" : "COCOK"}: {opp.proveMatchScore}% · {formatMatchStatus(opp.matchStatus)}
                           </span>
                         )}
                       </div>
@@ -531,7 +562,7 @@ export default function OpportunitiesPage() {
                         {opp.deadline && (
                           <span className="flex items-center gap-1 text-[#93C5FD] font-bold">
                             <Calendar className="h-3.5 w-3.5" />
-                            {isEn ? "DEADLINE:" : "TENGGAT:"} {opp.deadline} ({opp.availabilityStatus})
+                            {isEn ? "DEADLINE:" : "TENGGAT:"} {opp.deadline} ({formatAvailability(opp.availabilityStatus)})
                           </span>
                         )}
                       </div>
@@ -651,7 +682,7 @@ export default function OpportunitiesPage() {
                             : "bg-red-500/15 text-red-200 border-red-400/35"
                       }`}
                     >
-                      {diagnosis.status}
+                      {formatMatchStatus(diagnosis.status)}
                     </span>
                   </div>
 

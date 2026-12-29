@@ -173,12 +173,21 @@ export async function callAiProvider(
           }
         } else if (res.status === 429 || res.status >= 500) {
           // Quota exhaustion or upstream overload: trip breaker path immediately rather than piling retries
+          console.warn("[ai-provider] gemini upstream unavailable", { model, status: res.status });
           geminiBreaker.recordFailure();
           break;
         } else if (res.status === 400 || res.status === 401 || res.status === 403) {
+          console.warn("[ai-provider] gemini request rejected", { model, status: res.status });
+          break;
+        } else {
+          console.warn("[ai-provider] gemini unexpected status", { model, status: res.status });
           break;
         }
-      } catch {
+      } catch (err) {
+        console.warn("[ai-provider] gemini fetch error", {
+          model,
+          message: err instanceof Error ? err.message : "unknown_error",
+        });
         geminiBreaker.recordFailure();
         break;
       }
@@ -266,10 +275,20 @@ export async function callAiProvider(
             },
           };
         }
-      } else if (res.status === 429 || res.status >= 500) {
-        gatewayBreaker.recordFailure();
+      } else {
+        console.warn("[ai-provider] openai/gateway upstream non-ok", {
+          model: openAiCompatibleEndpoint.model,
+          status: res.status,
+        });
+        if (res.status === 429 || res.status >= 500) {
+          gatewayBreaker.recordFailure();
+        }
       }
-    } catch {
+    } catch (err) {
+      console.warn("[ai-provider] openai/gateway fetch error", {
+        model: openAiCompatibleEndpoint.model,
+        message: err instanceof Error ? err.message : "unknown_error",
+      });
       gatewayBreaker.recordFailure();
       // Fall through to deterministic context-grounded fallback
     }
@@ -311,7 +330,10 @@ function generateContextGroundedFallback(systemText: string, prompt: string): st
   const p = prompt.toLowerCase().trim();
   const fullName = extractContextLine(systemText, "- Nama:");
   const firstName = fullName.split(/\s+/)[0] || "kamu";
-  const targetCareer = extractContextLine(systemText, "- Target Profesi Pilihan:");
+  const rawTargetCareer = extractContextLine(systemText, "- Target Profesi Pilihan:");
+  const hasTargetCareer =
+    Boolean(rawTargetCareer) && !/belum ditentukan|belum tersedia/i.test(rawTargetCareer);
+  const targetCareer = hasTargetCareer ? rawTargetCareer : "Eksplorasi Karier Awal";
   const assessment = extractContextLine(systemText, "- Hasil Asesmen:");
   const verifiedSkills = extractContextLine(systemText, "- Kompetensi Terbukti (PROVE):");
   const skillGaps = extractContextLine(systemText, "- Gap Kompetensi Target:");
@@ -322,7 +344,7 @@ function generateContextGroundedFallback(systemText: string, prompt: string): st
     return JSON.stringify({
       title: `Roadmap Pengembangan: ${targetCareer}`,
       rationale: `Fokus menutup gap kompetensi (${skillGaps}) untuk mendukung target ${targetCareer}.`,
-      target_end_date: "2026-12-31",
+      target_end_date: "2027-06-30",
       activities: [
         {
           title: "Kuasai Kompetensi Prioritas dari Gap Analysis",
@@ -352,6 +374,18 @@ function generateContextGroundedFallback(systemText: string, prompt: string): st
   // Natural conversational intents (small talk, greetings, mood check-in, gratitude)
   if (/^(halo|hai|hi|hey|hello|pagi|siang|sore|malam|assalamualaikum|p+|tes|test)\b/.test(p) && p.length < 40) {
     return `Hai ${firstName}! Aku Kori. Lagi santai atau ada hal seru yang pengin kita bahas hari ini?`;
+  }
+
+  if (/(skill\s*passport|bukti\s*karya|artefak|validasi\s*mentor)/.test(p)) {
+    return `Hai ${firstName}! **Digital Skill Passport (04 PROVE)** berfungsi mencatat bukti nyata kompetensimu agar bisa diverifikasi oleh mentor.\n\n- **Kompetensi Terbukti Saat Ini:** ${verifiedSkills}\n- **Portofolio Tercatat:** ${portfolioInfo}\n\nKamu bisa menambahkan tautan proyek, repositori, atau sertifikat di menu **Skill Passport** agar tingkat kesiapanmu naik bertahap dari Level 1 hingga Level 4.`;
+  }
+
+  if (/(riasec|holland|minat\s*bakat|skor\s*asesmen)/.test(p)) {
+    return `Hai ${firstName}! Profil minat **Holland RIASEC** membantu memetakan kecenderunganmu pada 6 dimensi (**R**ealistic, **I**nvestigative, **A**rtistic, **S**ocial, **E**nterprising, **C**onventional) ke katalog **O*NET v31.0** dan **KBJI**.\n\n- **Ringkasan Asesmenmu:** ${assessment}\n\nSetelah asesmen tersimpan, buka **Peta Okupasi (02 MAP)** untuk membandingkan skor kecocokan dan menetapkan target kariermu.`;
+  }
+
+  if (/(apa\s+itu\s+kutub|tentang\s+kutub|cara\s+kerja\s+kutub|modul\s+kutub)/.test(p)) {
+    return `**Kutub** adalah platform bimbingan karier berbasis bukti untuk pelajar dan mahasiswa Indonesia dengan alur 5 modul: **01 ASSESS** (RIASEC), **02 MAP** (Peta Okupasi O*NET & KBJI), **03 DEVELOP** (Rencana Aksi IDP), **04 PROVE** (Skill Passport & validasi mentor), dan **05 MATCH** (Peluang magang, beasiswa, dan kerja).`;
   }
 
   if (/(arti\s+nama|nama\s+kori|kenapa\s+penguin|kenapa\s+kutub|tentang\s+kori|fakta\s+lucu|trivia)/.test(p)) {
@@ -386,5 +420,7 @@ function generateContextGroundedFallback(systemText: string, prompt: string): st
     return `Hai ${firstName}! Aku Kori sudah lihat datamu sekarang:\n- **Target Karier (MAP):** ${targetCareer}\n- **Hasil Asesmen (ASSESS):** ${assessment}\n- **Progres IDP (DEVELOP):** ${idpStatus}\n- **Kompetensi & Karya (PROVE):** ${verifiedSkills} | ${portfolioInfo}\n\nKita bisa bahas mulai dari **skill gap** (${skillGaps}), menyusun rencana belajar IDP, mengulas CV/portofolio, atau latihan wawancara—mana dulu yang paling pengin kamu obrolin?`;
   }
 
-  return `Menarik nih, ${firstName}! Aku dengerin kok—ceritain aja lebih lanjut maksudmu, atau kalau mau, kita juga bisa nyambungin obrolan ini ke rencana belajar atau target karier **${targetCareer}**-mu.`;
+  return hasTargetCareer
+    ? `Menarik nih, ${firstName}! Aku dengerin kok—ceritain aja lebih lanjut maksudmu, atau kalau mau, kita juga bisa nyambungin obrolan ini ke rencana belajar atau target karier **${targetCareer}**-mu.`
+    : `Menarik nih, ${firstName}! Aku dengerin kok—ceritain aja lebih lanjut maksudmu, atau kalau mau, kita juga bisa nyambungin obrolan ini untuk mulai menentukan target kariermu di **Peta Okupasi**.`;
 }

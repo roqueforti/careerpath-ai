@@ -3,49 +3,33 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
-  Compass,
-  ArrowRight,
   Bot,
   Layers,
   Database,
   Cpu,
   Target,
-  GraduationCap,
-  FileCheck,
-  Briefcase,
   ShieldCheck,
   Award,
   CheckCircle2,
-  TrendingUp,
   Building2,
   Sliders,
   Code2,
   Workflow,
-  Search,
-  BookOpen,
   Printer,
-  ChevronRight,
-  ExternalLink,
   Lock,
   BarChart3,
-  Check,
   Globe,
 } from "lucide-react";
 import {
   CuteStudentAvatar,
   CuteMentorAvatar,
-  CuteBotMascot,
-  IconCoolRocket,
   IconCoolCompass,
-  IconCoolShip,
-  IconCoolPassport,
-  IconCoolTarget,
   IconCoolAI,
 } from "@/components/CustomIcons";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 export default function ArchitecturePage() {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, t } = useLanguage();
   const [activeStep, setActiveStep] = useState<number>(1);
 
   const steps = [
@@ -179,35 +163,8 @@ export default function ArchitecturePage() {
               ))}
 
               <div className="flex items-center gap-2 ml-auto shrink-0">
-                {/* Language Switch Pill in Presentation Masthead */}
-                <div className="flex items-center p-0.5 rounded-full bg-white/8 border border-white/14">
-                  <button
-                    type="button"
-                    onClick={() => setLanguage("id")}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
-                      language === "id"
-                        ? "bg-[#EFF6FF] text-[#09111F]"
-                        : "text-white/70 hover:text-white"
-                    }`}
-                  >
-                    <span>🇮🇩</span>
-                    <span>Indonesia</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLanguage("en")}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
-                      language === "en"
-                        ? "bg-[#EFF6FF] text-[#09111F]"
-                        : "text-white/70 hover:text-white"
-                    }`}
-                  >
-                    <span>🇬🇧</span>
-                    <span>English</span>
-                  </button>
-                </div>
-
                 <button
+                  type="button"
                   onClick={() => window.print()}
                   className="px-3.5 py-2 rounded-full border border-white/20 bg-white/8 hover:bg-white/15 text-white text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
                 >

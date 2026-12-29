@@ -6,39 +6,20 @@ import {
   Bot,
   ArrowRight,
   RotateCcw,
+  Check,
   CheckCircle2,
+  Copy,
   AlertCircle,
   TrendingUp,
   Briefcase,
-  Layers,
-  Printer,
-  Copy,
-  Check,
-  Server,
-  Zap,
   Compass,
-  User,
-  X,
   Target,
   Clock,
-  ShieldCheck,
   GraduationCap,
   FileCheck,
   Users,
-  Award,
   ChevronRight,
   ExternalLink,
-  BookOpen,
-  Building2,
-  CheckCircle,
-  BarChart3,
-  Globe,
-  Info,
-  Calendar,
-  Save,
-  RefreshCw,
-  Database,
-  Workflow,
 } from "lucide-react";
 import CareerExplorerGraph from "@/components/CareerExplorerGraph";
 
@@ -499,7 +480,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
         </div>
       )}
 
-      <main className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+      <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
         {activeTab === "assess" && (
           <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-2xl p-6 sm:p-9 shadow-2xl space-y-7 max-w-5xl mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/12 pb-5">
@@ -557,14 +538,15 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
                     Jenjang Perjalanan Karier:
                   </label>
                   <select
+                    aria-label="Jenjang Perjalanan Karier"
                     value={educationLevel}
                     onChange={(e) => setEducationLevel(e.target.value)}
                     className="w-full rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2.5 px-3.5 text-xs sm:text-sm font-semibold text-white focus:border-[#5B83F6] cursor-pointer"
                   >
-                    <option value="SMP">Level 1: SMP / MTs (L1: EXPLORE - Eksplorasi Minat)</option>
-                    <option value="SMA">Level 2: SMA / SMK / MA (L2: PLAN - Pilihan Penjurusan)</option>
-                    <option value="MAHASISWA">Level 3: Mahasiswa (L3: DEVELOP - Skill Gap &amp; Magang)</option>
-                    <option value="MAHASISWA_AKHIR">Level 4: Mahasiswa Akhir / Freshgrad (L4: READY - Portofolio &amp; Kerja)</option>
+                    <option value="SMP">SMP / MTs (L1: Explore)</option>
+                    <option value="SMA">SMA / SMK / MA (L2: Plan)</option>
+                    <option value="MAHASISWA">Mahasiswa (L3: Develop)</option>
+                    <option value="MAHASISWA_AKHIR">Mahasiswa Akhir / Freshgrad (L4: Ready)</option>
                   </select>
                 </div>
               </div>
@@ -1218,7 +1200,7 @@ Catatan AI Mentor: ${result.mentoring.aiMentor.guidance}`;
             </div>
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

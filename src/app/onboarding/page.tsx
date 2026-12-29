@@ -27,6 +27,7 @@ import {
   OnboardingMascotGuide,
 } from "@/components/onboarding/GuidedControls";
 import { KoriLoadingView } from "@/components/KoriMascot";
+import { hardNavigateToPath } from "@/lib/auth/client-redirect";
 
 type EduLevel =
   | "SMP"
@@ -240,8 +241,7 @@ function OnboardingWizardContent() {
         return;
       }
 
-      router.push(data.redirectTo || "/dashboard");
-      router.refresh();
+      hardNavigateToPath(data.redirectTo || "/dashboard");
     } catch {
       setError(t("Terjadi gangguan koneksi saat menyelesaikan onboarding.", "Connection error while submitting."));
       setSubmitting(false);

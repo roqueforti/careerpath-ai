@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Compass,
   ArrowRight,
   Bot,
   Award,
@@ -12,22 +11,18 @@ import {
   Building2,
   GraduationCap,
   Briefcase,
-  FileCheck,
-  ExternalLink,
   ChevronRight,
-  Info,
   Clock,
-  Zap,
   Target,
   X,
   Lock,
   LogIn,
 } from "lucide-react";
 import { buildLoginGateHref } from "@/lib/auth/gate-href";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import {
   CuteStudentAvatar,
   IconCoolRocket,
-  IconCoolShip,
   IconCoolPassport,
   IconCoolAI,
 } from "@/components/CustomIcons";
@@ -69,9 +64,9 @@ export default function CareerExplorerGraph({
   targetCareer = "Software Engineer & Tech Lead",
   requireAuthForInteraction = false,
 }: CareerExplorerGraphProps = {}) {
+  const { t } = useLanguage();
   const [filter, setFilter] = useState<"all" | "job" | "education" | "featured">("all");
   const [selectedNode, setSelectedNode] = useState<CareerNodeDetail | null>(null);
-  const [activeBranch, setActiveBranch] = useState<string>("se");
   const [authModalNext, setAuthModalNext] = useState<string | null>(null);
   const canvasRef = useRef<HTMLDivElement | null>(null);
   const [canvasVisible, setCanvasVisible] = useState(false);
@@ -228,12 +223,12 @@ export default function CareerExplorerGraph({
       fitPercentage: 88,
       salaryRange: "Rp 13.000.000 - Rp 19.000.000 / bln",
       timeToAchieve: "6 - 9 Bulan",
-      popularityText: "Permintaan tinggi untuk otomatisasi deployment sistem maritim",
+      popularityText: "Permintaan tinggi untuk otomatisasi deployment sistem cloud enterprise",
       description:
-        "Mengelola deployment pipeline, orchestrasi container Docker/Kubernetes, monitoring performa server, dan keandalan sistem galangan kapal 24/7.",
+        "Mengelola deployment pipeline, orchestrasi container Docker/Kubernetes, monitoring performa server, dan keandalan infrastruktur cloud 24/7.",
       whyFit:
         "Didukung kemampuan analitis tinggi dan pengalaman mengelola basis data PostgreSQL.",
-      badges: ["Emerging Tech", "High Salary"],
+      badges: ["Teknologi Berkembang", "Kompensasi Kompetitif"],
       matchedSkills: ["Linux Basics", "PostgreSQL", "Git Workflow"],
       gapSkills: ["Docker & Kubernetes", "CI/CD Pipeline (GitHub Actions)", "Nginx Reverse Proxy"],
       idpPhases: [
@@ -249,15 +244,15 @@ export default function CareerExplorerGraph({
       id: "data",
       title: "Data & Systems Architect",
       category: "Manajemen Data & Analisis Bisnis",
-      organization: "Enterprise Big Data & Maritime Intelligence",
+      organization: "Enterprise Big Data & Analytics",
       onetCode: "15-1242.00 (Database Administrators)",
       kbjiCode: "2521 (Desainer & Administrator Basis Data)",
       fitPercentage: 85,
       salaryRange: "Rp 14.000.000 - Rp 20.000.000 / bln",
       timeToAchieve: "9 - 14 Bulan",
-      popularityText: "Kebutuhan transformasi digital sistem logistik maritim",
+      popularityText: "Kebutuhan transformasi digital & analitik data lintas industri",
       description:
-        "Merancang skema basis data terdistribusi, optimasi query berkecepatan tinggi, integrasi data manufaktur kapal, dan pelaporan intelijen eksekutif.",
+        "Merancang skema basis data terdistribusi, optimasi query berkecepatan tinggi, integrasi pipeline data lintas sistem, dan pelaporan intelijen eksekutif.",
       whyFit:
         "Sesuai latar belakang Sistem Informasi Bisnis (SIB) yang menggabungkan analisis proses bisnis dan basis data teknis.",
       badges: ["High Strategic Value"],
@@ -282,10 +277,10 @@ export default function CareerExplorerGraph({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h4 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            Start exploring career paths!
+            {t("Peta Jalur Okupasi & Target Karier", "Explore Career Paths & Trajectory Map")}
           </h4>
           <p className="text-xs sm:text-sm text-white/65 mt-1 font-medium">
-            Suggestions based on your preferences · Holland RIASEC:{" "}
+            {t("Referensi simulasi jalur · Holland RIASEC:", "Trajectory benchmark · Holland RIASEC:")}{" "}
             <span className="font-bold text-[#93C5FD]">Investigative (I) · Enterprising (E) · Realistic (R)</span>
           </p>
         </div>
@@ -553,7 +548,6 @@ export default function CareerExplorerGraph({
               <div className="space-y-2 pt-1">
                 <button
                   onClick={() => {
-                    setActiveBranch("se");
                     openNodeOrAuth(CAREER_NODES.se);
                   }}
                   className="w-full py-2 px-3 rounded-full border border-white/20 hover:border-white/40 bg-white/8 hover:bg-white/15 text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2"
@@ -682,7 +676,7 @@ export default function CareerExplorerGraph({
                     </h3>
                     <div className="flex items-center gap-1">
                       <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#09111F]">
-                        94% Fit
+                        {t("Ref 94%", "94% Ref")}
                       </span>
                     </div>
                   </div>
@@ -697,13 +691,13 @@ export default function CareerExplorerGraph({
                 {/* Badges */}
                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
                   <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
-                    Highest Paid
+                    {t("Prospek Kompensasi Tinggi", "Competitive Pay")}
                   </span>
                   <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/12 text-white border border-white/18">
-                    Most Popular
+                    {t("Paling Diminati", "High Demand")}
                   </span>
                   <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-[#FDE68A] border border-amber-400/30">
-                    Recommended
+                    {t("Direkomendasikan", "Recommended")}
                   </span>
                 </div>
 
@@ -713,7 +707,7 @@ export default function CareerExplorerGraph({
                     onClick={() => openNodeOrAuth(CAREER_NODES.se)}
                     className="flex-1 py-2.5 px-4 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2"
                   >
-                    <span>More Details &amp; IDP</span>
+                    <span>{t("Lihat Detail & IDP", "View Details & IDP")}</span>
                   </button>
 
                   <Link
@@ -721,7 +715,7 @@ export default function CareerExplorerGraph({
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors shrink-0 group"
                   >
                     <IconCoolRocket className="w-3.5 h-3.5 text-[#93C5FD] group-hover:translate-x-0.5 transition-transform" />
-                    <span>What&apos;s Next?</span>
+                    <span>{t("Langkah Berikut", "Next Steps")}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -740,12 +734,12 @@ export default function CareerExplorerGraph({
                   </p>
                 </div>
                 <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300">
-                  92% Fit
+                  {t("Ref 92%", "92% Ref")}
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/30 text-indigo-200">
-                  Fastest Path
+                  {t("Jalur Tercepat", "Fastest Path")}
                 </span>
                 <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-white/8 text-white/70">
                   KBJI 2512
@@ -755,7 +749,7 @@ export default function CareerExplorerGraph({
                 onClick={() => openNodeOrAuth(CAREER_NODES.fswd)}
                 className="w-full mt-1 py-1.5 px-3 rounded-full bg-white/10 hover:bg-white/18 text-white text-xs font-semibold transition-colors cursor-pointer text-center"
               >
-                More Details
+                {t("Lihat Detail", "More Details")}
               </button>
             </div>
 
@@ -771,12 +765,12 @@ export default function CareerExplorerGraph({
                   </p>
                 </div>
                 <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#0640E5]/30 border border-[#93C5FD]/30 text-[#DBEAFE]">
-                  88% Fit
+                  {t("Ref 88%", "88% Ref")}
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-[#FDE68A]">
-                  In-Demand
+                  {t("Kebutuhan Tinggi", "In-Demand")}
                 </span>
                 <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-white/8 text-white/70">
                   O*NET 15-1251.00
@@ -786,7 +780,7 @@ export default function CareerExplorerGraph({
                 onClick={() => openNodeOrAuth(CAREER_NODES.devops)}
                 className="w-full mt-1 py-1.5 px-3 rounded-full bg-white/10 hover:bg-white/18 text-white text-xs font-semibold transition-colors cursor-pointer text-center"
               >
-                More Details
+                {t("Lihat Detail", "More Details")}
               </button>
             </div>
 
@@ -798,18 +792,18 @@ export default function CareerExplorerGraph({
                     Data &amp; Systems Architect
                   </h4>
                   <p className="text-xs text-white/65">
-                    Enterprise Big Data &amp; Maritime Intelligence
+                    Enterprise Big Data &amp; Analytics
                   </p>
                 </div>
                 <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-white/80">
-                  85% Fit
+                  {t("Ref 85%", "85% Ref")}
                 </span>
               </div>
               <button
                 onClick={() => openNodeOrAuth(CAREER_NODES.data)}
                 className="w-full mt-1 py-1.5 px-3 rounded-full bg-white/10 hover:bg-white/18 text-white text-xs font-semibold transition-colors cursor-pointer text-center"
               >
-                More Details
+                {t("Lihat Detail", "More Details")}
               </button>
             </div>
           </div>

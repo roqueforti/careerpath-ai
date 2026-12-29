@@ -231,7 +231,9 @@ export default function AiContextAndHistoryPanel({
                     onClick={() => onSelectConversation(c)}
                     className="flex-1 text-left min-w-0 cursor-pointer"
                   >
-                    <p className="font-bold text-white truncate">{c.title}</p>
+                    <p className="font-bold text-white truncate">
+                      {c.title.replace(/[*_`#]+/g, "").trim() || c.title}
+                    </p>
                     <p className="text-[10px] font-mono text-white/55 truncate">
                       {c.contextTopic || "CAREER_GUIDANCE"} · {c.messageCount} msg
                     </p>

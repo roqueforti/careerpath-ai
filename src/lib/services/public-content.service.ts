@@ -144,13 +144,21 @@ export async function getPublicLandingData(): Promise<PublicLandingData> {
         const occupations = occListRes.rows as unknown as OccupationRow[];
         const mentors = mentorListRes.rows as unknown as MentorRow[];
         const opportunities = oppListRes.rows as unknown as OpportunityRow[];
+        const todayIso = new Date().toISOString().slice(0, 10);
+        const oppDeadlinesRes = await db.execute(
+          "SELECT deadline FROM opportunities WHERE is_active = 1 AND UPPER(organization) NOT LIKE '%PT PAL%'"
+        );
+        const activeOpenOppCount = oppDeadlinesRes.rows.filter((row) => {
+          const dl = row.deadline ? String(row.deadline).slice(0, 10) : "";
+          return !dl || dl >= todayIso;
+        }).length;
 
         return {
           stats: {
             occupationsCount: Number(occCountRes.rows[0]?.count ?? fallbackStats.occupationsCount),
             competenciesCount: Number(compCountRes.rows[0]?.count ?? fallbackStats.competenciesCount),
             assessmentsCount: Number(assessCountRes.rows[0]?.count ?? fallbackStats.assessmentsCount),
-            opportunitiesCount: Number(oppCountRes.rows[0]?.count ?? fallbackStats.opportunitiesCount),
+            opportunitiesCount: activeOpenOppCount > 0 ? activeOpenOppCount : Number(oppCountRes.rows[0]?.count ?? fallbackStats.opportunitiesCount),
             mentorsCount: Number(mentorCountRes.rows[0]?.count ?? fallbackStats.mentorsCount),
           },
           featuredOccupations: occupations.map((occ) => ({
