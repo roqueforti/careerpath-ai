@@ -30,7 +30,7 @@ export default function CreateOpportunityModal({
   const [educationLevel, setEducationLevel] = useState<"SMP" | "SMA_SMK" | "MAHASISWA" | "SEMUA">("MAHASISWA");
   const [description, setDescription] = useState("");
   const [requirementsRaw, setRequirementsRaw] = useState("");
-  const [deadline, setDeadline] = useState("2026-12-31");
+  const [deadline, setDeadline] = useState("2027-08-31");
   const [url, setUrl] = useState("");
   const [selectedCompIds, setSelectedCompIds] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);

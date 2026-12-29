@@ -1,448 +1,584 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Users,
-  Briefcase,
-  BookOpen,
-  Compass,
-  FileCheck2,
-  Bot,
   Activity,
-  Search,
-  Lock,
-  Cpu,
-  ArrowRight,
-  RefreshCw,
+  ArrowLeft,
+  BookOpen,
   Building2,
-  Database,
+  Compass,
+  FileText,
+  Loader2,
+  RefreshCw,
+  ShieldAlert,
+  ShieldCheck,
+  Users,
 } from "lucide-react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { AdminMaintenanceAction, AdminUserRole } from "@/lib/admin/validators";
+import { AdminOverviewTab } from "@/components/admin/AdminOverviewTab";
+import { AdminUsersTab } from "@/components/admin/AdminUsersTab";
+import { AdminInstitutionsTab } from "@/components/admin/AdminInstitutionsTab";
+import { AdminCatalogTab } from "@/components/admin/AdminCatalogTab";
+import { AdminAuditTab } from "@/components/admin/AdminAuditTab";
+import type {
+  AdminAssignmentItem,
+  AdminAuditLogItem,
+  AdminCompetencyItem,
+  AdminExtendedStats,
+  AdminInstitutionItem,
+  AdminMembershipItem,
+  AdminMentorOption,
+  AdminOccupationItem,
+  AdminOpportunityItem,
+  AdminStatsSummary,
+  AdminStudentOption,
+  AdminUserItem,
+  SystemStatusSnapshot,
+} from "@/components/admin/types";
 
-interface AdminStats {
-  totalUsers: number;
-  totalStudents: number;
-  totalMentors: number;
-  totalInstitutions: number;
-  totalOccupations: number;
-  totalCompetencies: number;
-  totalAssessments: number;
-  totalOpportunities: number;
-  totalIdps: number;
-  totalEvidences: number;
-  totalAiMessages: number;
-}
-
-interface AuditLog {
-  id: string;
-  user_id: string | null;
-  user_name: string | null;
-  user_email: string | null;
-  action: string;
-  resource: string;
-  resource_id: string | null;
-  details_json: string | null;
-  ip_address: string | null;
-  created_at: string;
-}
+type AdminTab = "overview" | "users" | "institutions" | "catalog" | "audit";
 
 export default function AdminDashboardPage() {
-  const [stats, setStats] = useState<AdminStats | null>(null);
-  const [logs, setLogs] = useState<AuditLog[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedAction, setSelectedAction] = useState<string>("ALL");
-  const [isRefreshing, setIsRefreshing] = useState(false);
+  const { language, t } = useLanguage();
 
-  const loadData = useCallback(async () => {
-    setIsRefreshing(true);
-    try {
-      const [statsRes, logsRes] = await Promise.all([
-        fetch("/api/admin/stats"),
-        fetch("/api/admin/audit-logs"),
-      ]);
+  const [activeTab, setActiveTab] = useState<AdminTab>("overview");
+  const [authState, setAuthState] = useState<"checking" | "authorized" | "unauthenticated" | "forbidden">("checking");
+  const [currentUserId, setCurrentUserId] = useState<string>("");
 
-      if (statsRes.ok) {
-        const statsData = await statsRes.json();
-        if (statsData.success) {
-          setStats(statsData.stats);
-        }
+  // Overview & Telemetry State
+  const [stats, setStats] = useState<AdminStatsSummary | null>(null);
+  const [extended, setExtended] = useState<AdminExtendedStats | null>(null);
+  const [systemStatus, setSystemStatus] = useState<SystemStatusSnapshot | null>(null);
+  const [maintenanceBusy, setMaintenanceBusy] = useState<AdminMaintenanceAction | null>(null);
+  const [maintenanceFeedback, setMaintenanceFeedback] = useState<string | null>(null);
+
+  // Users State
+  const [users, setUsers] = useState<AdminUserItem[]>([]);
+  const [usersTotalFiltered, setUsersTotalFiltered] = useState(0);
+  const [roleCounts, setRoleCounts] = useState<Record<AdminUserRole | "ALL", number>>({
+    ALL: 0,
+    STUDENT: 0,
+    MENTOR: 0,
+    INSTITUTION_ADMIN: 0,
+    PLATFORM_ADMIN: 0,
+  });
+  const [usersLoading, setUsersLoading] = useState(false);
+  const [userRoleFilter, setUserRoleFilter] = useState<string>("ALL");
+  const [userVerifiedFilter, setUserVerifiedFilter] = useState<string>("ALL");
+  const [userSearch, setUserSearch] = useState("");
+
+  // Institutions & Assignments State
+  const [institutions, setInstitutions] = useState<AdminInstitutionItem[]>([]);
+  const [assignments, setAssignments] = useState<AdminAssignmentItem[]>([]);
+  const [memberships, setMemberships] = useState<AdminMembershipItem[]>([]);
+  const [mentors, setMentors] = useState<AdminMentorOption[]>([]);
+  const [students, setStudents] = useState<AdminStudentOption[]>([]);
+  const [instLoading, setInstLoading] = useState(false);
+
+  // Catalog State
+  const [occupations, setOccupations] = useState<AdminOccupationItem[]>([]);
+  const [competencies, setCompetencies] = useState<AdminCompetencyItem[]>([]);
+  const [opportunities, setOpportunities] = useState<AdminOpportunityItem[]>([]);
+  const [catalogLoading, setCatalogLoading] = useState(false);
+
+  // Audit State
+  const [auditLogs, setAuditLogs] = useState<AdminAuditLogItem[]>([]);
+  const [auditLoading, setAuditLoading] = useState(false);
+  const [auditActionFilter, setAuditActionFilter] = useState("ALL");
+  const [auditResourceFilter, setAuditResourceFilter] = useState("ALL");
+  const [auditSearch, setAuditSearch] = useState("");
+  const [auditLimit, setAuditLimit] = useState(50);
+
+  const loadOverview = useCallback(async () => {
+    const [statsRes, statusRes, meRes] = await Promise.all([
+      fetch("/api/admin/stats", { cache: "no-store" }),
+      fetch("/api/system/status", { cache: "no-store" }),
+      fetch("/api/auth/me", { cache: "no-store" }),
+    ]);
+
+    if (meRes.ok) {
+      const meJson = (await meRes.json()) as { authenticated?: boolean; user?: { id?: string } };
+      if (meJson.authenticated && meJson.user?.id) {
+        setCurrentUserId(meJson.user.id);
       }
-
-      if (logsRes.ok) {
-        const logsData = await logsRes.json();
-        if (logsData.success) {
-          setLogs(logsData.logs || []);
-        }
-      }
-    } catch (err) {
-      console.error("Admin dashboard fetch error:", err);
-    } finally {
-      setIsRefreshing(false);
     }
+
+    if (statsRes.status === 401) {
+      setAuthState("unauthenticated");
+      return false;
+    }
+    if (statsRes.status === 403) {
+      setAuthState("forbidden");
+      return false;
+    }
+
+    setAuthState("authorized");
+    if (statsRes.ok) {
+      const json = (await statsRes.json()) as {
+        stats?: AdminStatsSummary;
+        extended?: AdminExtendedStats;
+      };
+      if (json.stats) setStats(json.stats);
+      if (json.extended) setExtended(json.extended);
+    }
+    if (statusRes.ok) {
+      const sysJson = (await statusRes.json()) as SystemStatusSnapshot;
+      setSystemStatus(sysJson);
+    }
+    return true;
   }, []);
 
+  const loadUsers = useCallback(
+    async (opts?: { q?: string; role?: string; verified?: string }) => {
+      const params = new URLSearchParams();
+      const q = opts?.q ?? userSearch;
+      const role = opts?.role ?? userRoleFilter;
+      const verified = opts?.verified ?? userVerifiedFilter;
+      if (q.trim()) params.set("q", q.trim());
+      if (role && role !== "ALL") params.set("role", role);
+      if (verified && verified !== "ALL") params.set("verified", verified);
+      params.set("limit", "60");
+
+      const res = await fetch(`/api/admin/users?${params.toString()}`, { cache: "no-store" });
+      if (res.ok) {
+        const json = (await res.json()) as {
+          users?: AdminUserItem[];
+          totalFiltered?: number;
+          roleCounts?: Record<AdminUserRole | "ALL", number>;
+        };
+        if (json.users) setUsers(json.users);
+        if (typeof json.totalFiltered === "number") setUsersTotalFiltered(json.totalFiltered);
+        if (json.roleCounts) setRoleCounts(json.roleCounts);
+      }
+      setUsersLoading(false);
+    },
+    [userRoleFilter, userSearch, userVerifiedFilter]
+  );
+
+  const loadInstitutions = useCallback(async () => {
+    const res = await fetch("/api/admin/assignments", { cache: "no-store" });
+    if (res.ok) {
+      const json = (await res.json()) as {
+        institutions?: AdminInstitutionItem[];
+        assignments?: AdminAssignmentItem[];
+        memberships?: AdminMembershipItem[];
+        mentors?: AdminMentorOption[];
+        students?: AdminStudentOption[];
+      };
+      if (json.institutions) setInstitutions(json.institutions);
+      if (json.assignments) setAssignments(json.assignments);
+      if (json.memberships) setMemberships(json.memberships);
+      if (json.mentors) setMentors(json.mentors);
+      if (json.students) setStudents(json.students);
+    }
+    setInstLoading(false);
+  }, []);
+
+  const loadCatalog = useCallback(async () => {
+    const res = await fetch("/api/admin/catalog", { cache: "no-store" });
+    if (res.ok) {
+      const json = (await res.json()) as {
+        occupations?: AdminOccupationItem[];
+        competencies?: AdminCompetencyItem[];
+        opportunities?: AdminOpportunityItem[];
+      };
+      if (json.occupations) setOccupations(json.occupations);
+      if (json.competencies) setCompetencies(json.competencies);
+      if (json.opportunities) setOpportunities(json.opportunities);
+    }
+    setCatalogLoading(false);
+  }, []);
+
+  const loadAuditLogs = useCallback(
+    async (opts?: { q?: string; action?: string; resource?: string; limit?: number }) => {
+      const params = new URLSearchParams();
+      const q = opts?.q ?? auditSearch;
+      const act = opts?.action ?? auditActionFilter;
+      const resName = opts?.resource ?? auditResourceFilter;
+      const lim = opts?.limit ?? auditLimit;
+      if (q.trim()) params.set("q", q.trim());
+      if (act && act !== "ALL") params.set("action", act);
+      if (resName && resName !== "ALL") params.set("resource", resName);
+      params.set("limit", String(lim));
+
+      const res = await fetch(`/api/admin/audit-logs?${params.toString()}`, { cache: "no-store" });
+      if (res.ok) {
+        const json = (await res.json()) as { logs?: AdminAuditLogItem[] };
+        if (json.logs) setAuditLogs(json.logs);
+      }
+      setAuditLoading(false);
+    },
+    [auditActionFilter, auditLimit, auditResourceFilter, auditSearch]
+  );
+
+  // Initial mount bootstrap
   useEffect(() => {
-    const timer = setTimeout(() => {
-      void loadData();
-    }, 0);
-    return () => clearTimeout(timer);
-  }, [loadData]);
+    let cancelled = false;
+    (async () => {
+      const ok = await loadOverview();
+      if (!ok || cancelled) return;
+      await Promise.all([loadUsers(), loadInstitutions(), loadCatalog(), loadAuditLogs()]);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [loadOverview, loadUsers, loadInstitutions, loadCatalog, loadAuditLogs]);
 
-  const filteredLogs = logs.filter((log) => {
-    const matchesSearch =
-      (log.action && log.action.toLowerCase().includes(searchQuery.toLowerCase())) ||
-      (log.resource && log.resource.toLowerCase().includes(searchQuery.toLowerCase())) ||
-      (log.user_name && log.user_name.toLowerCase().includes(searchQuery.toLowerCase())) ||
-      (log.user_email && log.user_email.toLowerCase().includes(searchQuery.toLowerCase()));
+  async function handleRunMaintenance(action: AdminMaintenanceAction) {
+    setMaintenanceBusy(action);
+    setMaintenanceFeedback(null);
+    try {
+      const res = await fetch("/api/admin/maintenance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action }),
+      });
+      const json = (await res.json()) as {
+        success?: boolean;
+        details?: Record<string, unknown>;
+        error?: string;
+      };
+      if (!res.ok || !json.success) {
+        setMaintenanceFeedback(json.error || t("Gagal menjalankan tugas pemeliharaan.", "Maintenance task failed."));
+      } else {
+        setMaintenanceFeedback(
+          `${action} ${t("selesai dieksekusi", "completed")}: ${JSON.stringify(json.details ?? {})}`
+        );
+        await Promise.all([loadOverview(), loadAuditLogs()]);
+      }
+    } catch {
+      setMaintenanceFeedback(t("Kesalahan jaringan saat menjalankan pemeliharaan.", "Network error."));
+    } finally {
+      setMaintenanceBusy(null);
+    }
+  }
 
-    const matchesAction =
-      selectedAction === "ALL" || log.action.toUpperCase().includes(selectedAction);
+  function handleSelectTab(next: AdminTab) {
+    setActiveTab(next);
+    if (next === "users") {
+      setUsersLoading(true);
+      void loadUsers();
+    } else if (next === "institutions") {
+      setInstLoading(true);
+      void loadInstitutions();
+    } else if (next === "catalog") {
+      setCatalogLoading(true);
+      void loadCatalog();
+    } else if (next === "audit") {
+      setAuditLoading(true);
+      void loadAuditLogs();
+    } else {
+      void loadOverview();
+    }
+  }
 
-    return matchesSearch && matchesAction;
-  });
+  if (authState === "checking") {
+    return (
+      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 text-white">
+        <Loader2 className="w-7 h-7 animate-spin text-[#93C5FD]" />
+        <p className="text-xs font-medium text-white/70">
+          {t("Memverifikasi hak akses Platform Admin...", "Verifying Platform Admin clearance...")}
+        </p>
+      </div>
+    );
+  }
+
+  if (authState === "unauthenticated" || authState === "forbidden") {
+    return (
+      <div className="max-w-xl mx-auto px-4 py-16">
+        <div className="rounded-3xl border border-rose-400/30 bg-[#0F1B33]/90 backdrop-blur-xl p-8 text-center text-white space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/30 text-rose-200 flex items-center justify-center mx-auto">
+            <ShieldAlert className="w-6 h-6" />
+          </div>
+          <h1 className="text-xl font-bold">
+            {authState === "unauthenticated"
+              ? t("Autentikasi Diperlukan", "Authentication Required")
+              : t("Akses Terbatas — Khusus Platform Admin", "Restricted Access — Platform Admin Only")}
+          </h1>
+          <p className="text-sm text-white/70 leading-relaxed">
+            {authState === "unauthenticated"
+              ? t(
+                  "Silakan masuk menggunakan akun Platform Admin untuk membuka Pusat Kendali KUTUB.",
+                  "Sign in with an authorized Platform Admin account to open the KUTUB Control Center."
+                )
+              : t(
+                  "Akun Anda saat ini tidak memiliki peran PLATFORM_ADMIN. Permintaan ke halaman dan API admin diblokir otomatis.",
+                  "Your current role does not hold PLATFORM_ADMIN privileges. Admin endpoints fail closed."
+                )}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <Link
+              href={authState === "unauthenticated" ? "/login?next=/admin" : "/dashboard"}
+              className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white px-5 py-2.5 text-xs font-bold text-[#09111F]"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              {authState === "unauthenticated"
+                ? t("Masuk Sekarang", "Sign In")
+                : t("Kembali ke Dashboard", "Back to Dashboard")}
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const tabs: Array<{ id: AdminTab; label: string; badge?: number; icon: React.ComponentType<{ className?: string }> }> = [
+    { id: "overview", label: t("Ringkasan & Telemetri", "Overview & Telemetry"), icon: Activity },
+    { id: "users", label: t("Akun & RBAC", "Users & RBAC"), badge: stats?.totalUsers, icon: Users },
+    {
+      id: "institutions",
+      label: t("Institusi & Mentor", "Institutions & Mentors"),
+      badge: stats?.totalInstitutions,
+      icon: Building2,
+    },
+    {
+      id: "catalog",
+      label: t("Katalog & Peluang", "Catalog & Opportunities"),
+      badge: stats ? stats.totalOccupations + stats.totalOpportunities : undefined,
+      icon: Compass,
+    },
+    { id: "audit", label: t("Audit Log", "Audit Trail"), badge: auditLogs.length || undefined, icon: FileText },
+  ];
 
   return (
-    <div className="min-h-screen bg-[#09111F] text-white w-full">
-    <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7 font-sans text-white">
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-white/12 pb-6">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#93C5FD] mb-1">
-            Platform Admin Control Center · Tata Kelola &amp; Keamanan Sistem
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Pusat Kendali &amp; Audit Integritas Data Nasional
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 text-white">
+      {/* Top Header Banner */}
+      <header className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#93C5FD]/30 bg-[#0640E5]/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            Platform Governance · RBAC Protected
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            {t("Pusat Kendali Admin Platform KUTUB", "KUTUB Platform Admin Control Center")}
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-white/70 max-w-4xl leading-relaxed">
-            Pemantauan kepatuhan privasi, otorisasi RBAC berjenjang, rekam jejak operasi sistem immutable, dan manajemen katalog profesi O*NET.
+          <p className="text-xs sm:text-sm text-white/70 max-w-3xl">
+            {t(
+              "Kelola tata kelola akun & role, kemitraan institusi, penugasan mentor, master katalog O*NET/SKKNI, peluang, pemeliharaan database, serta audit keamanan.",
+              "Govern user roles, partner institutions, mentor-mentee pairings, O*NET/SKKNI catalogs, opportunities, system health, and security audits."
+            )}
           </p>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/5 hover:bg-white/10 px-4 py-2 text-xs font-semibold text-white/90"
+          >
+            <BookOpen className="w-3.5 h-3.5 text-[#93C5FD]" />
+            {t("Workspace", "Student View")}
+          </Link>
           <button
             type="button"
-            onClick={loadData}
-            disabled={isRefreshing}
-            className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] hover:bg-white text-[#09111F] px-5 py-2.5 text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+            onClick={() => {
+              void loadOverview();
+              if (activeTab === "users") void loadUsers();
+              if (activeTab === "institutions") void loadInstitutions();
+              if (activeTab === "catalog") void loadCatalog();
+              if (activeTab === "audit") void loadAuditLogs();
+            }}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] hover:bg-white px-4 py-2 text-xs font-bold text-[#09111F] cursor-pointer"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`} aria-hidden="true" />
-            <span>Perbarui Data Real-Time</span>
+            <RefreshCw className="w-3.5 h-3.5" />
+            {t("Segarkan Semua", "Refresh All")}
           </button>
         </div>
+      </header>
+
+      {/* Primary KPI Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        {[
+          {
+            label: t("Total Pengguna", "Total Users"),
+            val: stats?.totalUsers ?? "--",
+            sub: `${stats?.totalStudents ?? 0} ${t("siswa", "students")} · ${stats?.totalMentors ?? 0} mentor`,
+          },
+          {
+            label: t("Institusi Mitra", "Partner Institutions"),
+            val: stats?.totalInstitutions ?? "--",
+            sub: `${extended?.activeAssignments ?? 0} ${t("bimbingan aktif", "active pairings")}`,
+          },
+          {
+            label: t("Okupasi & SKKNI", "Occupations & Skills"),
+            val: stats ? `${stats.totalOccupations} / ${stats.totalCompetencies}` : "--",
+            sub: t("Standar O*NET & KBJI", "O*NET & KBJI taxonomy"),
+          },
+          {
+            label: t("Peluang Karier", "Opportunities"),
+            val: stats?.totalOpportunities ?? "--",
+            sub: `${extended?.activeOpportunities ?? 0} ${t("aktif", "active")}`,
+          },
+          {
+            label: t("Asesmen & IDP", "Assessments & IDPs"),
+            val: stats ? `${stats.totalAssessments} / ${stats.totalIdps}` : "--",
+            sub: `${extended?.evaluatedAttempts ?? 0} ${t("riwayat selesai", "evaluated")}`,
+          },
+          {
+            label: t("Bukti & Pesan Kori", "Evidences & Kori AI"),
+            val: stats ? `${stats.totalEvidences} / ${stats.totalAiMessages}` : "--",
+            sub: `${extended?.pendingEvidences ?? 0} ${t("antre review", "pending review")}`,
+          },
+        ].map((kpi) => (
+          <div
+            key={kpi.label}
+            className="rounded-2xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4"
+          >
+            <p className="text-[11px] font-medium text-white/60 truncate">{kpi.label}</p>
+            <p className="text-xl font-bold text-white font-mono mt-1">{kpi.val}</p>
+            <p className="text-[10px] text-[#93C5FD] mt-1 truncate">{kpi.sub}</p>
+          </div>
+        ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 flex items-start gap-4">
-          <div className="rounded-xl border border-[#93C5FD]/30 bg-[#0640E5]/28 p-3 text-[#DBEAFE] shrink-0">
-            <Lock className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <h4 className="text-sm font-bold text-white">
-              Otorisasi Server-Side (RBAC Least-Privilege)
-            </h4>
-            <p className="text-xs text-white/65 mt-1 leading-relaxed">
-              Penegakan izin akses di layer API route dan relasi PostgreSQL. Dosen &amp; Mentor hanya memiliki hak baca pada mentee yang ditugaskan secara sah.
-            </p>
-          </div>
-        </div>
-
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 flex items-start gap-4">
-          <div className="rounded-xl border border-white/16 bg-white/8 p-3 text-[#93C5FD] shrink-0">
-            <Database className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <h4 className="text-sm font-bold text-white">
-              Penyimpanan Relasional Persisten
-            </h4>
-            <p className="text-xs text-white/65 mt-1 leading-relaxed">
-              Skema PostgreSQL ternormalisasi dengan foreign keys, log audit persisten, serta akun peserta dan pembimbing terdaftar.
-            </p>
-          </div>
-        </div>
-
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 flex items-start gap-4">
-          <div className="rounded-xl border border-[#93C5FD]/30 bg-[#0640E5]/28 p-3 text-[#DBEAFE] shrink-0">
-            <Cpu className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <h4 className="text-sm font-bold text-white">
-              AI Inferensi Server-Side &amp; Fallback Deterministik
-            </h4>
-            <p className="text-xs text-white/65 mt-1 leading-relaxed">
-              Integrasi AI berbasis server dengan fallback diagnostik deterministik agar konsultasi tetap berjalan saat kuota atau penyedia eksternal terganggu.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5">
-          <div className="flex items-center justify-between text-white/60 mb-1.5">
-            <span className="text-[11px] font-bold text-white/60">Total Pengguna</span>
-            <Users className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
-            {stats ? stats.totalUsers : "--"}
-          </div>
-          <div className="mt-1 text-[11px] text-white/55">
-            {stats ? `${stats.totalStudents} Siswa · ${stats.totalMentors} Mentor` : "Memuat metrik…"}
-          </div>
-        </div>
-
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5">
-          <div className="flex items-center justify-between text-white/60 mb-1.5">
-            <span className="text-[11px] font-bold text-white/60">Katalog Profesi</span>
-            <Compass className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
-            {stats ? stats.totalOccupations : "--"}
-          </div>
-          <div className="mt-1 text-[11px] text-white/55">
-            {stats ? `${stats.totalCompetencies} Kompetensi O*NET` : "Memuat katalog…"}
-          </div>
-        </div>
-
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5">
-          <div className="flex items-center justify-between text-white/60 mb-1.5">
-            <span className="text-[11px] font-bold text-white/60">Asesmen Aktif</span>
-            <BookOpen className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
-            {stats ? stats.totalAssessments : "--"}
-          </div>
-          <div className="mt-1 text-[11px] text-white/55">Holland RIASEC</div>
-        </div>
-
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5">
-          <div className="flex items-center justify-between text-white/60 mb-1.5">
-            <span className="text-[11px] font-bold text-white/60">Peluang Loker</span>
-            <Briefcase className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
-            {stats ? stats.totalOpportunities : "--"}
-          </div>
-          <div className="mt-1 text-[11px] text-white/55">Lowongan, Magang &amp; Beasiswa</div>
-        </div>
-
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5">
-          <div className="flex items-center justify-between text-white/60 mb-1.5">
-            <span className="text-[11px] font-bold text-white/60">IDP &amp; Bukti</span>
-            <FileCheck2 className="h-4 w-4 text-emerald-300" aria-hidden="true" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
-            {stats ? stats.totalIdps : "--"}
-          </div>
-          <div className="mt-1 text-[11px] text-white/55">
-            {stats ? `${stats.totalEvidences} Bukti Aktif` : "Memuat bukti…"}
-          </div>
-        </div>
-
-        <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-4 sm:p-5">
-          <div className="flex items-center justify-between text-white/60 mb-1.5">
-            <span className="text-[11px] font-bold text-white/60">Interaksi AI</span>
-            <Bot className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
-            {stats ? stats.totalAiMessages : "--"}
-          </div>
-          <div className="mt-1 text-[11px] text-white/55">Pesan Sesi AI Mentor</div>
-        </div>
-      </div>
-
-      {/* Catalog & Module Governance Links (4 Widescreen Cards) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Link
-          href="/career-map"
-          className="group rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 hover:border-white/30 transition-colors"
-        >
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="rounded-xl border border-[#93C5FD]/30 bg-[#0640E5]/28 p-2.5 text-[#DBEAFE]">
-              <Compass className="h-4 w-4" />
-            </div>
-            <ArrowRight className="h-4 w-4 text-white/50 group-hover:text-[#93C5FD] group-hover:translate-x-1 transition-all" />
-          </div>
-          <h3 className="text-sm font-bold text-white">Katalog Profesi &amp; Jalur O*NET</h3>
-          <p className="text-xs text-white/65 mt-1 leading-relaxed">
-            Kelola taksonomi profesi acuan, prasyarat kompetensi, dan matriks level keahlian.
-          </p>
-        </Link>
-
-        <Link
-          href="/assessments"
-          className="group rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 hover:border-white/30 transition-colors"
-        >
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="rounded-xl bg-white/8 p-2.5 text-[#93C5FD] border border-white/16">
-              <BookOpen className="h-4 w-4" />
-            </div>
-            <ArrowRight className="h-4 w-4 text-white/50 group-hover:text-[#93C5FD] group-hover:translate-x-1 transition-all" />
-          </div>
-          <h3 className="text-sm font-bold text-white">Definisi &amp; Instrumen Asesmen</h3>
-          <p className="text-xs text-white/65 mt-1 leading-relaxed">
-            Instrumen terstandar Holland RIASEC, item pertanyaan tervalidasi, dan formula pembobotan.
-          </p>
-        </Link>
-
-        <Link
-          href="/opportunities"
-          className="group rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 hover:border-white/30 transition-colors"
-        >
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="rounded-xl border border-[#93C5FD]/30 bg-[#0640E5]/28 p-2.5 text-[#DBEAFE]">
-              <Briefcase className="h-4 w-4" />
-            </div>
-            <ArrowRight className="h-4 w-4 text-white/50 group-hover:text-[#93C5FD] group-hover:translate-x-1 transition-all" />
-          </div>
-          <h3 className="text-sm font-bold text-white">Katalog Peluang Magang/Studi</h3>
-          <p className="text-xs text-white/65 mt-1 leading-relaxed">
-            Kurasi bursa kerja industri, program magang nasional, dan kriteria diagnosis kelayakan.
-          </p>
-        </Link>
-
-        <Link
-          href="/institution"
-          className="group rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl p-5 hover:border-white/30 transition-colors"
-        >
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="rounded-xl bg-white/8 p-2.5 text-[#93C5FD] border border-white/16">
-              <Building2 className="h-4 w-4" />
-            </div>
-            <ArrowRight className="h-4 w-4 text-white/50 group-hover:text-[#93C5FD] group-hover:translate-x-1 transition-all" />
-          </div>
-          <h3 className="text-sm font-bold text-white">Institusi Pendidikan &amp; Mitra</h3>
-          <p className="text-xs text-white/65 mt-1 leading-relaxed">
-            Pantau institusi pendidikan mitra, keanggotaan peserta didik, dan penugasan mentor.
-          </p>
-        </Link>
-      </div>
-
-      <div className="rounded-3xl border border-white/14 bg-[#0F1B33]/85 backdrop-blur-xl overflow-hidden shadow-xl">
-        <div className="p-5 border-b border-white/12 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <Activity className="h-5 w-5 text-[#93C5FD]" aria-hidden="true" />
-              <h2 className="text-base font-extrabold tracking-tight text-white">
-                Log Audit &amp; Rekam Jejak Sistem Immutable
-              </h2>
-            </div>
-            <p className="text-xs text-white/60 mt-0.5">
-              Catatan operasi sensitif (autentikasi, perubahan IDP, asesmen Holland, verifikasi portofolio mentor, seed)
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="relative">
-              <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-white/45" aria-hidden="true" />
-              <input
-                type="text"
-                aria-label="Cari catatan audit"
-                placeholder="Cari aksi, user, resource..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2 pl-8 pr-3 text-xs text-white placeholder:text-white/40 focus:border-[#5B83F6] focus:outline-none transition-colors w-64"
-              />
-            </div>
-
-            <select
-              aria-label="Filter jenis aksi audit"
-              value={selectedAction}
-              onChange={(e) => setSelectedAction(e.target.value)}
-              className="rounded-[10px] border border-white/18 bg-[#09111F]/75 py-2 px-3 text-xs font-bold text-white focus:border-[#5B83F6] focus:outline-none"
+      {/* Navigation Tabs */}
+      <nav
+        aria-label={t("Navigasi tab admin", "Admin workspace tabs")}
+        className="flex items-center gap-2 overflow-x-auto pb-1"
+      >
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          const active = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => handleSelectTab(tab.id)}
+              className={`shrink-0 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold border transition-all cursor-pointer ${
+                active
+                  ? "bg-[#EFF6FF] text-[#09111F] border-white shadow-md"
+                  : "bg-[#0F1B33]/80 text-white/80 border-white/14 hover:bg-white/10 hover:text-white"
+              }`}
             >
-              <option value="ALL">Semua Aksi</option>
-              <option value="LOGIN">LOGIN</option>
-              <option value="REGISTER">REGISTER</option>
-              <option value="ASSESSMENT">ASSESSMENT</option>
-              <option value="IDP">IDP</option>
-              <option value="EVIDENCE">EVIDENCE</option>
-              <option value="MENTOR">MENTOR</option>
-              <option value="SEED">SEED</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-white/6 text-white/65 border-b border-white/12 font-bold uppercase tracking-wider text-[11px]">
-              <tr>
-                <th className="py-3 px-5">Waktu &amp; IP Address</th>
-                <th className="py-3 px-5">Aktor / User</th>
-                <th className="py-3 px-5">Aksi Sistem</th>
-                <th className="py-3 px-5">Resource Target</th>
-                <th className="py-3 px-5">Detail Parameter Operasi</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/10 text-white/90">
-              {filteredLogs.length > 0 ? (
-                filteredLogs.map((log) => {
-                  const actionUpper = log.action.toUpperCase();
-                  const badgeColor = actionUpper.includes("LOGIN") || actionUpper.includes("AUTH")
-                    ? "bg-white/10 text-white/85 border-white/18"
-                    : actionUpper.includes("CREATE") || actionUpper.includes("SEED")
-                    ? "bg-emerald-500/15 text-emerald-200 border-emerald-400/30"
-                    : actionUpper.includes("UPDATE") || actionUpper.includes("REVIEW")
-                    ? "bg-[#0640E5]/28 text-[#DBEAFE] border-[#93C5FD]/30"
-                    : "bg-white/8 text-white/70 border-white/14";
-
-                  return (
-                    <tr key={log.id} className="hover:bg-white/5 transition-colors">
-                      <td className="py-3.5 px-5 whitespace-nowrap">
-                        <div className="font-mono text-[11px] font-bold text-white">
-                          {new Date(log.created_at).toLocaleString("id-ID", {
-                            dateStyle: "short",
-                            timeStyle: "medium",
-                          })}
-                        </div>
-                        <div className="text-[10px] text-white/50 font-mono">
-                          {log.ip_address || "-"}
-                        </div>
-                      </td>
-
-                      <td className="py-3.5 px-5">
-                        <div className="font-bold text-white">
-                          {log.user_name || "System"}
-                        </div>
-                        <div className="text-[10px] text-white/55 font-mono">
-                          {log.user_email || log.user_id || "SYSTEM_DAEMON"}
-                        </div>
-                      </td>
-
-                      <td className="py-3.5 px-5 whitespace-nowrap">
-                        <span
-                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeColor}`}
-                        >
-                          {log.action}
-                        </span>
-                      </td>
-
-                      <td className="py-3.5 px-5 whitespace-nowrap">
-                        <span className="font-mono text-white font-medium">
-                          {log.resource}
-                        </span>
-                        {log.resource_id && (
-                          <div className="text-[10px] text-white/50 font-mono">
-                            ID: {log.resource_id.substring(0, 16)}...
-                          </div>
-                        )}
-                      </td>
-
-                      <td className="py-3.5 px-5 max-w-md truncate font-mono text-[11px] text-white/60">
-                        {log.details_json ? log.details_json : "-"}
-                      </td>
-                    </tr>
-                  );
-                })
-              ) : (
-                <tr>
-                  <td colSpan={5} className="py-10 text-center text-white/55 text-xs">
-                    Tidak ada catatan audit yang cocok dengan filter pencarian.
-                  </td>
-                </tr>
+              <Icon className="w-3.5 h-3.5" />
+              <span>{tab.label}</span>
+              {typeof tab.badge === "number" && (
+                <span
+                  className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full ${
+                    active ? "bg-[#09111F]/15 text-[#09111F]" : "bg-white/10 text-white/70"
+                  }`}
+                >
+                  {tab.badge}
+                </span>
               )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Active Tab Content */}
+      {activeTab === "overview" && (
+        <AdminOverviewTab
+          language={language}
+          stats={stats}
+          extended={extended}
+          systemStatus={systemStatus}
+          maintenanceBusy={maintenanceBusy}
+          maintenanceFeedback={maintenanceFeedback}
+          onRunMaintenance={handleRunMaintenance}
+          onNavigateTab={(next) => handleSelectTab(next)}
+          onRefreshTelemetry={() => void loadOverview()}
+        />
+      )}
+
+      {activeTab === "users" && (
+        <AdminUsersTab
+          language={language}
+          currentUserId={currentUserId}
+          users={users}
+          totalFiltered={usersTotalFiltered}
+          roleCounts={roleCounts}
+          institutions={institutions}
+          loading={usersLoading}
+          roleFilter={userRoleFilter}
+          verifiedFilter={userVerifiedFilter}
+          searchQuery={userSearch}
+          onChangeRoleFilter={(role) => {
+            setUserRoleFilter(role);
+            setUsersLoading(true);
+            void loadUsers({ role });
+          }}
+          onChangeVerifiedFilter={(verified) => {
+            setUserVerifiedFilter(verified);
+            setUsersLoading(true);
+            void loadUsers({ verified });
+          }}
+          onChangeSearch={(q) => {
+            setUserSearch(q);
+            setUsersLoading(true);
+            void loadUsers({ q });
+          }}
+          onRefresh={async () => {
+            await Promise.all([loadUsers(), loadOverview(), loadInstitutions()]);
+          }}
+        />
+      )}
+
+      {activeTab === "institutions" && (
+        <AdminInstitutionsTab
+          language={language}
+          institutions={institutions}
+          assignments={assignments}
+          memberships={memberships}
+          mentors={mentors}
+          students={students}
+          allUsers={users}
+          loading={instLoading}
+          onRefresh={async () => {
+            await Promise.all([loadInstitutions(), loadUsers(), loadOverview()]);
+          }}
+        />
+      )}
+
+      {activeTab === "catalog" && (
+        <AdminCatalogTab
+          language={language}
+          occupations={occupations}
+          competencies={competencies}
+          opportunities={opportunities}
+          loading={catalogLoading}
+          onRefresh={async () => {
+            await Promise.all([loadCatalog(), loadOverview()]);
+          }}
+        />
+      )}
+
+      {activeTab === "audit" && (
+        <AdminAuditTab
+          language={language}
+          logs={auditLogs}
+          loading={auditLoading}
+          actionFilter={auditActionFilter}
+          resourceFilter={auditResourceFilter}
+          searchQuery={auditSearch}
+          limit={auditLimit}
+          onChangeActionFilter={(action) => {
+            setAuditActionFilter(action);
+            setAuditLoading(true);
+            void loadAuditLogs({ action });
+          }}
+          onChangeResourceFilter={(resource) => {
+            setAuditResourceFilter(resource);
+            setAuditLoading(true);
+            void loadAuditLogs({ resource });
+          }}
+          onChangeSearch={(q) => {
+            setAuditSearch(q);
+            setAuditLoading(true);
+            void loadAuditLogs({ q });
+          }}
+          onChangeLimit={(lim) => {
+            setAuditLimit(lim);
+            setAuditLoading(true);
+            void loadAuditLogs({ limit: lim });
+          }}
+          onRefresh={() => {
+            setAuditLoading(true);
+            void loadAuditLogs();
+          }}
+        />
+      )}
     </div>
   );
 }

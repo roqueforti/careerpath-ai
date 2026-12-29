@@ -73,8 +73,8 @@ export async function ensureMentorProfilesSeeded(): Promise<void> {
   globalForSeed.__kutubMentorsEnsured = true;
 }
 
-export async function ensureUniversalCatalogAndDeadlinesHealthy(): Promise<void> {
-  if (globalForSeed.__kutubCatalogHealthy) return;
+export async function ensureUniversalCatalogAndDeadlinesHealthy(force = false): Promise<void> {
+  if (!force && globalForSeed.__kutubCatalogHealthy) return;
   const db = getDb();
 
   try {

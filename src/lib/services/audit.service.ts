@@ -83,15 +83,54 @@ export async function logAudit(
   }
 }
 
-export async function getAuditLogs(limit = 50): Promise<Array<Record<string, unknown>>> {
+export interface AuditLogQueryOptions {
+  limit?: number;
+  action?: string;
+  resource?: string;
+  search?: string;
+}
+
+export async function getAuditLogs(
+  limitOrOptions: number | AuditLogQueryOptions = 50
+): Promise<Array<Record<string, unknown>>> {
+  const opts: AuditLogQueryOptions =
+    typeof limitOrOptions === "number" ? { limit: limitOrOptions } : limitOrOptions;
+  const limit = Math.min(200, Math.max(1, Number(opts.limit ?? 50)));
+  const actionFilter = opts.action?.trim();
+  const resourceFilter = opts.resource?.trim();
+  const searchFilter = opts.search?.trim().toLowerCase();
+
+  const whereClauses: string[] = [];
+  const args: Array<string | number> = [];
+
+  if (actionFilter && actionFilter !== "ALL") {
+    whereClauses.push("a.action = ?");
+    args.push(actionFilter);
+  }
+  if (resourceFilter && resourceFilter !== "ALL") {
+    whereClauses.push("a.resource = ?");
+    args.push(resourceFilter);
+  }
+  if (searchFilter) {
+    whereClauses.push(
+      "(LOWER(COALESCE(a.action, '')) LIKE ? OR LOWER(COALESCE(a.resource, '')) LIKE ? OR LOWER(COALESCE(a.resource_id, '')) LIKE ? OR LOWER(COALESCE(u.full_name, '')) LIKE ? OR LOWER(COALESCE(a.details_json, '')) LIKE ?)"
+    );
+    const wildcard = `%${searchFilter}%`;
+    args.push(wildcard, wildcard, wildcard, wildcard, wildcard);
+  }
+
+  const whereSql = whereClauses.length > 0 ? `WHERE ${whereClauses.join(" AND ")}` : "";
+  args.push(limit);
+
   const db = getDb();
   const res = await db.execute({
     sql: `SELECT a.*, u.email as user_email, u.full_name as user_name 
           FROM audit_logs a 
           LEFT JOIN users u ON a.user_id = u.id 
+          ${whereSql}
           ORDER BY a.created_at DESC 
           LIMIT ?;`,
-    args: [limit],
+    args,
   });
   return res.rows.map((row) => {
     const record = { ...row } as Record<string, unknown>;

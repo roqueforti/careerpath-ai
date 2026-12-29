@@ -1,20 +1,28 @@
 import { NextResponse } from "next/server";
+import { requirePlatformAdmin } from "@/lib/admin/route-guard";
+import { clampAuditLimit } from "@/lib/admin/validators";
 import { getAuditLogs } from "@/lib/services/audit.service";
-import { getCurrentUser } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const user = await getCurrentUser();
-    if (!user || user.role !== "PLATFORM_ADMIN") {
-      return NextResponse.json({ success: false, error: "Hanya platform admin yang dapat membaca audit log." }, { status: 403 });
-    }
+    const guard = await requirePlatformAdmin();
+    if (!guard.ok) return guard.response;
 
-    const logs = await getAuditLogs(50);
+    const { searchParams } = new URL(request.url);
+    const limit = clampAuditLimit(searchParams.get("limit") ?? 50);
+    const action = searchParams.get("action") || undefined;
+    const resource = searchParams.get("resource") || undefined;
+    const search = searchParams.get("q") || undefined;
+
+    const logs = await getAuditLogs({ limit, action, resource, search });
     return NextResponse.json({ success: true, logs });
   } catch (err) {
-    console.error("Audit logs error:", err);
-    return NextResponse.json({ success: false, error: "Gagal memuat audit log." }, { status: 500 });
+    console.error("Admin audit logs fetch error:", err);
+    return NextResponse.json(
+      { success: false, error: "Gagal memuat audit log." },
+      { status: 500 }
+    );
   }
 }

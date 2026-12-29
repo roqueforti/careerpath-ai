@@ -32,6 +32,16 @@ import { signSessionToken } from "../src/lib/auth/session";
 import { maskEmail, maskIpAddress } from "../src/lib/services/audit.service";
 import { scrubExternalAiPii } from "../src/lib/services/ai.service";
 import { isValidAvatarUrl } from "../src/lib/services/auth.service";
+import {
+  clampAuditLimit,
+  escapeCsvCell,
+  normalizeAdminRoleChange,
+  normalizeCompetencyCode,
+  normalizeInstitutionCode,
+  normalizeSafeExternalUrl,
+  slugifyCatalogText,
+  validateHollandCode,
+} from "../src/lib/admin/validators";
 
 function signTestJwt(payload: Record<string, unknown>, alg = "HS256"): string {
   const header = Buffer.from(JSON.stringify({ alg, typ: "JWT" })).toString("base64url");
@@ -293,4 +303,62 @@ test("PII protection strips email/name from JWTs, masks audit fields, scrubs AI 
   assert.equal(isValidAvatarUrl("/logo/kori.png"), true);
   assert.equal(isValidAvatarUrl("http://insecure.example/a.png"), false);
   assert.equal(isValidAvatarUrl("//evil.example/a.png"), false);
+});
+
+test("admin validators enforce RIASEC codes, self-demotion guard, audit bounds, CSV safety, and URL hygiene", () => {
+  assert.equal(validateHollandCode(" irc "), "IRC");
+  assert.equal(validateHollandCode("SEA"), "SEA");
+  assert.equal(validateHollandCode("XYZ"), null);
+  assert.equal(validateHollandCode("RI"), null);
+
+  assert.equal(normalizeInstitutionCode(" pens sby "), "PENS-SBY");
+  assert.equal(normalizeInstitutionCode("ab"), null);
+  assert.equal(normalizeCompetencyCode(" skkni.py.01 "), "SKKNI.PY.01");
+  assert.equal(slugifyCatalogText("Full-Stack & Cloud Engineer!"), "full-stack-cloud-engineer");
+
+  const selfDemote = normalizeAdminRoleChange({
+    actorId: "admin-1",
+    targetUserId: "admin-1",
+    currentRole: "PLATFORM_ADMIN",
+    nextRole: "STUDENT",
+  });
+  assert.equal(selfDemote.ok, false);
+  if (!selfDemote.ok) assert.equal(selfDemote.status, 400);
+
+  const promoteOther = normalizeAdminRoleChange({
+    actorId: "admin-1",
+    targetUserId: "user-2",
+    currentRole: "STUDENT",
+    nextRole: "MENTOR",
+  });
+  assert.deepEqual(promoteOther, {
+    ok: true,
+    role: "MENTOR",
+    shouldRevokeSessions: true,
+  });
+
+  const keepSame = normalizeAdminRoleChange({
+    actorId: "admin-1",
+    targetUserId: "user-2",
+    currentRole: "MENTOR",
+    nextRole: "MENTOR",
+  });
+  assert.deepEqual(keepSame, {
+    ok: true,
+    role: "MENTOR",
+    shouldRevokeSessions: false,
+  });
+
+  assert.equal(clampAuditLimit("not-a-number"), 50);
+  assert.equal(clampAuditLimit(-5), 1);
+  assert.equal(clampAuditLimit(999), 200);
+  assert.equal(clampAuditLimit(120), 120);
+
+  assert.equal(escapeCsvCell("=CMD('calc')"), "'=CMD('calc')");
+  assert.equal(escapeCsvCell("+SUM(A1:A2)"), "'+SUM(A1:A2)");
+  assert.equal(escapeCsvCell('Hello, "Kutub"'), '"Hello, ""Kutub"""');
+
+  assert.equal(normalizeSafeExternalUrl("https://karier.bumn.go.id/path"), "https://karier.bumn.go.id/path");
+  assert.equal(normalizeSafeExternalUrl("javascript:alert(1)"), null);
+  assert.equal(normalizeSafeExternalUrl("data:text/html,<script>"), null);
 });

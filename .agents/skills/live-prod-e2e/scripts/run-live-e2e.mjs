@@ -304,6 +304,10 @@ Options:
     "/api/institution/analytics",
     "/api/admin/stats",
     "/api/admin/audit-logs",
+    "/api/admin/users",
+    "/api/admin/institutions",
+    "/api/admin/assignments",
+    "/api/admin/catalog",
     "/api/auth/profile",
     "/api/auth/settings",
     "/api/auth/history",
@@ -657,16 +661,31 @@ Options:
     });
 
     await check("Phase 2: Student RBAC blocks Admin, Institution, & Mentor routes (403)", async () => {
-      for (const path of [
+      const getPaths = [
         "/api/admin/stats",
         "/api/admin/audit-logs",
+        "/api/admin/users",
+        "/api/admin/institutions",
+        "/api/admin/assignments",
+        "/api/admin/catalog",
         "/api/institution/analytics",
         "/api/mentor/mentees",
-      ]) {
+      ];
+      for (const path of getPaths) {
         const res = await req(path, {}, jar);
         assert.equal(res.status, 403, `Expected 403 for STUDENT accessing ${path}, got ${res.status}`);
       }
-      return "4/4 privileged endpoints returned 403";
+      const maintRes = await req(
+        "/api/admin/maintenance",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "FLUSH_CACHE" }),
+        },
+        jar
+      );
+      assert.equal(maintRes.status, 403, `Expected 403 for STUDENT calling /api/admin/maintenance, got ${maintRes.status}`);
+      return `${getPaths.length + 1}/${getPaths.length + 1} privileged endpoints returned 403`;
     });
 
     await check("Phase 2: Logout revokes session server-side and rejects cookie reuse (401)", async () => {
