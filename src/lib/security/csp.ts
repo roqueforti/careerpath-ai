@@ -89,7 +89,7 @@ export function applySecurityHeaders(
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set(
     "Permissions-Policy",
-    "camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=(), interest-cohort=()"
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()"
   );
   headers.set("X-DNS-Prefetch-Control", "off");
   headers.set("X-Permitted-Cross-Domain-Policies", "none");
